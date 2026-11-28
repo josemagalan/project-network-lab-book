@@ -319,7 +319,7 @@ Son las cifras de Williams: 0,5 %, 50 % y 99 % para A, y 99,999 %, 86 % y 10 % p
 
 ### Hacen falta las dos
 
-La crucialidad tampoco basta. En el ejemplo (d), A dura 100 días, fija, y B, detrás, 0,1 o 0,2 días. Las dos son críticas siempre. La crucialidad de A es 0, porque no varía; la de B, 1. Pero si hay que acortar el proyecto, hay que mirar A [@williams2002, pp. 109–110]. Los dos índices miden cosas distintas [@williams2002, pp. 110–111]:
+La crucialidad tampoco basta. En el ejemplo (d), A dura 100 días, fija, y B, detrás, 0,1 o 0,2 días. Las dos son críticas siempre. La crucialidad de A es 0 (en rigor, la correlación no está definida, porque A no varía, y el portal pone 0 por convenio); la de B, 1. Pero si hay que acortar el proyecto, hay que mirar A [@williams2002, pp. 109–110]. Los dos índices miden cosas distintas [@williams2002, pp. 110–111]:
 
 - la **criticidad** dice dónde compensa **acortar**: es probable que la actividad sea un cuello de botella;
 - la **crucialidad** dice dónde compensa **reducir la incertidumbre**: si la actividad se va a la cola de su distribución, arrastra al proyecto.
@@ -380,7 +380,7 @@ En (a), B (1,000 en la cuenta exacta); en (b), B todavía (0,862 frente a 0,504)
 <details>
 <summary>**Ver la solución**</summary>
 
-1. Para acortar, por criticidad: K, y después I y J, si se pueden acortar; entre las inciertas, B. El coste se ve en el capítulo 12. Para reducir la incertidumbre, por crucialidad: B, y después I y F.
+1. Para acortar, por criticidad: K (1), y después I y J (0,97) y B (0,90), si se pueden acortar. El coste se ve en el capítulo 12. Para reducir la incertidumbre, por crucialidad: B, y después I y F.
 2. Percentil 90, unas 32,8 semanas; P(T ≤ 33) ≈ 0,91 (la normal del camino crítico daría 0,94); criticidad de F ≈ 0,41. El portal acepta los tiempos con ± una clase del histograma y las probabilidades con ± 0,05. La actividad crítica en más réplicas y la más crucial es A, que está al principio de todos los caminos. Para prometer un plazo que, según el modelo, se cumpla con un 90 % de probabilidad, 32,8 semanas: el percentil 90, no la media (29,6). No es lo mismo que un 90 % de confianza, que mide lo bien estimado que está ese percentil (sección -@sec-mc-indices).
 </details>
 ::::

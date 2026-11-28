@@ -142,7 +142,7 @@ Que la comparación sea por lo que implican las dos tiene una consecuencia. Si f
 
 Como en la tabla, una flecha redundante es un **aviso**, no un error: la red sigue diciendo lo mismo que la tabla. Los demás problemas sí son errores, porque cambian el proyecto.
 
-En el portal, el botón **Colocar por niveles** coloca tu dibujo en columnas según **tus** flechas, no según la tabla. Por eso sirve también para diagnosticar: una flecha que sobra o que va al revés desplaza algún nodo a una columna que no es la suya.
+En el portal, el botón **Colocar por niveles** coloca tu dibujo en columnas según **tus** flechas, no según la tabla. Por eso sirve también para diagnosticar: una flecha que sobra o que va al revés puede desplazar algún nodo a una columna que no es la suya. No siempre: con una flecha A → F de más, F sigue en la segunda columna, por B.
 
 ::: {.callout-tip .ejemplo #ejemplo-roy-reto title="Ejemplo reproducible · El Reto ROY"}
 **Datos.** La tabla de Mecánicas del Sureste.

@@ -87,7 +87,7 @@ Nada. B → G ya está implicada por B → F y F → G: X no se puede transporta
 
 ![La red ROY de Electrona, con Inicio y Fin, tal como la dibuja el taller del portal (paso 2). Cada caja lleva la duración arriba; las demás casillas se llenan al calcular las fechas. Captura del portal, generada con `figuras/10-capturas.cjs`.](figuras/10-roy.png){#fig-caso-roy fig-alt="Red ROY de Electrona. Del nodo Inicio salen flechas a A, B y C. A va a F y a D; B va a F, D y E; C va a E. F va a G; D y E van a H; H va a I; G e I van a J; J va a K y K a Fin. Cada caja muestra su duración: A 3, B 1, C 2, D 7, E 5, F 6, G 1, H 2, I 1, J 3, K 1."}
 
-**La red PERT.** Antes de dibujarla, la pregunta del capítulo 4: ¿cuántas ficticias harán falta? Con las reglas de los conjuntos, se mira la tabla de posteriores. Las de A son {D, F}; las de B, {D, E, F}; las de C, {E}. Ningún par de actividades tiene las mismas posteriores, así que no hay ficticias por la regla de los conjuntos iguales. Pero las posteriores de A y las de C están **contenidas** en las de B: B termina en un suceso propio, el 2, del que salen dos ficticias, una al suceso donde empiezan D y F (F1, del 2 al 3) y otra al suceso donde empieza E (F2, del 2 al 4). F1 dice que D y F esperan también a B; F2, que E espera a B. Las dos son ficticias de dependencia; no hay ninguna de unicidad.
+**La red PERT.** Antes de dibujarla, la pregunta del capítulo 4: ¿cuántas ficticias harán falta? Con las reglas de los conjuntos, se mira la tabla de posteriores. Las de A son {D, F}; las de B, {D, E, F}; las de C, {E}. Hay actividades con las mismas posteriores (D y E, {H}; G e I, {J}), pero en ninguno de esos pares coinciden también las predecesoras, así que no hay ficticias por la regla de los conjuntos iguales. Pero las posteriores de A y las de C están **contenidas** en las de B: B termina en un suceso propio, el 2, del que salen dos ficticias, una al suceso donde empiezan D y F (F1, del 2 al 3) y otra al suceso donde empieza E (F2, del 2 al 4). F1 dice que D y F esperan también a B; F2, que E espera a B. Las dos son ficticias de dependencia; no hay ninguna de unicidad.
 
 El resultado son 2 ficticias y 10 sucesos (figura -@fig-caso-pert). No se puede hacer con menos: el comparador del portal lo confirma, y todos sus métodos, desde el dibujo progresivo hasta el mínimo exacto, dan la misma red. Electrona es fácil para todos; Mecánicas, con tres ficticias, lo era menos.
 
@@ -260,7 +260,7 @@ Con la tabla de la normal, 0,881; el portal, que no redondea z, da 0,882. Según
 
 ## La simulación [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-caso-simulacion}
 
-Antes de mirar: entre las dos cotas de la sección anterior, 0,756 y 0,875, ¿dónde caerá la probabilidad de cumplir 19 días?
+Antes de mirar: la probabilidad de cumplir 19 días que da la simulación con la beta-PERT, ¿tendría que caer entre las dos cotas de la sección anterior, 0,756 y 0,875? ¿Por qué?
 
 La simulación del capítulo 9, con la beta-PERT en todas las actividades, 10 000 réplicas y la semilla 2026, da una duración media de **18,18 días** (± 0,03), frente a los 17,83 de PERT, con una desviación típica de 1,35 y réplicas entre 14,80 y 26,58 días. Y **P(T ≤ 19) = 0,771** (± 0,008), frente a 0,882 de la normal: más cerca de la cota de abajo que de la de arriba (figura -@fig-caso-duracion).
 
@@ -275,7 +275,7 @@ Pero 0,771 sale de otro modelo, y las cotas no valen para él. Para separar lo q
 
 : P(T ≤ 19) en Electrona según el modelo. {#tbl-caso-modelos}
 
-La simulación con normales cae dentro de las cotas, como debe: la caída de 0,882 a 0,782 es la fusión. De 0,782 a 0,771, la beta-PERT. Es el mismo reparto que hacía el capítulo 8 con Mecánicas.
+La simulación con normales da 0,782, dentro de las cotas: la caída desde 0,882 es la fusión (el truncamiento en 0 y el error de muestreo, de ± 0,008, apenas cuentan aquí). De 0,782 a 0,771, la beta-PERT. Es el mismo reparto que hacía el capítulo 8 con Mecánicas.
 
 ![Electrona con tres tiempos en el apartado «Montecarlo e índices» del portal: histograma de las 10 000 réplicas con la normal del camino crítico de las medias, función de distribución con los percentiles y tabla de resultados, con el plazo de 19 días y el percentil 90. Captura del portal, generada con `figuras/10-capturas.cjs`.](figuras/10-duracion.png){#fig-caso-duracion fig-alt="A la izquierda, histograma de la duración simulada, entre 14 y 27 días, con la curva normal de media 17,83 superpuesta: el histograma queda desplazado a la derecha y tiene una cola larga. Una línea vertical marca el plazo de 19 días. A la derecha, arriba, la función de distribución simulada y la normal, con P50, P80 y P90 marcados; abajo, la tabla: media 18,18 frente a 17,83; desviación 1,35 frente a 0,99; P(duración ≤ 19) 0,771 frente a 0,882; P50 18,04 frente a 17,83; P80 19,15 frente a 18,66; P90 19,87 frente a 19,10."}
 
@@ -354,7 +354,7 @@ El cliente acepta 21 días. Reescribe el párrafo «Plazo» del informe. La simu
 <details>
 <summary>**Ver la solución**</summary>
 
-Una posible redacción: «21 días se cumplen 96 o 97 veces de cada 100 (0,965). Es un plazo cómodo; la reserva sobre la línea base es de 4 días.»
+Una posible redacción: «21 días se cumplen 96 o 97 veces de cada 100 (0,965). Es un plazo cómodo: deja 4 días de margen sobre el plan determinista de 17, uno más que la propuesta de 20.»
 
 Sobre la normal: la diferencia entre 0,965 y 0,9993 parece pequeña, pero lo que importa es el riesgo de no cumplir: 3,5 % con la simulación, 0,07 % con la normal, unas 50 veces menos. En las colas, la normal engaña todavía más, si se mira el riesgo y no la probabilidad de cumplir.
 </details>
@@ -405,7 +405,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «Precedencias con
 
 **La criticidad como derivada.** Acortar 0,1 días cada actividad, con 100 000 réplicas y la misma semilla (números aleatorios comunes, capítulo 9), baja la duración media: A 0,098, D 0,076, F 0,022, J y K 0,100. Son casi exactamente la criticidad por 0,1: 0,0985, 0,0762, 0,0223 y 0,1.
 
-**Cuántas réplicas.** Con 100 réplicas, P(T ≤ 19) = 0,73 ± 0,09; con 1 000, 0,766 ± 0,026; con 100 000, 0,764 ± 0,003. Con 100 réplicas, la cifra todavía podría estar por encima de la normal.
+**Cuántas réplicas.** Con 100 réplicas, P(T ≤ 19) = 0,73 ± 0,09; con 1 000, 0,766 ± 0,026; con 100 000, 0,764 ± 0,003. Con 100 réplicas ya se ve la diferencia con la normal (0,882), aunque la probabilidad se estima todavía con poca precisión.
 
 **Con discretas de tres puntos.** Si cada actividad incierta toma a, m o b con probabilidades 1/6, 4/6 y 1/6, hay 3⁸ = 6 561 combinaciones (ocho actividades inciertas), y el portal las cuenta todas: la media es 19,43 días, P(T ≤ 19) = 0,664 y P(T ≤ 20) = 0,759. La misma media por actividad que la beta-PERT y mucha más varianza, como en el capítulo 9.
 

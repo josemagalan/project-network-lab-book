@@ -121,14 +121,14 @@ Con las figuras -@fig-redes-roy y -@fig-redes-pert:
 
 1. ¿Qué actividades preceden directamente a H? Encuéntralas en las dos redes.
 2. ¿Y a K?
-3. En la red PERT, I sale del suceso 6, al que solo llega G. ¿Cómo sabe la red que I también espera a E y a F?
+3. En la red PERT, I sale del suceso 6, al que llega G. ¿Qué otra flecha llega a ese suceso, y qué espera representa?
 
 <details>
 <summary>**Ver la solución**</summary>
 
 1. E y F. En la red ROY, son las dos flechas que llegan a H. En la red PERT, H sale del suceso 5, al que llegan E y F.
 2. D, H y J. En la red ROY llegan tres flechas a K; en la red PERT, las tres actividades terminan en el suceso 8, del que sale K.
-3. Por la ficticia F3, que va del suceso 5 al 6. Lo que llega al 5 (E y F) también tiene que haber terminado para que ocurra el 6. En la red ROY no hace falta nada: hay una flecha de E a I y otra de F a I.
+3. La ficticia F3, que va del suceso 5 al 6: es la espera de I a E y a F. Lo que llega al 5 (E y F) también tiene que haber terminado para que ocurra el 6. En la red ROY no hace falta nada: hay una flecha de E a I y otra de F a I.
 </details>
 ::::
 

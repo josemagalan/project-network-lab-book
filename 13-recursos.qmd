@@ -141,8 +141,8 @@ En Mecánicas, con 6 operarios:
 | 6 | F | G (2) | G | — |
 | 7 | E | H (4) | H | I no es elegible: le falta G |
 | 8 | G, H | I (0) | I | — |
-| 10 | I | J (0) | J | — |
-| 13 | D, J | K (0) | K | — |
+| 10 | D, I | J (0) | J | — |
+| 13 | J | K (0) | K | — |
 
 : El esquema paralelo con la menor holgura en Mecánicas, con 6 operarios. {#tbl-recursos-paralelo}
 

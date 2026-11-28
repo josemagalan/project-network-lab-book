@@ -229,7 +229,7 @@ El camino crítico de las medias es el menos incierto de los dos. El otro está 
 <details>
 <summary>**Ver el resultado**</summary>
 
-A → C → E → F, con μ = 6,67 + 7,83 + 5 + 4,33 = 23,83 semanas y σ² = 4 + 3,36 + 0,44 + 0,44 = 8,25 semanas². Son las cifras de la figura 6.2 de Klastorin [-@klastorin2004, p. 137]. El portal muestra el camino crítico de las medias en el título de la red, y las fechas de cada actividad en sus cajas.
+A → C → E → F, con μ = 6,67 + 7,83 + 5 + 4,33 = 23,83 semanas y σ² = (144 + 121 + 16 + 16)/36 = 297/36 = 8,25 semanas². Con los sumandos ya redondeados, 4 + 3,36 + 0,44 + 0,44, saldría 8,24: por eso conviene redondear al final. Son las cifras de la figura 6.2 de Klastorin [-@klastorin2004, p. 137]. El portal muestra el camino crítico de las medias en el título de la red, y las fechas de cada actividad en sus cajas.
 </details>
 :::
 

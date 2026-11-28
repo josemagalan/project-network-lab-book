@@ -195,7 +195,7 @@ Con las dos holguras se puede prever el efecto de un retraso en una sola activid
 
 Domínguez Machuca et al. advierten de lo que pasa entre medias: una actividad no crítica que se retrasa tanto como su holgura se convierte en crítica, gasta la holgura de su camino, y ese camino se vuelve crítico también [@machuca1995, p. 341]. Por eso las actividades con poca holgura merecen tanta atención como las críticas.
 
-Dos avisos. Los tramos valen para **un** retraso: si se retrasan dos actividades del mismo camino, gastan la misma holgura, y los retrasos se suman. Y no es lo mismo **empezar tarde** que **tardar más**. Las dos cosas mueven igual el fin de la actividad, pero si la actividad tarda más, todas las fechas se recalculan con la nueva duración: mientras el aumento no pase de la holgura total, esta baja lo que haya crecido la duración, y con ella la de las actividades que comparten sus caminos. Si pasa, el proyecto se alarga, y sin un plazo fijado la holgura se queda en 0, no en negativo: en Mecánicas, con C de 6 días, el proyecto dura 14 y la holgura de C pasa de 3 a 0. Si se pregunta por la nueva holgura de la actividad, no vale la antigua.
+Dos avisos. Los tramos valen para **un** retraso: si se retrasan dos actividades del mismo camino, gastan la misma holgura, y los retrasos se suman. Y no es lo mismo **empezar tarde** que **tardar más**. Las dos cosas mueven igual el fin de la actividad, pero si la actividad tarda más, todas las fechas se recalculan con la nueva duración: mientras el aumento no pase de la holgura total, esta baja lo que haya crecido la duración. La de las actividades que la siguen solo baja cuando el aumento pasa de la holgura libre y empieza a empujarlas (el ejemplo siguiente lo enseña con C y G). Si pasa, el proyecto se alarga, y sin un plazo fijado la holgura se queda en 0, no en negativo: en Mecánicas, con C de 6 días, el proyecto dura 14 y la holgura de C pasa de 3 a 0. Si se pregunta por la nueva holgura de la actividad, no vale la antigua.
 
 **Al revés: acortar.** Retrasar y acortar no son simétricos. Una actividad crítica que se retrasa retrasa el proyecto lo mismo, porque está en un camino que dura lo que el proyecto. Pero una actividad crítica que se acorta puede acortar el proyecto lo mismo, menos o nada:
 
@@ -208,7 +208,7 @@ La nueva duración no se ve a simple vista, pero se calcula: es la mayor entre l
 ::: {.callout-tip .ejemplo #ejemplo-holguras-retrasos title="Ejemplo reproducible · ¿Y si C tarda más?"}
 **Datos.** Mecánicas del Sureste. C dura 2 días y tiene holgura total 3 y libre 1.
 
-**Predice.** ¿Qué pasa si C dura 3 días? ¿Y 4, 5 o 6? Para cada caso: ¿cuánto dura el proyecto, cuándo empieza G y cuántos caminos críticos hay?
+**Predice.** ¿Qué pasa si C dura 3 días? ¿Y 4, 5 o 6? Para cada caso: ¿cuánto dura el proyecto, cuándo empieza G, qué holgura total les queda a C y a G, y cuántos caminos críticos hay? ¿A partir de qué duración de C empieza G más tarde? ¿Y a partir de cuál termina el proyecto más tarde?
 
 [Abrir: Mecánicas con C de 5 días](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=31&wi=C:5){.abrir target="_blank"}
 
@@ -217,10 +217,15 @@ El enlace abre la ruta guiada con C de 5 días, con el botón **¿Y si…?** ya 
 <details>
 <summary>**Ver el resultado**</summary>
 
-- **C de 3 días** (1 más, su holgura libre): G sigue empezando en 3. No cambia nada más; el único camino crítico es B → E → I → J → K.
-- **C de 4 días**: G empieza en 4, un día tarde, pero termina en 6 e I sigue empezando en 7. El proyecto sigue durando 13 días.
-- **C de 5 días** (3 más, su holgura total): el proyecto sigue durando 13 días, pero C y G se vuelven críticas, y hay dos caminos críticos, B → E → I → J → K y C → G → I → J → K.
-- **C de 6 días**: el proyecto dura 14, un día más, el que pasa de la holgura total. Ahora el único camino crítico es C → G → I → J → K, y B y E ya tienen holgura.
+| Duración de C | Holgura total de C | Holgura total de G | Empieza G | Empieza I | Fin | Caminos críticos |
+|:-:|:-:|:-:|:-:|:-:|:-:|:--|
+| 2 | 3 | 2 | 3 | 7 | 13 | B → E → I → J → K |
+| 3 | 2 | 2 | 3 | 7 | 13 | B → E → I → J → K |
+| 4 | 1 | 1 | 4 | 7 | 13 | B → E → I → J → K |
+| 5 | 0 | 0 | 5 | 7 | 13 | B → E → I → J → K y C → G → I → J → K |
+| 6 | 0 | 0 | 6 | 8 | 14 | C → G → I → J → K |
+
+Hay dos umbrales. G empieza más tarde a partir de 4 días, cuando el aumento pasa de la holgura libre de C (1); el proyecto, a partir de 6, cuando pasa de la holgura total (3). Con 3 días, la holgura de C baja, pero la de G no: G también espera a B, que acaba el día 3. Con 6, B y E ya tienen holgura.
 </details>
 :::
 

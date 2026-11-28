@@ -296,7 +296,7 @@ Con las fechas de los ejercicios [](#ejercicio-tiempos-delante) y [](#ejercicio-
 
 - Cada actividad tiene cuatro fechas: ES, EF, LS y LF, con EF = ES + d y LS = LF − d. Las fechas son instantes medidos desde el comienzo del proyecto, en el instante 0.
 - La pasada hacia delante recorre las actividades en orden topológico: ES = máx EF de las predecesoras. El ES de Fin es la duración del proyecto, la del camino más largo, sin probar todos los caminos.
-- La pasada hacia atrás parte de la duración (o de un plazo) y recorre la red al revés: LF = mín LS de las sucesoras. Toda actividad final tiene LF igual a la duración.
+- La pasada hacia atrás parte de la duración (o de un plazo) y recorre la red al revés: LF = mín LS de las sucesoras. Toda actividad final tiene como LF la fecha que se fije para Fin: la duración o el plazo.
 - En la red PERT, cada suceso tiene un tiempo temprano y uno tardío. Para una actividad del suceso i al j, ES = TE(i) y LF = TL(j); EF y LS se calculan con la duración.
 - Las mismas fechas se escriben en notación anglosajona o española, en cajas de 7 campos, de 4 o compactas, y en un Gantt con fechas tempranas o tardías.
 - En algunas actividades, ES = LS; en otras, no. Qué significa esa diferencia es el tema del capítulo siguiente.
