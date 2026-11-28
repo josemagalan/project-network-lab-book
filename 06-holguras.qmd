@@ -255,6 +255,8 @@ Hay dos umbrales. G empieza más tarde a partir de 4 días, cuando el aumento pa
 - Un retraso hasta la holgura libre no mueve nada; hasta la total, mueve sucesoras; más allá, retrasa el proyecto. Gastar holgura crea caminos críticos nuevos.
 - Acortar no es simétrico: acortar una actividad no crítica no acorta el proyecto, y acortar una crítica lo acorta lo mismo, menos o nada, según los demás caminos.
 
+**Puedes seguir cuando** sepas calcular la holgura total y la libre de cada actividad, encontrar los caminos críticos y prever qué pasa si una actividad se retrasa.
+
 Para seguir el recorrido básico, continúa por el [capítulo «Duraciones inciertas: tres tiempos»](07-tres-tiempos.qmd), donde las duraciones dejan de ser fijas.
 
 ## Holgura independiente y de seguridad [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-holguras-cuatro}

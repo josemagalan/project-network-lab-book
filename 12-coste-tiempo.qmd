@@ -226,6 +226,8 @@ Con 7, **9 días** (136): compensan los pasos de 2, 3, 4 y 6, pero no el de 8. L
 - Acortar gasta las holguras: el plan corto tiene más caminos críticos y es más frágil.
 - Con costes indirectos, compensa acortar mientras el día cueste menos de lo que ahorra; el mínimo del coste total es la duración más barata.
 
+**Puedes seguir cuando** sepas aplicar la regla paso a paso a una red pequeña y encontrar, con costes indirectos, la duración de coste total mínimo.
+
 Para seguir el recorrido básico, continúa por el capítulo -@sec-recursos, que empieza también con Mecánicas del Sureste.
 
 ## Cuando la regla no da el mínimo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-optimo}

@@ -322,6 +322,8 @@ Con los índices de Electrona:
 
 Lo que se entrega a la dirección no es una red, ni un histograma: es una respuesta, con sus razones y sus supuestos. Para Electrona, cabe en una página.
 
+**Antes de leerlo, escribe el tuyo.** Con lo que llevas de capítulo, redacta en cinco líneas qué plazo recomendarías a la dirección, con qué probabilidad, qué vigilarías y con qué supuestos. Después, compáralo con este: la diferencia entre saber calcular y saber asesorar está en esas líneas.
+
 ::: {.callout-note appearance="simple" title="Informe de plazo · Producto XYZ, primer lote"}
 **Plazo.** No conviene firmar 19 días: con las estimaciones del jefe de producción, se cumplen 3 veces de cada 4 (0,77). El cálculo de examen con la normal diría casi 9 de cada 10 (0,88), pero ignora que la fabricación de X puede alargar el proyecto por otro camino. Con el criterio adoptado, cumplir al menos 9 veces de cada 10, **proponemos 20 días** (0,91 con la beta-PERT).
 
@@ -365,7 +367,7 @@ Sobre la normal: la diferencia entre 0,965 y 0,9993 parece pequeña, pero lo que
 Ahora te toca a ti, con un proyecto que el libro no resuelve en el texto. La página del **examen imprimible** del portal genera, a partir de una semilla, un examen completo sobre un mismo proyecto: el enunciado, las dos redes, las fechas, las holguras, el TCL y la lectura de una simulación, con su solución y su rúbrica. Con la semilla 21 y el nivel medio sale un congreso internacional de diez tareas.
 
 :::: {.callout-note .ejercicio #ejercicio-caso-practica title="Ejercicio · El congreso, de principio a fin"}
-Abre el examen, imprímelo o cópialo, y resuélvelo entero con papel y lápiz: la tabla de predecesoras a partir del enunciado, la red ROY, la red PERT con el mínimo de ficticias, las fechas y los tiempos de los sucesos, las holguras total y libre (la columna de la holgura independiente, IF, es del nivel avanzado: puedes dejarla en blanco), el camino crítico, el TCL con las medias y, por último, la lectura de la simulación. Después, corrígelo con el documento de la solución.
+Abre el examen, imprímelo o cópialo, y resuélvelo entero con papel y lápiz: la tabla de predecesoras a partir del enunciado, la red ROY, la red PERT con el mínimo de ficticias, las fechas y los tiempos de los sucesos, las holguras total y libre (la columna de la holgura independiente, IF, es del nivel avanzado: puedes dejarla en blanco), el camino crítico, el TCL con las medias y, por último, la lectura de la simulación. Después, corrígelo con el documento de la solución. Para terminar, escribe en tres líneas qué plazo prometerías a la organización del congreso y qué dato te haría cambiar de opinión.
 
 [Abrir: el examen del congreso (nivel medio, semilla 21)](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf){.abrir target="_blank"}
 [Abrir: su solución](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&dv=o){.abrir target="_blank"}
@@ -377,6 +379,7 @@ Abre el examen, imprímelo o cópialo, y resuélvelo entero con papel y lápiz: 
 - **Con las medias** (el examen pide las fechas con las medias, porque lleva TCL): el proyecto dura 29,5 semanas y hay **dos caminos críticos**, C → D → I y C → E → H → J. El TCL toma el de más varianza, C → D → I: μ = 29,5 y σ² = 5,58.
 - **Plazo de 30 semanas:** z = 0,21 y P = 0,583 con la normal (el enunciado da 0,5838, con la normal exacta). La simulación da **0,421**: con dos caminos críticos empatados, la fusión de caminos se nota mucho. Para prometer con un 90 %, el percentil 90 de la simulación, 33,1 semanas.
 - **Índices:** la más crítica es C (está en los dos caminos); la más crucial, D, la de más varianza.
+- **Recomendación:** no 30 semanas, que se cumplen menos de la mitad de las veces, sino unas 34: el percentil 90 de la simulación es 33,1. Cambiaría la recomendación, por ejemplo, saber que la duración de D se puede acotar mejor (es la más crucial) o que los dos caminos críticos dependen del mismo equipo: entonces sus retrasos irían juntos y el riesgo sería mayor que el simulado.
 
 Si un resultado no coincide, busca el primer error y sigue con tu dato: la rúbrica del examen corrige con error consecuente, de modo que un fallo en una fecha no se penaliza otra vez en las que dependen de ella.
 </details>
@@ -390,6 +393,8 @@ Si un resultado no coincide, busca el primer error y sigue con tu dato: la rúbr
 - La normal del camino crítico prometía 19 días con un 88 %; la simulación, con el proyecto entero, da un 77 %. Para un 90 % hacen falta 20 días.
 - La criticidad dice dónde acortar (A, J y K); la crucialidad, dónde reducir la incertidumbre (F, el componente nuevo).
 - El resultado final es un informe: un plazo con su probabilidad, una reserva sobre la línea base, qué vigilar, dónde actuar y con qué supuestos.
+
+**Puedes seguir cuando** sepas recomendar, en un proyecto nuevo, qué plazo prometerías, con qué probabilidad y con qué supuestos, y decir qué dato te haría cambiar de opinión.
 
 Para seguir el recorrido básico, continúa por el [capítulo «Precedencias con desfases»](11-desfases.qmd). Los capítulos 11 a 13 amplían el modelo y empiezan, de nuevo, por Mecánicas del Sureste.
 
