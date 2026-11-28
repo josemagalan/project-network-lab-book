@@ -42,14 +42,14 @@ El portal escribe las cuatro fechas en la **caja** de cada actividad. Por defect
 En Mecánicas del Sureste, la actividad F dura 3 días y tiene ES = 3 y LS = 4.
 
 1. ¿Cuánto valen EF y LF?
-2. Con el convenio de este libro, ¿en qué instante puede empezar F, como pronto? ¿Y la actividad H, que la espera, si F termina lo antes posible?
+2. Con el convenio de este libro, ¿en qué instante puede empezar F, como pronto? ¿Y la actividad H, que la espera, si F termina lo antes posible? (Mira en la tabla a quién más espera H.)
 3. Si el proyecto empieza un lunes y se trabaja todos los días, ¿qué días ocupa F con fechas tempranas? ¿Qué escribiría un programa que use el convenio del PMI?
 
 <details>
 <summary>**Ver la solución**</summary>
 
 1. EF = 3 + 3 = 6 y LF = 4 + 3 = 7.
-2. F puede empezar en el instante 3, al terminar el tercer día. Si termina en 6, H puede empezar en 6: el mismo número, sin sumar 1.
+2. F puede empezar en el instante 3, al terminar el tercer día, y termina en 6. Si H solo esperase a F, podría empezar en 6: el mismo número, sin sumar 1. Pero H también espera a E, que termina en 7, así que ES(H) = máx(6, 7) = 7: manda E.
 3. Los días cuarto, quinto y sexto: jueves, viernes y sábado. Con el convenio del PMI, F empieza el día 4 y termina el día 6 (4 + 3 − 1). El fin coincide con el de este libro; el comienzo, no: con instantes se escribe el momento en que acaba el día anterior.
 </details>
 ::::
@@ -350,16 +350,16 @@ La fila de K tiene un 8 en la columna de D, un 1 en la de H y un 3 en la de J: E
 
 ## Por qué funciona: el camino más largo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tiempos-dag}
 
-El «Aprende más» del portal resume las dos pasadas en pseudocódigo:
+El «Aprende más» del portal resume las dos pasadas en pseudocódigo. Aquí lo escribimos con Inicio y Fin explícitos, para que ningún máximo ni ningún mínimo se tome sobre un conjunto vacío:
 
 ```
-orden ← orden topológico de las actividades
-ES(Inicio) ← 0
-para cada actividad j en orden:
+orden ← orden topológico, con Inicio el primero y Fin el último
+ES(Inicio) ← EF(Inicio) ← 0
+para cada actividad j en orden, salvo Inicio:
     ES(j) ← máx { EF(i) : i predecesora de j }
     EF(j) ← ES(j) + d(j)
 LF(Fin) ← LS(Fin) ← EF(Fin)            // duración del proyecto
-para cada actividad i en orden inverso:
+para cada actividad i en orden inverso, salvo Fin:
     LF(i) ← mín { LS(j) : j sucesora de i }
     LS(i) ← LF(i) − d(i)
 ```

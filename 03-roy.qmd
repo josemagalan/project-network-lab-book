@@ -81,8 +81,8 @@ Con la red ROY de Mecánicas del Sureste (figura -@fig-redes-roy), sin contar In
 <summary>**Ver la solución**</summary>
 
 1. B (sucesoras E, F y G) y F (H e I). También E, que aparece en la respuesta 3.
-2. G (B y C), H (E y F), I (E, F y G) y K (D, H y J).
-3. Sí: E, con dos predecesoras (A y B) y dos sucesoras (H e I).
+2. G (B y C), H (E y F), I (E, F y G) y K (D, H y J). También E (A y B), que aparece en la respuesta 3.
+3. Sí: E, con dos predecesoras (A y B) y dos sucesoras (H e I). Por eso aparece en las dos respuestas anteriores: las categorías no se excluyen.
 4. Donde varias actividades comparten solo una parte de sus predecesoras. E espera a A y B; F, solo a B; G, a B y C: B aparece en las tres, cada vez con compañías distintas. Y H espera a E y F, mientras que I espera a E, F y G. Son justo los lugares de las ficticias F1, F2 y F3 de la figura -@fig-redes-pert: las dos primeras salen del suceso donde termina B, y la tercera une E y F con el comienzo de I. El capítulo 4 explica por qué.
 </details>
 ::::
@@ -182,7 +182,7 @@ Si no los encuentras todos, **Ver los errores** los marca en la red.
 
 - En la red ROY, cada actividad es un nodo y cada precedencia inmediata, una flecha. Se añaden Inicio y Fin, de duración 0, unidos a las actividades iniciales y finales. No hacen falta ficticias.
 - El número de flechas es la suma de las precedencias inmediatas, las actividades iniciales y las finales.
-- Según sus flechas, los nodos son lineales, convergentes, divergentes o convergentes-divergentes. Los convergentes y los divergentes son los de más riesgo.
+- Según sus flechas, los nodos son lineales, convergentes, divergentes o convergentes-divergentes. En los convergentes pueden confluir los retrasos de varias predecesoras, y desde los divergentes se propagan a varias sucesoras; cuánto pesan depende de las duraciones y de las holguras.
 - El nivel de una actividad es el número de flechas del camino más largo desde Inicio. Colocar la red por niveles hace que todas las flechas vayan hacia la derecha; algunas saltan columnas.
 - Un orden topológico pone cada actividad después de sus predecesoras. No es único, y es el punto de partida de los cálculos.
 - Al comprobar una red, una flecha redundante es un aviso; las flechas al revés, las que sobran, las que faltan y los ciclos son errores.

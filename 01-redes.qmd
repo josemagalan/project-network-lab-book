@@ -29,7 +29,7 @@ Para planificar un proyecto se descompone en **actividades**: trabajos con un co
 
 Las relaciones de fin a comienzo son las más habituales, y por ellas empezaremos [@pmi2025, guía, p. 186]. Hay otras tres: **de comienzo a comienzo** (la sucesora no puede empezar hasta que empiece la predecesora), **de fin a fin** (no puede terminar hasta que termine la predecesora) y **de comienzo a fin**, que se usa muy poco [@pmi2025, guía, pp. 185–186]. Además, una relación puede llevar un **desfase**: una espera añadida, si es positivo, o un solapamiento, si es negativo [@pmi2025, guía, p. 180]. Todo esto se trata en el capítulo 11; hasta entonces, todas las relaciones serán de fin a comienzo y sin desfase.
 
-Con las actividades, sus duraciones y sus precedencias se escribe la **tabla de precedencias**. En este libro nos acompañará siempre la misma, la de la ruta guiada del portal. Es un pedido de la empresa Mecánicas del Sureste: once actividades, de la A a la K, con sus duraciones en días. La tabla se puede escribir de dos maneras. Aquí, para cada actividad, se indican las que van inmediatamente detrás, sus **sucesoras**; la otra manera, con las **predecesoras**, la veremos en el capítulo siguiente.
+Con las actividades, sus duraciones y sus precedencias se escribe la **tabla de precedencias**. En este libro nos acompañará siempre la misma, la de la ruta guiada del portal. Es un pedido de la empresa Mecánicas del Sureste: once actividades, de la A a la K, con sus duraciones en días. En forma de lista, la tabla se puede escribir de dos maneras. Aquí, para cada actividad, se indican las que van inmediatamente detrás, sus **sucesoras**; la otra manera, con las **predecesoras**, la veremos en el capítulo siguiente, junto con una tercera forma de escribirla: la matriz.
 
 | Actividad | A | B | C | D | E | F | G | H | I | J | K |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -76,7 +76,7 @@ En el Gantt, C ocupa los días 0 a 2 y nada empieza hasta el día 3.
 
 1. No se puede saber. El Gantt dice cuándo está programada C, pero no qué actividades la esperan.
 2. Tres días. Si C termina el día 5, G puede ir del 5 al 7, y I sigue empezando el día 7. Con un día más, I empezaría el 8 y todo lo que la sigue se retrasaría.
-3. Sí: solo un día. E empieza el día 3 porque espera a B; si C acabara el día 3, E seguiría empezando a tiempo. Pero un día más retrasaría E y, con ella, H, I, J y K.
+3. Sí: solo un día. E empieza el día 3 porque espera a B; si C acabara el día 3, E seguiría empezando a tiempo. Pero un día más retrasaría E y, con ella, H, I, J y K. Y, sin embargo, el Gantt sería el mismo: G seguiría empezando el día 3, porque también espera a B, y ninguna barra temprana se movería. Con las mismas barras, C tiene 3 días de margen en una red y 1 en la otra.
 
 El margen de una actividad no depende de su barra, sino de quién la espera. Ese margen se llama **holgura**, y se calcula en el capítulo 6. Para calcularla, primero hay que dibujar las esperas: eso es una red.
 </details>

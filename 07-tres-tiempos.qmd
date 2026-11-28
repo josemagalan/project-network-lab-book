@@ -100,7 +100,9 @@ La tabla completa de Mecánicas con tres tiempos, que usaremos en lo que queda d
 
 : Mecánicas del Sureste con tres tiempos, en días. Las precedencias son las de siempre. {#tbl-tres-mecanicas}
 
-**La media no es el 50 %.** Es tentador leer tₑ como la duración que tiene la mitad de probabilidad de quedarse corta y la mitad de pasarse. Solo es así si la curva es simétrica: entonces la media y la mediana coinciden [@klastorin2004, p. 53]. Con la cola a la derecha, el orden es **más probable < mediana < media**. En F, con la beta-PERT: la más probable es 3, la mediana 3,64 y la media 3,83 (figura -@fig-tres-media). F termina en 3 días o antes solo el 28 % de las veces, y en su media o antes, el 56 %.
+En los ejemplos del libro y del portal, a y b son los **extremos** de la curva: la duración nunca baja de a ni pasa de b. Si quien estima da en su lugar valores que se superan de vez en cuando (por ejemplo, el 5 % de las veces), no son extremos, y tomarlos como a y b recorta unas colas que existen. La sección -@sec-tres-triangular vuelve sobre ello.
+
+**La media no es el 50 %.** Es tentador leer tₑ como la duración que tiene la mitad de probabilidad de quedarse corta y la mitad de pasarse. Si la curva es simétrica, la media y la mediana coinciden [@klastorin2004, p. 53]; si no, en general no. En las beta-PERT con la cola a la derecha, como las de este capítulo, el orden es **más probable < mediana < media**. En F, con la beta-PERT: la más probable es 3, la mediana 3,64 y la media 3,83 (figura -@fig-tres-media). F termina en 3 días o antes solo el 28 % de las veces, y en su media o antes, el 56 %.
 
 ![La beta-PERT de F (a = 2, m = 3, b = 9) con la duración más probable, la mediana y la media. La zona sombreada es la probabilidad de terminar en 3 días o antes. Figura propia, generada con `figuras/07-media-mediana.py`; las cifras salen del núcleo del portal.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curva con una joroba en 3 y una cola larga hacia la derecha, entre 2 y 9 días. Tres líneas verticales: más probable, 3; mediana, 3,64, de trazos; y media, 3,83. El área bajo la curva entre 2 y 3 está sombreada y marcada con un 28 %. A la derecha, P(F ≤ 3) = 0,28, P(F ≤ media) = 0,56 y P(F ≤ mediana) = 0,50."}
 
@@ -215,7 +217,7 @@ El camino crítico de las medias es el menos incierto de los dos. El otro está 
 - **Redondear antes de sumar.** Con las varianzas redondeadas a dos decimales, 1 + 0,11 + 0,69 + 0,11 da 1,91, y no 1,92. Hay que sumar fracciones, o arrastrar más decimales y redondear al final.
 - **Sumar las varianzas de otro camino.** La varianza que se usa es la del camino crítico de las medias. Si dos caminos empatan en media, se toma el de mayor varianza, que es el más prudente [@klastorin2004, p. 137; @taha2012, p. 263; @machuca1995, p. 341]; se verá en el capítulo 8.
 
-**Un aviso para lo que viene.** La duración del proyecto es la del camino más largo, y con duraciones inciertas cualquiera de los caminos puede acabar siendo el más largo. Tomar solo el camino crítico de las medias es una simplificación. Malcolm et al. ya advirtieron en 1959 que da tiempos esperados que son siempre demasiado pequeños [@malcolm1959, p. 654]: el error va siempre del lado optimista. Los capítulos 8 y 9 miden cuánto.
+**Un aviso para lo que viene.** La duración del proyecto es la del camino más largo, y con duraciones inciertas cualquiera de los caminos puede acabar siendo el más largo. Tomar solo el camino crítico de las medias es una simplificación. Malcolm et al. ya advirtieron en 1959 que da tiempos esperados demasiado pequeños [@malcolm1959, p. 654]. Nunca demasiado grandes: en el mejor caso, cuando un mismo camino es siempre el más largo, acierta. Los capítulos 8 y 9 miden cuánto.
 
 ::: {.callout-tip .ejemplo #ejemplo-tres-camino title="Ejemplo reproducible · El camino crítico de Klastorin"}
 **Datos.** El proyecto de Klastorin, con las medias y las varianzas del ejemplo [](#ejemplo-tres-media).
@@ -271,7 +273,7 @@ Deja para el capítulo 8 la z, la probabilidad y el plazo.
 - La media no es el 50 %: con la cola a la derecha, más probable < mediana < media.
 - El PERT calcula el proyecto con las medias. La suma de las duraciones más probables sale corta, y la de las pesimistas no es un plan; el camino crítico depende de las duraciones.
 - La media de un camino es la suma de las medias; su varianza, la suma de las varianzas si las actividades son independientes. Nunca se suman las desviaciones, y conviene no redondear antes de sumar.
-- Tomar solo el camino crítico de las medias da una duración esperada demasiado pequeña: un camino casi crítico y más incierto puede acabar mandando.
+- Tomar solo el camino crítico de las medias da una duración esperada que nunca es demasiado grande y suele ser demasiado pequeña: un camino casi crítico y más incierto puede acabar mandando.
 
 Para seguir el recorrido básico, continúa por el [capítulo «El TCL y sus trampas»](08-tcl.qmd), donde la media y la varianza del camino crítico se convierten en la probabilidad de cumplir un plazo.
 

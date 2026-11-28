@@ -381,7 +381,7 @@ En (a), B (1,000 en la cuenta exacta); en (b), B todavía (0,862 frente a 0,504)
 <summary>**Ver la solución**</summary>
 
 1. Para acortar, por criticidad: K, y después I y J, si se pueden acortar; entre las inciertas, B. El coste se ve en el capítulo 12. Para reducir la incertidumbre, por crucialidad: B, y después I y F.
-2. Percentil 90, unas 32,8 semanas; P(T ≤ 33) ≈ 0,91 (la normal del camino crítico daría 0,94); criticidad de F ≈ 0,41. El portal acepta los tiempos con ± una clase del histograma y las probabilidades con ± 0,05. La actividad crítica en más réplicas y la más crucial es A, que está al principio de todos los caminos. Para prometer con un 90 % de confianza, 32,8 semanas: el percentil 90, no la media (29,6).
+2. Percentil 90, unas 32,8 semanas; P(T ≤ 33) ≈ 0,91 (la normal del camino crítico daría 0,94); criticidad de F ≈ 0,41. El portal acepta los tiempos con ± una clase del histograma y las probabilidades con ± 0,05. La actividad crítica en más réplicas y la más crucial es A, que está al principio de todos los caminos. Para prometer un plazo que, según el modelo, se cumpla con un 90 % de probabilidad, 32,8 semanas: el percentil 90, no la media (29,6). No es lo mismo que un 90 % de confianza, que mide lo bien estimado que está ese percentil (sección -@sec-mc-indices).
 </details>
 ::::
 
@@ -443,8 +443,8 @@ Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más cr
 - Simular una red es sortear una duración para cada actividad, calcular las fechas, las holguras y la duración del proyecto, y repetirlo muchas veces. La misma semilla da siempre la misma simulación.
 - De la simulación se leen el histograma, la función de distribución y los **percentiles**: el percentil 90 es el plazo que se cumple el 90 % de las veces. En Mecánicas, 16,7 días, frente a los 15,94 de la normal.
 - Las cifras de una simulación son estimaciones: su error baja como 1/√n. Con 10 000 réplicas, una probabilidad se conoce con ± 0,01 como mucho.
-- La **criticidad** de una actividad es la probabilidad de que esté en un camino crítico. Dice dónde compensa acortar: acortar un poco δ una actividad de criticidad c baja la duración esperada unas c·δ.
-- La **crucialidad** es la correlación entre la duración de la actividad y la del proyecto. Dice dónde compensa reducir la incertidumbre. Hacen falta las dos: una actividad fija puede ser crítica siempre y tener crucialidad 0.
+- La **criticidad** de una actividad es la probabilidad de que esté en un camino crítico. Dice dónde compensa acortar: acortar un poco δ una actividad de criticidad c baja la duración esperada unas c·δ, con duraciones continuas (con empates frecuentes, como en las discretas, la cuenta cambia).
+- La **crucialidad** es la correlación entre la duración de la actividad y la del proyecto. Señala dónde puede compensar reducir la incertidumbre; para saber cuánto, se simula el escenario con la incertidumbre reducida. Hacen falta las dos: una actividad fija puede ser crítica siempre y tener crucialidad 0.
 - La curva que se elige para cada actividad cambia la respuesta, a veces mucho más que la fusión de caminos. Los tres tiempos tienen que interpretarse con la curva que tenía en mente quien los dio.
 
 Para seguir el recorrido básico, continúa por el [capítulo «Un caso completo: Electrona»](10-caso.qmd), donde un proyecto se lleva de principio a fin con todo lo visto hasta aquí.
@@ -467,7 +467,7 @@ donde d es la duración de la actividad en la réplica, HT su holgura total y T 
 
 **Un intervalo para el percentil.** El portal no da intervalo para los percentiles, pero se puede calcular con los estadísticos de orden: con n réplicas ordenadas, el percentil p está, con un 95 % de confianza, entre las que ocupan los puestos n·p ± 1,96·√(n·p(1 − p)). Con 10 000 réplicas y p = 0,9, entre la 8 941 y la 9 059. En Mecánicas, el percentil 90 (16,69) está entre 16,65 y 16,76, y el 95 (17,37), entre 17,29 y 17,45. El «16,7 días» del plazo del 90 % está bien dicho.
 
-**La cuenta exacta.** Mecánicas con discretas de tres puntos en todas sus actividades inciertas tiene 19 683 combinaciones. El portal las cuenta todas: P(≤ 16) = 0,472. La simulación da 0,482 ± 0,010, dentro de su intervalo.
+**La cuenta exacta.** Mecánicas con discretas de tres puntos en todas sus actividades inciertas tiene 19 683 combinaciones. El portal las cuenta todas: P(≤ 16) = 0,471864. La simulación da 0,4820, con un intervalo del 95 % que va de 0,4722 a 0,4918: el valor exacto se queda fuera, por muy poco. No es un error de la simulación. Un intervalo del 95 % deja fuera el valor verdadero una de cada veinte veces, y aquí ha tocado; con otra semilla, lo normal es que quede dentro. Con tres decimales (0,472 frente a 0,482 ± 0,010) no se ve.
 
 ::: {.callout-tip .ejemplo #ejemplo-mc-indices title="Ejemplo reproducible · Pearson y Spearman"}
 **Datos.** El ejemplo (a) de Williams en «Montecarlo e índices», vista **Índices**, con la **Crucialidad** de Spearman.

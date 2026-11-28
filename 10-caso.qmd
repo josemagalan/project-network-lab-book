@@ -229,7 +229,7 @@ Con la tabla de la normal, 0,881; el portal, que no redondea z, da 0,882. Según
 
 **La trampa.** El camino A → F → G → J → K, por sí solo, cumple los 19 días con una probabilidad de 0,875: casi la misma que el crítico. La normal del camino crítico no lo ve, porque sus medias suman menos, aunque su varianza sea cinco veces mayor. Pero el proyecto necesita que se cumplan **los dos**: si cada uno se cumple unas 88 veces de cada 100, el proyecto no puede llegar a 88. Es la fusión de caminos del capítulo 8.
 
-¿Cuánto baja? El capítulo 8 da dos cotas. Por arriba, la menor de las probabilidades de los caminos: 0,875. Por abajo, el producto de las probabilidades de todos los caminos, 0,882 · 0,875 · 0,981 · … = 0,756, que sería la respuesta si los caminos fueran independientes; como comparten A, J y K, es una cota por abajo. La probabilidad está entre 0,756 y 0,875, y para saber dónde hay que simular.
+¿Cuánto baja? El capítulo 8 da dos cotas. Por arriba, la menor de las probabilidades de los caminos: 0,875. Por abajo, el producto de las probabilidades de todos los caminos, 0,882 · 0,875 · 0,981 · … = 0,756, que sería la respuesta si los caminos fueran independientes; como comparten A, J y K, es una cota por abajo. Las dos cotas son de la **normal de examen**: valen para un modelo en el que cada actividad es normal, con las medias y varianzas de la tabla -@tbl-caso-tres. Con ese modelo, la probabilidad está entre 0,756 y 0,875, y para saber dónde hay que simular.
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-normal title="Ejemplo reproducible · El plazo de Electrona"}
 **Datos.** Electrona con tres tiempos en el apartado «El TCL y sus trampas», con el plazo de 19 días, en el paso a paso con predicción. Es también el plazo que propone el portal: la media más una desviación típica, redondeada hacia arriba.
@@ -263,6 +263,19 @@ Con la tabla de la normal, 0,881; el portal, que no redondea z, da 0,882. Según
 Antes de mirar: entre las dos cotas de la sección anterior, 0,756 y 0,875, ¿dónde caerá la probabilidad de cumplir 19 días?
 
 La simulación del capítulo 9, con la beta-PERT en todas las actividades, 10 000 réplicas y la semilla 2026, da una duración media de **18,18 días** (± 0,03), frente a los 17,83 de PERT, con una desviación típica de 1,35 y réplicas entre 14,80 y 26,58 días. Y **P(T ≤ 19) = 0,771** (± 0,008), frente a 0,882 de la normal: más cerca de la cota de abajo que de la de arriba (figura -@fig-caso-duracion).
+
+Pero 0,771 sale de otro modelo, y las cotas no valen para él. Para separar lo que se debe a la fusión de caminos de lo que se debe a la curva, conviene poner cada cifra con su modelo (plazo de 19 días; en las simulaciones, 10 000 réplicas y semilla 2026):
+
+| Modelo | P(T ≤ 19) |
+|:--|:-:|
+| Normal de examen, solo el camino crítico | 0,882 |
+| Normal de examen, cotas con todos los caminos | 0,756 a 0,875 |
+| Simulación de la red con normales truncadas en 0 | 0,782 |
+| Simulación de la red con la beta-PERT | 0,771 |
+
+: P(T ≤ 19) en Electrona según el modelo. {#tbl-caso-modelos}
+
+La simulación con normales cae dentro de las cotas, como debe: la caída de 0,882 a 0,782 es la fusión. De 0,782 a 0,771, la beta-PERT. Es el mismo reparto que hacía el capítulo 8 con Mecánicas.
 
 ![Electrona con tres tiempos en el apartado «Montecarlo e índices» del portal: histograma de las 10 000 réplicas con la normal del camino crítico de las medias, función de distribución con los percentiles y tabla de resultados, con el plazo de 19 días y el percentil 90. Captura del portal, generada con `figuras/10-capturas.cjs`.](figuras/10-duracion.png){#fig-caso-duracion fig-alt="A la izquierda, histograma de la duración simulada, entre 14 y 27 días, con la curva normal de media 17,83 superpuesta: el histograma queda desplazado a la derecha y tiene una cola larga. Una línea vertical marca el plazo de 19 días. A la derecha, arriba, la función de distribución simulada y la normal, con P50, P80 y P90 marcados; abajo, la tabla: media 18,18 frente a 17,83; desviación 1,35 frente a 0,99; P(duración ≤ 19) 0,771 frente a 0,882; P50 18,04 frente a 17,83; P80 19,15 frente a 18,66; P90 19,87 frente a 19,10."}
 
@@ -310,15 +323,15 @@ Con los índices de Electrona:
 Lo que se entrega a la dirección no es una red, ni un histograma: es una respuesta, con sus razones y sus supuestos. Para Electrona, cabe en una página.
 
 ::: {.callout-note appearance="simple" title="Informe de plazo · Producto XYZ, primer lote"}
-**Plazo.** No conviene firmar 19 días: con las estimaciones del jefe de producción, se cumplen 3 veces de cada 4 (0,77). El cálculo de examen con la normal diría casi 9 de cada 10 (0,88), pero ignora que la fabricación de X puede alargar el proyecto por otro camino. **Proponemos 20 días**, que se cumplen 9 veces de cada 10 (0,91).
+**Plazo.** No conviene firmar 19 días: con las estimaciones del jefe de producción, se cumplen 3 veces de cada 4 (0,77). El cálculo de examen con la normal diría casi 9 de cada 10 (0,88), pero ignora que la fabricación de X puede alargar el proyecto por otro camino. Con el criterio adoptado, cumplir al menos 9 veces de cada 10, **proponemos 20 días** (0,91 con la beta-PERT).
 
-**Reserva.** El cronograma de referencia (la línea base) dura 17 días, con las duraciones más probables. Comprometer 20 es dejar 3 días de reserva para contingencias: tiempo que se incluye en la línea base para los riesgos conocidos [@pmi2025, guía, p. 60]. Sobre la media de PERT, 17,83 días, la reserva es de algo más de 2 días.
+**Reserva.** El plan determinista, con las duraciones más probables, dura 17 días. Comprometer 20 es añadirle 3 días de reserva para contingencias, el tiempo para los riesgos conocidos que se incluye en la línea base del cronograma [@pmi2025, guía, p. 60]: la línea base que se apruebe dura 20 días, de los que 3 son reserva. Sobre la media de PERT, 17,83 días, la reserva es de algo más de 2 días.
 
 **Qué vigilar.** El camino de los materiales de X e Y, la fabricación de Y y los dos ensamblajes, que es crítico 3 de cada 4 veces; y la **fabricación de X**: crítica solo 1 vez de cada 5, pero con tanto peso en el plazo como los materiales. Una prueba piloto de X que acortara su peor caso de 18 a 12 días subiría la probabilidad de cumplir 19 días de 0,77 a 0,86.
 
 **Dónde acortar,** si se puede y compensa: los materiales de X e Y, el ensamblaje final y el envasado, que son críticos casi siempre. El coste de hacerlo se estudia aparte.
 
-**Supuestos.** Una línea de fabricación por componente; duraciones independientes entre sí; los tres tiempos del jefe de producción, leídos como una beta-PERT. Si varias fases dependen de una causa común (el mismo equipo, la misma máquina), el riesgo es mayor que el calculado. Si los tres tiempos se pensaron como una triangular, mucho mayor.
+**Supuestos.** Una línea de fabricación por componente; duraciones independientes entre sí; los tres tiempos del jefe de producción, leídos como una beta-PERT. Si varias fases dependen de una causa común (el mismo equipo, la misma máquina), el riesgo es mayor que el calculado. Si los tres tiempos se pensaron como una triangular, mucho mayor: con la triangular, 20 días se cumplen solo 6 veces de cada 10 (0,605).
 
 **Seguimiento.** Volver a calcular con las duraciones reales a medida que terminen las fases, y comparar con la línea base.
 :::
