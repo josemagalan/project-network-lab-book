@@ -268,7 +268,7 @@ Dos flechas unen I con J: la de la comienzo–comienzo, en rojo, sale del comien
 - Con desfases, alargar una actividad crítica puede no alargar el proyecto: hay que mirar por dónde le llega y le sale el camino crítico.
 - La red ROY dibuja cualquier relación con una etiqueta; por eso los desfases se trabajan en ROY.
 
-Para seguir el recorrido básico, continúa por el capítulo de coste–tiempo (en preparación), que empieza también con Mecánicas del Sureste.
+Para seguir el recorrido básico, continúa por el [capítulo «Coste–tiempo»](12-coste-tiempo.qmd), que empieza también con Mecánicas del Sureste.
 
 ## Críticas que no se comportan como siempre [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-clases}
 

@@ -2,9 +2,9 @@
 
 <!-- Archivo generado por filtros/indices.py en cada «quarto render» (pre-render). No lo edites a mano: los cambios se perderían. Para cambiar el contenido, cambia los capítulos; para cambiar el formato, cambia el script. -->
 
-El libro tiene 11 capítulos y 83 secciones: 54 de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 18 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 11 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla.
+El libro tiene 12 capítulos y 90 secciones: 58 de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 20 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 12 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla.
 
-Las actividades —57 ejemplos reproducibles, 7 cajas «En el portal» y 70 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
+Las actividades —63 ejemplos reproducibles, 7 cajas «En el portal» y 77 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
 
 ## El libro de un vistazo {.unnumbered #vistazo}
 
@@ -21,7 +21,8 @@ Las actividades —57 ejemplos reproducibles, 7 cajas «En el portal» y 70 ejer
 | [9. Montecarlo e índices](09-montecarlo.qmd) | 6 | 1 | 1 | 7 | 1 | 7 |
 | [10. Un caso completo: Electrona](10-caso.qmd) | 8 | 1 | 1 | 7 | 0 | 9 |
 | [11. Precedencias con desfases](11-desfases.qmd) | 4 | 3 | 1 | 7 | 0 | 8 |
-| **Total** | **54** | **18** | **11** | **57** | **7** | **70** |
+| [12. Coste–tiempo](12-coste-tiempo.qmd) | 4 | 2 | 1 | 6 | 0 | 7 |
+| **Total** | **58** | **20** | **12** | **63** | **7** | **77** |
 
 ## 1. Proyectos, actividades y redes {.unnumbered #cap-1}
 
@@ -138,3 +139,13 @@ Las actividades —57 ejemplos reproducibles, 7 cajas «En el portal» y 70 ejer
 - [11.6 ¿Y la red PERT?](11-desfases.qmd#sec-desfases-pert) [[A]{.corto}]{.nivel .avanzado .solo-corto}
 - [11.7 Los desfases a fondo](11-desfases.qmd#sec-desfases-fondo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
 - [11.8 Ampliaciones](11-desfases.qmd#sec-desfases-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+
+## 12. Coste–tiempo {.unnumbered #cap-12}
+
+- [12.1 Dos puntos por actividad](12-coste-tiempo.qmd#sec-coste-puntos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.2 Qué acortar](12-coste-tiempo.qmd#sec-coste-que) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.3 La regla paso a paso](12-coste-tiempo.qmd#sec-coste-regla) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.4 Costes indirectos](12-coste-tiempo.qmd#sec-coste-indirectos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.5 Cuando la regla no da el mínimo](12-coste-tiempo.qmd#sec-coste-optimo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [12.6 Más sobre coste–tiempo](12-coste-tiempo.qmd#sec-coste-mas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [12.7 Ampliaciones](12-coste-tiempo.qmd#sec-coste-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
