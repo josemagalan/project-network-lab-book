@@ -378,7 +378,7 @@ Si un resultado no coincide, busca el primer error y sigue con tu dato: la rúbr
 - La criticidad dice dónde acortar (A, J y K); la crucialidad, dónde reducir la incertidumbre (F, el componente nuevo).
 - El resultado final es un informe: un plazo con su probabilidad, una reserva sobre la línea base, qué vigilar, dónde actuar y con qué supuestos.
 
-Para seguir el recorrido básico, continúa por el capítulo de las precedencias con desfases (en preparación). Los capítulos 11 a 13 amplían el modelo y empiezan, de nuevo, por Mecánicas del Sureste.
+Para seguir el recorrido básico, continúa por el [capítulo «Precedencias con desfases»](11-desfases.qmd). Los capítulos 11 a 13 amplían el modelo y empiezan, de nuevo, por Mecánicas del Sureste.
 
 ## El caso a fondo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-caso-fondo}
 
@@ -424,7 +424,7 @@ No: con Spearman, A (0,55) pasa por delante de J (0,44), D (0,36) y F (0,34).
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-caso-ampliaciones}
 
-**Electrona y las extensiones.** Los capítulos 11 a 13 empiezan con Mecánicas, pero las tres extensiones dirían algo de Electrona. Con **desfases**, el transporte de X podría empezar cuando sale la primera caja, sin esperar a que termine toda la serie: una precedencia comienzo-comienzo (capítulo 11). Con **coste–tiempo**, se podría pagar un transporte urgente de los materiales de X e Y para acortar A, que es crítica casi siempre (capítulo 12). Con **recursos**, si D, E y F usan la misma máquina, no pueden ir en paralelo, y el supuesto de la sección -@sec-caso-tabla se cae (capítulo 13); con recursos limitados, además, la criticidad deja de estar bien definida (capítulo 9).
+**Electrona y las extensiones.** Los capítulos 11 a 13 empiezan con Mecánicas, pero las tres extensiones dirían algo de Electrona. Con **desfases**, el transporte de X podría empezar cuando sale la primera caja, sin esperar a que termine toda la serie: una precedencia comienzo–comienzo (el ejercicio [](#ejercicio-desfases-electrona) lo calcula). Con **coste–tiempo**, se podría pagar un transporte urgente de los materiales de X e Y para acortar A, que es crítica casi siempre (capítulo 12). Con **recursos**, si D, E y F usan la misma máquina, no pueden ir en paralelo, y el supuesto de la sección -@sec-caso-tabla se cae (capítulo 13); con recursos limitados, además, la criticidad deja de estar bien definida (capítulo 9).
 
 **El seguimiento.** El cronograma no se calcula una vez. La línea base sirve para comparar con lo que pasa [@pmi2025, guía, p. 47]: cuando una fase termina, su duración deja de ser incierta, y se puede volver a simular lo que queda. Si los materiales de X e Y llegan a tiempo, la probabilidad de cumplir el plazo sube; si fabricar X empieza mal, baja, y conviene saberlo pronto.
 

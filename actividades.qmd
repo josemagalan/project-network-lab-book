@@ -69,6 +69,22 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 10.2](10-caso.qmd#ejemplo-caso-redes) | Las reglas en Electrona | [10.2](10-caso.qmd#sec-caso-redes) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 10.3](10-caso.qmd#ejemplo-caso-fechas) | ¿Y si fabricar X dura 10 días? | [10.3](10-caso.qmd#sec-caso-fechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 
+### Extensiones {.unnumbered #h-ext}
+
+7 ejemplos reproducibles y 2 ejercicios.
+
+| Actividad | Título | Sección | Nivel |
+|---|---|:-:|:-:|
+| [Ejemplo 11.1](11-desfases.qmd#ejemplo-desfases-cc) | Esperar o solapar | [11.1](11-desfases.qmd#sec-desfases-relaciones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.2](11-desfases.qmd#ejemplo-desfases-mecanicas) | Mecánicas con desfases en la pestaña | [11.2](11-desfases.qmd#sec-desfases-mecanicas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.3](11-desfases.qmd#ejemplo-desfases-paso) | La pasada, paso a paso | [11.3](11-desfases.qmd#sec-desfases-fechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.3](11-desfases.qmd#ejercicio-desfases-d14) | ¿Y si D dura 14 días? | [11.3](11-desfases.qmd#sec-desfases-fechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.4](11-desfases.qmd#ejemplo-desfases-gantt) | El Gantt con las relaciones | [11.4](11-desfases.qmd#sec-desfases-holguras) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.5](11-desfases.qmd#ejemplo-desfases-neutra) | Una crítica neutra | [11.5](11-desfases.qmd#sec-desfases-clases) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.6](11-desfases.qmd#ejemplo-desfases-relacion) | Una relación en las dos redes | [11.6](11-desfases.qmd#sec-desfases-pert) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.6](11-desfases.qmd#ejercicio-desfases-pert) | La PERT de una comienzo–comienzo | [11.6](11-desfases.qmd#sec-desfases-pert) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.7](11-desfases.qmd#ejemplo-desfases-rosebud) | ROSEBUD | [11.7](11-desfases.qmd#sec-desfases-fondo) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+
 ### Duraciones inciertas {.unnumbered #h-unc}
 
 22 ejemplos reproducibles, 2 cajas «En el portal» y 3 ejercicios.
@@ -296,3 +312,23 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 10.8](10-caso.qmd#ejercicio-caso-practica) | El congreso, de principio a fin | [10.8](10-caso.qmd#sec-caso-practica) | Examen imprimible | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 10.9](10-caso.qmd#ejemplo-caso-fondo) | Pearson y Spearman en Electrona | [10.9](10-caso.qmd#sec-caso-fondo) | Duraciones inciertas | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 10.9](10-caso.qmd#ejercicio-caso-fondo) | Holguras e índices | [10.9](10-caso.qmd#sec-caso-fondo) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+
+### 11. Precedencias con desfases {.unnumbered #a-cap-11}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [Ejemplo 11.1](11-desfases.qmd#ejemplo-desfases-cc) | Esperar o solapar | [11.1](11-desfases.qmd#sec-desfases-relaciones) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.1](11-desfases.qmd#ejercicio-desfases-frases) | De la frase a la relación | [11.1](11-desfases.qmd#sec-desfases-relaciones) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.2](11-desfases.qmd#ejemplo-desfases-mecanicas) | Mecánicas con desfases en la pestaña | [11.2](11-desfases.qmd#sec-desfases-mecanicas) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.2](11-desfases.qmd#ejercicio-desfases-casillas) | De la frase a la casilla | [11.2](11-desfases.qmd#sec-desfases-mecanicas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.3](11-desfases.qmd#ejemplo-desfases-paso) | La pasada, paso a paso | [11.3](11-desfases.qmd#sec-desfases-fechas) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.3](11-desfases.qmd#ejercicio-desfases-d14) | ¿Y si D dura 14 días? | [11.3](11-desfases.qmd#sec-desfases-fechas) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.4](11-desfases.qmd#ejemplo-desfases-gantt) | El Gantt con las relaciones | [11.4](11-desfases.qmd#sec-desfases-holguras) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.4](11-desfases.qmd#ejercicio-desfases-holguras) | Qué limita cada holgura | [11.4](11-desfases.qmd#sec-desfases-holguras) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.5](11-desfases.qmd#ejemplo-desfases-neutra) | Una crítica neutra | [11.5](11-desfases.qmd#sec-desfases-clases) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.5](11-desfases.qmd#ejercicio-desfases-clase) | La clase de A | [11.5](11-desfases.qmd#sec-desfases-clases) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.6](11-desfases.qmd#ejemplo-desfases-relacion) | Una relación en las dos redes | [11.6](11-desfases.qmd#sec-desfases-pert) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 11.6](11-desfases.qmd#ejercicio-desfases-pert) | La PERT de una comienzo–comienzo | [11.6](11-desfases.qmd#sec-desfases-pert) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 11.7](11-desfases.qmd#ejemplo-desfases-rosebud) | ROSEBUD | [11.7](11-desfases.qmd#sec-desfases-fondo) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 11.7](11-desfases.qmd#ejercicio-desfases-rosebud) | ROSEBUD a mano | [11.7](11-desfases.qmd#sec-desfases-fondo) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 11.8](11-desfases.qmd#ejercicio-desfases-electrona) | Electrona con desfases | [11.8](11-desfases.qmd#sec-desfases-ampliaciones) | — | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
