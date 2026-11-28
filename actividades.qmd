@@ -357,3 +357,19 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 12.6](12-coste-tiempo.qmd#ejemplo-coste-atajo) | El atajo en Mecánicas | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 12.6](12-coste-tiempo.qmd#ejercicio-coste-atajo) | Un atajo que falla | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 12.7](12-coste-tiempo.qmd#ejercicio-coste-electrona) | Electrona con costes | [12.7](12-coste-tiempo.qmd#sec-coste-ampliaciones) | — | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
+
+### 13. Recursos {.unnumbered #a-cap-13}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [Ejemplo 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | El perfil de Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.1](13-recursos.qmd#ejercicio-recursos-tardio) | El perfil tardío | [13.1](13-recursos.qmd#sec-recursos-perfil) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, paso a paso | [13.2](13-recursos.qmd#sec-recursos-nivelar) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejemplo 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 13.6](13-recursos.qmd#ejercicio-recursos-atras) | ¿Mejor hacia atrás? | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona con una máquina | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | — | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |

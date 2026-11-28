@@ -226,7 +226,7 @@ Con 7, **9 días** (136): compensan los pasos de 2, 3, 4 y 6, pero no el de 8. L
 - Acortar gasta las holguras: el plan corto tiene más caminos críticos y es más frágil.
 - Con costes indirectos, compensa acortar mientras el día cueste menos de lo que ahorra; el mínimo del coste total es la duración más barata.
 
-Para seguir el recorrido básico, continúa por el capítulo de recursos (en preparación), que empieza también con Mecánicas del Sureste.
+Para seguir el recorrido básico, continúa por el capítulo -@sec-recursos, que empieza también con Mecánicas del Sureste.
 
 ## Cuando la regla no da el mínimo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-optimo}
 
@@ -302,7 +302,7 @@ Todo urgente: 6 días y 20 + 19 + 5 + 13 + 2 = 59. El atajo alarga primero A, la
 
 **Un problema que se sigue estudiando.** El coste–tiempo de este capítulo, con rectas y días enteros, es el punto de partida de una literatura muy amplia: opciones discretas para cada actividad, la calidad como tercer objetivo, duraciones y costes inciertos, y métodos exactos, heurísticos y metaheurísticos (algoritmos genéticos, colonias de hormigas). Dos revisiones sirven de entrada. @zhou2013 clasifican los métodos en matemáticos, heurísticos y metaheurísticos (p. 1091) y tratan el paso a un problema de tiempo, coste y calidad (p. 1092), con ejemplos de construcción. @hosseinpour2023 repasan los algoritmos de los últimos quince años y las formas de tratar la incertidumbre, borrosa, probabilística, por intervalos o robusta (p. 141), y la extensión con la calidad (p. 144).
 
-**Acortar con recursos.** La intensificación supone que los recursos que se añaden existen: otro turno necesita personas, y un proveedor urgente, que lo haya. Cuando los recursos son limitados, el problema cambia: es el capítulo 13.
+**Acortar con recursos.** La intensificación supone que los recursos que se añaden existen: otro turno necesita personas, y un proveedor urgente, que lo haya. Cuando los recursos son limitados, el problema cambia: es el capítulo -@sec-recursos.
 
 **Intensificar o solapar.** La guía del PMI compara las dos técnicas de compresión: la intensificación cuesta dinero y puede aumentar el riesgo; la ejecución rápida, solapar, puede obligar a rehacer trabajo y exige más coordinación [@pmi2025, guía, pp. 196–197]. Las dos acortan el camino crítico; ninguna sirve fuera de él.
 

@@ -405,7 +405,7 @@ G 0; M 6; L = máx(0 + 3; 0 + 6 − 2) = 4; V 10; Q 6; Y = máx(10 + 2; 10 + 6 +
 
 **Lo que la pestaña no hace.** Desfases máximos; calendarios con días no laborables; desfases expresados como un porcentaje de la duración de la predecesora, que ofrecen programas como Microsoft Project [@microsoft-retardo]; y desfases inciertos en la simulación del capítulo 9. También es un modelo con actividades que no se interrumpen: si se pudieran partir, la red que valdría sería la PERT con actividades partidas.
 
-**Con desfases, todo se complica un poco.** El coste–tiempo (capítulo 12) y los recursos (capítulo 13) se estudian en el portal con relaciones de fin a comienzo sin desfase. Con desfases, acortar una actividad al revés alarga el proyecto, y la elección de qué acortar ya no se puede hacer solo con el camino crítico.
+**Con desfases, todo se complica un poco.** El coste–tiempo (capítulo 12) y los recursos (capítulo -@sec-recursos) se estudian en el portal con relaciones de fin a comienzo sin desfase. Con desfases, acortar una actividad al revés alarga el proyecto, y la elección de qué acortar ya no se puede hacer solo con el camino crítico.
 
 :::: {.callout-note .ejercicio #ejercicio-desfases-electrona title="Ejercicio · Electrona con desfases"}
 Electrona (capítulo 10) dura 17 días, con el camino crítico A → D → H → I → J → K.

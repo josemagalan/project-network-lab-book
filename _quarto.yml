@@ -96,6 +96,7 @@ book:
         - 10-caso.qmd
         - 11-desfases.qmd
         - 12-coste-tiempo.qmd
+        - 13-recursos.qmd
     - actividades.qmd       # generado por filtros/indices.py
     - avisos.qmd            # siempre al final: los capítulos nuevos van antes
 

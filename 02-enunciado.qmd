@@ -89,7 +89,7 @@ Otras precedencias no se dicen con una frase de dependencia, sino que se deducen
 Y hay frases que parecen de dependencia, pero **no dan ninguna precedencia**:
 
 - **«Ir en paralelo» o «a la vez».** Dice precisamente que las dos actividades no se esperan.
-- **Compartir un recurso.** Que el electricista y el pintor usen la misma escalera, o que B y C usen la misma furgoneta, no obliga a hacer una antes que otra: es una limitación de recursos, no de orden. Cómo se planifica con recursos limitados se verá en el capítulo 13.
+- **Compartir un recurso.** Que el electricista y el pintor usen la misma escalera, o que B y C usen la misma furgoneta, no obliga a hacer una antes que otra: es una limitación de recursos, no de orden. Cómo se planifica con recursos limitados se verá en el capítulo -@sec-recursos.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-frases title="Ejercicio · Traducir frases"}
 Escribe las precedencias que da cada frase, o «ninguna». Las cuatro primeras son del lanzamiento de un producto: estudio de mercado (A), diseño (B), fijar el precio (C), campaña de publicidad (D), fabricar la primera serie (E) y lanzamiento (F). Las otras cuatro, de la reforma de la cocina: desmontar la cocina vieja (A), instalación eléctrica (B), tuberías (C), alicatar las paredes (D), pintar el techo (E) y montar los muebles (F).
