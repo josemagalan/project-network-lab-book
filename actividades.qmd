@@ -161,6 +161,14 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 |---|---|:-:|:-:|
 | [Ejercicio 10.8](10-caso.qmd#ejercicio-caso-practica) | El congreso, de principio a fin | [10.8](10-caso.qmd#sec-caso-practica) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 
+### Bancos de preguntas para Moodle {.unnumbered #h-moodle}
+
+1 caja «En el portal».
+
+| Actividad | Título | Sección | Nivel |
+|---|---|:-:|:-:|
+| [En el portal](19-moodle.qmd#sec-moodle-generar) | «Vista previa» | [19.2](19-moodle.qmd#sec-moodle-generar) |  |
+
 ## Por capítulo {.unnumbered #por-capitulo}
 
 ### 1. Proyectos, actividades y redes {.unnumbered #a-cap-1}
@@ -393,3 +401,9 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [En el portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) | Taller |  |
 | [En el portal](16-taller.qmd#sec-taller-pestanas) | «Partir del taller» | [16.2](16-taller.qmd#sec-taller-pestanas) | Taller |  |
 | [En el portal](16-taller.qmd#sec-taller-enunciado) | «La jornada como enunciado propio» | [16.3](16-taller.qmd#sec-taller-enunciado) | Del enunciado a la tabla |  |
+
+### 19. Bancos de preguntas para Moodle {.unnumbered #a-cap-19}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [En el portal](19-moodle.qmd#sec-moodle-generar) | «Vista previa» | [19.2](19-moodle.qmd#sec-moodle-generar) | Bancos de preguntas para Moodle |  |
