@@ -450,7 +450,7 @@ No: con Spearman, A (0,55) pasa por delante de J (0,44), D (0,36) y F (0,34).
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **El examen imprimible** (`examen.html`): un examen completo con semilla, con el enunciado, la solución y la rúbrica, y varios modelos a la vez. Las partes se eligen (de la tabla al Montecarlo, más el detective, el mínimo de ficticias y las discretas o las réplicas a mano), y cada una con sus apartados. Se explica en la segunda parte, con los bancos de Moodle.
-- **Todo se guarda en la dirección:** el taller y «Duraciones inciertas» guardan la tabla en el enlace, así que un caso se comparte con un enlace. Descargas: el proyecto en JSON y CSV, y el código en Python de la simulación.
+- **Todo se guarda en la dirección:** el taller y «Duraciones inciertas» guardan la tabla en el enlace, así que un caso se comparte con un enlace. En M7 se descargan el proyecto en JSON y el código en Python de la simulación.
 - **Enunciado al azar,** en «Del enunciado a la tabla»: otros enunciados para practicar el primer paso, en cuatro contextos y tres niveles.
 :::
 
