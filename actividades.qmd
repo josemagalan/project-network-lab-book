@@ -394,6 +394,16 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 13.6](13-recursos.qmd#ejercicio-recursos-atras) | ¿Mejor hacia atrás? | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona con una máquina | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | Extensiones | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 
+### 14. Recapitulación {.unnumbered #a-cap-14}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [Ejercicio 14.1](14-recapitulacion.qmd#ejercicio-recap-informe) | Un informe incompleto | [14.1](14-recapitulacion.qmd#sec-recap-preguntas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 14.2](14-recapitulacion.qmd#ejercicio-recap-redes) | Un solape en las dos redes | [14.2](14-recapitulacion.qmd#sec-recap-redes) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 14.3](14-recapitulacion.qmd#ejercicio-recap-afirmaciones) | ¿Cuándo es verdad? | [14.3](14-recapitulacion.qmd#sec-recap-estocastico) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 14.4](14-recapitulacion.qmd#ejercicio-recap-errores) | Una solución con errores | [14.4](14-recapitulacion.qmd#sec-recap-errores) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 14.5](14-recapitulacion.qmd#ejercicio-recap-sintesis) | El informe de Electrona, otra vez | [14.5](14-recapitulacion.qmd#sec-recap-receta) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+
 ### 16. Trabajar con tu propia red {.unnumbered #a-cap-16}
 
 | Actividad | Título | Sección | Pestaña | Nivel |

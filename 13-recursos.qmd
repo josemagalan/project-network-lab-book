@@ -195,7 +195,7 @@ Esta sección explicará cómo se protege la cadena crítica con **colchones** (
 
 **Puedes seguir cuando** sepas dibujar el perfil de un recurso, nivelarlo moviendo actividades con holgura y aplicar el esquema paralelo con la menor holgura cuando el recurso no alcanza.
 
-Para seguir el recorrido básico, continúa por la [recapitulación](14-recapitulacion.qmd) (en preparación).
+Para seguir el recorrido básico, continúa por la [recapitulación](14-recapitulacion.qmd).
 
 ## Nivelar a fondo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-recursos-nivelar-a}
 

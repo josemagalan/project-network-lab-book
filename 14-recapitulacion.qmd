@@ -1,7 +1,277 @@
+---
+numeracion-cajas: correlativa   # ejercicios 14.1, 14.2… en todo el capítulo, como en la recapitulación del libro de GA
+---
+
 # Recapitulación {#sec-recapitulacion}
 
-<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+<!-- Seguimiento interno (no visible): primer borrador del 2026-11-29, con el esquema aprobado por el autor tras la revisión crítica de un agente (D036, memoria/esquemas/14-recapitulacion.md). Sin cuentas nuevas sobre Mecánicas ni Electrona: las cifras son las publicadas en los caps. 1 a 13 (líneas en el esquema). Cuentas nuevas solo en el ejercicio de la solución con errores (tabla de cinco actividades del capítulo; A (2, 3, 4), B fija 2, C (1, 4, 7) tras A, D (1, 2, 9) tras A y B, E (1, 3, 5) tras C y D), hechas con el núcleo del portal 550b36c: con m, 10 días, crítico A C E, TF B 3, D 2; tₑ 3, 4, 3, σ² = 4/36 + 36/36 + 16/36 = 56/36 ≈ 1,56, σ ≈ 1,25; plazo 12: z = 1,60, P = 0,9452 (tabla); con la suma de las σ (2/6 + 6/6 + 4/6 = 2), z = 1, P = 0,8413; A D E con las medias, 9, σ² = 84/36; simulación beta-PERT (B fija), 10 000 réplicas, semilla 2026: P(≤ 12) = 0,8765, media 10,35, criticidad de D 0,273 y de C 0,728. El ejercicio con desfases (A 4, B 3 con comienzo–comienzo +1 desde A, C 2 tras A y B) se ha comprobado a mano: 6 días, las tres críticas; en la PERT, A₁ 1 y A₂ 3, 5 sucesos y 1 ficticia. -->
 
-::: {.callout-note title="En preparación"}
-Este capítulo cerrará la primera parte: la red ROY frente a la PERT después de todo el libro, y qué cambia al pasar de lo determinista a lo estocástico y a las extensiones.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), el portal entero. Es un capítulo de repaso: casi todas las actividades son ejercicios de papel y lápiz.
+
+::: {.callout-warning .objetivos title="Objetivos del capítulo"}
+Al terminar el recorrido básico de este capítulo podrás:
+
+- responder, para un proyecto cualquiera, las preguntas del libro con la herramienta adecuada;
+- elegir entre la red ROY y la PERT y explicar por qué conviven;
+- explicar qué cambia, número a número, al pasar de duraciones fijas a inciertas, y qué significa «crítico» en cada parte del libro;
+- reconocer en una solución los errores más frecuentes, y distinguirlos de lo que solo merece un aviso;
+- planificar un proyecto de principio a fin, incluidas las extensiones, y escribir el informe.
+:::
+
+Desde el capítulo 1, el libro ha hecho preguntas sobre la misma red: Mecánicas del Sureste, un pedido de once actividades. Cada capítulo ha respondido una. En el capítulo 10, Electrona las respondió todas seguidas y terminó en un informe para la dirección: un plazo con su probabilidad, una reserva, qué vigilar y con qué supuestos. Este capítulo junta las piezas para que puedas escribir ese informe de cualquier otro proyecto.
+
+## Las preguntas, de un vistazo [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-recap-preguntas}
+
+¿Qué hay que calcular, y con qué regla, para responder cada pregunta?
+
+La tabla amplía la del capítulo 1 (tabla [-@tbl-redes-preguntas]) con la regla de cada paso. Sirve de hoja de fórmulas; las respuestas para Electrona están en la tabla [-@tbl-caso-preguntas].
+
+| Pregunta | Qué se calcula | La regla, en una línea | Cap. |
+|:--|:--|:--|:-:|
+| ¿Qué hay que hacer y en qué orden? | La tabla de precedencias depurada | Cada frase de dependencia da A → B; se quitan las redundantes | 2 |
+| ¿Cómo se dibuja? | La red ROY y la red PERT | ROY: una flecha por precedencia inmediata. PERT: actividades en flechas, ficticias donde hagan falta, sucesos numerados con i < j | 3, 4 |
+| ¿Cuándo acaba? | ES, EF, LS y LF de cada actividad | ES = máx EF de las predecesoras; LF = mín LS de las sucesoras; EF = ES + d | 5 |
+| ¿Qué no puede retrasarse? | Las holguras y los caminos críticos | TF = LS − ES; FF = mín ES de las sucesoras − EF; crítica si TF = 0 | 6 |
+| ¿Cuánto dura una actividad incierta? | La media y la varianza | tₑ = (a + 4m + b)/6; σ² = ((b − a)/6)²; se suman varianzas, no desviaciones | 7 |
+| ¿Con qué probabilidad se cumple un plazo? | La normal del camino crítico de las medias | z = (T − μ)/σ; P = Φ(z); al revés, T = μ + z·σ | 8 |
+| ¿Y si los caminos se funden? | Una simulación de Montecarlo | Muchas réplicas con semilla; percentiles, criticidad y crucialidad | 9 |
+| ¿Y si las precedencias tienen desfases? | Las fechas con cuatro relaciones | Cada relación suma su peso; con fin–fin y comienzo–fin se resta la duración de la sucesora | 11 |
+| ¿Cuánto cuesta acortar? | La curva de coste directo y el coste total | Se acortan las críticas, todos los caminos críticos a la vez, por el conjunto de menor pendiente | 12 |
+| ¿Y si los recursos no alcanzan? | El perfil, un calendario nivelado o uno con recursos limitados | Nivelar dentro de las holguras; con límite, esquema paralelo y menor holgura | 13 |
+
+: Las preguntas del libro, con la regla de cada paso. {#tbl-recap-preguntas}
+
+El orden importa: cada respuesta usa la anterior. Sin tabla no hay red, sin red no hay fechas, sin fechas no hay holguras, y la probabilidad de un plazo se calcula sobre el camino crítico. Una respuesta mal dada arrastra las siguientes.
+
+:::: {.callout-note .ejercicio #ejercicio-recap-informe title="Ejercicio · Un informe incompleto"}
+En un informe se lee: «El proyecto dura 13 días; el camino crítico es B → E → I → J → K; con un 90 % de probabilidad se acaba en 16 días». Con esa información, ¿te fiarías del plazo? ¿Qué falta?
+
+<details>
+<summary>**Ver la solución**</summary>
+
+No sin saber más. Faltan:
+
+- **Qué duraciones.** Los 13 días son con las duraciones más probables; con las medias de los tres tiempos, Mecánicas dura 14,17 (capítulo [](#sec-tres-proyecto){.capitulo}).
+- **Qué modelo da el 90 %.** Con la normal del camino crítico, el plazo del 90 % sería 15,94 días; una simulación da 16,69 (capítulo [](#sec-mc-leer){.capitulo}). «16 días con un 90 %» no encaja con ninguna de las dos: con la normal, 16 días tienen un 91 %; con la simulación, un 81 %. Una simulación tiene que decir cuántas réplicas y qué semilla.
+- **Qué supuestos.** Que las duraciones son independientes, que los tres tiempos se leen como una beta-PERT, que hay recursos para todo (capítulo [](#sec-caso-informe){.capitulo}).
+- **Qué reserva** hay sobre el plan, y qué se vigila.
+</details>
+::::
+
+## ROY frente a PERT, después de todo el libro [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-recap-redes}
+
+¿Por qué el libro ha dibujado siempre dos redes, y cuándo conviene cada una?
+
+Las dos son dibujos del mismo modelo: la misma tabla, las mismas fechas de las actividades, el mismo camino crítico. Kelley ya explicaba que son equivalentes (capítulo [](#sec-redes-ampliaciones){.capitulo}). Lo que cambia es lo que cuesta hacer cada tarea en cada una:
+
+| Tarea | Red ROY (actividad en nodo) | Red PERT (actividad en flecha) | Cap. |
+|:--|:--|:--|:-:|
+| Dibujar | Directa: una flecha por precedencia | Con ficticias y numeración de sucesos; la mínima, difícil | 3, 4 |
+| Calcular fechas | En cada actividad | En los sucesos: ES = TE(i) y LF = TL(j); EF y LS se calculan con la duración, no se leen en los sucesos | 5 |
+| Holguras | De cada actividad | Las de los sucesos no bastan para las de las actividades | 6 |
+| Desfases | Una etiqueta en la flecha | Partiendo actividades en trozos, con esperas y ficticias; y no admite los mismos calendarios | 11 |
+| Recursos y Gantt | Indiferente: el calendario es de actividades | Indiferente | 13 |
+| Programas de planificación | Actividad en nodo, con las cuatro relaciones | — | 11 |
+| Uso | La más usada desde los años noventa | Sigue en manuales y exámenes | 1, 4 |
+
+: La red ROY y la red PERT, tarea por tarea. {#tbl-recap-redes}
+
+La conclusión del libro: la red ROY es la de calcular y la de ampliar el modelo; la PERT enseña los sucesos, que son los hitos del proyecto, y se sigue usando, así que hay que saber leerla y dibujarla (capítulo [](#sec-pert-ampliaciones){.capitulo}). Las dos dan la misma tabla, el mismo camino crítico y las mismas holguras de las actividades.
+
+:::: {.callout-note .ejercicio #ejercicio-recap-redes title="Ejercicio · Un solape en las dos redes"}
+Tres actividades: A dura 4 días; B dura 3 y puede empezar 1 día después de que empiece A (comienzo–comienzo +1); C dura 2 y espera a que acaben A y B. Dibuja la red ROY y calcula cuánto dura el proyecto. ¿Qué hace falta para dibujar la PERT?
+
+<details>
+<summary>**Ver la solución**</summary>
+
+En la **ROY** bastan tres cajas, con Inicio y Fin, y una flecha de A a B con la etiqueta «comienzo–comienzo +1». A va de 0 a 4, B de 1 a 4 y C de 4 a 6: el proyecto dura **6 días**, y las tres actividades son críticas.
+
+En la **PERT**, la relación se engancha a mitad de A, donde no hay ningún suceso. Hay que partir A en dos trozos, A₁ (1 día) y A₂ (3 días): B sale del suceso que hay entre los dos. A₂ y B irían del mismo suceso al mismo suceso, así que hace falta una ficticia. Quedan 5 sucesos: A₁ del 1 al 2, A₂ del 2 al 3, B del 2 al 4, una ficticia del 3 al 4 y C del 4 al 5. Dura lo mismo, pero la PERT no obliga a que A₂ empiece justo cuando acaba A₁: admite calendarios en los que A se interrumpe (capítulo [](#sec-desfases-pert){.capitulo}).
+</details>
+::::
+
+## De lo determinista a lo estocástico, y a las extensiones [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-recap-estocastico}
+
+¿Qué cambia cuando las duraciones dejan de ser números fijos? ¿Y cuando el modelo se amplía?
+
+Con duraciones inciertas, la red y las precedencias no cambian, y cada réplica de una simulación se calcula como en los capítulos 5 y 6. Lo que cambia es lo que significa cada respuesta:
+
+| | Con duraciones fijas | Con duraciones inciertas |
+|:--|:--|:--|
+| Duración de una actividad | Un número | Una distribución, con tres tiempos |
+| Camino crítico | Uno (o varios empatados) | La criticidad de cada actividad y de cada camino |
+| Holgura | Un número de días | La probabilidad de no ser crítica |
+| Duración del proyecto | Un número | Una distribución: media, percentiles |
+| Plazo | Se cumple o no | Una probabilidad de cumplirlo, y un percentil que se puede prometer |
+
+: Qué cambia con las duraciones inciertas. {#tbl-recap-cambia}
+
+En Mecánicas, cada paso del libro ha cambiado la respuesta, y cada cambio tiene su supuesto:
+
+| Paso | Respuesta | Supuesto | Cap. |
+|:--|:-:|:--|:-:|
+| Duraciones más probables | 13 días | Todo dura lo más probable | 5 |
+| Medias de los tres tiempos | 14,17 días | La duración esperada de cada actividad | 7 |
+| Normal del camino crítico, plazo de 16 días | 0,907 | Solo cuenta el camino crítico de las medias | 8 |
+| Normal de los dos caminos que se funden | 0,832 | Los dos caminos más largos, con sus duraciones normales | 8 |
+| Simulación beta-PERT (10 000 réplicas, semilla 2026) | 0,813; media 14,66 | Todo el proyecto, con la beta-PERT | 8, 9 |
+| Plazo del 90 % | 16,69 días (15,94 con la normal) | El percentil 90 de la simulación | 9 |
+
+: La escalera de Mecánicas: de 13 días a 16,69. La normal del camino crítico da 0,9066 con la tabla de la normal y 0,9073 sin redondear z. {#tbl-recap-escalera}
+
+También la palabra **crítico** ha cambiado de sentido a lo largo del libro:
+
+| Dónde | Qué es crítico | En Mecánicas | Cap. |
+|:--|:--|:--|:-:|
+| CPM | Una actividad con holgura total 0; un camino de críticas, cada una empezando cuando acaba la anterior | B → E → I → J → K | 6 |
+| Duraciones inciertas | La probabilidad de estar en un camino crítico (criticidad), y la de influir en la duración (crucialidad) | K 1; I y J 0,97; B 0,91; F 0,38 | 9 |
+| Desfases | Una actividad crítica puede no alargar el proyecto al alargarse (neutra), o acortarlo (al revés) | A → E → I → J → K, con I neutra | 11 |
+| Coste–tiempo | Al acortar aparecen más caminos críticos | 5 caminos críticos a 9 días | 12 |
+| Recursos | La cadena crítica, que depende del calendario | Con 6 operarios, B F G I J K con el esquema paralelo, y B G D K con el óptimo | 13 |
+
+: Qué significa «crítico» en cada parte del libro. {#tbl-recap-critico}
+
+La lección es la misma en las tres extensiones: con desfases, recursos o duraciones inciertas, el camino crítico del capítulo 6 deja de bastar para saber qué importa.
+
+:::: {.callout-note .ejercicio #ejercicio-recap-afirmaciones title="Ejercicio · ¿Cuándo es verdad?"}
+Para cada afirmación sobre Mecánicas, di cuándo vale y cuándo no: con duraciones fijas, con duraciones inciertas, con desfases o con recursos limitados.
+
+1. «F tiene holgura, así que no importa.»
+2. «El plazo que se cumple con un 90 % es el que da la normal del camino crítico.»
+3. «Si una actividad crítica se alarga, se alarga el proyecto.»
+
+<details>
+<summary>**Ver la solución**</summary>
+
+1. Con duraciones fijas, F tiene 1 día de holgura total: un retraso de 1 día no mueve el proyecto (capítulo [](#sec-holguras-total){.capitulo}). Con duraciones inciertas, F es crítica en un 38 % de las réplicas, porque B → F → I → J → K está a 1/6 de día del crítico y tiene casi el doble de varianza (capítulo [](#sec-mc-criticidad){.capitulo}). Importa.
+2. Solo si un camino manda siempre y su suma es normal. En Mecánicas, la normal da 15,94 días y la simulación, 16,69: los caminos que se funden alargan el proyecto (capítulo [](#sec-tcl-fusion){.capitulo}).
+3. Con duraciones fijas y relaciones de fin a comienzo, sí. Con desfases, no siempre: en Mecánicas con desfases, I es crítica y neutra, y si pasa de 2 a 3 días el proyecto sigue en 13 (capítulo [](#sec-desfases-clases){.capitulo}). Con recursos limitados, lo crítico depende del calendario: con 6 operarios, la cadena crítica cambia según el calendario que se elija (capítulo [](#sec-recursos-limitados){.capitulo}).
+</details>
+::::
+
+## Errores frecuentes [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-recap-errores}
+
+¿Qué errores se repiten, y cuáles no lo son?
+
+Antes de la lista, una distinción que el libro ha hecho desde el capítulo 2. Algunas cosas no son errores, sino **avisos**: una precedencia redundante en la tabla o en la red no cambia los resultados, y una ficticia de más tampoco cambia el proyecto, aunque la red no sea la mínima. Sí son errores los que cambian el proyecto o el cálculo. Estos son los más frecuentes, empezando por los que el portal detecta en sus ejercicios:
+
+| Error | Por qué está mal | Cap. |
+|:--|:--|:-:|
+| Leer una precedencia al revés | «B empieza cuando acaba A» es A → B; leída al revés, la red es otra, y puede tener un ciclo | 2 |
+| Una ficticia que crea una precedencia falsa, o que falte una de unicidad | La red representa otro proyecto | 4 |
+| Cambiar máx por mín en las pasadas | ES es el máximo de los EF de las predecesoras; LF, el mínimo de los LS de las sucesoras | 5 |
+| Leer en los sucesos el EF o el LS de una actividad | El suceso da ES = TE(i) y LF = TL(j); EF y LS se calculan con la duración | 5 |
+| Sumar las holguras de un camino | Las actividades de un camino comparten su holgura; no se suman | 6 |
+| Acortar una actividad no crítica, o solo uno de varios caminos críticos | El proyecto no se acorta | 6, 12 |
+| Sumar desviaciones en lugar de varianzas, o redondear antes de sumar | La varianza de un camino es la suma de las varianzas; σ es su raíz | 7 |
+| Tomar la media como el 50 % | Con la cola a la derecha, la mediana queda por debajo de la media | 7 |
+| Dividir por σ² en lugar de por σ, o dar 1 − P | z = (T − μ)/σ, y Φ(z) es la probabilidad de acabar antes de T | 8 |
+| Multiplicar las probabilidades de dos caminos que comparten actividades | No son independientes: el producto es solo una cota por abajo | 8 |
+| Dar la normal del camino crítico como la probabilidad del proyecto | Es un techo: otros caminos pueden alargarlo | 8 |
+| Dar una simulación sin réplicas ni semilla | No se puede repetir ni saber su error | 9 |
+| Confundir la relación fin–fin con la holgura libre | Comparten las siglas FF, pero son cosas distintas | 11 |
+| Con desfases, mirar solo las actividades finales | El proyecto acaba con el mayor fin de todas las actividades | 11 |
+| Acortar o nivelar sin ver que el plan se vuelve más frágil | Se gastan holguras y aparecen más caminos críticos | 12, 13 |
+
+: Errores frecuentes y dónde se explican. {#tbl-recap-errores}
+
+:::: {.callout-note .ejercicio #ejercicio-recap-errores title="Ejercicio · Una solución con errores"}
+Un proyecto tiene cinco actividades, con tres tiempos en días: A (2, 3, 4), sin predecesoras; B, de 2 días fijos, sin predecesoras; C (1, 4, 7), después de A; D (1, 2, 9), después de A y de B; E (1, 3, 5), después de A, C y D. Esta es la solución de un estudiante, con un plazo de 12 días:
+
+1. «Con las duraciones más probables, el proyecto dura 10 días y el camino crítico es A → C → E.»
+2. «La holgura del camino B → D → E es la suma de las holguras de sus actividades: 3 + 2 + 0 = 5 días.»
+3. «Con los tres tiempos, tₑ vale 3 en A, 4 en C y 3 en E, así que μ = 10. La desviación del camino es σ = 2/6 + 6/6 + 4/6 = 2, z = (12 − 10)/2 = 1 y P(T ≤ 12) = 0,8413.»
+4. «Como D no es crítica, esa es la probabilidad de que el proyecto acabe en 12 días.»
+5. «La tabla tiene un error: A sobra entre las predecesoras de E.»
+
+Encuentra los tres errores y corrígelos. ¿Qué observación no señala un error?
+
+<details>
+<summary>**Ver la solución**</summary>
+
+- **La 1 es correcta.** A va de 0 a 3, C de 3 a 7 y E de 7 a 10; B tiene 3 días de holgura total y D, 2.
+- **La 2 es un error:** las holguras no se suman. El camino B → D → E dura 2 + 2 + 3 = 7 días, así que su holgura es 10 − 7 = 3, la de B.
+- **La 3 es un error:** se han sumado las desviaciones. Se suman las varianzas: σ² = 4/36 + 36/36 + 16/36 = 56/36 ≈ 1,56, y σ ≈ 1,25. Entonces z = 2/1,25 = 1,60 y P = 0,9452 con la tabla.
+- **La 4 es un error:** 0,9452 es la probabilidad de que A → C → E acabe a tiempo, no el proyecto. D tiene mucha incertidumbre: A → D → E tiene media 9 y varianza 84/36, y a veces manda. Una simulación con la beta-PERT (10 000 réplicas, semilla 2026) da P(T ≤ 12) = 0,88, y D es crítica en un 27 % de las réplicas.
+- **La 5 no es un error, sino un aviso:** A → E es redundante (A → C → E ya la implica). Conviene quitarla, pero no cambia ningún resultado.
+</details>
+::::
+
+## Planificar un proyecto de principio a fin [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-recap-receta}
+
+Ante un proyecto nuevo, ¿por dónde se empieza y cuándo hace falta cada herramienta?
+
+La figura [-@fig-recap-receta] resume el recorrido del libro como una receta. Los cuatro primeros pasos se dan siempre; después, cuatro preguntas deciden qué herramientas hacen falta, y todo termina en un informe como el del capítulo 10.
+
+![La receta para planificar un proyecto: del enunciado a las fechas y las holguras, y cuatro preguntas que llevan, si la respuesta es sí, a las duraciones inciertas, los desfases, el coste–tiempo o los recursos. Todo termina en el informe. Figura propia, generada con `figuras/14-receta.py`.](figuras/14-receta.svg){#fig-recap-receta fig-alt="Diagrama de flujo vertical. Cuatro cajas azules en columna: Enunciado (cap. 2), Tabla de precedencias depurada (cap. 2), Red ROY o PERT (caps. 3 y 4) y Fechas, holguras y camino crítico (caps. 5 y 6). Debajo, cuatro preguntas en cajas grises: ¿Duraciones inciertas?, ¿Hay desfases?, ¿Se puede pagar por acortar? y ¿Hay recursos limitados? Cada una tiene una flecha «sí» hacia una caja violeta a la derecha (tres tiempos, normal y simulación, caps. 7–9; precedencias con desfases, cap. 11; coste–tiempo, cap. 12; nivelar o programar con recursos, cap. 13) que vuelve a la columna, y una flecha «no» hacia la pregunta siguiente. Al final, una caja azul: Informe: plazo, probabilidad, reserva, supuestos y qué vigilar (cap. 10)."}
+
+El libro ha tratado cada extensión por separado, siempre con Mecánicas. En un proyecto real se combinan, y entonces cada una complica a las demás: con desfases, acortar una actividad puede alargar el proyecto (capítulo [](#sec-desfases-ampliaciones){.capitulo}); acortar exige recursos que puede que no haya (capítulo [](#sec-coste-ampliaciones){.capitulo}); y un plan acortado o nivelado tiene menos holguras y más caminos críticos, así que con duraciones inciertas es más frágil (capítulos 12 y 13). Por eso el informe tiene que decir con qué supuestos se ha hecho cada cálculo.
+
+:::: {.callout-note .ejercicio #ejercicio-recap-sintesis title="Ejercicio · El informe de Electrona, otra vez"}
+El informe del capítulo 10 proponía prometer 20 días a la dirección, sobre un plan de 17 con 3 días de reserva, con el supuesto de una línea de fabricación por componente. Los ejercicios de las extensiones añadieron tres datos:
+
+- con el ensamblaje de Y y Z solapado con la fabricación de Y, el plan baja a 16 días (ejercicio [](#ejercicio-desfases-electrona));
+- acortar el plan a 15 días cuesta 5 mil euros más de coste directo (ejercicio [](#ejercicio-coste-electrona));
+- si D, E y F tuvieran que usar una sola máquina, el plan pasaría a 25 días (ejercicio [](#ejercicio-recursos-electrona)).
+
+Reescribe los párrafos «Plazo» y «Supuestos» del informe. ¿Qué tendría que comprobar la dirección antes de firmar?
+
+<details>
+<summary>**Ver la solución**</summary>
+
+Una posible redacción.
+
+**Plazo.** Con el plan actual, 17 días, proponemos 20, que se cumplen 9 veces de cada 10. Hay dos maneras de ganar margen: solapar el ensamblaje de Y y Z con la fabricación de Y (plan de 16 días) o acelerar los materiales y la fabricación de Y por 5 mil euros (plan de 15). Con cualquiera de las dos, la probabilidad de cumplir 20 días sube, pero hay que volver a simularla: un plan más corto tiene menos holgura.
+
+**Supuestos.** El más importante es que cada componente tiene su propia línea de fabricación. Si Y, Z y X comparten una sola máquina, el plan no dura 17 días sino 25, y ningún plazo de los anteriores se puede cumplir.
+
+Antes de firmar, la dirección tiene que **comprobar ese supuesto**: es el dato que más cambia la respuesta, mucho más que la incertidumbre de las duraciones. Y no se pueden sumar los tres datos sin más: se calcularon por separado, y combinados habría que volver a calcularlos (por ejemplo, el solape y la máquina compartida interfieren).
+</details>
+::::
+
+## Resumen {.unnumbered #resumen}
+
+- El libro responde una serie de preguntas sobre un proyecto, cada una con su regla: la tabla, las redes, las fechas, las holguras, los tres tiempos, la normal, la simulación y las tres extensiones. El orden importa: cada respuesta usa la anterior.
+- La red ROY y la PERT son dos dibujos del mismo modelo. La ROY es la de calcular y ampliar; la PERT enseña los sucesos y se sigue usando.
+- Con duraciones inciertas, cada número se convierte en una distribución, y «crítico», en una probabilidad. Con desfases y recursos, lo crítico deja de ser solo el camino más largo.
+- Una redundancia o una ficticia de más son avisos; sumar holguras o desviaciones, o dar la normal del camino crítico como la probabilidad del proyecto, son errores.
+- El resultado de una planificación es un informe: un plazo con su probabilidad, una reserva, qué vigilar y con qué supuestos.
+
+**Puedes seguir cuando** sepas planificar un proyecto de principio a fin y explicar qué supone cada número de tu informe.
+
+Aquí termina el recorrido básico. El [índice de actividades](actividades.qmd) reúne los ejemplos y los ejercicios para volver a practicarlos, y la [segunda parte](15-portal.qmd) explica cómo usar el portal en clase.
+
+## Un mismo problema de fondo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-recap-fondo}
+
+Casi todo el libro resuelve el mismo problema: el **camino más largo** en una red sin ciclos, que se calcula en una sola pasada por las actividades en orden topológico (capítulo [](#sec-tiempos-dag){.capitulo}). Las extensiones lo cambian de maneras distintas:
+
+| Problema | Método | ¿Fácil o difícil? | Cap. |
+|:--|:--|:--|:-:|
+| Fechas y holguras | Camino más largo, una pasada hacia delante y otra hacia atrás | Fácil | 5, 6 |
+| Desfases | Camino más largo con un peso por relación (el método de los potenciales) | Fácil | 11 |
+| Simulación | Un camino más largo por réplica | Fácil, repetido muchas veces | 9 |
+| Coste–tiempo | Un programa lineal; la regla, con cortes mínimos | Fácil con rectas; con el óptimo exacto | 12 |
+| Recursos limitados | Reglas de prioridad, cotas y búsqueda del óptimo | NP-difícil | 13 |
+
+: El problema de fondo de cada parte del libro. {#tbl-recap-fondo}
+
+Lo fácil se calcula exacto, también en redes grandes. Lo difícil, los recursos limitados, se resuelve con reglas que dan un buen calendario, cotas que dicen cuánto se puede mejorar y, en redes pequeñas como las del portal, la búsqueda del óptimo.
+
+## Lo que queda fuera [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-recap-fuera}
+
+Este libro trata de la gestión del plazo, uno de los dominios de la dirección de proyectos (capítulo 1). Dentro de ese dominio, deja fuera varias cosas:
+
+- **Seguimiento y control.** El cronograma no se calcula una vez: la línea base sirve para comparar con lo que pasa (capítulo [](#sec-caso-ampliaciones){.capitulo}). Una simulación tampoco tiene en cuenta que, si el proyecto se tuerce, la dirección reacciona [@williams2002, pp. 103–104]. El control con el valor ganado, combinado con la simulación, es una línea de trabajo propia [@santos2023].
+- **Calendarios laborables.** Las fechas del libro son instantes en días de trabajo; llevarlas a un calendario con festivos y turnos lo hacen los programas de planificación (capítulos [](#sec-tiempos-ampliaciones){.capitulo} y [](#sec-desfases-ampliaciones){.capitulo}). Tampoco se tratan los desfases máximos.
+- **Estimar.** Los tres tiempos los da alguien, y estimar es también un problema humano (capítulo [](#sec-tres-ampliaciones){.capitulo}).
+- **Redes con ramas.** Cuando la incertidumbre está en si una actividad se hace, la red tiene ramas probabilísticas; las redes de tipo GERT se simulan [@klastorin2004, pp. 146–147; @williams2002, p. 99].
+- **Varios proyectos y otros modelos de recursos:** recursos compartidos entre proyectos, actividades que se interrumpen o con varios modos (capítulo [](#sec-recursos-ampliaciones){.capitulo}).
+- **Los colchones de la cadena crítica,** su tamaño y su seguimiento (sección [-@sec-recursos-cadena]).
+- **Los programas de planificación.** Programan con actividad en nodo y las cuatro relaciones (capítulo 11), y la simulación se les añade como complemento [@klastorin2004, p. 146; @williams2002, pp. 100–101; @nicholas2012, p. 254]. El intercambio del portal con ProjectLibre y Microsoft Project está en preparación.
+
+**Para seguir leyendo,** los manuales que el libro ha usado en todos los capítulos: Klastorin [-@klastorin2004] y Nicholas y Steyn [-@nicholas2012] para todo el recorrido; Williams [-@williams2002] para la incertidumbre y la simulación; Hillier y Lieberman [-@hillier2001] para el enfoque de la investigación operativa; y la guía del PMI [-@pmi2025] para situar el cronograma en la dirección de proyectos.
+
+## Referencias del capítulo {.unnumbered #referencias}
+
+::: {.referencias-capitulo #refs}
 :::

@@ -2,8 +2,8 @@
   "nota": "Versión del portal revisada para el libro. «revisado»: commit hasta el que se ha comprobado que los cambios no alteran los ejemplos. Al volver a comprobar, actualizarlo y explicar en «comentario» qué ha cambiado. Lo usa comprobaciones/comprobar.cjs.",
   "repositorio": "josemagalan/project-network-lab",
   "url": "https://josemagalan.github.io/project-network-lab/",
-  "revisado": "550b36c",
-  "comentario": "550b36c (2026-11-29): F5d T008 a T012 (exportar las redes de examen.html, publicar «Exportar» sin ?fx=1, arreglos del TikZ y de la revisión de cierre). Cambian archivos compartidos (app.js, dom.js, styles.css, exam-app.js, ex.js, ex-build.js, ex-prob.js, family-load.js) y los del exportador, pero solo añaden el botón «Exportar» y su menú. Comprobado: las 137 direcciones distintas de los capítulos 1 a 16 cargan sin errores de página ni avisos de enlace dañado en una copia local de 550b36c; las del cap. 16 (taller, «Partir del taller» y el enunciado propio de la jornada), con sus textos.",
+  "revisado": "df83602",
+  "comentario": "df83602 (2026-11-29): mejora docente D1 del portal (T001–T005): la ruta guiada ROY enseña la tabla de precedencias antes de la red (paso 1, solo la tabla; paso 2, la tabla junto a la red, con la fila de E resaltada) y «Ver como tabla» añade la columna de predecesoras. Cambian archivos compartidos (app.js, i18n.js, styles.css, views/results.js, cpm.html), pero no los índices de paso ni los ejemplos. Comprobado: las 138 direcciones distintas de los capítulos cargan sin errores de página ni avisos en una copia local de df83602; el ejemplo del cap. 1 (paso 1, «la tabla en la ruta guiada»; paso 2, la red ROY) casa mejor que antes. La captura del cap. 1 (01-capturas, paso 2) es anterior y no tiene la tabla al lado: rehacerla si se regenera. Antes: 550b36c (F5d T008–T012).",
   "ignorar": [
     "README.md",
     "LICENSE",
