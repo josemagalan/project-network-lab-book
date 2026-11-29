@@ -23,6 +23,8 @@ Todas las pestañas guardan su estado en la dirección. Por eso cada ejemplo del
 
 El libro trabaja siempre con las dos redes a la vez, como el portal. La notación por defecto es la anglosajona: comienzo y fin tempranos (ES y EF), comienzo y fin tardíos (LS y LF), holgura total (TF) y holgura libre (FF). En el portal se puede cambiar a la notación española en **Ajustes**.
 
+El [apéndice de notaciones](a-notaciones.qmd) pone las dos notaciones frente a frente, y el [glosario español–inglés](b-glosario.qmd) da el término inglés de cada concepto, con las otras formas que usan los manuales en español.
+
 ## Explicaciones y actividades {.unnumbered #explicaciones-actividades}
 
 El libro distingue a simple vista lo que se lee de lo que se hace. La teoría va como texto normal; todo lo que te pide trabajar va dentro de una caja.
@@ -63,4 +65,4 @@ El [índice general](indice.qmd) muestra todas las secciones con su nivel, y el 
 
 ## Para el profesorado {.unnumbered #profesorado}
 
-El portal ofrece, además de las actividades del texto, recursos para la clase y para la evaluación: animaciones paso a paso con predicción para proyectar, ejercicios autocorregidos con corrección por error consecuente, exámenes imprimibles con su solución y bancos de preguntas para Moodle. La [segunda parte del libro](15-portal.qmd), que se está escribiendo, explica cómo usarlos en una asignatura; ya está el capítulo sobre [cómo trabajar con una red propia](16-taller.qmd).
+El portal ofrece, además de las actividades del texto, recursos para la clase y para la evaluación: animaciones paso a paso con predicción para proyectar, ejercicios autocorregidos con corrección por error consecuente, exámenes imprimibles con su solución y bancos de preguntas para Moodle. La [segunda parte del libro](15-portal.qmd), que se está escribiendo, explica cómo usarlos en una asignatura; ya están los capítulos sobre [cómo trabajar con una red propia](16-taller.qmd) y sobre [los bancos de preguntas para Moodle](19-moodle.qmd).

@@ -1,0 +1,8 @@
+# Referencias {.unnumbered #sec-referencias}
+
+<!-- Seguimiento interno (no visible): la bibliografía de todo el libro (D037). Quarto reúne aquí las obras citadas en cualquier capítulo; sin nocite, para que no entren entradas de referencias.bib que nadie cita. -->
+
+Todas las obras citadas en el libro. Cada capítulo da, además, las suyas al final.
+
+::: {#refs}
+:::

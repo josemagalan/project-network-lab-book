@@ -1,0 +1,9 @@
+# Glosario español–inglés {#sec-glosario}
+
+<!-- Seguimiento interno (no visible): primer borrador del 2026-11-29 (D037). La tabla la genera filtros/glosario.py a partir de apendices/glosario.txt; comprobaciones/comprobar.cjs comprueba que el término inglés de cada fila marcada aparece en los textos del portal en inglés. Variantes con fuente: Taha (2012) y Hillier y Lieberman (2010), ediciones de México (páginas cotejadas en los PDF de memoria/bibliografía: Taha, página = PDF − 36; Hillier y Lieberman, página = PDF − 30), Domínguez Machuca et al. (1995) y Microsoft. -->
+
+El glosario recoge los términos del libro con su equivalente en inglés y el capítulo donde se definen. El inglés es el del portal en inglés, que usa los mismos términos que la literatura; los pocos que el portal no usa llevan su fuente. La tercera columna da otras formas que se encuentran en español, con su fuente: algunas son de manuales publicados en México, como **ruta crítica** por **camino crítico** o **evento** por **suceso**, y otras, de programas de planificación o de este mismo libro.
+
+{{< include apendices/_glosario.md >}}
+
+El portal en inglés no es uniforme en un caso: llama *total float* a la holgura total en casi todas las pestañas y *total slack* en la de recursos, y *slack* a la holgura de los sucesos. Las dos palabras se usan en la literatura con el mismo sentido.

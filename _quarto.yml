@@ -1,7 +1,9 @@
 project:
   type: book
   output-dir: _book
-  pre-render: python3 filtros/indices.py    # numera ejemplos y ejercicios (_numeracion.json) y genera indice.qmd y actividades.qmd
+  pre-render:
+    - python3 filtros/indices.py    # numera ejemplos y ejercicios (_numeracion.json) y genera indice.qmd y actividades.qmd
+    - python3 filtros/glosario.py   # genera la tabla del glosario (apendices/_glosario.md)
   post-render:
     - python3 filtros/e-ante-i.py   # «y» → «e» ante i-/hi-
     - python3 filtros/busqueda.py   # quita la sigla de nivel duplicada de los extractos de búsqueda
@@ -106,8 +108,12 @@ book:
         - 18-examen.qmd
         - 19-moodle.qmd
         - 20-asignatura.qmd
+  appendices:   # D037: Quarto los pone siempre detrás de los capítulos; los que no llevan letra son {.unnumbered}
+    - a-notaciones.qmd
+    - b-glosario.qmd        # la tabla la genera filtros/glosario.py (apendices/_glosario.md)
+    - referencias.qmd
     - actividades.qmd       # generado por filtros/indices.py
-    - avisos.qmd            # siempre al final: los capítulos nuevos van antes
+    - avisos.qmd            # siempre al final: los apéndices nuevos van antes
 
 lang: es
 libro-version: "0.1"                         # borrador; la 1.0 será la primera edición archivada en Zenodo
