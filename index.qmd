@@ -63,4 +63,4 @@ El [índice general](indice.qmd) muestra todas las secciones con su nivel, y el 
 
 ## Para el profesorado {.unnumbered #profesorado}
 
-El portal ofrece, además de las actividades del texto, recursos para la clase y para la evaluación: animaciones paso a paso con predicción para proyectar, ejercicios autocorregidos con corrección por error consecuente, exámenes imprimibles con su solución y bancos de preguntas para Moodle. La segunda parte del libro, en preparación, explica cómo usarlos en una asignatura.
+El portal ofrece, además de las actividades del texto, recursos para la clase y para la evaluación: animaciones paso a paso con predicción para proyectar, ejercicios autocorregidos con corrección por error consecuente, exámenes imprimibles con su solución y bancos de preguntas para Moodle. La [segunda parte del libro](15-portal.qmd), que se está escribiendo, explica cómo usarlos en una asignatura; ya está el capítulo sobre [cómo trabajar con una red propia](16-taller.qmd).

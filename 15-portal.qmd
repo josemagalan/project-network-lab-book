@@ -1,0 +1,7 @@
+# Un recorrido por el portal {#sec-portal}
+
+<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+
+::: {.callout-note title="En preparación"}
+Este capítulo enseñará qué hay en el portal y dónde: sus cuatro páginas, las pestañas del laboratorio con el capítulo de la primera parte que usa cada una, los ajustes (idioma, notación y caja), el reproductor y la predicción, qué guarda un enlace y cómo se exportan las figuras. Se escribirá cuando el portal cierre los cambios previstos en su portada y en el comienzo de la ruta guiada.
+:::

@@ -1,0 +1,7 @@
+# Preparar una asignatura {#sec-asignatura}
+
+<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+
+::: {.callout-note title="En preparación"}
+Este capítulo propondrá dos itinerarios, de grado y de máster, una sesión tipo con el modo predicción, qué herramienta sirve para practicar y cuál para evaluar, cómo llevar las figuras del portal a unos apuntes y cómo hacer que todo sea reproducible.
+:::

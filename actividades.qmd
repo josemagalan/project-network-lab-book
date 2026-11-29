@@ -8,7 +8,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 ### Del enunciado a la tabla {.unnumbered #h-m0}
 
-4 ejemplos reproducibles, 2 cajas «En el portal» y 1 ejercicio.
+4 ejemplos reproducibles, 3 cajas «En el portal» y 1 ejercicio.
 
 | Actividad | Título | Sección | Nivel |
 |---|---|:-:|:-:|
@@ -19,6 +19,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 2.4](02-enunciado.qmd#ejemplo-enunciado-mudanza-depurar) | La redundancia de la mudanza | [2.4](02-enunciado.qmd#sec-enunciado-validar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 2.6](02-enunciado.qmd#ejercicio-enunciado-electrona) | Electrona | [2.6](02-enunciado.qmd#sec-enunciado-ampliaciones) | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 | [Ejemplo 10.1](10-caso.qmd#ejemplo-caso-tabla) | Electrona, frase a frase | [10.1](10-caso.qmd#sec-caso-tabla) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [En el portal](16-taller.qmd#sec-taller-enunciado) | «La jornada como enunciado propio» | [16.3](16-taller.qmd#sec-taller-enunciado) |  |
 
 ### Ruta guiada {.unnumbered #h-route}
 
@@ -55,7 +56,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 ### Taller {.unnumbered #h-work}
 
-5 ejemplos reproducibles y 4 ejercicios.
+5 ejemplos reproducibles, 2 cajas «En el portal» y 4 ejercicios.
 
 | Actividad | Título | Sección | Nivel |
 |---|---|:-:|:-:|
@@ -68,10 +69,12 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 6.5](06-holguras.qmd#ejemplo-holguras-cuatro) | Una independiente más pequeña | [6.5](06-holguras.qmd#sec-holguras-cuatro) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 10.2](10-caso.qmd#ejemplo-caso-redes) | Las reglas en Electrona | [10.2](10-caso.qmd#sec-caso-redes) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 10.3](10-caso.qmd#ejemplo-caso-fechas) | ¿Y si fabricar X dura 10 días? | [10.3](10-caso.qmd#sec-caso-fechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [En el portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) |  |
+| [En el portal](16-taller.qmd#sec-taller-pestanas) | «Partir del taller» | [16.2](16-taller.qmd#sec-taller-pestanas) |  |
 
 ### Extensiones {.unnumbered #h-ext}
 
-13 ejemplos reproducibles y 3 ejercicios.
+18 ejemplos reproducibles y 7 ejercicios.
 
 | Actividad | Título | Sección | Nivel |
 |---|---|:-:|:-:|
@@ -91,6 +94,15 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 12.4](12-coste-tiempo.qmd#ejercicio-coste-7) | Indirectos de 7 por día | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 12.5](12-coste-tiempo.qmd#ejemplo-coste-rf) | La regla se queda por encima | [12.5](12-coste-tiempo.qmd#sec-coste-optimo) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 12.6](12-coste-tiempo.qmd#ejemplo-coste-atajo) | El atajo en Mecánicas | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejemplo 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | El perfil de Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, paso a paso | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejemplo 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona con una máquina | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 
 ### Duraciones inciertas {.unnumbered #h-unc}
 
@@ -362,14 +374,22 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 | Actividad | Título | Sección | Pestaña | Nivel |
 |---|---|:-:|---|:-:|
-| [Ejemplo 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | El perfil de Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | El perfil de Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 13.1](13-recursos.qmd#ejercicio-recursos-tardio) | El perfil tardío | [13.1](13-recursos.qmd#sec-recursos-perfil) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejemplo 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, paso a paso | [13.2](13-recursos.qmd#sec-recursos-nivelar) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Ejemplo 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejemplo 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, paso a paso | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejemplo 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 13.6](13-recursos.qmd#ejercicio-recursos-atras) | ¿Mejor hacia atrás? | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Ejercicio 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona con una máquina | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | — | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
+| [Ejercicio 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona con una máquina | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | Extensiones | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
+
+### 16. Trabajar con tu propia red {.unnumbered #a-cap-16}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [En el portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) | Taller |  |
+| [En el portal](16-taller.qmd#sec-taller-pestanas) | «Partir del taller» | [16.2](16-taller.qmd#sec-taller-pestanas) | Taller |  |
+| [En el portal](16-taller.qmd#sec-taller-enunciado) | «La jornada como enunciado propio» | [16.3](16-taller.qmd#sec-taller-enunciado) | Del enunciado a la tabla |  |

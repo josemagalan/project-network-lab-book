@@ -54,7 +54,9 @@ HERRAMIENTAS = OrderedDict([
     ('moodle', 'Bancos de preguntas para Moodle'),
 ])
 PESTANA_DE_V = {'route': 'route', 'work': 'work', 'm0': 'm0', 'ex': 'ex', 'unc': 'unc',
-                'gpr': 'ext', 'ct': 'ext', 'moodle': 'moodle'}
+                'gpr': 'ext', 'ct': 'ext', 'rs': 'ext', 'moodle': 'moodle'}
+# Parte del libro cuyas secciones no llevan nivel (D034): «## Título {#sec-…}» se numera igual.
+PARTE_SIN_NIVELES = 'El portal en clase'
 TIPOS = {
     'ejemplo': 'Ejemplo reproducible',
     'en-app': 'En el portal',
@@ -95,24 +97,35 @@ def herramientas_de(texto):
 
 
 def capitulos():
-    """Archivos de capítulo en el orden de _quarto.yml (los que empiezan por número)."""
+    """Archivos de capítulo en el orden de _quarto.yml (los que empiezan por número), cada uno con
+    True si está en la parte sin niveles (PARTE_SIN_NIVELES)."""
     with open(os.path.join(RAIZ, '_quarto.yml'), encoding='utf-8') as fh:
         yml = fh.read()
     bloque = yml.split('chapters:', 1)[1]
-    return [a for a in re.findall(r'^\s+-\s+([\w-]+\.qmd)', bloque, re.M) if re.match(r'\d\d-', a)]
+    salida, sin_niveles = [], False
+    for linea in bloque.split('\n'):
+        parte = re.match(r'^\s+-\s+part:\s*"([^"]*)"', linea)
+        if parte:
+            sin_niveles = parte.group(1) == PARTE_SIN_NIVELES
+            continue
+        m = re.match(r'^\s+-\s+([\w-]+\.qmd)', linea)
+        if m and re.match(r'\d\d-', m.group(1)):
+            salida.append((m.group(1), sin_niveles))
+    return salida
 
 
 class ErrorNumeracion(Exception):
     pass
 
 
-def leer(archivo, numero):
+def leer(archivo, numero, sin_niveles=False):
     with open(os.path.join(RAIZ, archivo), encoding='utf-8') as fh:
         texto = fh.read()
     cabecera = re.match(r'^---\n(.*?)\n---\n', texto, re.S)
     correlativa = bool(cabecera and re.search(r'^numeracion-cajas:\s*correlativa\b', cabecera.group(1), re.M))
     lineas = texto.split('\n')
-    cap = {'archivo': archivo, 'numero': numero, 'titulo': None, 'id': None, 'secciones': [], 'cajas': []}
+    cap = {'archivo': archivo, 'numero': numero, 'titulo': None, 'id': None, 'secciones': [], 'cajas': [],
+           'sin_niveles': sin_niveles}
     seccion = None
     n_seccion = 0
     usados = {}                 # (tipo, sección) -> id de la caja, para detectar repeticiones
@@ -135,6 +148,11 @@ def leer(archivo, numero):
                 m = SECCION_SIN_NIVEL.match(linea)
                 if m and '.unnumbered' in m.group(2):
                     seccion = None          # Resumen, Referencias…
+                elif m and sin_niveles and re.fullmatch(r'#[\w-]+', m.group(2).strip()):
+                    n_seccion += 1
+                    seccion = {'num': f'{numero}.{n_seccion}', 'titulo': m.group(1).strip(),
+                               'nivel': None, 'ancla': m.group(2).strip()[1:]}
+                    cap['secciones'].append(seccion)
                 else:
                     raise ErrorNumeracion(f'{archivo}: la sección «{linea[3:]}» no lleva etiqueta de nivel '
                                           'ni {.unnumbered}; Quarto la numeraría y los índices no la verían.')
@@ -179,6 +197,8 @@ def leer(archivo, numero):
 
 
 def insignia(nivel, larga=False):
+    if nivel is None:               # Parte II: sin nivel
+        return ''
     largo, corto = NIVELES[nivel]
     if larga:
         return f'[[{largo}]{{.largo}}[{corto}]{{.corto}}]{{.nivel .{nivel}}}'
@@ -227,16 +247,21 @@ def indice_general(caps):
     cajas = {k: 0 for k in TIPOS}
     for c in caps:
         for s in c['secciones']:
-            total[s['nivel']] += 1
+            if s['nivel']:
+                total[s['nivel']] += 1
         for b in c['cajas']:
             cajas[b['tipo']] += 1
+    sin_nivel = sum(1 for c in caps for s in c['secciones'] if not s['nivel'])
+    caps_ii = [c for c in caps if c['sin_niveles']]
     o = ['# Índice general {.unnumbered #sec-indice}', '', AVISO, '',
-         f"El libro tiene {len(caps)} capítulos y {sum(total.values())} secciones: "
-         f"{total['basico']} de nivel {insignia('basico', True)}, {total['avanzado']} de nivel "
+         f"El libro tiene {len(caps)} capítulos y {sum(total.values()) + sin_nivel} secciones. "
+         f"En la primera parte, {total['basico']} son de nivel {insignia('basico', True)}, {total['avanzado']} de nivel "
          f"{insignia('avanzado', True)} y {total['saber-mas']} de nivel {insignia('saber-mas', True)}. "
          'El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, '
          'sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; '
-         '«Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla.', '',
+         '«Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla.'
+         + (f" La segunda parte, «{PARTE_SIN_NIVELES}», es para el profesorado: sus {sin_nivel} secciones "
+            'no llevan nivel.' if caps_ii else ''), '',
          f"Las actividades —{cajas['ejemplo']} ejemplos reproducibles, {cajas['en-app']} cajas "
          f"«En el portal» y {cajas['ejercicio']} ejercicios— están listadas en el "
          '[índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.', '',
@@ -246,6 +271,11 @@ def indice_general(caps):
     for c in caps:
         n = {k: sum(1 for s in c['secciones'] if s['nivel'] == k) for k in NIVELES}
         b = {k: sum(1 for x in c['cajas'] if x['tipo'] == k) for k in TIPOS}
+        if c['sin_niveles']:
+            niveles = '— | — | — '
+            o.append(f"| [{c['numero']}. {celda(c['titulo'])}]({c['archivo']}) | {niveles}| {b['ejemplo']} | "
+                     f"{b['en-app']} | {b['ejercicio']} |")
+            continue
         o.append(f"| [{c['numero']}. {celda(c['titulo'])}]({c['archivo']}) | {n['basico']} | {n['avanzado']} | "
                  f"{n['saber-mas']} | {b['ejemplo']} | {b['en-app']} | {b['ejercicio']} |")
     o.append(f"| **Total** | **{total['basico']}** | **{total['avanzado']}** | **{total['saber-mas']}** | "
@@ -254,7 +284,9 @@ def indice_general(caps):
     for c in caps:
         o += [f"## {c['numero']}. {c['titulo']} {{.unnumbered #cap-{c['numero']}}}", '']
         for s in c['secciones']:
-            o.append(f"- [{s['num']} {s['titulo']}]({c['archivo']}#{s['ancla']}) {insignia(s['nivel'])}")
+            o.append(f"- [{s['num']} {s['titulo']}]({c['archivo']}#{s['ancla']}) {insignia(s['nivel'])}".rstrip())
+        if not c['secciones']:
+            o.append('En preparación.')
         o.append('')
     return '\n'.join(o)
 
@@ -333,7 +365,7 @@ def numeracion(caps):
 
 def main():
     try:
-        caps = [leer(a, n) for n, a in enumerate(capitulos(), 1)]
+        caps = [leer(a, n, sn) for n, (a, sn) in enumerate(capitulos(), 1)]
     except ErrorNumeracion as e:
         sys.exit(f'indices.py: {e}')
     escribir('_numeracion.json', numeracion(caps))

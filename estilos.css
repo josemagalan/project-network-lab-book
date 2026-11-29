@@ -258,3 +258,32 @@ a.ampliar-figura { display: inline-block; margin: 0 0 1rem; font-size: 0.9rem; }
 #title-block-header.quarto-title-block.default .libro-autoria + .quarto-title-meta {
   grid-template-columns: 1fr;
 }
+
+/* Parte II (D034). «Para qué sirve»: abre cada capítulo del profesorado, en lugar de los objetivos. */
+.callout.para-que {
+  border-left-color: #1f63b0 !important;
+}
+.callout.para-que > .callout-header {
+  background-color: #e8f0fa !important;
+}
+.callout.para-que .callout-icon::before {
+  content: "➜";
+  font-style: normal;
+  color: #1f63b0;
+  background-image: none !important;
+}
+
+/* «Ojo»: un aviso práctico para el profesorado (qué no hace el portal, qué no protege). */
+.callout.ojo {
+  border-left-color: #b3261e !important;
+}
+.callout.ojo > .callout-header {
+  background-color: #fbebeb !important;
+}
+.callout.ojo .callout-icon::before {
+  content: "!";
+  font-style: normal;
+  font-weight: 700;
+  color: #b3261e;
+  background-image: none !important;
+}

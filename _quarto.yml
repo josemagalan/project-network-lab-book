@@ -97,6 +97,15 @@ book:
         - 11-desfases.qmd
         - 12-coste-tiempo.qmd
         - 13-recursos.qmd
+        - 14-recapitulacion.qmd
+    - part: "El portal en clase"     # Parte II (D034): secciones sin nivel; filtros/indices.py lo sabe por este nombre
+      chapters:
+        - 15-portal.qmd
+        - 16-taller.qmd
+        - 17-ejercicios.qmd
+        - 18-examen.qmd
+        - 19-moodle.qmd
+        - 20-asignatura.qmd
     - actividades.qmd       # generado por filtros/indices.py
     - avisos.qmd            # siempre al final: los capítulos nuevos van antes
 

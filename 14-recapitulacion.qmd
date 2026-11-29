@@ -1,0 +1,7 @@
+# Recapitulación {#sec-recapitulacion}
+
+<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+
+::: {.callout-note title="En preparación"}
+Este capítulo cerrará la primera parte: la red ROY frente a la PERT después de todo el libro, y qué cambia al pasar de lo determinista a lo estocástico y a las extensiones.
+:::

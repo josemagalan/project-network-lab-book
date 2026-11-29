@@ -1,0 +1,7 @@
+# Los ejercicios del portal {#sec-ejercicios}
+
+<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+
+::: {.callout-note title="En preparación"}
+Este capítulo explicará cómo se generan los ejercicios del portal (tipo, nivel y semilla), los seis tipos que hay, la diferencia entre «Practicar» y «Examen», cómo corrige con el error consecuente y cómo usarlos en una asignatura. Se escribirá cuando lleguen los ejercicios de las extensiones.
+:::

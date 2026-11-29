@@ -1,0 +1,7 @@
+# Exámenes imprimibles {#sec-examen}
+
+<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+
+::: {.callout-note title="En preparación"}
+Este capítulo explicará cómo se prepara con `examen.html` un examen en papel sobre un solo proyecto, con el enunciado, la solución y la rúbrica: las partes y sus puntos, varios modelos, la cabecera, la impresión y la corrección. Se escribirá cuando el examen admita una tabla propia y las extensiones.
+:::

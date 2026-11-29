@@ -315,7 +315,7 @@ Es la tabla validada por el autor para el portal. Pulsa **Comprobar** con tu tab
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Enunciado al azar.** En el selector **Enunciado**, la opción **Enunciado al azar** escribe uno nuevo en uno de cuatro contextos (reformar una vivienda, lanzar un producto, organizar un congreso o mudar un laboratorio) y en tres niveles. En el difícil, el texto va en prosa, sin letras, con un recurso compartido y una precedencia redundante escrita a propósito.
 - **Abrir la tabla depurada** directamente como red ROY, como red PERT o en el taller, con los botones de debajo de la validación. Es el paso a los capítulos 3 y 4.
-- **Preparar un enunciado.** El profesorado puede pegar su propio texto, subrayarlo y escribir la solución, y compartirlo con un enlace. Se explica en la segunda parte del libro.
+- **Preparar un enunciado.** El profesorado puede pegar su propio texto, subrayarlo y escribir la solución, y compartirlo con un enlace. Se explica en el capítulo [](#sec-taller-enunciado){.capitulo}.
 :::
 
 ## Referencias del capítulo {.unnumbered #referencias}

@@ -1,0 +1,7 @@
+# Bancos de preguntas para Moodle {#sec-moodle}
+
+<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+
+::: {.callout-note title="En preparación"}
+Este capítulo explicará cómo se genera con `moodle.html` un banco de preguntas por etapas o en series encadenadas, cómo se importa en Moodle y cómo se monta un cuestionario en el que cada estudiante recibe ejemplares distintos.
+:::

@@ -51,6 +51,8 @@ for (const name of pages) {
   }
   if(!/^\d\d-/.test(name)) continue;
   chapters++;
+  // Sin secciones de nivel básico: la Parte II (D034, sin niveles) y los capítulos «en preparación».
+  if(main.lastIndexOf('class="nivel basico"')<0) continue;
   const summary=main.indexOf('id="resumen"');
   const optional=main.search(/class="nivel (?:avanzado|saber-mas)"/);
   assert.ok(summary>main.lastIndexOf('class="nivel basico"') && summary<optional,`${name}: resumen fuera del recorrido básico`);
