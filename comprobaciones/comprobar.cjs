@@ -165,6 +165,7 @@ if (dir) {
   if (!SIN_VERSIONES && !process.env.PNL_PORTAL) comprobarVersion(dir, usan, usadas);
   comprobarEnlaces(dir, lista);
   require('./apendices.cjs')(RAIZ, dir, anotar);
+  require('./cifras.cjs')(dir, anotar);
 }
 
 if (process.env.GITHUB_STEP_SUMMARY) {

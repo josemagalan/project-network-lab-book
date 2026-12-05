@@ -81,11 +81,11 @@ La idea es tan antigua como el PERT. Malcolm et al. ya calculaban la probabilida
 Y otros tres que conviene vigilar: en el plazo para una probabilidad, multiplicar z por σ² en lugar de por σ; usar la varianza de un camino que no es el crítico de las medias; y leer mal la tabla con una z negativa (Φ(−z) = 1 − Φ(z)). Sobre los redondeos: el portal da la probabilidad «de tabla», con z redondeada a dos decimales, y la exacta, y acepta las dos.
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-plazo title="Ejemplo reproducible · El plazo de Mecánicas"}
-**Datos.** Mecánicas del Sureste con las tres estimaciones del capítulo 7, como tabla propia del apartado «El TCL y sus trampas». El portal propone un plazo de 16 días: la media más una desviación típica, redondeada hacia arriba.
+**Datos.** Mecánicas del Sureste con las tres estimaciones del capítulo 7, el ejemplo «Mecánicas con tres tiempos (Ejercicio 6)» del apartado «El TCL y sus trampas». El portal propone un plazo de 16 días: la media más una desviación típica, redondeada hacia arriba.
 
 **Predice.** El paso a paso con predicción tiene cinco pasos: muestra el camino crítico de las medias y te pide μ, σ², z y la probabilidad. Escribe cada valor, pulsa **Comprobar** y después **Siguiente**. Después, cambia **Qué se calcula** a **Plazo para una probabilidad** y escribe 0,9 en **Probabilidad**: ¿qué plazo sale?
 
-[Abrir: Mecánicas en «El TCL y sus trampas», paso a paso en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0cgcVlUPoktnBHk1IEVKjVCktFhhIqMDk8Qh5FoVHrAiJNbEUpEU1nNhoVQsZKqVUnsDstjJdmrtdIlCJFCuE3LpdgA&uw=1&pred=1&nota=en){.abrir target="_blank"}
+[Abrir: Mecánicas en «El TCL y sus trampas», paso a paso en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ue=mec&uw=1&pred=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -297,7 +297,7 @@ La respuesta depende también de la curva que se suponga. Hillier y Lieberman si
 
 **Predice.** ¿Cuánto se separan la normal y la simulación? Pulsa **Otra simulación** varias veces: ¿cuánto cambia la segunda cifra?
 
-[Abrir: Mecánicas en «El proyecto entero»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0cgcVlUPoktnBHk1IEVKjVCktFhhIqMDk8Qh5FoVHrAiJNbEUpEU1nNhoVQsZKqVUnsDstjJdmrtdIlCJFCuE3LpdgA&ux=proj&nota=en){.abrir target="_blank"}
+[Abrir: Mecánicas en «El proyecto entero»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ue=mec&ux=proj&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -402,7 +402,7 @@ Con cov = 0, a = √8 ≈ 2,83 y α = 0: E[máx] = 20 + 2,83 · 0,399 ≈ 21,13.
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **El TCL y sus trampas (M6)**, en la pestaña Duraciones inciertas: el cálculo de examen, con la probabilidad para un plazo o el plazo para una probabilidad, y el paso a paso con predicción, que reconoce los errores frecuentes; la fusión de caminos, pocas actividades, asimetría y correlación, con sus deslizadores; y el proyecto entero, con la simulación, el histograma, «Ver como tabla», la distancia KS y la tabla de caminos.
-- **Los ejemplos:** el de Klastorin, el de Hillier y Lieberman, las dos rutas, las dos tareas en paralelo y cualquier tabla propia, como Mecánicas.
+- **Los ejemplos:** Mecánicas con tres tiempos, el de Klastorin, el de Hillier y Lieberman, las dos rutas, las dos tareas en paralelo y cualquier tabla propia.
 - **Aprende más**, en el apartado «El TCL y sus trampas»: por qué una normal, las tres aproximaciones, la fusión de caminos, los otros límites y la simulación.
 - **Probabilidad (TCL)**, en la pestaña Ejercicios: z, probabilidad y plazo, con error consecuente, y **La otra ruta**, con la probabilidad de que lleguen dos rutas a tiempo. **Ver la solución en M6** abre el mismo proyecto en este apartado.
 - Como en el capítulo 7, el portal cita la traducción española de Klastorin (2010) y la edición de 2015 de Hillier y Lieberman; este libro cita las ediciones de 2004 y de 2001, con los mismos datos.
