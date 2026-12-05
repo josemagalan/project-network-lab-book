@@ -131,6 +131,21 @@ function comprobarEnlaces(dir, lista) {
         anotar('error', `el portal no acepta este estado (${warning === 'malformed' ? 'valor no válido' : 'parámetro desconocido'}): ${url}`, archivo, linea);
         continue;
       }
+      // Lo que el portal decide cuando el enlace no lo dice ha cambiado con el tiempo (F6c, F6d, D2): el libro lo escribe.
+      if (pagina === 'cpm.html') {
+        const h = new URLSearchParams(u.hash.slice(1));
+        const idioma = h.get('lang') || lang || 'es';
+        if (idioma !== 'en' && !h.has('nota')) {
+          anotar('error', `sin nota: en español el portal abre la notación de los apuntes, no ES · EF · LS · LF (añadir nota=en): ${url}`, archivo, linea);
+          continue;
+        }
+        const v = h.get('v') || 'route';
+        if ((v === 'route' || v === 'work') && h.has('step') && !h.has('rl')) {
+          anotar('error', `paso sin rl: el portal renumera los pasos de los enlaces antiguos (rl=1 en la red ROY, rl=2 en la PERT): ${url}`, archivo, linea);
+          continue;
+        }
+        if (v === 'unc' && !h.has('ue')) anotar('notice', `«Duraciones inciertas» sin ue: abre Mecánicas con tres tiempos`, archivo, linea);
+      }
     }
     buenos++;
   }

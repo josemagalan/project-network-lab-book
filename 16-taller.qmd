@@ -63,7 +63,7 @@ Con la jornada en el taller, ve a **Duraciones inciertas** y pulsa **Partir del 
 :::
 
 ::: {.callout-caution .ojo title="Ojo"}
-La tabla propia **no llega** a «Ejercicios», a los bancos de Moodle ni al examen imprimible, que generan sus propias tablas a partir de una semilla. Que el examen admita una tabla propia está en preparación en el portal.
+La tabla propia **no llega** a «Ejercicios» ni a los bancos de Moodle, que generan sus propias tablas a partir de una semilla. El examen imprimible sí la admite, en «Tu tabla», con 16 actividades como mucho: se escribe, se pega desde una hoja de cálculo, se carga desde un enlace del taller, de «Duraciones inciertas» o de «Desfases», o se abre un archivo .xml. Es el modelo A del examen; los demás modelos son tablas generadas (capítulo [](#sec-examen){.capitulo}).
 :::
 
 ## Un enunciado propio {#sec-taller-enunciado}
@@ -120,14 +120,21 @@ El enlace tiene un tamaño máximo, unos 8000 caracteres. Por actividad, el nomb
 
 ## Otros programas {#sec-taller-programas}
 
-::: {.callout-note title="En preparación"}
-El portal prevé intercambiar tablas con ProjectLibre y Microsoft Project. Esta sección explicará cómo llevar al taller un proyecto hecho con ellos, y al revés, cuando esté disponible.
+El taller, «Desfases» y «Recursos» intercambian proyectos con Microsoft Project y ProjectLibre en el formato XML que guardan los dos programas.
+
+- **Exportar.** **Exportar a MS Project o ProjectLibre (.xml)** pide una fecha de inicio, el día 0 de la red, y el programa de destino, y descarga el archivo. En él, todos los días son laborables, de 8:00 a 17:00. Hay que elegir el programa porque ProjectLibre admite una sola relación entre dos actividades: si hay dos, la segunda pasa por un hito auxiliar. El botón no se activa si la tabla tiene errores o le falta alguna duración.
+- **Abrir.** **Abrir .xml** carga un proyecto guardado como XML desde cualquiera de los dos programas. Los archivos .mpp (Microsoft Project) y .pod (ProjectLibre) no se abren: hay que guardarlos antes con «Guardar como» y el tipo XML. El portal elige la pestaña: el taller, si todas las relaciones son fin–comienzo sin desfase y no hay recursos; «Desfases», si hay otras relaciones; «Recursos», si hay recursos con usos. Después enumera lo que ha cambiado al abrir: tareas de resumen o inactivas descartadas, duraciones redondeadas, restricciones de fecha descartadas, desfases en porcentaje pasados a días.
+
+::: {.callout-caution .ojo title="Ojo"}
+- Caben 30 actividades, 120 relaciones y 3 recursos de trabajo.
+- El portal calcula las fechas solo con las precedencias: las restricciones de fecha y la programación manual del programa se pierden al abrir.
+- Abrir un archivo reemplaza la tabla propia de la pestaña. El portal lo pregunta antes.
 :::
 
 ## Resumen {.unnumbered #resumen}
 
 - El taller resuelve cualquier tabla de hasta 30 actividades, escrita o pegada desde una hoja de cálculo, por predecesoras o por posteriores, con la misma ruta, las mismas redes y los mismos retos que los ejemplos del portal.
-- «Partir del taller» lleva la tabla a «Duraciones inciertas» y a las extensiones, y deja por escribir lo que cada una necesita. No llega a «Ejercicios», a Moodle ni al examen.
+- «Partir del taller» lleva la tabla a «Duraciones inciertas» y a las extensiones, y deja por escribir lo que cada una necesita. No llega a «Ejercicios» ni a Moodle; al examen, sí, como modelo A.
 - «Preparar un enunciado» guarda el texto, los subrayados y la tabla de referencia, y da un enlace para el alumnado y otro con la solución. Sirve para practicar, no para examinar.
 - Todo viaja en el enlace, con un límite de unos 8000 caracteres.
 

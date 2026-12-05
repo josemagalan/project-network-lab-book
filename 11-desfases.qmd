@@ -427,6 +427,9 @@ Electrona (capítulo 10) dura 17 días, con el camino crítico A → D → H →
 - **Aprende más** de la pestaña: las cuatro relaciones y cómo se escriben, las fechas, ROY frente a PERT, las seis clases, ROSEBUD y por qué solo hay dos holguras.
 - **La tabla, en la dirección:** una tabla propia se comparte con un enlace; se puede pegar desde una hoja de cálculo («Pegar desde una hoja de cálculo») y partir de cualquier tabla del taller con **Partir del taller**.
 - **Para leer sin dibujo:** «La PERT como tabla» y, en el Gantt, «Ver como tabla», con las relaciones que llegan a cada actividad.
+- **Ejercicios de desfases:** en «Ejercicios», el tipo **Desfases** genera una tabla con relaciones y desfases y corrige los tiempos, las holguras total y libre, las actividades y relaciones críticas y la clase de cada crítica.
+- **Para evaluar:** la parte **Desfases** del examen imprimible (capítulo [](#sec-examen){.capitulo}) y las etapas 18 a 22 de los bancos de Moodle (capítulo [](#sec-moodle-etapas){.capitulo}).
+- **Llevar la red a otro sitio:** **Exportar a MS Project o ProjectLibre (.xml)** descarga la tabla con sus relaciones y desfases (capítulo [](#sec-taller-programas){.capitulo}). En el examen imprimible, «Exportar» da la red de la parte Desfases en SVG, PNG o TikZ.
 :::
 
 ## Referencias del capítulo {.unnumbered #referencias}

@@ -6,4 +6,4 @@ El glosario recoge los términos del libro con su equivalente en inglés y el ca
 
 {{< include apendices/_glosario.md >}}
 
-El portal en inglés no es uniforme en un caso: llama *total float* a la holgura total en casi todas las pestañas y *total slack* en la de recursos, y *slack* a la holgura de los sucesos. Las dos palabras se usan en la literatura con el mismo sentido.
+El portal en inglés llama *total float* a la holgura total y *slack* a la holgura de los sucesos. En la literatura, *total slack* se usa con el mismo sentido que *total float*.

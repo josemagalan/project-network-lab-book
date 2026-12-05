@@ -305,9 +305,10 @@ D, E y F suman 18 días de máquina y tienen que ir una detrás de otra. Hay sei
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Aprende más** de la pestaña: nivelar o programar con recursos limitados, el perfil y la suma de cuadrados, Burgess, por qué es difícil, los esquemas y las reglas, la cota de Baker, la cadena crítica, partir actividades, varios recursos y lo que queda fuera.
-- **Los ejemplos de la pestaña:** dos de Klastorin (nivelación y nueve trabajadores como máximo) y cuatro de Nicholas y Steyn (LOGON con trabajadores y equipo, LOGON con un inspector, GUMBY con analistas y programadores, y las reglas de prioridad de su figura 7.23).
+- **Los ejemplos de la pestaña:** dos de Klastorin (nivelación y nueve trabajadores como máximo) y cuatro de Nicholas y Steyn (LOGON con trabajadores y equipo, LOGON con un inspector, GUMBY con analistas y programadores, y las reglas de prioridad de su figura 7.23), y dos de colchones: la cadena crítica con un técnico de Nicholas y Steyn y Mecánicas con 6 operarios.
 - **A mano en los dos modos:** «Mover una actividad» al nivelar y «Colocar una actividad» con recursos limitados, con la comprobación de cada movimiento.
 - **Hasta tres recursos**, con «Pegar desde una hoja de cálculo» y la tabla en la dirección.
+- **De y hacia MS Project o ProjectLibre:** un proyecto con recursos se abre aquí desde un .xml, y la tabla se exporta con sus recursos (capítulo [](#sec-taller-programas){.capitulo}).
 :::
 
 ## Referencias del capítulo {.unnumbered #referencias}

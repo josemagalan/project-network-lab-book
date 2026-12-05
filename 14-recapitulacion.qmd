@@ -267,7 +267,7 @@ Este libro trata de la gestión del plazo, uno de los dominios de la dirección 
 - **Redes con ramas.** Cuando la incertidumbre está en si una actividad se hace, la red tiene ramas probabilísticas; las redes de tipo GERT se simulan [@klastorin2004, pp. 146–147; @williams2002, p. 99].
 - **Varios proyectos y otros modelos de recursos:** recursos compartidos entre proyectos, actividades que se interrumpen o con varios modos (capítulo [](#sec-recursos-ampliaciones){.capitulo}).
 - **Los colchones de la cadena crítica,** su tamaño y su seguimiento (sección [-@sec-recursos-cadena]).
-- **Los programas de planificación.** Programan con actividad en nodo y las cuatro relaciones (capítulo 11), y la simulación se les añade como complemento [@klastorin2004, p. 146; @williams2002, pp. 100–101; @nicholas2012, p. 254]. El intercambio del portal con ProjectLibre y Microsoft Project está en preparación.
+- **Los programas de planificación.** Programan con actividad en nodo y las cuatro relaciones (capítulo 11), y la simulación se les añade como complemento [@klastorin2004, p. 146; @williams2002, pp. 100–101; @nicholas2012, p. 254]. El portal intercambia tablas con ProjectLibre y Microsoft Project en XML (capítulo [](#sec-taller-programas){.capitulo}).
 
 **Para seguir leyendo,** los manuales que el libro ha usado en todos los capítulos: Klastorin [-@klastorin2004] y Nicholas y Steyn [-@nicholas2012] para todo el recorrido; Williams [-@williams2002] para la incertidumbre y la simulación; Hillier y Lieberman [-@hillier2001] para el enfoque de la investigación operativa; y la guía del PMI [-@pmi2025] para situar el cronograma en la dirección de proyectos.
 

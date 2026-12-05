@@ -22,7 +22,7 @@ El banco va por **etapas**, una por cada paso del recorrido. Cada etapa es una c
 | 1 · Tiempos tempranos | ES y EF de cada actividad y la duración | Cloze | 5 |
 | 2 · Tiempos tardíos | LS y LF, dados los tempranos | Cloze | 5 |
 | 3 · Holguras | Total, libre e independiente (y de seguridad, si se marca) | Cloze | 6 |
-| 4a · Actividades críticas | Si cada actividad es crítica, dados los cuatro tiempos | Cloze | 6 |
+| 4a · Actividades críticas | Las críticas, en una fila de casillas, dados los cuatro tiempos; cada no crítica marcada resta, y marcarlas todas da 0 | Cloze | 6 |
 | 4b · Caminos críticos | Todos los caminos críticos | Opción múltiple | 6 |
 | 5 · Sucesos: tiempos tempranos | El tiempo temprano de cada suceso, con la red PERT dada por sus arcos | Cloze | 5 |
 | 6 · Sucesos: tiempos tardíos y holguras | El tiempo tardío y la holgura de cada suceso | Cloze | 5 |
@@ -37,19 +37,24 @@ El banco va por **etapas**, una por cada paso del recorrido. Cada etapa es una c
 | 15 · Leer una simulación | Un percentil, P(T ≤ plazo), un índice y una pregunta de interpretación, con los gráficos como imagen | Cloze | 9 |
 | 16 · Discretas a mano | E[T], P(T ≤ plazo) y la criticidad de las discretas | Cloze | 9 |
 | 17 · Réplicas a mano | La duración de cada réplica, P(T ≤ plazo) y las criticidades | Cloze | 9 |
+| 18 · Desfases: tiempos tempranos | ES y EF de cada actividad y la duración, con la tabla de relaciones y la red ROY como imagen | Cloze | 11 |
+| 19 · Desfases: tiempos tardíos | LS y LF, dados los tempranos | Cloze | 11 |
+| 20 · Desfases: holguras | Total y libre, dados los cuatro tiempos | Cloze | 11 |
+| 21 · Desfases: actividades y relaciones críticas | Casillas de las actividades y de las relaciones críticas; cada falsa resta | Cloze | 11 |
+| 22 · Desfases: clase de cada crítica | La clase de cada actividad crítica, en un desplegable con las seis | Cloze | 11 |
 
 : Las etapas del banco. «Cloze» es el tipo de pregunta de Moodle con huecos dentro del texto (respuestas anidadas): cada hueco se puntúa por separado. {#tbl-moodle-etapas tbl-colwidths="[26,50,14,10]"}
 
 La página explica cada etapa al lado de su casilla, con las tolerancias que acepta. Algunas aceptan varias respuestas: en la 13, la probabilidad de la tabla de la normal o la exacta, y para el 95 %, z = 1,64, 1,645 o 1,65, cada una con su plazo, porque las tablas impresas no coinciden.
 
 ::: {.callout-note title="En preparación"}
-Las etapas de las extensiones (desfases, coste–tiempo y recursos) llegarán al banco en una versión posterior del portal. Esta tabla se ampliará con ellas.
+Las etapas de coste–tiempo y de recursos aún no están en el banco. Esta tabla se ampliará con ellas.
 :::
 
 ## Generar un banco {#sec-moodle-generar}
 
 1. Abre `moodle.html` y elige el **Idioma** y la **Notación** del banco, arriba. Las preguntas salen así.
-2. En **Preguntas por etapas**, marca las etapas. Vienen marcadas de la 0 a la 10, en tres grupos plegables: Cálculo (0 a 6), Construir y detectar (7 a 10) y Probabilidad y Montecarlo (11 a 17).
+2. En **Preguntas por etapas**, marca las etapas. Vienen marcadas de la 0 a la 10, en cuatro grupos plegables: Cálculo (0 a 6), Construir y detectar (7 a 10), Probabilidad y Montecarlo (11 a 17) y Desfases (18 a 22).
 3. Marca uno o varios **Niveles**. Cada uno dice el tamaño de sus tablas: «Media», por ejemplo, tiene 9 o 10 actividades, de 2 a 3 ficticias y 1 o 2 caminos críticos.
 4. Elige los **Ejemplares por categoría**, de 1 a 50 (10 por defecto). La página dice cuántas preguntas saldrán: con lo que viene marcado, 120 preguntas en 12 categorías.
 5. Mira la **Vista previa** de cada etapa marcada. Enseña una pregunta como la verá el alumnado, sin el estilo de Moodle, con la retroalimentación plegada y, debajo, las **Respuestas que acepta Moodle**.
@@ -94,7 +99,7 @@ En Moodle 4, el banco es uno solo, en **Banco de preguntas** dentro del menú de
 Una **serie** es una sola pregunta cloze que lleva un mismo proyecto por varias etapas, en orden, cada una en una parte. A diferencia de las preguntas por etapas, una parte no da los resultados de las anteriores: cada estudiante sigue con los suyos, como en un examen en papel.
 
 1. Pasa a la pestaña **Series encadenadas**.
-2. Marca las **Etapas de la serie**. Vienen marcadas la 0, la 1, la 3, la 11, la 12 y la 13. En gris, las que no pueden ir en una serie: la 9 y la 10 cambian la tabla o enseñan una red con errores, y de la 15 a la 17 son de Montecarlo, con otros datos.
+2. Marca las **Etapas de la serie**. Vienen marcadas la 0, la 1, la 3, la 11, la 12 y la 13. En gris, las que no pueden ir en una serie: la 9 y la 10 cambian la tabla o enseñan una red con errores, de la 15 a la 17 son de Montecarlo, con otros datos, y de la 18 a la 22 llevan relaciones con desfase.
 3. Elige el **Nivel** y el **Número de series**, de 1 a 50, y descarga.
 4. En Moodle, todas las series de una descarga van a una categoría «Series/<etapas>/<nivel>» (por ejemplo, «Series/0-1-3-11-12-13/Media»). Una pregunta aleatoria de esa categoría da a cada estudiante una serie distinta.
 
@@ -116,7 +121,7 @@ Con eso, una pregunta se puede reproducir ante una reclamación. La retroaliment
 
 ## Resumen {.unnumbered #resumen}
 
-- `moodle.html` genera un banco en Moodle XML con 19 etapas (de la 0 a la 17, con la 4a y la 4b), de la tabla al Montecarlo, en tres niveles y con 1 a 50 ejemplares por categoría. Cada pregunta enlaza con su ejercicio en el laboratorio.
+- `moodle.html` genera un banco en Moodle XML con 24 etapas (de la 0 a la 22, con la 4a y la 4b), de la tabla al Montecarlo y los desfases, en tres niveles y con 1 a 50 ejemplares por categoría. Cada pregunta enlaza con su ejercicio en el laboratorio.
 - En las preguntas por etapas, cada pregunta de cálculo da los resultados correctos de la anterior. En las series, cada estudiante sigue con los suyos, y el error se arrastra.
 - Se importa en el banco de preguntas del curso (en Moodle 5, en uno de sus bancos), con una pregunta aleatoria por categoría en el cuestionario y la solución visible solo después de cerrarlo.
 - El nombre de cada pregunta lleva su semilla y la versión del generador, para reproducirla.
