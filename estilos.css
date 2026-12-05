@@ -210,6 +210,10 @@ main .katex-display {
   .page-navigation { flex-wrap: wrap; row-gap: 0.75rem; }
   .page-navigation .nav-page { flex: 0 0 100%; max-width: 100%; }
 }
+/* Referencias de cada capítulo. En un libro con página de referencias, Quarto oculta el #refs de cada capítulo con
+   style="display: none" (bookBibliographyPostRender) y deja solo la lista general; el libro quiere las dos. */
+#refs.referencias-capitulo { display: block !important; }
+
 /* Las direcciones largas de la bibliografía (DOI, URL) se parten en lugar de desbordar. */
 .csl-entry {
   overflow-wrap: anywhere;
