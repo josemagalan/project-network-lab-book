@@ -83,7 +83,7 @@ Con la red ROY de Mecánicas del Sureste (figura -@fig-redes-roy), sin contar In
 1. B (sucesoras E, F y G) y F (H e I). También E, que aparece en la respuesta 3.
 2. G (B y C), H (E y F), I (E, F y G) y K (D, H y J). También E (A y B), que aparece en la respuesta 3.
 3. Sí: E, con dos predecesoras (A y B) y dos sucesoras (H e I). Por eso aparece en las dos respuestas anteriores: las categorías no se excluyen.
-4. Donde varias actividades comparten solo una parte de sus predecesoras. E espera a A y B; F, solo a B; G, a B y C: B aparece en las tres, cada vez con compañías distintas. Y H espera a E y F, mientras que I espera a E, F y G. Son justo los lugares de las ficticias F1, F2 y F3 de la figura -@fig-redes-pert: las dos primeras salen del suceso donde termina B, y la tercera une E y F con el comienzo de I. El capítulo 4 explica por qué.
+4. Donde varias actividades comparten solo una parte de sus predecesoras. E espera a A y B; F, solo a B; G, a B y C: B aparece en las tres, cada vez con compañías distintas. Y H espera a E y F, mientras que I espera a E, F y G. Son justo los lugares de las ficticias f1, f2 y f3 de la figura -@fig-redes-pert: las dos primeras salen del suceso donde termina B, y la tercera une E y F con el comienzo de I. El capítulo 4 explica por qué.
 </details>
 ::::
 
@@ -124,6 +124,13 @@ Calcula el nivel de cada actividad de Mecánicas del Sureste (tabla de predeceso
 3. Por columnas: A, B, C, D, E, F, G, H, I, J, K. Aquí coincide con el orden alfabético, pero no tiene por qué: los nombres de las actividades no dicen nada del orden.
 </details>
 ::::
+
+::: {.callout-note .en-app title="En el portal · Ruta guiada, «La red por niveles»"}
+[Explorar: los niveles de Mecánicas en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=1&pred=1&rl=1&nota=en){.explorar target="_blank"}
+
+- La ruta guiada construye la red ROY nivel a nivel: los pasos 2 a 6 colocan una columna cada uno, y el paso 7 completa la red con Fin.
+- En modo predicción, el portal te pide en cada paso las actividades del nivel antes de colocarlas. Si falta alguna, te dice cuál ya tiene dibujadas todas sus predecesoras.
+:::
 
 ## Comprobar una red dibujada [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-comprobar}
 

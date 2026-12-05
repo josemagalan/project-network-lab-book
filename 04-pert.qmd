@@ -43,7 +43,7 @@ De aquí sale un criterio práctico. En una tabla depurada no hace falta ninguna
 ::: {.callout-tip .ejemplo #ejemplo-pert-lado title="Ejemplo reproducible · ROY y PERT lado a lado"}
 **Datos.** Las redes ROY y PERT de Mecánicas del Sureste (figuras -@fig-redes-roy y -@fig-redes-pert).
 
-**Predice.** ¿Qué precedencias de la tabla representa cada ficticia, F1, F2 y F3? ¿Alguna representa más de una?
+**Predice.** ¿Qué precedencias de la tabla representa cada ficticia, f1, f2 y f3? ¿Alguna representa más de una?
 
 [Abrir: Mecánicas del Sureste, ROY y PERT lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=side&step=6&rl=2&nota=en){.abrir target="_blank"}
 
@@ -52,7 +52,7 @@ La vista pone la red PERT y la red ROY una junto a otra. Pulsa una actividad o u
 <details>
 <summary>**Ver el resultado**</summary>
 
-F1 representa B → E, y F2, B → G: cada una, una sola precedencia. Al pulsar F3 se marcan en la red ROY dos flechas, E → I y F → I: una sola ficticia representa dos precedencias, porque une el suceso al que llegan E y F con el suceso del que sale I.
+f1 representa B → E, y f2, B → G: cada una, una sola precedencia. Al pulsar f3 se marcan en la red ROY dos flechas, E → I y F → I: una sola ficticia representa dos precedencias, porque une el suceso al que llegan E y F con el suceso del que sale I.
 
 Son las ficticias que el ejercicio de la sección -@sec-roy-prelaciones situaba alrededor de B, E y F: B comparte E con A y G con C, y E y F comparten I con G. Las dos secciones siguientes enseñan dos maneras de colocarlas sin tantear.
 </details>
@@ -99,7 +99,7 @@ Avanza con **→**: cada paso dibuja una actividad, y el panel explica de qué s
 <details>
 <summary>**Ver el resultado**</summary>
 
-E depende de A y B, y sale de un suceso nuevo. A termina directamente en él, porque E es su única sucesora; B no, porque F y G no dependen de A: hace falta la ficticia F1, del final de B al suceso de E. F sale del final de B. G depende de B y C: C termina directamente en su suceso, y B llega con la ficticia F2. H depende de E y F, que terminan directamente en el suceso de H. I depende de E, F y G: G termina directamente en el suceso de I, y E y F, que ya terminan en el de H, llegan con la ficticia F3. Al final, la red tiene 9 sucesos y 3 ficticias, las de la figura -@fig-redes-pert.
+E depende de A y B, y sale de un suceso nuevo. A termina directamente en él, porque E es su única sucesora; B no, porque F y G no dependen de A: hace falta la ficticia f1, del final de B al suceso de E. F sale del final de B. G depende de B y C: C termina directamente en su suceso, y B llega con la ficticia f2. H depende de E y F, que terminan directamente en el suceso de H. I depende de E, F y G: G termina directamente en el suceso de I, y E y F, que ya terminan en el de H, llegan con la ficticia f3. Al final, la red tiene 9 sucesos y 3 ficticias, las de la figura -@fig-redes-pert.
 </details>
 :::
 
@@ -142,7 +142,7 @@ Por último, se colocan las actividades: cada una sale del suceso del **conjunto
 
 Las ficticias de contenidos y las de compartidos son de dependencia; las de iguales, de unicidad.
 
-![Las tres reglas de los conjuntos en miniatura. Iguales: E termina en su propio suceso, 4, y la ficticia F1 lo une al común; es una de las cuatro formas posibles. Contenidos: la ficticia va del suceso del conjunto mayor, el de E, al del menor, el de F. Compartidos: la parte común, B y C, tiene su propio suceso, 5. Debajo de cada red, el trozo de la tabla de precedencias en el que se ve la regla, con lo que comparten las columnas en rojo, y la condición en notación de conjuntos. Figura propia, generada con `figuras/04-reglas.py`.](figuras/04-reglas.svg){#fig-pert-reglas fig-alt="Tres fragmentos de red. Iguales: C llega al suceso 3; de él salen D hacia el 5 y E hacia el 4; una ficticia F1 va del 4 al 5, y del 5 sale H. Contenidos: E llega al suceso 3, del que sale A; F llega al 4, del que salen B y C; una ficticia F1 va del 3 al 4. Compartidos: E llega al 3, del que sale A; F llega al 4, del que sale D; dos ficticias, F1 desde el 3 y F2 desde el 4, llegan al suceso 5, del que salen B y C. Debajo de cada red, una tabla. Iguales: D y E tienen la misma precedente, C, y la misma posterior, H, ambas resaltadas. Contenidos: las posteriores de E son A, B y C, y las de F, B y C; B y C, resaltadas. Compartidos: las posteriores de E son A, B y C, y las de F, D, B y C; B y C, resaltadas. Al pie, las condiciones: pre(D) = pre(E) y post(D) = post(E); post(F) = {B, C} contenido en post(E) = {A, B, C}; post(E) intersección post(F) = {B, C}, sin inclusión."}
+![Las tres reglas de los conjuntos en miniatura. Iguales: E termina en su propio suceso, 4, y la ficticia F1 lo une al común; es una de las cuatro formas posibles. Contenidos: la ficticia va del suceso del conjunto mayor, el de E, al del menor, el de F. Compartidos: la parte común, B y C, tiene su propio suceso, 5. Debajo de cada red, el trozo de la tabla de precedencias en el que se ve la regla, con lo que comparten las columnas en rojo, y la condición en notación de conjuntos. Figura propia, generada con `figuras/04-reglas.py`.](figuras/04-reglas.svg){#fig-pert-reglas fig-alt="Tres fragmentos de red. Iguales: C llega al suceso 3; de él salen D hacia el 5 y E hacia el 4; una ficticia F1 va del 4 al 5, y del 5 sale H. Contenidos: E llega al suceso 3, del que sale A; F llega al 4, del que salen B y C; una ficticia f1 va del 3 al 4. Compartidos: E llega al 3, del que sale A; F llega al 4, del que sale D; dos ficticias, f1 desde el 3 y f2 desde el 4, llegan al suceso 5, del que salen B y C. Debajo de cada red, una tabla. Iguales: D y E tienen la misma precedente, C, y la misma posterior, H, ambas resaltadas. Contenidos: las posteriores de E son A, B y C, y las de F, B y C; B y C, resaltadas. Compartidos: las posteriores de E son A, B y C, y las de F, D, B y C; B y C, resaltadas. Al pie, las condiciones: pre(D) = pre(E) y post(D) = post(E); post(F) = {B, C} contenido en post(E) = {A, B, C}; post(E) intersección post(F) = {B, C}, sin inclusión."}
 
 Las reglas siempre dan una red correcta y, en casi todas las tablas de clase, con el menor número de ficticias posible. Casi: la sección -@sec-pert-cuantas muestra un caso en que sobra una.
 
@@ -153,16 +153,16 @@ Las reglas siempre dan una red correcta y, en casi todas las tablas de clase, co
 
 [Abrir: la ruta guiada de la red PERT de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
 
-Avanza con **→**. El paso 1 es la tabla de posteriores; los pasos 2, 3 y 4 aplican las tres reglas, y la última columna de la tabla dice qué papel tiene cada actividad en la regla del paso; el paso 5 coloca sucesos, actividades y ficticias. Si marcas **Modo predicción**, en cada regla el portal te pide antes qué actividades afecta y cuántas ficticias crea.
+Avanza con **→**. El paso 1 es la tabla de posteriores; los pasos 2, 3 y 4 aplican las tres reglas, y la última columna de la tabla dice qué papel tiene cada actividad en la regla del paso; el paso 5 coloca los sucesos, cada uno con su conjunto de posteriores, y las ficticias de las reglas; el paso 6 coloca las actividades, y el 7 numera los sucesos. Si marcas **Modo predicción**, en cada regla el portal te pide antes qué actividades afecta y cuántas ficticias crea.
 
 <details>
 <summary>**Ver el resultado**</summary>
 
 - **Iguales:** ninguna. E y F tienen las mismas posteriores, H e I, pero no las mismas precedentes (A y B, frente a B), así que terminan en el mismo suceso sin necesidad de ficticia. Lo mismo D, H y J, que acaban todas en el suceso del que sale K.
-- **Contenidos:** tres ficticias. {E}, de A, está contenido en {E, F, G}, de B: F1 va del suceso de B al de A. {G}, de C, también está en el de B: F2 va del suceso de B al de C. {I}, de G, está contenido en {H, I}, de E y F: F3 va de su suceso al de G.
+- **Contenidos:** tres ficticias. {E}, de A, está contenido en {E, F, G}, de B: f1 va del suceso de B al de A. {G}, de C, también está en el de B: f2 va del suceso de B al de C. {I}, de G, está contenido en {H, I}, de E y F: f3 va de su suceso al de G.
 - **Compartidos:** ninguno.
 
-Al colocar, E sale del suceso de A, el menor conjunto que la contiene; F, del de B; G, del de C; I, del de G. Son las ficticias F1, F2 y F3 de la figura -@fig-redes-pert, las mismas que daba el dibujo progresivo.
+Al colocar, E sale del suceso de A, el menor conjunto que la contiene; F, del de B; G, del de C; I, del de G. Son las ficticias f1, f2 y f3 de la figura -@fig-redes-pert, las mismas que daba el dibujo progresivo.
 </details>
 :::
 
@@ -206,7 +206,7 @@ Es la misma idea que el orden topológico del capítulo 3, aplicada a los suceso
 <details>
 <summary>**Ver el resultado**</summary>
 
-El suceso inicial es el 1. El final de B solo recibe B, que sale del 1: es el 2. El final de A recibe A, desde el 1, y F1, desde el 2: es el 3. El final de C recibe C y F2: es el 4. El 3 y el 4 se podían haber numerado al revés, y la red sería igual de válida. El suceso en el que terminan E y F, del que sale H y del que parte F3 hacia el comienzo de I, recibe E, desde el 3, y F, desde el 2: es el 5. El de I recibe G, desde el 4, y F3, desde el 5: es el 6. Siguen el final de I, que es el 7; el suceso del que sale K, que recibe D, H y J, el 8; y el final, el 9.
+El suceso inicial es el 1. El final de B solo recibe B, que sale del 1: es el 2. El final de A recibe A, desde el 1, y f1, desde el 2: es el 3. El final de C recibe C y f2: es el 4. El 3 y el 4 se podían haber numerado al revés, y la red sería igual de válida. El suceso en el que terminan E y F, del que sale H y del que parte f3 hacia el comienzo de I, recibe E, desde el 3, y F, desde el 2: es el 5. El de I recibe G, desde el 4, y f3, desde el 5: es el 6. Siguen el final de I, que es el 7; el suceso del que sale K, que recibe D, H y J, el 8; y el final, el 9.
 </details>
 :::
 
@@ -224,7 +224,7 @@ Construye la red PERT de la mudanza (tabla depurada del capítulo 2) con las reg
 
 1. A {B, C}; B {E}; C {E}; D {E, H}; E {F, G}; H {F}; F y G, ninguna. Iguales: B y C tienen la misma precedente, A, y la misma posterior, E, así que C termina en un suceso propio con una ficticia de unicidad. Contenidos: {E}, de B y C, está contenido en {E, H}, de D, y {F}, de H, en {F, G}, de E. Compartidos: ninguno.
 2. Ocho sucesos y tres ficticias.
-3. Con la numeración del portal: A (1, 2), D (1, 3), C (2, 4), B (2, 5), E (5, 6), H (3, 7), G (6, 8) y F (7, 8). Ficticias: F1 de unicidad, del 4 al 5; F2, del 3 al 5, para que E espere a D; y F3, del 6 al 7, para que F espere a E. El 2 y el 3 se pueden intercambiar. F y G llegan las dos al suceso final, el 8: no hay dos sucesos finales.
+3. Con la numeración del portal: A (1, 2), D (1, 3), C (2, 4), B (2, 5), E (5, 6), H (3, 7), G (6, 8) y F (7, 8). Ficticias: f1 de unicidad, del 4 al 5; f2, del 3 al 5, para que E espere a D; y f3, del 6 al 7, para que F espere a E. El 2 y el 3 se pueden intercambiar. F y G llegan las dos al suceso final, el 8: no hay dos sucesos finales.
 </details>
 ::::
 
@@ -261,12 +261,12 @@ Estos son los errores más frecuentes al dibujar a mano:
 
 Hay dos maneras de dibujar. En la **tabla de sucesos**, se escribe el número del suceso de origen y el de destino de cada actividad, y se añaden las ficticias; un número nuevo crea un suceso. En el **lienzo**, se crean sucesos y se unen con la herramienta Actividad o Ficticia. **Numerar los sucesos** los numera por ti. Cuando esté, pulsa **Comprobar**.
 
-Con la red bien, provoca errores a propósito, con la numeración de la figura -@fig-redes-pert: quita F2; después, deja F2 y pon F1 al revés, del 3 al 2; por último, deja la red bien y añade una ficticia del suceso 2 al 6.
+Con la red bien, provoca errores a propósito, con la numeración de la figura -@fig-redes-pert: quita f2; después, deja f2 y pon f1 al revés, del 3 al 2; por último, deja la red bien y añade una ficticia del suceso 2 al 6.
 
 <details>
 <summary>**Ver el resultado**</summary>
 
-Con la red bien, «Red correcta», con 3 ficticias, en el mínimo. Sin F2, falta una precedencia: B tiene que ir antes de G, y ningún camino de la red los une. Con F1 al revés, todo lo que llega al 3 pasa a preceder a lo que sale del 2: aparecen dos precedencias falsas, A → F y A → G; falta B → E, y F1 no cumple i < j. Un solo error, cuatro mensajes. Con la ficticia de más, la red sigue siendo correcta, con 4 ficticias, una por encima del mínimo, y el corrector avisa de que la nueva ficticia sobra: I, que sale del 6, ya esperaba a B a través de F2 y G. **Ver una solución** enseña una red correcta, con el método que elijas, entre ellos el mínimo exacto, sin borrar la tuya.
+Con la red bien, «Red correcta», con 3 ficticias, en el mínimo. Sin f2, falta una precedencia: B tiene que ir antes de G, y ningún camino de la red los une. Con f1 al revés, todo lo que llega al 3 pasa a preceder a lo que sale del 2: aparecen dos precedencias falsas, A → F y A → G; falta B → E, y f1 no cumple i < j. Un solo error, cuatro mensajes. Con la ficticia de más, la red sigue siendo correcta, con 4 ficticias, una por encima del mínimo, y el corrector avisa de que la nueva ficticia sobra: I, que sale del 6, ya esperaba a B a través de f2 y G. **Ver una solución** enseña una red correcta, con el método que elijas, entre ellos el mínimo exacto, sin borrar la tuya.
 </details>
 :::
 
@@ -280,9 +280,9 @@ La red tiene tres errores. Encuéntralos: pulsa cada suceso, flecha o ficticia s
 <details>
 <summary>**Ver la solución**</summary>
 
-- **B y J tienen los mismos sucesos:** van las dos del suceso 1 al 11. Falta un suceso para J y la ficticia F2, para que cada actividad tenga sus propios sucesos.
-- **F3 va al revés:** tiene que ir del suceso 4, donde termina E, al 9, del que sale H, para que H espere a E. Al revés, del 9 al 4, H deja de esperar a E, y G, que sale del 8 y recibe la ficticia F4 desde el 4, pasa a esperar a F.
-- **Sobra la ficticia F6, del suceso 2 al 5:** hace esperar a K, que sale del 5, a C, que acaba en el 2, y la tabla no lo pide.
+- **B y J tienen los mismos sucesos:** van las dos del suceso 1 al 11. Falta un suceso para J y la ficticia f2, para que cada actividad tenga sus propios sucesos.
+- **f3 va al revés:** tiene que ir del suceso 4, donde termina E, al 9, del que sale H, para que H espere a E. Al revés, del 9 al 4, H deja de esperar a E, y G, que sale del 8 y recibe la ficticia f4 desde el 4, pasa a esperar a F.
+- **Sobra la ficticia f6, del suceso 2 al 5:** hace esperar a K, que sale del 5, a C, que acaba en el 2, y la tabla no lo pide.
 
 Si no los encuentras todos, **Ver los errores** los marca en la red.
 </details>
@@ -322,7 +322,7 @@ Es fácil de aplicar a mano, y su coste crece con el cuadrado del número de act
 <details>
 <summary>**Ver el resultado**</summary>
 
-Hay ocho conjuntos distintos: el vacío (de A, B, C y D), {A, B} (de E), {B} (de F), {B, C} (de G), {E, F} (de H), {E, F, G} (de I), {I} (de J) y {D, H, J} (de K). B aparece en tres: F sale de su final, porque B es su única predecesora, y dos ficticias lo llevan a los sucesos de {A, B} y de {B, C}. E y F aparecen las dos en {E, F} y en {E, F, G}, y ninguna es la única predecesora de nada: cada una termina en un suceso propio, con dos ficticias. La red tiene 11 sucesos y 6 ficticias, el doble que con las reglas. Las reglas hacen terminar a E y a F en el mismo suceso, porque tienen las mismas posteriores, y una sola ficticia, F3, sirve para las dos.
+Hay ocho conjuntos distintos: el vacío (de A, B, C y D), {A, B} (de E), {B} (de F), {B, C} (de G), {E, F} (de H), {E, F, G} (de I), {I} (de J) y {D, H, J} (de K). B aparece en tres: F sale de su final, porque B es su única predecesora, y dos ficticias lo llevan a los sucesos de {A, B} y de {B, C}. E y F aparecen las dos en {E, F} y en {E, F, G}, y ninguna es la única predecesora de nada: cada una termina en un suceso propio, con dos ficticias. La red tiene 11 sucesos y 6 ficticias, el doble que con las reglas. Las reglas hacen terminar a E y a F en el mismo suceso, porque tienen las mismas posteriores, y una sola ficticia, f3, sirve para las dos.
 </details>
 :::
 

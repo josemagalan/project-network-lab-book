@@ -58,7 +58,7 @@ Así se cierra, a medias, el ejercicio del capítulo 1: C puede retrasarse 3 dí
 
 [Abrir: la holgura total en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=31&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
-El portal pide la holgura total de las once actividades a la vez. Escríbelas y pulsa **Comprobar**.
+El portal pide la holgura total de dos actividades de ejemplo: B, crítica, y D, la de más holgura. Escríbelas y pulsa **Comprobar**: aparecen también las de las demás, para que compruebes tus cálculos en papel. Si alguna está mal, el portal dice qué error parece y te deja un segundo intento.
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -99,7 +99,7 @@ En Mecánicas, las críticas son B, E, I, J y K, y forman un solo camino crític
 
 **Con un plazo.** Si la pasada hacia atrás parte de un plazo en lugar de la duración, todas las holguras totales se desplazan lo que el plazo se separa de la duración. Con un plazo más largo, ninguna actividad tiene holgura 0. Kelley y Walker solo llamaban críticos a los trabajos de un proyecto cuyo fin fijado coincide con el más temprano [@kelley1959, p. 163]; Domínguez Machuca et al. llaman críticas, en ese caso, a las de **menor** holgura [@machuca1995, p. 339]. Con un plazo más corto, la holgura total sale **negativa**: el plan no cabe en el plazo, y las actividades con holgura negativa son las que habría que acelerar [@pmi2025, guía, p. 161]. Con un plazo de 12 días, Mecánicas tiene B, E, I, J y K con holgura −1. A y F tienen holgura 0, pero no son críticas: las críticas son las de holgura mínima, −1.
 
-**En la red PERT.** Cada suceso tiene su **holgura**, el tiempo tardío menos el temprano. El artículo de 1959 que presentó PERT la llamaba *slack*, y unía los sucesos con holgura 0 para obtener el camino crítico [@malcolm1959, pp. 656–657]. En Mecánicas todos los sucesos tienen holgura 0 menos el 4, que tiene 2. El camino crítico en flechas es 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, y pasa por dos ficticias, F1 y F3, que también son críticas.
+**En la red PERT.** Cada suceso tiene su **holgura**, el tiempo tardío menos el temprano. El artículo de 1959 que presentó PERT la llamaba *slack*, y unía los sucesos con holgura 0 para obtener el camino crítico [@malcolm1959, pp. 656–657]. En Mecánicas todos los sucesos tienen holgura 0 menos el 4, que tiene 2. El camino crítico en flechas es 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, y pasa por dos ficticias, f1 y f3, que también son críticas.
 
 Pero un suceso crítico no hace crítica a la actividad que sale de él. Para que una actividad sea crítica, además de que sus dos sucesos lo sean, el tiempo entre ellos tiene que ser igual a su duración [@taha2012, p. 255]. F va del suceso 2 al 5, los dos con holgura 0, y tiene holgura total 1: entre TE(2) = 3 y TL(5) = 7 hay 4 días, y F dura 3. En la mudanza, todos los sucesos tienen holgura 0, y G no es crítica.
 
@@ -128,7 +128,7 @@ Todas menos G son críticas, y hay cuatro caminos críticos: A → B → E → F
 <summary>**Ver la solución**</summary>
 
 1. ES, EF, LS, LF: A 0, 5, 0, 5; B 0, 3, 0, 3; C 5, 7, 5, 7; D 3, 7, 3, 7. Las cuatro tienen holgura total 0. Hay dos caminos críticos, A → C y B → D. B → C dura 5 y no es crítico: B termina en 3 y C empieza en 5.
-2. Todos menos el 4. El camino crítico es B (1, 2), F1 (2, 3), E (3, 5), F3 (5, 6), I (6, 7), J (7, 8) y K (8, 9).
+2. Todos menos el 4. El camino crítico es B (1, 2), f1 (2, 3), E (3, 5), f3 (5, 6), I (6, 7), J (7, 8) y K (8, 9).
 3. Porque el tiempo entre sus sucesos es mayor que su duración. A va del 1 al 3: tiene 3 días y dura 2. D, del 1 al 8: tiene 12 y dura 8. F, del 2 al 5: tiene 4 y dura 3. H, del 5 al 8: tiene 5 y dura 1. Las diferencias son sus holguras totales: 1, 4, 1 y 4.
 </details>
 ::::
@@ -159,6 +159,8 @@ Taha propone usar las dos holguras como una **señal roja** al programar las act
 **Predice.** ¿Qué actividades tienen holgura libre menor que la total? ¿Qué sucesora es la responsable en cada caso?
 
 [Abrir: la holgura libre en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=32&pred=1&rl=1&nota=en){.abrir target="_blank"}
+
+El portal pide la holgura libre de dos actividades de ejemplo: C, que tiene menos holgura libre que total, y A, que tiene la misma.
 
 <details>
 <summary>**Ver el resultado**</summary>

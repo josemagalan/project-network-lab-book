@@ -36,7 +36,7 @@ El PERT supone que esa curva es una **distribución beta** [@malcolm1959, p. 651
 **Notaciones.** Este libro y el portal escriben a, m y b, como Malcolm et al. y Taha. La notación española del portal usa tₒ, tₘ y tₚ, como Klastorin con superíndices [@klastorin2004, pp. 49 y 136]; Hillier y Lieberman escriben o, m y p; y la guía del PMI, t~O~, t~M~ y t~P~, y llama al método **estimación multipunto** [@pmi2025, guía, p. 183].
 
 ::: {.callout-tip .ejemplo #ejemplo-tres-curva title="Ejemplo reproducible · La curva de una actividad"}
-**Datos.** El proyecto informático de 6 tareas de Klastorin, el ejemplo por defecto de la pestaña. Su actividad A, el análisis de requisitos, tiene a = 2, m = 6 y b = 14 semanas.
+**Datos.** El proyecto informático de 6 tareas de Klastorin, uno de los ejemplos de la pestaña (la pestaña abre con Mecánicas con tres tiempos). Su actividad A, el análisis de requisitos, tiene a = 2, m = 6 y b = 14 semanas.
 
 **Predice.** ¿Hacia qué lado tiene la cola la curva de A? ¿Qué pasa con la curva si acercas b a m? ¿Y si pones a = m = b?
 

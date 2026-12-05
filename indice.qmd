@@ -4,7 +4,7 @@
 
 El libro tiene 20 capítulos y 115 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 24 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 10 secciones no llevan nivel.
 
-Las actividades —68 ejemplos reproducibles, 11 cajas «En el portal» y 88 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
+Las actividades —68 ejemplos reproducibles, 12 cajas «En el portal» y 88 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
 
 ## El libro de un vistazo {.unnumbered #vistazo}
 
@@ -12,7 +12,7 @@ Las actividades —68 ejemplos reproducibles, 11 cajas «En el portal» y 88 eje
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | [1. Proyectos, actividades y redes](01-redes.qmd) | 4 | 0 | 1 | 2 | 1 | 3 |
 | [2. Del enunciado a la tabla](02-enunciado.qmd) | 4 | 1 | 1 | 3 | 2 | 5 |
-| [3. La red ROY](03-roy.qmd) | 4 | 1 | 1 | 2 | 0 | 4 |
+| [3. La red ROY](03-roy.qmd) | 4 | 1 | 1 | 2 | 1 | 4 |
 | [4. La red PERT y las ficticias](04-pert.qmd) | 5 | 4 | 1 | 7 | 0 | 9 |
 | [5. Calcular los tiempos](05-tiempos.qmd) | 5 | 2 | 1 | 5 | 2 | 7 |
 | [6. Holguras y caminos críticos](06-holguras.qmd) | 4 | 2 | 1 | 6 | 0 | 6 |
@@ -30,7 +30,7 @@ Las actividades —68 ejemplos reproducibles, 11 cajas «En el portal» y 88 eje
 | [18. Exámenes imprimibles](18-examen.qmd) | — | — | — | 0 | 0 | 0 |
 | [19. Bancos de preguntas para Moodle](19-moodle.qmd) | — | — | — | 0 | 1 | 0 |
 | [20. Preparar una asignatura](20-asignatura.qmd) | — | — | — | 0 | 0 | 0 |
-| **Total** | **67** | **24** | **14** | **68** | **11** | **88** |
+| **Total** | **67** | **24** | **14** | **68** | **12** | **88** |
 
 ## 1. Proyectos, actividades y redes {.unnumbered #cap-1}
 

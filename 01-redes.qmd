@@ -47,12 +47,12 @@ La fila de sucesoras se lee así: cuando termina B pueden empezar E, F y G, si y
 
 [Abrir: la tabla en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0&rl=1&nota=en){.abrir target="_blank"}
 
-Pulsa **→** para pasar al paso 2, la red ROY, y comprueba tu predicción.
+Pulsa **→**: el paso 2 coloca el primer nivel de la red ROY, las actividades que no esperan a ninguna otra, y comprueba tu predicción. Sigue con **→** hasta el paso 7, la red completa.
 
 <details>
 <summary>**Ver el resultado**</summary>
 
-Pueden empezar el primer día A, B, C y D: ninguna aparece como sucesora de otra. La última es K: no tiene sucesoras. En la red ROY del paso 2, el nodo **Inicio** está unido a A, B, C y D, y K es la única unida al nodo **Fin**.
+Pueden empezar el primer día A, B, C y D: ninguna aparece como sucesora de otra. La última es K: no tiene sucesoras. En el paso 2, el nodo **Inicio** se une a A, B, C y D, el primer nivel de la red; en la red completa del paso 7, K es la única unida al nodo **Fin**.
 </details>
 :::
 
@@ -88,11 +88,11 @@ Una **red de proyecto** dibuja las precedencias: quién espera a quién. Hay dos
 
 En la **red ROY**, cada actividad es un **nodo**, una caja, y cada flecha es una precedencia: la flecha de B a E dice que E espera a B. Se añaden dos nodos más, **Inicio** y **Fin**, de duración cero, para que la red tenga un solo comienzo y un solo final (figura -@fig-redes-roy). La de Mecánicas del Sureste tiene, por tanto, 13 nodos.
 
-![Red ROY de Mecánicas del Sureste en el portal (ruta guiada, paso 2). Cada caja es una actividad, con su duración arriba; los demás campos, aún con puntos, se rellenan en el capítulo 5. Captura del portal, generada con `figuras/01-capturas.cjs`.](figuras/01-roy.png){#fig-redes-roy fig-alt="Red de nodos dibujada de izquierda a derecha. Un óvalo Inicio con flechas a las cajas D, A, B y C. A va a E; B va a E, F y G; C va a G. E y F van a H y a I; G va a I. I va a J. D, H y J van a K, y K va a un óvalo Fin."}
+![Red ROY de Mecánicas del Sureste en el portal (ruta guiada, paso 7). Cada caja es una actividad, con su duración arriba; los demás campos, aún con puntos, se rellenan en el capítulo 5. Captura del portal, generada con `figuras/01-capturas.cjs`.](figuras/01-roy.png){#fig-redes-roy fig-alt="Red de nodos dibujada de izquierda a derecha. Un óvalo Inicio con flechas a las cajas D, A, B y C. A va a E; B va a E, F y G; C va a G. E y F van a H y a I; G va a I. I va a J. D, H y J van a K, y K va a un óvalo Fin."}
 
-En la **red PERT**, al revés, cada actividad es una **flecha**, y los nodos, los círculos numerados, son **sucesos**: instantes en los que terminan unas actividades y pueden empezar otras (figura -@fig-redes-pert). La de Mecánicas del Sureste tiene 11 flechas de actividad entre 9 sucesos, y además 3 flechas de trazos, F1, F2 y F3, que no son actividades. Se llaman **ficticias**: no consumen tiempo y solo están para que la red diga exactamente lo mismo que la tabla. Por qué hacen falta, y cómo saber cuántas, es el tema del capítulo 4.
+En la **red PERT**, al revés, cada actividad es una **flecha**, y los nodos, los círculos numerados, son **sucesos**: instantes en los que terminan unas actividades y pueden empezar otras (figura -@fig-redes-pert). La de Mecánicas del Sureste tiene 11 flechas de actividad entre 9 sucesos, y además 3 flechas de trazos, f1, f2 y f3, que no son actividades. Se llaman **ficticias**: no consumen tiempo y solo están para que la red diga exactamente lo mismo que la tabla. Por qué hacen falta, y cómo saber cuántas, es el tema del capítulo 4.
 
-![Red PERT de Mecánicas del Sureste en el portal (ruta guiada de la red PERT, paso 6). Cada flecha continua es una actividad con su duración; los círculos son sucesos, y las flechas de trazos, ficticias. Captura del portal, generada con `figuras/01-capturas.cjs`.](figuras/01-pert.png){#fig-redes-pert fig-alt="Red de círculos numerados del 1 al 9. Del suceso 1 salen A hacia el 3, B hacia el 2, C hacia el 4 y D, por abajo, hacia el 8. Del 2 salen F hacia el 5 y dos flechas de trazos, F1 hacia el 3 y F2 hacia el 4. Del 3 sale E hacia el 5; del 4, G hacia el 6. Del 5 salen H hacia el 8 y una flecha de trazos, F3, hacia el 6. Del 6 sale I hacia el 7; del 7, J hacia el 8; del 8, K hacia el 9."}
+![Red PERT de Mecánicas del Sureste en el portal (ruta guiada de la red PERT, paso 7). Cada flecha continua es una actividad con su duración; los círculos son sucesos, y las flechas de trazos, ficticias. Captura del portal, generada con `figuras/01-capturas.cjs`.](figuras/01-pert.png){#fig-redes-pert fig-alt="Red de círculos numerados del 1 al 9. Del suceso 1 salen A hacia el 3, B hacia el 2, C hacia el 4 y D, por abajo, hacia el 8. Del 2 salen F hacia el 5 y dos flechas de trazos, f1 hacia el 3 y f2 hacia el 4. Del 3 sale E hacia el 5; del 4, G hacia el 6. Del 5 salen H hacia el 8 y una flecha de trazos, f3, hacia el 6. Del 6 sale I hacia el 7; del 7, J hacia el 8; del 8, K hacia el 9."}
 
 Las dos redes representan la misma tabla. Lo que cambia es el lenguaje: en la red ROY se ve cada actividad como una pieza; en la red PERT se ve cada momento en que el proyecto cambia de fase.
 
@@ -112,7 +112,7 @@ Pulsa E en cualquiera de las dos redes: se resalta en ambas. En esta vista, las 
 <details>
 <summary>**Ver el resultado**</summary>
 
-E sale del suceso 3. A ese suceso llegan A y la ficticia F1, que viene del suceso 2, donde termina B. Así, E no puede empezar hasta que terminen A y B: la ficticia F1 lleva la espera de B hasta el comienzo de E.
+E sale del suceso 3. A ese suceso llegan A y la ficticia f1, que viene del suceso 2, donde termina B. Así, E no puede empezar hasta que terminen A y B: la ficticia f1 lleva la espera de B hasta el comienzo de E.
 </details>
 :::
 
@@ -128,7 +128,7 @@ Con las figuras -@fig-redes-roy y -@fig-redes-pert:
 
 1. E y F. En la red ROY, son las dos flechas que llegan a H. En la red PERT, H sale del suceso 5, al que llegan E y F.
 2. D, H y J. En la red ROY llegan tres flechas a K; en la red PERT, las tres actividades terminan en el suceso 8, del que sale K.
-3. La ficticia F3, que va del suceso 5 al 6: es la espera de I a E y a F. Lo que llega al 5 (E y F) también tiene que haber terminado para que ocurra el 6. En la red ROY no hace falta nada: hay una flecha de E a I y otra de F a I.
+3. La ficticia f3, que va del suceso 5 al 6: es la espera de I a E y a F. Lo que llega al 5 (E y F) también tiene que haber terminado para que ocurra el 6. En la red ROY no hace falta nada: hay una flecha de E a I y otra de F a I.
 </details>
 ::::
 
@@ -166,8 +166,8 @@ B → E → I → J → K dura 3 + 4 + 2 + 3 + 1 = 13 días, y D → K, 8 + 1 = 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Camino crítico»"}
 [Explorar en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=35&rl=1&nota=en){.explorar target="_blank"}
 
-- El enlace abre el paso 31 de la ruta guiada, «Camino crítico». Comprueba que las actividades en rojo son las del camino B → E → I → J → K.
-- Pulsa **→** para ver el paso 32, el diagrama de Gantt del portal, y compáralo con el de la figura -@fig-redes-gantt.
+- El enlace abre el paso 36 de la ruta guiada, «Camino crítico». Comprueba que las actividades en rojo son las del camino B → E → I → J → K.
+- Pulsa **→** para ver el paso 37, el diagrama de Gantt del portal, y compáralo con el de la figura -@fig-redes-gantt.
 - Vuelve al principio con **Inicio** y recorre la ruta paso a paso. Aún no hace falta entender cada cálculo: fíjate en el orden en que se recorren las actividades, primero hacia delante y después hacia atrás.
 :::
 
