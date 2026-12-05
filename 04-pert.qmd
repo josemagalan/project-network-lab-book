@@ -2,7 +2,7 @@
 
 <!-- Seguimiento interno (no visible): primer borrador del 2026-11-26. El autor pidió el borrador directamente; el esquema se revisó antes con un agente (orden de las reglas en los ejemplos, fragmentos con flechas abiertas en las figuras porque una tabla completa A, B < C, D necesita ficticias de unicidad, condición de unicidad en el teorema de Sysło, tres niveles: incorrecta, con ficticias que sobran y mínima; los dos sentidos de «sobra» en el Reto y en el Detective; criterio práctico sin ficticias en el básico). Reglas de los conjuntos: las del portal (js/core/aoa.js y «Aprende más» de M2); atribuidas a José Manuel Galán, coautor, que las usa en sus clases (decisión del autor, sin citar sus apuntes). Cifras comprobadas el 2026-11-26 con el núcleo de project-network-lab 4c4818e (aoa.build, mindummy.solve, aoacheck.diagnose, detective.forSeed): Mecánicas 9 sucesos y 3 ficticias de contenidos (F1 2→3, F2 2→4, F3 5→6), mínimo 3, también con el dibujo progresivo; ejercicio 7 del portal 9 sucesos y 5 ficticias (unicidad G/I, F1 8→9; compartidos {D}: F2 2→4 y F4 3→4; {H}: F3 2→6 y F5 5→6), mínimo 5; mudanza depurada 8 sucesos y 3 ficticias (A 1→2, B 2→5, C 2→4, D 1→3, E 5→6, F 7→8, G 6→8, H 3→7; F1 4→5 unicidad, F2 3→5 y F3 6→7 contenidos), mínimo 3; tablas pequeñas del ejercicio 4.1: (a) 1 de unicidad, (b) 0, (c) 1 de contenidos, todas en el mínimo; caso tipo, reglas 3 (F3 se puede quitar fundiendo sus sucesos) y mínimo 2; Reto de Mecánicas: sin F2, «Falta una precedencia: B … G»; F1 al revés, precedencias falsas A → F y A → G, falta B → E y F1 no cumple i < j; con una ficticia más del suceso 2 al 6, red correcta y «La ficticia F4 sobra»; Detective PERT, difícil, semilla 23: B y J del suceso 1 al 11 (falta F2), F3 al revés (9 → 4 en lugar de 4 → 9) y F6 del 2 al 5 que sobra. Mensajes copiados de js/i18n.js (aoa.diag, reto) y js/i18n-det.js. Reestructuración del 2026-11-26, aprobada por el autor: dibujo progresivo como sección básica (4.2; ejercicio con el ejercicio 1, trazas de aoamethods prog), reglas de los conjuntos en 4.3 con nota para citarlas; en [A], Cohen y Sadeh (pasos de su sección 5; Mecánicas 6 ficticias y 11 sucesos, mudanza 3 y 8), Kim (Mecánicas 3; ejercicio 4: A→D,E, E→G,H y H→I, 3 ficticias), Spinrad y Corneil, Gotlieb y Lee (contraejemplo de Sysło: CGL 9 y 9, reglas 8 y 11, mínimo entre 4 y 8) y la tabla de comparación con las cifras del comparador (portal 74055bb); porcentajes de acierto copiados del «Aprende más» de cada método. Cohen y Sadeh (2007): datos de publicación de la bibliografía del portal, ya comprobados; texto cotejado con el preprint. Fuentes cotejadas en memoria/bibliografía: Taha (2012, pp. 247–248: reglas 1 a 3, figuras 6.37 y 6.38; la ficticia de unicidad, de «una de las cuatro maneras» de la figura 6.37, a petición del autor); Rama Murthy (2007, p. 641: regla de Fulkerson, numeración con saltos); Krishnamoorthy y Deo (1979, p. 189); Sysło (1981, pp. 244, 246 y 252: teoremas 2.2 y 2.4, afirmación de Corneil et al.); Corneil, Gotlieb y Lee (1973, p. 296); Spinrad (1986, pp. 331 y 337); Kim (2008, pp. 739–741); Kelley y Walker (1959, p. 168: 393 trabajos y 297 ficticias); Fondahl (1962, pp. 24 y 70); Sniedovich (2005, p. 51). -->
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa) (Red PERT, Lado a lado, Comparar métodos y Reto de ficticias), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=pert) (Construir la PERT, Detective).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&nota=en) (Red PERT, Lado a lado, Comparar métodos y Reto de ficticias), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&nota=en) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=pert&nota=en) (Construir la PERT, Detective).
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
@@ -45,7 +45,7 @@ De aquí sale un criterio práctico. En una tabla depurada no hace falta ninguna
 
 **Predice.** ¿Qué precedencias de la tabla representa cada ficticia, F1, F2 y F3? ¿Alguna representa más de una?
 
-[Abrir: Mecánicas del Sureste, ROY y PERT lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=side&step=5){.abrir target="_blank"}
+[Abrir: Mecánicas del Sureste, ROY y PERT lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=side&step=6&rl=2&nota=en){.abrir target="_blank"}
 
 La vista pone la red PERT y la red ROY una junto a otra. Pulsa una actividad o una ficticia de la red PERT para verla también en la red ROY.
 
@@ -92,7 +92,7 @@ El dibujo progresivo siempre da una red correcta. No garantiza la mínima, y el 
 
 **Predice.** Dibuja la red PERT añadiendo las actividades una a una, en orden alfabético. Cuando una actividad dependa de varias, ¿pueden terminar todas ellas directamente en el suceso del que sale, o alguna necesita una ficticia?
 
-[Abrir: Mecánicas del Sureste con el dibujo progresivo](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&m=prog){.abrir target="_blank"}
+[Abrir: Mecánicas del Sureste con el dibujo progresivo](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&m=prog&nota=en){.abrir target="_blank"}
 
 Avanza con **→**: cada paso dibuja una actividad, y el panel explica de qué suceso sale y si sus predecesoras necesitan ficticia. Con **Modo predicción**, el portal te lo pregunta antes.
 
@@ -111,7 +111,7 @@ Dibuja con el dibujo progresivo la red PERT del ejercicio 1 del portal, la const
 2. ¿Qué predecesoras necesitan una ficticia, y por qué?
 3. ¿Cuántos sucesos y ficticias tiene la red?
 
-[Abrir: la nave almacén con el dibujo progresivo](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej1&graph=aoa&m=prog){.abrir target="_blank"}
+[Abrir: la nave almacén con el dibujo progresivo](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej1&graph=aoa&m=prog&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -151,7 +151,7 @@ Las reglas siempre dan una red correcta y, en casi todas las tablas de clase, co
 
 **Predice.** ¿Hay actividades iguales? ¿Qué conjuntos están contenidos en otros? ¿Alguno se comparte sin estar contenido?
 
-[Abrir: la ruta guiada de la red PERT de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&step=0){.abrir target="_blank"}
+[Abrir: la ruta guiada de la red PERT de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
 
 Avanza con **→**. El paso 1 es la tabla de posteriores; los pasos 2, 3 y 4 aplican las tres reglas, y la última columna de la tabla dice qué papel tiene cada actividad en la regla del paso; el paso 5 coloca sucesos, actividades y ficticias. Si marcas **Modo predicción**, en cada regla el portal te pide antes qué actividades afecta y cuántas ficticias crea.
 
@@ -174,7 +174,7 @@ Aplica las reglas de los conjuntos al ejercicio 7 del portal: A precede a D y a 
 3. ¿Qué conjuntos se solapan sin que uno contenga al otro? ¿Qué sucesos nuevos aparecen?
 4. ¿Cuántos sucesos y cuántas ficticias tiene la red?
 
-[Abrir: el ejercicio 7 en la ruta guiada de la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=0){.abrir target="_blank"}
+[Abrir: el ejercicio 7 en la ruta guiada de la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -201,7 +201,7 @@ Es la misma idea que el orden topológico del capítulo 3, aplicada a los suceso
 
 **Predice.** ¿Qué suceso recibe el 2? ¿Y el 3?
 
-[Abrir: el paso «Numerar los sucesos» de la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&step=5){.abrir target="_blank"}
+[Abrir: el paso «Numerar los sucesos» de la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&step=6&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -217,7 +217,7 @@ Construye la red PERT de la mudanza (tabla depurada del capítulo 2) con las reg
 2. ¿Cuántos sucesos y cuántas ficticias tiene la red?
 3. Numera los sucesos.
 
-[Abrir: la mudanza en el taller, como red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&graph=aoa&step=0){.abrir target="_blank"}
+[Abrir: la mudanza en el taller, como red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -257,7 +257,7 @@ Estos son los errores más frecuentes al dibujar a mano:
 
 **Predice.** Dibuja la red PERT con el menor número de ficticias, sin mirar la figura del capítulo 1. Después, reprodúcela en el portal.
 
-[Abrir: el Reto de ficticias de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=reto){.abrir target="_blank"}
+[Abrir: el Reto de ficticias de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=reto&nota=en){.abrir target="_blank"}
 
 Hay dos maneras de dibujar. En la **tabla de sucesos**, se escribe el número del suceso de origen y el de destino de cada actividad, y se añaden las ficticias; un número nuevo crea un suceso. En el **lienzo**, se crean sucesos y se unen con la herramienta Actividad o Ficticia. **Numerar los sucesos** los numera por ti. Cuando esté, pulsa **Comprobar**.
 
@@ -273,7 +273,7 @@ Con la red bien, «Red correcta», con 3 ficticias, en el mínimo. Sin F2, falta
 :::: {.callout-note .ejercicio #ejercicio-pert-detective title="Ejercicio · El detective PERT"}
 El Detective también tiene red PERT. Busca cuatro tipos de error: una ficticia que sobra porque crea una precedencia falsa, una ficticia que falta, una ficticia al revés y dos actividades con los mismos sucesos. En este ejercicio, la tabla es: A 15, B 11, C 15, E 1, I 1 y J 4, sin predecesoras; D 15 (A, C); F 11 (D); G 13 (D, E); H 15 (E, F); K 9 (I); L 2 (H, K).
 
-[Abrir: el detective, red PERT, semilla 23](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aoa&dk=net&lv=hard&sd=23){.abrir target="_blank"}
+[Abrir: el detective, red PERT, semilla 23](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aoa&dk=net&lv=hard&sd=23&nota=en){.abrir target="_blank"}
 
 La red tiene tres errores. Encuéntralos: pulsa cada suceso, flecha o ficticia sospechosa y elige qué le pasa. Después, pulsa **Comprobar**.
 
@@ -317,7 +317,7 @@ Es fácil de aplicar a mano, y su coste crece con el cuadrado del número de act
 
 **Predice.** ¿Cuántos conjuntos distintos de predecesoras hay? ¿Qué actividades aparecen en más de uno? ¿Saldrán más o menos ficticias que con las reglas?
 
-[Abrir: Mecánicas del Sureste, agrupar por precedentes frente a las reglas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=cmp&pair=cs,rules){.abrir target="_blank"}
+[Abrir: Mecánicas del Sureste, agrupar por precedentes frente a las reglas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=cmp&pair=cs,rules&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -352,7 +352,7 @@ Kim admite a propósito varios sucesos iniciales y finales, para dejar fuera las
 
 **Predice.** Mira E, G, H, I y K, las actividades con varias predecesoras. ¿Qué predecesoras necesitan una ficticia hacia ellas? ¿Se puede agrupar alguna?
 
-[Abrir: Mecánicas del Sureste, Kim frente a las reglas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=cmp&pair=kim,rules){.abrir target="_blank"}
+[Abrir: Mecánicas del Sureste, Kim frente a las reglas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=cmp&pair=kim,rules&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -374,7 +374,7 @@ Aplica el método de Kim al ejercicio 4 del portal: A precede a C, a D y a E; B 
 2. ¿Cuáles se agrupan?
 3. ¿Cuántas quedan?
 
-[Abrir: el ejercicio 4, Kim frente al mínimo exacto](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej4&graph=aoa&view=cmp&pair=kim,min){.abrir target="_blank"}
+[Abrir: el ejercicio 4, Kim frente al mínimo exacto](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej4&graph=aoa&view=cmp&pair=kim,min&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -399,7 +399,7 @@ Abre en el comparador la tabla del contraejemplo de Sysło, con 14 actividades.
 1. ¿Cuántas ficticias y sucesos da el método de Corneil, Gotlieb y Lee? ¿Y las reglas de los conjuntos?
 2. ¿Qué dice el portal del mínimo?
 
-[Abrir: el contraejemplo de Sysło en el comparador](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=syslo1981&graph=aoa&view=cmp&ms=rules,cgl,min){.abrir target="_blank"}
+[Abrir: el contraejemplo de Sysło en el comparador](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=syslo1981&graph=aoa&view=cmp&ms=rules,cgl,min&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -449,7 +449,7 @@ Con la tabla del caso tipo (A precede a C y a D; B precede a C y a E; D precede 
 1. Aplica las reglas de los conjuntos. ¿De qué tipo es cada ficticia?
 2. Busca una red correcta con solo 2 ficticias.
 
-[Abrir: el caso tipo en el comparador, reglas y mínimo lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=tipo&graph=aoa&view=cmp&pair=rules,min){.abrir target="_blank"}
+[Abrir: el caso tipo en el comparador, reglas y mínimo lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=tipo&graph=aoa&view=cmp&pair=rules,min&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>

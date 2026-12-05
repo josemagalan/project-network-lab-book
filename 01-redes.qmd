@@ -2,7 +2,7 @@
 
 <!-- Seguimiento interno (no visible): primer borrador del 2026-11-25, con el esquema aprobado por el autor tras la revisión crítica de un agente (sección 1.3 sin historia; historia en Ampliaciones; recuento de nodos con Inicio y Fin; ejercicio del Gantt reordenado; aclaración de ROY, PERT y CPM). Estados del portal comprobados el 2026-11-25 en una copia de project-network-lab 709ec05 servida en local (Chromium sin interfaz): la ruta guiada de ej6 tiene 32 pasos en ROY (paso 1 tabla, paso 2 red ROY, paso 31 camino crítico B → E → I → J → K) y 27 en PERT (paso 6, «Numerar los sucesos», con 9 sucesos y las ficticias F1, F2 y F3). «Lado a lado» solo existe en PERT y muestra la red ROY ya calculada: por eso el ejemplo 1.3 avisa de los números. Cifras de la red cotejadas con js/core/examples.js (ej6: duración 13, ES, LF, TF). Fuentes cotejadas en memoria/bibliografía: PMBOK 8.ª ed. (definición de proyecto, p. 5; los siete dominios de desempeño, p. 37 del estándar; el dominio del cronograma, p. 47, y su relación con el alcance y las finanzas, p. 57, añadidos el 2026-11-26 a petición del autor; tipos de relación lógica, pp. 185–186, y adelantos y retrasos, p. 180, en la ampliación del autor sobre las precedencias; CPM, p. 160; método de diagramación por precedencias, p. 185); Malcolm et al. (1959, pp. 646–647); Kelley y Walker (1959, pp. 160–161); Kelley, Walker y Sayer (1989), versión web del PMI, sin paginación; Weaver (2007, pp. 2–3); Fondahl (1962, p. 20); boletín 40 de la ROADEF (Bouyssou y Vanderpooten, p. 5; Carlier et al., p. 11), que discrepan en qué aplicación fue la primera; Söderlund y Geraldi (2012, p. 570), que resumen a Engwall (2012) sobre Sapolsky (1972), no leídos directamente. Roy (1959a, en los Comptes rendus 248: 2437–2439) y Roy (1962, Revue Française de Recherche Opérationnelle 25: 323–333) se citan de forma indirecta, a través de Bouyssou y Vanderpooten (2019, p. 5), por decisión del autor el 2026-11-25: no se han conseguido los originales. -->
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestaña [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestaña [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0&rl=1&nota=en){target="_blank"}.
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
@@ -45,7 +45,7 @@ La fila de sucesoras se lee así: cuando termina B pueden empezar E, F y G, si y
 
 **Predice.** ¿Qué actividades pueden empezar el primer día, sin esperar a ninguna otra? ¿Cuál es la última del proyecto?
 
-[Abrir: la tabla en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0){.abrir target="_blank"}
+[Abrir: la tabla en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0&rl=1&nota=en){.abrir target="_blank"}
 
 Pulsa **→** para pasar al paso 2, la red ROY, y comprueba tu predicción.
 
@@ -105,7 +105,7 @@ Las dos maneras de dibujar nacieron casi a la vez, a finales de los años cincue
 
 **Predice.** La actividad E espera a A y a B. En la red ROY eso son dos flechas que llegan a E. ¿Cómo lo dirá la red PERT, si E es una flecha?
 
-[Abrir: las dos redes lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=side&step=5){.abrir target="_blank"}
+[Abrir: las dos redes lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=side&step=6&rl=2&nota=en){.abrir target="_blank"}
 
 Pulsa E en cualquiera de las dos redes: se resalta en ambas. En esta vista, las cajas de la red ROY ya llevan sus fechas calculadas y las actividades críticas en rojo; de momento, fíjate solo en las letras y en las flechas.
 
@@ -164,7 +164,7 @@ B → E → I → J → K dura 3 + 4 + 2 + 3 + 1 = 13 días, y D → K, 8 + 1 = 
 ::::
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Camino crítico»"}
-[Explorar en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=30){.explorar target="_blank"}
+[Explorar en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=35&rl=1&nota=en){.explorar target="_blank"}
 
 - El enlace abre el paso 31 de la ruta guiada, «Camino crítico». Comprueba que las actividades en rojo son las del camino B → E → I → J → K.
 - Pulsa **→** para ver el paso 32, el diagrama de Gantt del portal, y compáralo con el de la figura -@fig-redes-gantt.

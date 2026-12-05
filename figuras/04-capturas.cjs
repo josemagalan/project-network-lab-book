@@ -17,7 +17,7 @@ const CAPTURAS = [['04-tipo-comparador.png', 'v=route&ex=tipo&graph=aoa&view=cmp
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, selector] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}`);
+    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const zona = pagina.locator(selector);
     await zona.waitFor();
     await pagina.waitForTimeout(800);

@@ -27,7 +27,7 @@ const FIGS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, titulo] of FIGS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}`);
+    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const tarjeta = pagina.locator('section.rs-card', { hasText: titulo }).first();
     await tarjeta.waitFor();
     await pagina.waitForTimeout(1200);

@@ -2,7 +2,7 @@
 
 <!-- Seguimiento interno (no visible): primer borrador del 2026-11-27, con el esquema revisado por un agente crítico y aprobado por el autor (memoria/esquemas/06-holguras.md): la holgura total explicada con los caminos (la menor holgura de los caminos que pasan por la actividad), no como «la holgura del camino»; orden total → críticas → libre → retrasos; FF ≤ TF solo sin plazo o con plazo ≥ duración; minirred A 5 → C 2, B 3 → D 4, B → C para la cadena de críticas que no es camino crítico; ficticias críticas en la red PERT; condición exacta de las holguras sobre sucesos. Cifras comprobadas con el núcleo de project-network-lab 74055bb (cpm.solve, cpm.whatIf, aoa.build, aoa.times): Mecánicas, TF/FF/IF/SF A 1 1 1 1, C 3 1 1 3, D 4 4 4 4, F 1 1 1 1, G 2 2 0 0, H 4 4 4 4, B E I J K 0; holgura de los sucesos 0 salvo el 4 (2); caminos B E I J K 13, A E I J K 12, B F I J K 12, B G I J K 11, C G I J K 10, B E H K 9, D K 9, A E H K 8, B F H K 8. Con plazo 12 (a mano): A 0, B −1, C 2, D 3, E −1, F 0, G 1, H 3, I −1, J −1, K −1. ¿Y si…? (duración nueva → duración del proyecto, caminos críticos): C 3 → 13, B E I J K; C 4 → 13, G empieza en 4; C 5 → 13, B E I J K y C G I J K; C 6 → 14, C G I J K; H 5 → 13, B E H K y B E I J K; H 6 → 14, B E H K. Acortar (añadido el 2026-11-27 a petición del autor, asimetría del camino crítico): J 1 → 11; B 2 → 12 y B 1 → 12 (A E I J K toma el relevo); E 2 → 12 (B F I J K); H 0, C 1 y D 1 → 13; mudanza con A 2, B 1, D 4 o E 0,5 → 9, con F 2 → 8. Mudanza: solo G con holgura (2 en las cuatro); 4 caminos críticos (A B E F, A C E F, D E F, D H F). Mudanza con D = 3: D 2 0 0 2, H 2 2 0 0, G 2 2 2 2; caminos críticos A B E F y A C E F; con D de 4, 9 días; con D de 6, 10. Minirred: duración 7, las cuatro críticas, caminos A C y B D de 7 y B C de 5. Contraejemplo de la conjetura a: A 1, B 3, C 5, D 3 (A), E 1 (A), F 1 (B, E); E con TF 2, FF 1, SF 1, IF 0. Ejercicio 7 del portal: FF de I 6 (sucesos: 0; del suceso 8 solo sale F1), IF y SF de D 1 (sucesos: 0; al suceso 4 solo llegan F2 y F4). Condición de las holguras sobre sucesos comprobada en 28 336 actividades de redes al azar: nunca dan de más; la FF da de menos solo si del suceso j solo salen ficticias, la SF solo si al i solo llegan ficticias, la IF en cualquiera de los dos casos. Estados del portal vistos el 2026-11-27 en una copia local de 74055bb (Chromium sin interfaz): modo predicción del paso 27 (pide TF de A a K); paso 31 de la red ROY y paso 27 de la red PERT (camino crítico, con F1 y F3 en rojo); paso 25 de la red PERT (holgura de los sucesos); «¿Y si…?» con wi=C:5; paso 26 del ejercicio 7 en la red PERT. Fuentes cotejadas: PMBOK 8.ª ed., guía, p. 161; Klastorin (2004, pp. 91–92, 99 y 102); Taha (2012, pp. 255 y 257–258); Kelley y Walker (1959, p. 163) y Malcolm et al. (1959, pp. 656–657), por OCR; Domínguez Machuca et al. (1995, pp. 338–339 y 341), por OCR. -->
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=26) (red ROY, red PERT y «¿Y si…?»), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=calc) (Cálculo, Detective).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=31&rl=1&nota=en) (red ROY, red PERT y «¿Y si…?»), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&nota=en) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=calc&nota=en) (Cálculo, Detective).
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
@@ -56,7 +56,7 @@ Así se cierra, a medias, el ejercicio del capítulo 1: C puede retrasarse 3 dí
 
 **Predice.** Calcula la holgura total de cada actividad con LS − ES. Después, comprueba las de A, F y H con la tabla de caminos.
 
-[Abrir: la holgura total en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=26&pred=1){.abrir target="_blank"}
+[Abrir: la holgura total en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=31&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
 El portal pide la holgura total de las once actividades a la vez. Escríbelas y pulsa **Comprobar**.
 
@@ -74,7 +74,7 @@ Con las fechas de la mudanza del capítulo 5:
 2. Repite el cálculo con D de 3 días (ejercicio [](#ejercicio-tiempos-sucesos)).
 3. En la mudanza con D de 3 días, escribe los caminos de Inicio a Fin con su holgura y comprueba con ellos la holgura total de D, H y G.
 
-[Abrir: la mudanza con D de 3 días, paso de la holgura total](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=20){.abrir target="_blank"}
+[Abrir: la mudanza con D de 3 días, paso de la holgura total](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=24&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -108,7 +108,7 @@ Pero un suceso crítico no hace crítica a la actividad que sale de él. Para qu
 
 **Predice.** ¿Qué actividades son críticas? ¿Cuántos caminos críticos hay? ¿Dónde se separan y dónde se juntan?
 
-[Abrir: el camino crítico de la mudanza](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=24){.abrir target="_blank"}
+[Abrir: el camino crítico de la mudanza](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=28&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -122,7 +122,7 @@ Todas menos G son críticas, y hay cuatro caminos críticos: A → B → E → F
 2. En la red PERT de Mecánicas (figura -@fig-redes-pert), ¿qué sucesos son críticos? ¿Qué flechas, ficticias incluidas, forman el camino crítico?
 3. A, D, F y H unen sucesos críticos. ¿Por qué ninguna de ellas es crítica?
 
-[Abrir: la red de cuatro actividades en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C5%2C%2C%3BB%2C3%2C%2C%3BC%2C2%2CA%252C%2520B%2C%3BD%2C4%2CB%2C&step=16){.abrir target="_blank"}
+[Abrir: la red de cuatro actividades en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C5%2C%2C%3BB%2C3%2C%2C%3BC%2C2%2CA%252C%2520B%2C%3BD%2C4%2CB%2C&step=18&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -158,7 +158,7 @@ Taha propone usar las dos holguras como una **señal roja** al programar las act
 
 **Predice.** ¿Qué actividades tienen holgura libre menor que la total? ¿Qué sucesora es la responsable en cada caso?
 
-[Abrir: la holgura libre en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=27&pred=1){.abrir target="_blank"}
+[Abrir: la holgura libre en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=32&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -210,7 +210,7 @@ La nueva duración no se ve a simple vista, pero se calcula: es la mayor entre l
 
 **Predice.** ¿Qué pasa si C dura 3 días? ¿Y 4, 5 o 6? Para cada caso: ¿cuánto dura el proyecto, cuándo empieza G, qué holgura total les queda a C y a G, y cuántos caminos críticos hay? ¿A partir de qué duración de C empieza G más tarde? ¿Y a partir de cuál termina el proyecto más tarde?
 
-[Abrir: Mecánicas con C de 5 días](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=31&wi=C:5){.abrir target="_blank"}
+[Abrir: Mecánicas con C de 5 días](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=36&wi=C:5&rl=1&nota=en){.abrir target="_blank"}
 
 El enlace abre la ruta guiada con C de 5 días, con el botón **¿Y si…?** ya aplicado. Pulsa **¿Y si…?** para probar las otras duraciones; **Volver a los datos originales** deshace el cambio.
 
@@ -291,7 +291,7 @@ Basta con escribir las cuatro fórmulas y sumar: los ES y los LF de la propia ac
 
 **Predice.** Calcula las cuatro holguras de E. ¿Es la independiente igual a la menor entre la libre y la de seguridad?
 
-[Abrir: el proyecto de seis actividades en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C1%2C%2C%3BB%2C3%2C%2C%3BC%2C5%2C%2C%3BD%2C3%2CA%2C%3BE%2C1%2CA%2C%3BF%2C1%2CB%252C%2520E%2C&step=21){.abrir target="_blank"}
+[Abrir: el proyecto de seis actividades en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C1%2C%2C%3BB%2C3%2C%2C%3BC%2C5%2C%2C%3BD%2C3%2CA%2C%3BE%2C1%2CA%2C%3BF%2C1%2CB%252C%2520E%2C&step=24&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -337,7 +337,7 @@ En Mecánicas no ocurre: de todos sus sucesos sale alguna actividad, y a todos l
 
 **Predice.** Calcula sobre los sucesos las holguras libre, de seguridad e independiente de D, que va del suceso 4 al 7. Al suceso 4 solo llegan dos ficticias, una desde el final de A y otra desde el final de B.
 
-[Abrir: las holguras del ejercicio 7 en la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=25){.abrir target="_blank"}
+[Abrir: las holguras del ejercicio 7 en la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=26&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>

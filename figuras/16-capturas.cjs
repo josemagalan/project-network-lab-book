@@ -25,7 +25,7 @@ const FIGS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, texto, alto] of FIGS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}`);
+    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     await pagina.getByText(texto).first().waitFor();
     await pagina.waitForTimeout(1000);
     await pagina.screenshot({ path: archivo, clip: { x: 0, y: 70, width: 1280, height: alto } });

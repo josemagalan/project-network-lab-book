@@ -12,8 +12,8 @@
 const { chromium } = require('playwright');
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const CAPTURAS = [
-  ['01-roy.png', 'v=route&ex=ej6&step=1'],
-  ['01-pert.png', 'v=route&ex=ej6&graph=aoa&step=5'],
+  ['01-roy.png', 'v=route&ex=ej6&step=6&rl=1'],
+  ['01-pert.png', 'v=route&ex=ej6&graph=aoa&step=6&rl=2'],
 ];
 
 (async () => {
@@ -23,7 +23,7 @@ const CAPTURAS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}`);
+    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const red = pagina.locator('#netView svg.net');
     await red.waitFor();
     await pagina.waitForTimeout(500);

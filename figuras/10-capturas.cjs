@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const T = 'A%2C3%2C%2CMateriales%2520de%2520X%2520e%2520Y%3BB%2C1%2C%2CPuesta%2520a%2520punto%3BC%2C2%2C%2CMateriales%2520de%2520Z%3BD%2C7%2CA%252C%2520B%2CFabricar%2520Y%3BE%2C5%2CB%252C%2520C%2CFabricar%2520Z%3BF%2C6%2CA%252C%2520B%2CFabricar%2520X%3BG%2C1%2CF%2CTransportar%2520X%3BH%2C2%2CD%252C%2520E%2CEnsamblar%2520YZ%3BI%2C1%2CH%2CTransportar%2520YZ%3BJ%2C3%2CG%252C%2520I%2CEnsamblar%2520XYZ%3BK%2C1%2CJ%2CEnvasar';
 const UT = 'LYxFgiOByMpkEQsLZbERBhIiGUPGcPG0Ph5NMJ0MpyNJhNhlOYgMhlEBYEEkLIiLsKERCh4xl8Si0DKB1kB0MIgnJwOpuOhvlUsIcxgcRgY1mYijEajkekEikhaoMMIkUh43h45h5BFggl0DIxhMUcMZhOQglMrhhFh40h9IgY4h5CrtDsFislmEFStQiI1vq0DGNygdcr0PsNjNNls5YqYiI9EEUwwWIh5UORhNxzOBvOU4xuPJEPo0QmUDIldtkDIubMJtMRsvRZvksJOSymTh-jgeYzWcz2gtG1hhK0mnEVwyFd2-s12w2WN2mPJe4yXG5x2MJzs0qLpdgA';
-const REDES = [['10-roy.png', `v=work&t=${T}&step=1`], ['10-pert.png', `v=work&t=${T}&graph=aoa&step=5`]];
+const REDES = [['10-roy.png', `v=work&t=${T}&step=7&rl=1`], ['10-pert.png', `v=work&t=${T}&graph=aoa&step=6&rl=2`]];
 const M7 = [
   ['10-duracion.png', `v=unc&um=m7&ue=own&ut=${UT}&ud=19&uv=90`, 'Resultados', ''],
   ['10-indices.png', `v=unc&um=m7&ue=own&ut=${UT}&ud=19&uy=idx&ui=cr`, 'Caminos y su criticidad',
@@ -28,7 +28,7 @@ const M7 = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado] of REDES) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}`);
+    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const red = pagina.locator('#netView svg.net');
     await red.waitFor();
     await pagina.waitForTimeout(500);
@@ -40,7 +40,7 @@ const M7 = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, listo, css] of M7) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}`);
+    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     await pagina.getByText('10.000 réplicas simuladas', { exact: false }).first().waitFor({ timeout: 60000 });
     await pagina.getByText(listo, { exact: false }).first().waitFor({ timeout: 60000 });
     await pagina.waitForTimeout(1500);

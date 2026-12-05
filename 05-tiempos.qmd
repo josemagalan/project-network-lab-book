@@ -2,7 +2,7 @@
 
 <!-- Seguimiento interno (no visible): primer borrador del 2026-11-26, con el esquema revisado por un agente crítico y aprobado por el autor (memoria/esquemas/05-tiempos.md): la palabra «holgura» se deja para el capítulo 6; la caja de errores frecuentes va como texto, porque las cajas son solo para actividades; la matriz de encadenamiento, en el nivel avanzado (propuesta por defecto, a falta de que el autor decida). Cifras comprobadas con el núcleo de project-network-lab 74055bb (cpm.solve, aoa.build y aoa.times; detective.forSeed): Mecánicas, ES/EF/LS/LF A 0 2 1 3, B 0 3 0 3, C 0 2 3 5, D 0 8 4 12, E 3 7 3 7, F 3 6 4 7, G 3 5 5 7, H 7 8 11 12, I 7 9 7 9, J 9 12 9 12, K 12 13 12 13; duración 13; 9 caminos de inicio a fin. Red PERT de Mecánicas: TE 1:0 2:3 3:3 4:3 5:7 6:7 7:9 8:12 9:13 y TL igual salvo 4:5; sin F1, duración 12 (calculado a mano por el revisor y aquí). Mudanza: duración 9; A 0 3 0 3, B 3 5 3 5, C 3 5 3 5, D 0 5 0 5, E 5 6 5 6, F 6 9 6 9, G 6 7 8 9, H 5 6 5 6; sucesos con TE = TL. Mudanza con D de 3 días: D 0 3 2 5, H 3 4 5 6, duración 9; suceso 3 con TE 3 y TL 5. Detective, red ROY, errores de cálculo, nivel medio, semilla 1: I.ES 5 en lugar de 11 y E.LF 14 en lugar de 7. Pasos de la ruta guiada (step = paso − 1): ROY hacia delante 3–14, hacia atrás 15–26, Gantt 32; PERT hacia delante 7–15, hacia atrás 16–24. Estados del portal vistos el 2026-11-26 en una copia local de 74055bb (Chromium sin interfaz): modo predicción en el paso 3; matriz en el paso 7 con la fila de E (celdas 2 y 3, ES 3); caja de 4 campos con notación española en el paso 26; Gantt del paso 32 con el botón «Fechas tardías» y la lista de los 9 caminos. Fuentes cotejadas: PMBOK 8.ª ed., guía, pp. 160–161 (pasadas, convención del día 1); Taha (2012, pp. 253 y 255); Kelley y Walker (1959, pp. 161–163) y Malcolm et al. (1959, pp. 655–656), por OCR de los PDF escaneados; Domínguez Machuca et al. (1995, pp. 333, 338, 340 y 356), por OCR: confirman la observación del revisor sobre el nombre (matriz de encadenamientos para las prelaciones, citando a Romero, 1983; matriz de Zaderenko, 1968, para los tiempos de los sucesos); el nudo ROY de siete datos de su figura 10.22. -->
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=2) (red ROY, red PERT y Matriz), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=calc) (Cálculo, Detective).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=7&rl=1&nota=en) (red ROY, red PERT y Matriz), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&nota=en) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=calc&nota=en) (Cálculo, Detective).
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
@@ -77,7 +77,7 @@ Fíjate en lo que hace el máximo. El ES de cada actividad es la duración del c
 
 **Predice.** Calcula en papel el ES y el EF de cada actividad. ¿Cuál es la duración del proyecto? ¿Qué predecesora manda en I, que espera a E, F y G?
 
-[Abrir: la pasada hacia delante en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=2&pred=1){.abrir target="_blank"}
+[Abrir: la pasada hacia delante en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=7&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
 En modo predicción, el portal te pide el ES y el EF de cada actividad antes de enseñarlos. Escríbelos y pulsa **Comprobar**; el panel muestra la fórmula con las cifras, y la predecesora que manda se resalta en la red.
 
@@ -132,7 +132,7 @@ Cuando termina la pasada hacia atrás, se puede comprobar el cálculo. Si se ha 
 
 **Predice.** Antes de abrir, calcula tú el ES de I y el LF de E. Después, busca las dos casillas en la red del portal: pulsa cada casilla sospechosa y elige qué le pasa. Por último, pulsa **Comprobar**.
 
-[Abrir: el detective, red ROY, errores de cálculo, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aon&dk=calc&lv=medium&sd=1){.abrir target="_blank"}
+[Abrir: el detective, red ROY, errores de cálculo, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aon&dk=calc&lv=medium&sd=1&nota=en){.abrir target="_blank"}
 
 Las cajas del detective tienen siete campos: ES, d y EF arriba; LS, la holgura total y LF abajo. De momento, mira solo las cuatro fechas.
 
@@ -163,7 +163,7 @@ Con los resultados del ejercicio [](#ejercicio-tiempos-delante):
 ::::
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Pasada hacia atrás»"}
-[Explorar la pasada hacia atrás en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=14&pred=1){.explorar target="_blank"}
+[Explorar la pasada hacia atrás en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=19&pred=1&rl=1&nota=en){.explorar target="_blank"}
 
 - Calcula en papel el LF y el LS de Mecánicas y comprueba cada uno en los pasos 15 a 26. La sucesora que manda se resalta en la red.
 - En el paso 22, E: ¿cuál de sus dos sucesoras manda? En el paso 23, D, que solo precede a K: ¿de dónde sale su LF?
@@ -198,7 +198,7 @@ Las dos últimas no se leen en los sucesos, y ahí está la trampa. F va del suc
 
 **Predice.** Calcula el TE de cada suceso. Después, imagina que alguien olvida dibujar F1. ¿Cuánto duraría entonces el proyecto? ¿Qué precedencia se ha perdido?
 
-[Abrir: los tiempos de los sucesos en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&step=6&pred=1){.abrir target="_blank"}
+[Abrir: los tiempos de los sucesos en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&step=7&pred=1&rl=2&nota=en){.abrir target="_blank"}
 
 El portal pide el TE de cada suceso en los pasos 7 a 15, y el TL en los pasos 16 a 24.
 
@@ -218,7 +218,7 @@ Supón que preparar el laboratorio nuevo, D, dura 3 días en lugar de 5. La red 
 2. Deduce de los sucesos las cuatro fechas de D y de H.
 3. Comprueba el resultado con la red ROY en el taller.
 
-[Abrir: la mudanza con D de 3 días en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=25){.abrir target="_blank"}
+[Abrir: la mudanza con D de 3 días en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=29&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -257,7 +257,7 @@ Las mismas fechas se escriben de varias maneras, según el manual o el programa.
 
 **Predice.** ¿Qué cifras tendrá la caja de D? ¿Y la de F? ¿Qué cifras de la caja de 7 campos no aparecen en la de 4?
 
-[Abrir: la caja de 4 campos con notación española](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=25&box=4&nota=es){.abrir target="_blank"}
+[Abrir: la caja de 4 campos con notación española](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=30&box=4&nota=es&rl=1){.abrir target="_blank"}
 
 El paso abierto es el último de la pasada hacia atrás, el de A. El panel escribe la fórmula en notación española.
 
@@ -285,7 +285,7 @@ Con las fechas de los ejercicios [](#ejercicio-tiempos-delante) y [](#ejercicio-
 ::::
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Diagrama de Gantt»"}
-[Explorar el Gantt de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=31){.explorar target="_blank"}
+[Explorar el Gantt de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=36&rl=1&nota=en){.explorar target="_blank"}
 
 - El último paso de la ruta enseña la tabla con todas las fechas, la lista de los 9 caminos y el Gantt con fechas tempranas. Pulsa **Fechas tardías** y mira qué barras se mueven.
 - La línea discontinua de cada barra es la holgura total, que se calcula en el capítulo 6. ¿Coincide su longitud con LS − ES?
@@ -327,7 +327,7 @@ La matriz no añade nada que no haga la red, pero tiene dos ventajas: no exige d
 
 **Predice.** ¿Qué celdas tiene la fila de K? ¿Y la columna de B? Calcula con ellas el ES de K y el LS de B.
 
-[Abrir: la matriz de Mecánicas en el paso de E](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=6&view=matrix){.abrir target="_blank"}
+[Abrir: la matriz de Mecánicas en el paso de E](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=11&view=matrix&rl=1&nota=en){.abrir target="_blank"}
 
 La vista Matriz sigue los mismos pasos que la red: en cada uno se resaltan la fila (hacia delante) o la columna (hacia atrás) que se calcula, y la celda que manda.
 
