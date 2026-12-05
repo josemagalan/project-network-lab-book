@@ -264,7 +264,7 @@ El paso abierto es el último de la pasada hacia atrás, el de A. El panel escri
 <details>
 <summary>**Ver el resultado**</summary>
 
-D: 0 a la izquierda, 4 a la derecha y 8 abajo. F: 3, 4 y 3. Faltan los fines (EF y LF) y la holgura total; los fines se recuperan sumando la duración a los comienzos. En el panel, la fórmula del paso es fᵢ*(A) = mín { tᵢ*(E) } = 3 y tᵢ*(A) = fᵢ*(A) − d(A) = 3 − 2 = 1: el LF de A es el LS de E, y su LS es 1.
+D: 0 a la izquierda, 4 a la derecha y 8 abajo. F: 3, 4 y 3. Faltan los fines (EF y LF) y la holgura total; los fines se recuperan sumando la duración a los comienzos. En el panel, la fórmula del paso es fᵢ\*(A) = mín { tᵢ\*(E) } = 3 y tᵢ\*(A) = fᵢ\*(A) − d(A) = 3 − 2 = 1: el LF de A es el LS de E, y su LS es 1.
 </details>
 :::
 
