@@ -23,7 +23,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 ### Ruta guiada {.unnumbered #h-route}
 
-18 ejemplos reproducibles, 4 cajas «En el portal» y 5 ejercicios.
+18 ejemplos reproducibles, 6 cajas «En el portal» y 5 ejercicios.
 
 | Actividad | Título | Sección | Nivel |
 |---|---|:-:|:-:|
@@ -54,6 +54,8 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 6.3](06-holguras.qmd#ejemplo-holguras-libre) | La holgura libre de Mecánicas del Sureste | [6.3](06-holguras.qmd#sec-holguras-libre) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 6.4](06-holguras.qmd#ejemplo-holguras-retrasos) | ¿Y si C tarda más? | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | Las holguras del ejercicio 7 | [6.6](06-holguras.qmd#sec-holguras-sucesos) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [En el portal](15-portal.qmd#sec-portal-ajustes) | «Las dos notaciones» | [15.3](15-portal.qmd#sec-portal-ajustes) |  |
+| [En el portal](15-portal.qmd#sec-portal-reproductor) | «Un error a propósito» | [15.4](15-portal.qmd#sec-portal-reproductor) |  |
 
 ### Taller {.unnumbered #h-work}
 
@@ -409,6 +411,13 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 14.3](14-recapitulacion.qmd#ejercicio-recap-afirmaciones) | ¿Cuándo es verdad? | [14.3](14-recapitulacion.qmd#sec-recap-estocastico) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 14.4](14-recapitulacion.qmd#ejercicio-recap-errores) | Una solución con errores | [14.4](14-recapitulacion.qmd#sec-recap-errores) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 14.5](14-recapitulacion.qmd#ejercicio-recap-sintesis) | El informe de Electrona, otra vez | [14.5](14-recapitulacion.qmd#sec-recap-receta) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+
+### 15. Un recorrido por el portal {.unnumbered #a-cap-15}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [En el portal](15-portal.qmd#sec-portal-ajustes) | «Las dos notaciones» | [15.3](15-portal.qmd#sec-portal-ajustes) | Ruta guiada |  |
+| [En el portal](15-portal.qmd#sec-portal-reproductor) | «Un error a propósito» | [15.4](15-portal.qmd#sec-portal-reproductor) | Ruta guiada |  |
 
 ### 16. Trabajar con tu propia red {.unnumbered #a-cap-16}
 
