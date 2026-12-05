@@ -4,7 +4,7 @@
 
 El libro tiene 20 capítulos y 115 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 24 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 10 secciones no llevan nivel.
 
-Las actividades —68 ejemplos reproducibles, 12 cajas «En el portal» y 88 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
+Las actividades —69 ejemplos reproducibles, 12 cajas «En el portal» y 89 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
 
 ## El libro de un vistazo {.unnumbered #vistazo}
 
@@ -22,7 +22,7 @@ Las actividades —68 ejemplos reproducibles, 12 cajas «En el portal» y 88 eje
 | [10. Un caso completo: Electrona](10-caso.qmd) | 8 | 1 | 1 | 7 | 0 | 9 |
 | [11. Precedencias con desfases](11-desfases.qmd) | 4 | 3 | 1 | 7 | 0 | 8 |
 | [12. Coste–tiempo](12-coste-tiempo.qmd) | 4 | 2 | 1 | 6 | 0 | 7 |
-| [13. Recursos](13-recursos.qmd) | 4 | 3 | 1 | 5 | 0 | 6 |
+| [13. Recursos](13-recursos.qmd) | 4 | 3 | 1 | 6 | 0 | 7 |
 | [14. Recapitulación](14-recapitulacion.qmd) | 5 | 1 | 1 | 0 | 0 | 5 |
 | [15. Un recorrido por el portal](15-portal.qmd) | — | — | — | 0 | 0 | 0 |
 | [16. Trabajar con tu propia red](16-taller.qmd) | — | — | — | 0 | 3 | 0 |
@@ -30,7 +30,7 @@ Las actividades —68 ejemplos reproducibles, 12 cajas «En el portal» y 88 eje
 | [18. Exámenes imprimibles](18-examen.qmd) | — | — | — | 0 | 0 | 0 |
 | [19. Bancos de preguntas para Moodle](19-moodle.qmd) | — | — | — | 0 | 1 | 0 |
 | [20. Preparar una asignatura](20-asignatura.qmd) | — | — | — | 0 | 0 | 0 |
-| **Total** | **67** | **24** | **14** | **68** | **12** | **88** |
+| **Total** | **67** | **24** | **14** | **69** | **12** | **89** |
 
 ## 1. Proyectos, actividades y redes {.unnumbered #cap-1}
 

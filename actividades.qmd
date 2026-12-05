@@ -75,7 +75,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 ### Extensiones {.unnumbered #h-ext}
 
-18 ejemplos reproducibles y 7 ejercicios.
+19 ejemplos reproducibles y 8 ejercicios.
 
 | Actividad | Título | Sección | Nivel |
 |---|---|:-:|:-:|
@@ -100,6 +100,8 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un técnico para Q y T | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Colchones en Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
@@ -390,6 +392,8 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un técnico para Q y T | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejercicio 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Colchones en Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |

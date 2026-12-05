@@ -5,9 +5,11 @@
  * - 13-temprano.png: Gantt y perfil del calendario temprano, modo «Nivelar» (pico 9);
  * - 13-burgess.png: Gantt y perfil del calendario de Burgess (pico 7), con las barras retrasadas marcadas;
  * - 13-limitados.png: Gantt y perfil con 6 operarios, esquema paralelo hacia delante y menor holgura total (14 días),
- *   con la línea de los disponibles y la cadena crítica.
+ *   con la línea de los disponibles y la cadena crítica;
+ * - 13-colchones.png: el ejemplo de los colchones de la pestaña (Nicholas y Steyn, un técnico), con el colchón del proyecto
+ *   y el de alimentación (regla del 50 %) y la fecha comprometida.
  * Usa Playwright (Chromium). Por defecto captura el portal publicado; con PNL_PORTAL_URL, una copia local.
- * Uso, desde figuras/: node 13-capturas.cjs  →  13-temprano.png, 13-burgess.png y 13-limitados.png
+ * Uso, desde figuras/: node 13-capturas.cjs  →  13-temprano.png, 13-burgess.png, 13-limitados.png y 13-colchones.png
  */
 'use strict';
 const { chromium } = require('playwright');
@@ -18,6 +20,7 @@ const FIGS = [
   ['13-temprano.png', `${MEC}&wr=Operarios%3A&wm=lev`, 'Gantt y perfil'],
   ['13-burgess.png', `${MEC}&wr=Operarios%3A&wm=lev&wc=bur`, 'Gantt y perfil'],
   ['13-limitados.png', `${MEC}&wr=Operarios%3A6&wm=lim&wc=sgs&ws=pf`, 'menor holgura total: 14'],
+  ['13-colchones.png', 'v=rs&step=0&nota=en&we=ns74', 'Fecha comprometida'],
 ];
 
 (async () => {
