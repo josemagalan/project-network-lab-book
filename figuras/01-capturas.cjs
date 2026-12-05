@@ -5,7 +5,7 @@
  * una copia local servida en otra dirección (por ejemplo, http://127.0.0.1:8770/).
  *
  * Uso, desde figuras/: node 01-capturas.cjs  →  01-roy.png y 01-pert.png
- * Los estados son los de los botones del capítulo: ruta guiada, paso 2 (red ROY) y paso 6 de la red PERT
+ * Los estados son los de los botones del capítulo: ruta guiada, paso 7 (red ROY) y paso 7 de la red PERT
  * (sucesos numerados, aún sin tiempos).
  */
 'use strict';
