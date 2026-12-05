@@ -50,7 +50,7 @@ preguntas = [
     (7.45, '¿Duraciones inciertas?', 'Tres tiempos, normal\ny simulación (caps. 7–9)'),
     (5.85, '¿Hay desfases?', 'Precedencias con\ndesfases (cap. 11)'),
     (4.25, '¿Se puede pagar\npor acortar?', 'Coste–tiempo\n(cap. 12)'),
-    (2.65, '¿Hay recursos\nlimitados?', 'Nivelar o programar\ncon recursos (cap. 13)'),
+    (2.65, '¿Hay recursos\nlimitados?', 'Nivelar, recursos\ny colchones (cap. 13)'),
 ]
 flecha(X, pasos[-1][0] - H / 2, X, preguntas[0][0] + H / 2)
 XR, WR = 7.75, 3.6
