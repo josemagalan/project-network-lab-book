@@ -1,6 +1,6 @@
 # Un recorrido por el portal {#sec-portal}
 
-<!-- Seguimiento interno (no visible): primer borrador del 2026-12-05, con el esquema de la Parte II aprobado por el autor (D034, memoria/esquemas/parte-ii.md), puesto al día con las fases F6a–F6j del portal: cinco páginas (profesorado.html), Proyectar, la barra de módulos, la notación por idioma, la predicción con diagnóstico y segundo intento, Exportar en un menú. Portal comprobado en una copia local de project-network-lab 32f23a5 (Chromium sin interfaz): textos literales de la portada, de la página del profesorado, de Ajustes, del reproductor, de la predicción (paso 12, E, con ES 2 y EF 6: «Has tomado la que termina antes…», «La suma está bien; revisa el comienzo.», «Te queda un intento…»), de Exportar y de los avisos del enlace (i18n.js, i18n-lab.js). Dónde hay Proyectar (ruta ROY y PERT, ruta de M0), Ver como tabla y ¿Y si…?, comprobado pestaña a pestaña. El guion de dos clases de profesorado.html se explica en el cap. 20 (20.2), sin copiar la tabla (decisión del autor del 5-12-2026). -->
+<!-- Seguimiento interno (no visible): revisado el 2026-12-06 con un agente independiente (D038; 17 hallazgos, aplicados salvo matices de redacción). Primer borrador del 2026-12-05, con el esquema de la Parte II aprobado por el autor (D034, memoria/esquemas/parte-ii.md), puesto al día con las fases F6a–F6j del portal: cinco páginas (profesorado.html), Proyectar, la barra de módulos, la notación por idioma, la predicción con diagnóstico y segundo intento, Exportar en un menú. Portal comprobado en una copia local de project-network-lab 32f23a5 (Chromium sin interfaz): textos literales de la portada, de la página del profesorado, de Ajustes, del reproductor, de la predicción (paso 12, E, con ES 2 y EF 6: «Has tomado la que termina antes…», «La suma está bien; revisa el comienzo.», «Te queda un intento…»), de Exportar y de los avisos del enlace (i18n.js, i18n-lab.js). Dónde hay Proyectar (ruta ROY y PERT, ruta de M0), Ver como tabla y ¿Y si…?, comprobado pestaña a pestaña. El guion de dos clases de profesorado.html se explica en el cap. 20 (20.2), sin copiar la tabla (decisión del autor del 5-12-2026). -->
 
 **Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), con la [portada](https://josemagalan.github.io/project-network-lab/index.html?lang=es){target="_blank"}, el [laboratorio](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0&rl=1&nota=en){target="_blank"} y la página [Para el profesorado](https://josemagalan.github.io/project-network-lab/profesorado.html?lang=es){target="_blank"}.
 
@@ -14,38 +14,38 @@ La primera parte del libro ha usado el portal capítulo a capítulo, cada vez en
 
 El portal se usa en el navegador, sin instalar nada ni crear una cuenta, en español y en inglés. Tiene cinco páginas:
 
-- **La portada** (`index.html`): presenta los ocho módulos, de M0 a M7, con su pregunta y un botón que abre cada uno en el laboratorio; las tres extensiones; el taller y los ejercicios; y tres tarjetas para el profesorado. Desde su cabecera se llega también a este libro.
+- **La portada** (`index.html`): presenta los ocho módulos, de M0 a M7, cada uno con su pregunta y sus botones para abrirlo en el laboratorio; las tres extensiones; el taller y los ejercicios; y tres tarjetas para el profesorado. Desde su cabecera se llega también a este libro.
 - **El laboratorio** (`cpm.html`): las pestañas de trabajo, donde ocurre casi todo (sección [-@sec-portal-pestanas]).
 - **El examen imprimible** (`examen.html`): un examen en papel con el enunciado, la solución y la rúbrica (capítulo [](#sec-examen){.capitulo}).
 - **Los bancos de preguntas para Moodle** (`moodle.html`): preguntas en Moodle XML para un cuestionario del aula virtual (capítulo [](#sec-moodle){.capitulo}).
-- **Para el profesorado** (`profesorado.html`): «10 cosas que puedes hacer», cada una con un enlace que la abre, un guion de dos clases con el laboratorio y los errores frecuentes de cada módulo. El guion se explica en el capítulo [](#sec-asignatura){.capitulo}.
+- **Para el profesorado** (`profesorado.html`): «10 cosas que puedes hacer» (nueve de ellas con un enlace que las abre), un guion de dos clases con el laboratorio y los errores frecuentes de M0 a M4. El guion lo explicará el capítulo [](#sec-asignatura){.capitulo}, cuando esté escrito.
 
 ![La portada del portal: arriba, la ruta guiada, el libro y el taller, con la red ROY del Ejercicio 6 al lado; debajo empiezan los ocho módulos, cada uno con su pregunta. Captura del portal, generada con `figuras/15-capturas.cjs`.](figuras/15-portada.png){#fig-portal-portada fig-alt="Portada del Laboratorio de redes de proyectos. Arriba, una barra con Módulos, Taller, Libro, Sobre el proyecto y los botones ES y EN. A la izquierda, el título, una frase de presentación y los botones Empezar la ruta guiada, Leer el libro, Elige un módulo y Abrir el taller; debajo, «¿Empiezas de cero?», que recomienda la ruta guiada y el libro. A la derecha, la red ROY del Ejercicio 6 con su camino crítico B, E, I, J, K de 13 días en rojo. Abajo, el lema «Ocho módulos. Del enunciado a la incertidumbre.» y las tarjetas de M0, M1 y M2."}
 
-La portada recomienda empezar por la **ruta guiada**, que sigue un único proyecto, el Ejercicio 6 (en este libro, Mecánicas del Sureste), de la tabla al camino crítico. M0 trabaja con otro, Electrona, porque su enunciado es un texto que hay que interpretar; de M1 a M7 se sigue con Mecánicas.
+La portada recomienda empezar por la **ruta guiada**, que sigue un único proyecto, «Mecánicas del Sureste (Ejercicio 6)», de la tabla al camino crítico. M0 trabaja con otro, Electrona, porque su enunciado es un texto que hay que interpretar; de M1 a M7 se sigue con Mecánicas.
 
 **Sin conexión.** El portal es un conjunto de páginas estáticas: se puede descargar el repositorio de GitHub y abrir `index.html` en el navegador, sin servidor. Todo funciona igual.
 
 ::: {.callout-caution .ojo title="Ojo"}
-En una copia local, los enlaces que se preparan apuntan a un archivo de tu equipo y solo se abren en él. Para compartir un ejercicio o un enunciado, prepáralo en la web publicada; el portal lo avisa.
+En una copia local, la dirección del laboratorio apunta a tu equipo y solo se abre en él. El portal lo avisa al preparar un enunciado propio, si las páginas se abren como archivos; no al copiar la dirección, ni si la copia se sirve desde tu equipo. Para compartir, usa la web publicada. Los enlaces que escriben los bancos de Moodle y el examen van siempre a la web publicada, también desde una copia local.
 :::
 
 ## Las pestañas del laboratorio {#sec-portal-pestanas}
 
-El laboratorio tiene seis pestañas. La barra de arriba dice en qué módulo estás y lleva al anterior y al siguiente («← M2 · M3 Cálculo de tiempos · M4 →»), o a la portada.
+El laboratorio tiene seis pestañas. En las de los módulos, la barra de arriba dice en qué módulo estás y lleva al anterior y al siguiente («← M2 · M3 Cálculo de tiempos · M4 →»), o a la portada.
 
 | Pestaña | Qué se hace | Módulos | Capítulos |
 |:--|:--|:-:|:-:|
 | Del enunciado a la tabla | Leer un enunciado y escribir su tabla de precedencias; preparar uno propio | M0 | 2 y 16 |
 | Ruta guiada | Construir las redes ROY y PERT y calcular tiempos, holguras y caminos críticos, paso a paso; «Lado a lado», «Comparar métodos» y los retos | M1 a M4 | 3 a 6 |
 | Taller | Escribir, pegar o abrir una tabla propia y resolverla con las mismas herramientas | — | 16 |
-| Extensiones | Desfases, Coste–tiempo y Recursos, cada uno con su selector | — | 11 a 13 |
+| Extensiones | Desfases, Coste–tiempo y Recursos, con un selector para elegir entre las tres | — | 11 a 13 |
 | Duraciones inciertas | Tres tiempos, «El TCL y sus trampas» y «Montecarlo e índices» | M5 a M7 | 7 a 9 |
 | Ejercicios | Ejercicios nuevos, generados con una semilla y corregidos al momento | — | 17 |
 
 : Las pestañas del laboratorio. {#tbl-portal-pestanas}
 
-![El laboratorio en la ruta guiada de Mecánicas, en el paso 12. Arriba, la barra de módulos y las pestañas, con Ajustes a la derecha. A la izquierda, la red ROY, con «Exportar» y «Proyectar»; a la derecha, la explicación del paso con su fórmula, el modo predicción, «¿Y si…?» y el reproductor, con la barra de los módulos del recorrido. Captura del portal, generada con `figuras/15-capturas.cjs`.](figuras/15-laboratorio.png){#fig-portal-laboratorio fig-alt="Página del laboratorio. Arriba a la izquierda, el título y la barra «← M2, M3 Cálculo de tiempos, M4 →, Portada»; arriba a la derecha, las pestañas Del enunciado a la tabla, Ruta guiada (activa), Taller, Extensiones, Duraciones inciertas y Ejercicios, y el botón Ajustes. Debajo, a la izquierda, los botones Red ROY, Red PERT, Red, Matriz, Reto ROY y Exportar, el nombre del proyecto, el botón Proyectar y la red ROY de Mecánicas con la caja de E resaltada (3, 4, 7) y la flecha de B a E marcada. A la derecha, «Pasada hacia delante, actividad E», con Aprende más, la explicación «Manda la que termina más tarde: B» y las fórmulas ES(E) = máx {2, 3} = 3 y EF(E) = 3 + 4 = 7; debajo, Modo predicción y ¿Y si…?, y el reproductor: Paso 12 de 37, Hacia delante 5 de 12, una barra con M1, M3 y M4, y los botones Inicio, Anterior, Reproducir y Siguiente."}
+![El laboratorio en la ruta guiada de Mecánicas, en el paso 12. Arriba, la barra de módulos y las pestañas, con Ajustes a la derecha. A la izquierda, la red ROY, con «Exportar» y «Proyectar»; a la derecha, la explicación del paso con su fórmula, el modo predicción, «¿Y si…?» y el reproductor, con la barra de los módulos del recorrido. Captura del portal, generada con `figuras/15-capturas.cjs`.](figuras/15-laboratorio.png){#fig-portal-laboratorio fig-alt="Página del laboratorio. Arriba a la izquierda, el título y la barra «← M2, M3 Cálculo de tiempos, M4 →, Portada»; arriba a la derecha, las pestañas Del enunciado a la tabla, Ruta guiada (activa), Taller, Extensiones, Duraciones inciertas y Ejercicios, y el botón Ajustes. Debajo, a la izquierda, los botones Red ROY, Red PERT, Red, Matriz, Reto ROY y Exportar, el nombre del proyecto, el botón Proyectar y la red ROY de Mecánicas con la caja de E resaltada (3, 4, 7), la flecha de B a E resaltada y la de A a E discontinua. A la derecha, «Pasada hacia delante, actividad E», con Aprende más, la explicación «Manda la que termina más tarde: B» y las fórmulas ES(E) = máx {2, 3} = 3 y EF(E) = 3 + 4 = 7; debajo, Modo predicción y ¿Y si…?, y el reproductor: Paso 12 de 37, Hacia delante 5 de 12, una barra con M1, M3 y M4, y los botones Inicio, Anterior, Reproducir y Siguiente."}
 
 ## Ajustes {#sec-portal-ajustes}
 
@@ -57,12 +57,12 @@ El botón **Ajustes**, arriba a la derecha, tiene tres opciones:
 
 El portal sigue el tema claro u oscuro del sistema operativo.
 
-**Los ajustes viajan en el enlace,** no se guardan en el navegador (solo la portada recuerda el idioma). Un enlace sin notación abre la del idioma: en español, la de los apuntes españoles; en inglés, la anglosajona. Este libro usa la anglosajona, y por eso todos sus enlaces llevan `nota=en`. La caja, si el enlace no dice nada, es la de 7 campos.
+**Los ajustes viajan en el enlace,** no se guardan en el navegador (la portada y la página del profesorado recuerdan el idioma; el laboratorio, si el enlace no lo dice, toma el del navegador). Un enlace sin notación abre la del idioma: en español, la de los apuntes españoles; en inglés, la anglosajona. Cambiar el idioma en **Ajustes** no cambia la notación. Este libro usa la anglosajona, y por eso sus enlaces llevan la notación, casi siempre `nota=en`. Los botones de la portada y de la página del profesorado no la llevan: quien entre por ellos en español verá tᵢ, fᵢ…, no las siglas de las figuras del libro. La caja, si el enlace no dice nada, es la de 7 campos.
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Las dos notaciones»"}
 [Explorar: el paso 30 con la caja de 4 campos y la notación española](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=29&box=4&nota=es&rl=1){.explorar target="_blank"}
 
-El enlace abre la pasada hacia atrás de Mecánicas con la caja de 4 campos y tᵢ, fᵢ, tᵢ\*, fᵢ\*. En **Ajustes**, vuelve a ES · EF · LS · LF y a la caja de 7 campos, y mira cómo cambia la dirección de la página.
+El enlace abre la pasada hacia atrás de Mecánicas con la caja de 4 campos, que enseña tᵢ y tᵢ\*, y la fórmula con fᵢ\* y tᵢ\*. En **Ajustes**, vuelve a ES · EF · LS · LF y a la caja de 7 campos, y mira cómo cambia la dirección de la página.
 :::
 
 ::: {.callout-caution .ojo title="Ojo"}
@@ -71,15 +71,15 @@ Si una asignatura usa una notación, conviene que todos sus enlaces la lleven: `
 
 ## El reproductor y la predicción {#sec-portal-reproductor}
 
-Las pestañas que enseñan un cálculo paso a paso comparten un **reproductor**, con cuatro botones: **Inicio**, **Anterior**, **Reproducir** (o **Pausa**) y **Siguiente**. Con el teclado: ← y → avanzan o retroceden, Espacio reproduce, e Inicio vuelve al principio. Encima, el contador dice el paso y la fase («Paso 12 de 37», «Hacia delante · 5 de 12»), y en la ruta guiada una barra marca a qué módulo pertenece cada tramo.
+La ruta guiada, el taller y la ruta de «Del enunciado a la tabla» comparten un **reproductor** con cuatro botones: **Inicio**, **Anterior**, **Reproducir** (o **Pausa**) y **Siguiente**. Con el teclado: → avanza y ← retrocede, Espacio reproduce, e Inicio vuelve al principio. Encima, el contador dice el paso y la fase («Paso 12 de 37», «Hacia delante · 5 de 12»), y en la ruta guiada una barra marca a qué módulo pertenece cada tramo. En «Duraciones inciertas» y en las extensiones, el cálculo se recorre tras pulsar **Paso a paso**, con **Anterior** y **Siguiente** (en Recursos, también **Inicio** y **Al final**).
 
 Cada paso trae su explicación y su fórmula con las cifras, y resalta en la red lo que interviene: la actividad del paso, la que decide el máximo o el mínimo y las que se comparan. Alrededor hay tres ayudas, en las pestañas donde tienen sentido:
 
 - **Aprende más**, en todas: la teoría de la pestaña, más detallada, con sus fuentes.
-- **Ver como tabla**, bajo la red ROY de la ruta y del taller: la misma red, como tabla, para leerla sin dibujo o con un lector de pantalla.
+- **Ver como tabla**, bajo las redes de la ruta y del taller, y también en el Gantt de Desfases, en M7, en «Comparar métodos» y en los retos: lo mismo que el dibujo, como tabla, para leerlo sin dibujo o con un lector de pantalla.
 - **¿Y si…?**, en la ruta, el taller y Desfases: cambia una duración y enseña qué tiempos, holguras y caminos críticos se mueven (capítulo [](#sec-holguras){.capitulo}).
 
-**El modo predicción.** Con la casilla **Modo predicción** marcada, el portal pregunta antes de enseñar: los tiempos de la actividad del paso, las actividades de un nivel, las holguras de las actividades de ejemplo o las críticas. Se escribe la respuesta y se pulsa **Comprobar** (o Intro). Si algo está mal, el portal no da la solución a la primera: dice qué error parece y deja un segundo intento. **Mostrar la solución** la enseña sin más. El paso siguiente no se muestra hasta comprobar o mostrar la solución.
+**El modo predicción.** Con la casilla **Modo predicción** marcada, el portal pregunta antes de enseñar: en la ruta y el taller, los tiempos de la actividad del paso, las actividades de un nivel, en los pasos de holguras las de las actividades que pone de ejemplo, o las críticas. Se escribe la respuesta y se pulsa **Comprobar** (o Intro). En la ruta y el taller, si algo está mal, el portal no da la solución a la primera: deja un segundo intento y, en los tiempos y las holguras, dice qué error parece haber. Si el segundo intento también falla, enseña la solución. **Mostrar la solución** la enseña sin esperar. El paso siguiente no se muestra hasta comprobar o mostrar la solución.
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Un error a propósito»"}
 [Abrir: el comienzo temprano de E en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=11&pred=1&rl=1&nota=en){.abrir target="_blank"}
@@ -87,9 +87,9 @@ Cada paso trae su explicación y su fórmula con las cifras, y resalta en la red
 E espera a A, que acaba en 2, y a B, que acaba en 3. Escribe ES(E) = 2 y EF(E) = 6 y pulsa **Comprobar**. El portal responde, casilla a casilla: «Has tomado la que termina antes. ¿Puede empezar antes de que terminen todas?» y «La suma está bien; revisa el comienzo.». Debajo: «Te queda un intento.». Corrige y vuelve a comprobar.
 :::
 
-El modo predicción está en la ruta guiada, en el paso a paso del taller, en la ruta de «Del enunciado a la tabla», en el paso a paso de «Tres tiempos», en «Réplica a réplica» de M7 y en el paso a paso de las tres extensiones. Los capítulos de la primera parte lo usan en casi todos sus ejemplos reproducibles.
+Hay modo predicción, con un solo intento, en la ruta de «Del enunciado a la tabla», en el cálculo de examen de «El TCL y sus trampas» y, tras pulsar **Paso a paso**, en «Tres tiempos» y en las tres extensiones. En «Réplica a réplica» de M7 se elige qué predecir: nada, la duración o el camino crítico. Los capítulos de la primera parte lo usan en casi todos sus ejemplos reproducibles.
 
-**Proyectar.** En la ruta guiada, en la red ROY y en la PERT, y en la ruta de «Del enunciado a la tabla», el botón **Proyectar** pone la red a toda la pantalla y la explicación del paso debajo, en grande, con el reproductor (figura -@fig-portal-proyectar). Las flechas avanzan; Esc sale. Es el modo para el aula: la clase ve la red y la fórmula a la vez, y el modo predicción sigue funcionando.
+**Proyectar.** En la ruta guiada, en la red ROY y en la PERT, y en la ruta de «Del enunciado a la tabla», el botón **Proyectar** pone la red a toda la pantalla y la explicación del paso debajo, en grande, con el reproductor (figura -@fig-portal-proyectar). Las flechas avanzan; Esc sale. Es el modo para el aula: la clase ve la red y la fórmula a la vez. La casilla del modo predicción no se ve al proyectar: márcala antes, y las preguntas seguirán ahí.
 
 ![El mismo paso en «Proyectar», a 1280 × 720 píxeles: la red ocupa la pantalla, y debajo van la explicación, la fórmula y el reproductor, con «Salir (Esc)». Captura del portal, generada con `figuras/15-capturas.cjs`.](figuras/15-proyectar.png){#fig-portal-proyectar fig-alt="Modo Proyectar. La red ROY de Mecánicas ocupa casi toda la pantalla, con la caja de E resaltada (3, 4, 7) y las flechas de A y B a E marcadas. Abajo, en letra grande, «Pasada hacia delante, actividad E», la explicación «E no puede empezar hasta que terminen sus predecesoras, A y B. Manda la que termina más tarde: B.», las fórmulas de ES(E) y EF(E) y, a la derecha, Paso 12 de 37, los cuatro botones del reproductor y Salir (Esc)."}
 
@@ -99,14 +99,14 @@ Todo se maneja también con el teclado, y cada red tiene su alternativa en texto
 
 El portal no tiene servidor ni cuentas. Lo que se ve está guardado en la **dirección** de la página: el ejemplo o la tabla propia, la pestaña y la vista, el paso, los ajustes, la semilla de un ejercicio, lo que se ha escrito y, en «Ejercicios», si se ha entregado. Por eso cada ejemplo de este libro abre el portal en su estado exacto, y compartir lo que ves es copiar la dirección.
 
-- **Un enlace dañado** (cortado por un programa de correo, por ejemplo) no da error: el portal abre lo que puede recuperar y avisa: «El enlace estaba incompleto o dañado: se ha abierto lo que se ha podido recuperar.».
-- **Una semilla** da siempre el mismo ejercicio con la misma versión del generador. Si el generador cambia, un enlace antiguo abre el ejercicio de la versión actual y lo dice: «Este enlace se hizo con otra versión del generador: se ha abierto el ejercicio de la versión actual.». La versión va en el enlace y en el nombre de las preguntas de Moodle.
-- **Los pasos** de la ruta guiada y del taller cuentan desde 0 en la dirección: `step=12` es el paso 13. Los enlaces de ahora llevan `rl=1` (red ROY) o `rl=2` (red PERT); uno sin esa marca se toma por un enlace anterior a los pasos de nivel, y el portal lo lleva al paso equivalente. Solo importa si se edita un enlace a mano.
+- **Un enlace dañado** (cortado por un programa de correo, por ejemplo) no da error. Si el corte deja un valor que no se entiende, el portal abre lo que puede recuperar y avisa: «El enlace estaba incompleto o dañado: se ha abierto lo que se ha podido recuperar.». Si corta justo entre dos datos, abre lo que queda sin avisar: una tabla con menos filas o, sin `rl`, otro paso. Comprueba que se ve lo que esperabas.
+- **Una semilla** da siempre el mismo ejercicio con la misma versión del generador. Los enlaces de los bancos de Moodle y del examen llevan además la versión; si el generador ha cambiado, el portal abre el ejercicio de la versión actual y lo dice: «Este enlace se hizo con otra versión del generador: se ha abierto el ejercicio de la versión actual.». Un enlace copiado de la pestaña «Ejercicios» no lleva la versión.
+- **Los pasos** de la ruta guiada, del taller y de la ruta de M0 cuentan desde 0 en la dirección: `step=12` es el paso 13. En la ruta y el taller, los enlaces de ahora llevan `rl=1` (red ROY) o `rl=2` (red PERT). Uno sin esa marca se toma por un enlace anterior a la última renumeración de los pasos, y el portal lo lleva al paso equivalente. Solo importa si se edita un enlace a mano.
 
-Cada pestaña tiene sus propios límites (en el taller, unos 8000 caracteres de enlace: capítulo [](#sec-taller-enlace){.capitulo}). El apéndice de los parámetros de la dirección, cuando esté, los recogerá todos.
+La dirección admite unos 8000 caracteres en todo el laboratorio. Si lo que se ve deja de caber, el portal avisa de que la dirección ya no recoge los últimos cambios, y un enlace copiado entonces está desfasado. Cada pestaña tiene además sus propios límites (los del taller, en el capítulo [](#sec-taller-enlace){.capitulo}).
 
 ::: {.callout-caution .ojo title="Ojo: privacidad"}
-- Lo que va en la dirección, detrás de `#`, no llega a ningún servidor del portal. Pero sí llega a donde se pegue el enlace: un correo, un foro, el aula virtual. Eso incluye el texto de un enunciado propio, lo que un estudiante ha escrito en un ejercicio y, en el enlace del examen para el profesorado, la solución.
+- Lo que va en la dirección, detrás de `#`, no llega a ningún servidor del portal. Pero sí llega a donde se pegue el enlace: un correo, un foro, el aula virtual. Eso incluye el texto de un enunciado propio, lo que un estudiante ha escrito en un ejercicio y, en el enlace del examen, la semilla, con la que cualquiera puede ver la solución.
 - La portada cuenta las páginas vistas con GoatCounter, sin cookies y sin identificar a los visitantes. El laboratorio no cuenta nada.
 :::
 
@@ -117,7 +117,7 @@ El menú **Exportar**, junto a la red, da el dibujo de la red ROY o de la PERT e
 1. Elige **En blanco** (solo la estructura, para un enunciado) o **Resuelta** (en la ruta guiada, lo que ya se ve en ese paso).
 2. Elige el formato: **SVG**, **PNG** (al doble de tamaño), **TikZ** para copiar o un archivo **.tex** que compila solo.
 
-El TikZ sale en blanco y negro, con la misma colocación de la pantalla y el camino crítico en trazo grueso; el SVG y el PNG, con los colores del tema claro. Las figuras llevan la caja y la notación elegidas en **Ajustes**. Para qué sirve cada formato en una asignatura, en el capítulo [](#sec-asignatura){.capitulo}.
+El TikZ sale en blanco y negro, con la misma colocación de la pantalla y el camino crítico en trazo grueso; el SVG y el PNG, con los colores del tema claro. Las figuras llevan la caja y la notación elegidas en **Ajustes**. Para qué sirve cada formato en una asignatura lo explicará el capítulo [](#sec-asignatura){.capitulo}.
 
 Hay otras dos salidas, cada una en su capítulo: el intercambio con Microsoft Project y ProjectLibre en XML (capítulo [](#sec-taller-programas){.capitulo}) y, en «Montecarlo e índices», el proyecto en JSON y el código en Python que repite la simulación (capítulo [](#sec-montecarlo){.capitulo}).
 
@@ -126,14 +126,14 @@ Hay otras dos salidas, cada una en su capítulo: el intercambio con Microsoft Pr
 - El portal tiene cinco páginas: la portada, el laboratorio, el examen imprimible, los bancos de Moodle y la página del profesorado. Se usa en el navegador, sin cuenta, y también sin conexión.
 - El laboratorio tiene seis pestañas: «Del enunciado a la tabla», la ruta guiada, el taller, las extensiones, «Duraciones inciertas» y «Ejercicios».
 - **Ajustes** elige el idioma, la notación y la caja; viajan en el enlace, y sin notación se abre la del idioma.
-- El reproductor, el modo predicción (con diagnóstico y un segundo intento), «Aprende más», «Ver como tabla», «¿Y si…?» y «Proyectar» son comunes a las pestañas que enseñan un cálculo.
+- Las pestañas que enseñan un cálculo lo recorren paso a paso, con el modo predicción y «Aprende más». La ruta y el taller tienen además el reproductor completo, el segundo intento con diagnóstico, «Ver como tabla» y «¿Y si…?»; la ruta guiada y la de M0, también «Proyectar».
 - Todo lo que se ve está en la dirección: compartir es copiarla. Lo que va en ella no llega al portal, pero sí a donde se pegue.
 - «Exportar» da las redes en SVG, PNG y TikZ, en blanco o resueltas.
 
 **Puedes seguir cuando** sepas abrir cualquier pestaña del laboratorio con la notación y la caja de tu asignatura, recorrer un cálculo con el reproductor en modo predicción, proyectarlo y compartir un estado con un enlace.
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
-- **Para el profesorado** (`profesorado.html`): diez tareas habituales, cada una con un enlace que la abre en el laboratorio.
-- **La barra de abajo** del laboratorio lleva a los bancos de Moodle y al examen imprimible.
+- **Para el profesorado** (`profesorado.html`): diez tareas habituales, nueve con un enlace que las abre.
+- **La barra de abajo** del laboratorio lleva a la página del profesorado, a los bancos de Moodle y al examen imprimible.
 - **Sobre el proyecto,** en la portada: el equipo, las licencias (código MIT y contenido CC BY 4.0) y dónde comentar un error o una sugerencia.
 :::

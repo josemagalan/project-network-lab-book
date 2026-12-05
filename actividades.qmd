@@ -59,7 +59,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 ### Taller {.unnumbered #h-work}
 
-5 ejemplos reproducibles, 2 cajas «En el portal» y 4 ejercicios.
+5 ejemplos reproducibles, 3 cajas «En el portal» y 4 ejercicios.
 
 | Actividad | Título | Sección | Nivel |
 |---|---|:-:|:-:|
@@ -74,6 +74,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 10.3](10-caso.qmd#ejemplo-caso-fechas) | ¿Y si fabricar X dura 10 días? | [10.3](10-caso.qmd#sec-caso-fechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [En el portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) |  |
 | [En el portal](16-taller.qmd#sec-taller-pestanas) | «Partir del taller» | [16.2](16-taller.qmd#sec-taller-pestanas) |  |
+| [En el portal](16-taller.qmd#sec-taller-programas) | «Ida y vuelta en XML» | [16.5](16-taller.qmd#sec-taller-programas) |  |
 
 ### Extensiones {.unnumbered #h-ext}
 
@@ -102,7 +103,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejemplo 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un técnico para Q y T | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un solo técnico | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Colchones en Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
@@ -394,7 +395,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejercicio 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejemplo 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un técnico para Q y T | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Ejemplo 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un solo técnico | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejercicio 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Colchones en Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensiones | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
@@ -426,6 +427,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [En el portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) | Taller |  |
 | [En el portal](16-taller.qmd#sec-taller-pestanas) | «Partir del taller» | [16.2](16-taller.qmd#sec-taller-pestanas) | Taller |  |
 | [En el portal](16-taller.qmd#sec-taller-enunciado) | «La jornada como enunciado propio» | [16.3](16-taller.qmd#sec-taller-enunciado) | Del enunciado a la tabla |  |
+| [En el portal](16-taller.qmd#sec-taller-programas) | «Ida y vuelta en XML» | [16.5](16-taller.qmd#sec-taller-programas) | Taller |  |
 
 ### 19. Bancos de preguntas para Moodle {.unnumbered #a-cap-19}
 
