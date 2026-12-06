@@ -116,8 +116,8 @@ Las cinco primeras son las de la tabla de arriba: 13,70, 15,57, 15,68, 13,73 y 1
 2. **Discretas a mano** (Montecarlo, nivel fácil, semilla 1). Dos actividades son discretas y el resto, fijas: hay cuatro combinaciones. Calcula la duración y la probabilidad de cada una, la duración esperada y P(T ≤ 27). Deja la criticidad para la sección -@sec-mc-criticidad.
 3. **Otra pregunta de la Primitiva.** Antes de simular, apuesta: ¿con qué probabilidad trae un sorteo al menos dos números consecutivos, como 17 y 18? Después escribe el pseudocódigo para estimarla, o hazlo en una hoja de cálculo.
 
-[Abrir: Réplicas a mano, nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&mv=rep&lv=easy&sd=7&nota=en){.abrir target="_blank"}
-[Abrir: Discretas a mano, nivel fácil, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&mv=disc&lv=easy&sd=1&nota=en){.abrir target="_blank"}
+[Abrir: Réplicas a mano, nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&mv=rep&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
+[Abrir: Discretas a mano, nivel fácil, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&mv=disc&lv=easy&sd=1&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -375,7 +375,7 @@ En (a), B (1,000 en la cuenta exacta); en (b), B todavía (0,862 frente a 0,504)
 1. Con el tornado de Mecánicas (figura -@fig-mc-indices): ¿dónde rinde más acortar un poco una actividad? ¿Y dónde reducir la incertidumbre?
 2. **Leer una simulación** (Montecarlo, nivel fácil, semilla 1). El portal da el histograma, la función de distribución y el tornado de un proyecto de siete actividades. Lee el percentil 90, P(T ≤ 33) y la criticidad de F, y contesta las tres preguntas de interpretación.
 
-[Abrir: Leer una simulación, nivel fácil, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&mv=read&lv=easy&sd=1&nota=en){.abrir target="_blank"}
+[Abrir: Leer una simulación, nivel fácil, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&mv=read&lv=easy&sd=1&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>

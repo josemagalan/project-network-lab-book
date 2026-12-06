@@ -99,7 +99,7 @@ El camino crítico de las medias es B → E → I → J → K, con μ = 14,17 y 
 2. Dos actividades en serie duran 6 o 10 semanas cada una, al 50 % e independientes. ¿Qué valores puede tomar la suma, y con qué probabilidad?
 3. Vuelve al ejercicio [](#ejercicio-tres-camino) del capítulo 7 (Probabilidad (TCL), nivel fácil, semilla 7). Calcula la probabilidad de terminar en el plazo de 24 semanas y el plazo que se cumple con un 90 % de probabilidad.
 
-[Abrir: Probabilidad (TCL), nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&lv=easy&sd=7&nota=en){.abrir target="_blank"}
+[Abrir: Probabilidad (TCL), nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -212,7 +212,7 @@ Cálculo de examen: B → D, z = 0,89 y P = 0,8133 (0,8145 sin redondear). En «
 1. Un proyecto tiene diez actividades en paralelo, independientes, que duran 10 o 31 días al 50 %, y otra más, también en paralelo, que dura siempre 21 días [@williams2002, pp. 97–98]. ¿Qué duración da el PERT clásico? ¿Con qué probabilidad dura en realidad 31 días?
 2. En la pestaña Ejercicios, el tipo «Probabilidad (TCL)», nivel medio, semilla 20, con **La otra ruta** marcado, da un proyecto de diez actividades. Calcula la probabilidad de cumplir el plazo con el camino crítico de las medias, la de la otra ruta y la de que lleguen las dos a tiempo.
 
-[Abrir: Probabilidad (TCL), nivel medio, semilla 20, con la otra ruta](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&lv=medium&sd=20&xo=1&nota=en){.abrir target="_blank"}
+[Abrir: Probabilidad (TCL), nivel medio, semilla 20, con la otra ruta](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&lv=medium&sd=20&xo=1&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>

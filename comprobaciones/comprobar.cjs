@@ -144,6 +144,10 @@ function comprobarEnlaces(dir, lista) {
           anotar('error', `paso sin rl: el portal renumera los pasos de los enlaces antiguos (rl=1 en la red ROY, rl=2 en la PERT): ${url}`, archivo, linea);
           continue;
         }
+        if (v === 'ex' && h.has('sd') && !h.has('gv')) {
+          anotar('error', `ejercicio con semilla sin gv: si el generador cambia, el portal abriría otro ejercicio sin avisar (añadir gv=1): ${url}`, archivo, linea);
+          continue;
+        }
         if (v === 'unc' && !h.has('ue')) anotar('notice', `«Duraciones inciertas» sin ue: abre Mecánicas con tres tiempos`, archivo, linea);
       }
     }

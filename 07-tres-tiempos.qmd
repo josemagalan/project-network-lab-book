@@ -241,7 +241,7 @@ En la pestaña Ejercicios, el tipo «Probabilidad (TCL)», nivel fácil y semill
 
 Deja para el capítulo 8 la z, la probabilidad y el plazo.
 
-[Abrir: Probabilidad (TCL), nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&lv=easy&sd=7&nota=en){.abrir target="_blank"}
+[Abrir: Probabilidad (TCL), nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>

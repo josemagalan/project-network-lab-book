@@ -273,7 +273,7 @@ Con la red bien, «Red correcta», con 3 ficticias, en el mínimo. Sin f2, falta
 :::: {.callout-note .ejercicio #ejercicio-pert-detective title="Ejercicio · El detective PERT"}
 El Detective también tiene red PERT. Busca cuatro tipos de error: una ficticia que sobra porque crea una precedencia falsa, una ficticia que falta, una ficticia al revés y dos actividades con los mismos sucesos. En este ejercicio, la tabla es: A 15, B 11, C 15, E 1, I 1 y J 4, sin predecesoras; D 15 (A, C); F 11 (D); G 13 (D, E); H 15 (E, F); K 9 (I); L 2 (H, K).
 
-[Abrir: el detective, red PERT, semilla 23](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aoa&dk=net&lv=hard&sd=23&nota=en){.abrir target="_blank"}
+[Abrir: el detective, red PERT, semilla 23](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aoa&dk=net&lv=hard&sd=23&nota=en&gv=1){.abrir target="_blank"}
 
 La red tiene tres errores. Encuéntralos: pulsa cada suceso, flecha o ficticia sospechosa y elige qué le pasa. Después, pulsa **Comprobar**.
 

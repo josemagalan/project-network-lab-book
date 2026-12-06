@@ -132,7 +132,7 @@ Cuando termina la pasada hacia atrás, se puede comprobar el cálculo. Si se ha 
 
 **Predice.** Antes de abrir, calcula tú el ES de I y el LF de E. Después, busca las dos casillas en la red del portal: pulsa cada casilla sospechosa y elige qué le pasa. Por último, pulsa **Comprobar**.
 
-[Abrir: el detective, red ROY, errores de cálculo, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aon&dk=calc&lv=medium&sd=1&nota=en){.abrir target="_blank"}
+[Abrir: el detective, red ROY, errores de cálculo, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aon&dk=calc&lv=medium&sd=1&nota=en&gv=1){.abrir target="_blank"}
 
 Las cajas del detective tienen siete campos: ES, d y EF arriba; LS, la holgura total y LF abajo. De momento, mira solo las cuatro fechas.
 

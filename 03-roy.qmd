@@ -170,7 +170,7 @@ Si la red está bien, el corrector dice «Tu red es correcta». Si cambias B →
 :::: {.callout-note .ejercicio #ejercicio-roy-detective title="Ejercicio · El detective"}
 El portal tiene un modo **Detective**: muestra una red ya dibujada con errores sembrados, junto con su tabla, y hay que encontrarlos. En este ejercicio, la tabla es: A 13, sin predecesoras; B 15, sin predecesoras; C 1, sin predecesoras; D 6 (A, B); E 7 (A, B); F 2 (D); G 13 (A); H 2 (C, F); I 1 (G, H); J 5 (E); K 3 (H, J); L 6 (I, J).
 
-[Abrir: el detective, red ROY, semilla 11](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aon&dk=net&lv=hard&sd=11&nota=en){.abrir target="_blank"}
+[Abrir: el detective, red ROY, semilla 11](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=det&dg=aon&dk=net&lv=hard&sd=11&nota=en&gv=1){.abrir target="_blank"}
 
 La red tiene tres errores. Encuéntralos: pulsa cada arco o nodo sospechoso y elige qué le pasa. Después, pulsa **Comprobar**.
 
