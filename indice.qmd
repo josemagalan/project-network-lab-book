@@ -2,9 +2,9 @@
 
 <!-- Archivo generado por filtros/indices.py en cada «quarto render» (pre-render). No lo edites a mano: los cambios se perderían. Para cambiar el contenido, cambia los capítulos; para cambiar el formato, cambia el script. -->
 
-El libro tiene 20 capítulos y 135 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 25 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 29 secciones no llevan nivel.
+El libro tiene 20 capítulos y 143 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 25 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 37 secciones no llevan nivel.
 
-Las actividades —69 ejemplos reproducibles, 20 cajas «En el portal» y 90 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
+Las actividades —69 ejemplos reproducibles, 22 cajas «En el portal» y 90 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
 
 ## El libro de un vistazo {.unnumbered #vistazo}
 
@@ -27,10 +27,10 @@ Las actividades —69 ejemplos reproducibles, 20 cajas «En el portal» y 90 eje
 | [15. Un recorrido por el portal](15-portal.qmd) | — | — | — | 0 | 2 | 0 |
 | [16. Trabajar con tu propia red](16-taller.qmd) | — | — | — | 0 | 4 | 0 |
 | [17. Los ejercicios del portal](17-ejercicios.qmd) | — | — | — | 0 | 3 | 0 |
-| [18. Exámenes imprimibles](18-examen.qmd) | — | — | — | 0 | 0 | 0 |
+| [18. Exámenes imprimibles](18-examen.qmd) | — | — | — | 0 | 2 | 0 |
 | [19. Bancos de preguntas para Moodle](19-moodle.qmd) | — | — | — | 0 | 1 | 0 |
 | [20. Preparar una asignatura](20-asignatura.qmd) | — | — | — | 0 | 2 | 0 |
-| **Total** | **67** | **25** | **14** | **69** | **20** | **90** |
+| **Total** | **67** | **25** | **14** | **69** | **22** | **90** |
 
 ## 1. Proyectos, actividades y redes {.unnumbered #cap-1}
 
@@ -207,7 +207,14 @@ Las actividades —69 ejemplos reproducibles, 20 cajas «En el portal» y 90 eje
 
 ## 18. Exámenes imprimibles {.unnumbered #cap-18}
 
-En preparación.
+- [18.1 Qué da](18-examen.qmd#sec-examen-que-da)
+- [18.2 Elegir las partes](18-examen.qmd#sec-examen-partes)
+- [18.3 El proyecto](18-examen.qmd#sec-examen-proyecto)
+- [18.4 Varios modelos](18-examen.qmd#sec-examen-modelos)
+- [18.5 Cabecera, extras y papel](18-examen.qmd#sec-examen-cabecera)
+- [18.6 Imprimir](18-examen.qmd#sec-examen-imprimir)
+- [18.7 Dos enlaces](18-examen.qmd#sec-examen-enlaces)
+- [18.8 Corregir con la rúbrica](18-examen.qmd#sec-examen-corregir)
 
 ## 19. Bancos de preguntas para Moodle {.unnumbered #cap-19}
 

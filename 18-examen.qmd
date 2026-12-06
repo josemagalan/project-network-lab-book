@@ -1,7 +1,186 @@
 # Exámenes imprimibles {#sec-examen}
 
-<!-- Esqueleto (D034): el capítulo existe para que la numeración no cambie al publicar los siguientes. -->
+<!-- Seguimiento interno (no visible): primer borrador del 2026-12-06, con el esquema de la Parte II aprobado por el autor (D034, memoria/esquemas/parte-ii.md, cap. 18), puesto al día con lo que el portal ya tiene: tabla propia (F5g), parte Desfases (F5j), semilla al azar al abrir, enlace y QR desmarcados por defecto, números en cada criterio de la rúbrica e «Identificación» (F6a). Revisado el 2026-12-06 con un agente independiente (D038): 20 hallazgos, aplicados los 19 del capítulo (sucesos y sucesores sobre la red del alumno también con el enunciado; la rúbrica no lleva redes; pegar sustituye sin preguntar; partes de cada ejemplo; enlace del alumno con a, m y b; dónde va el enlace; Desfases sin SF siempre; hojas para dibujar; línea de estado del ejemplo y de la tabla propia; notación de partida; orden de las partes; lo que guarda Copiar enlace; caja del congreso; cómo se llega; razones del TCL y La otra ruta; terminología; apartados de Discretas y Réplicas; razón del detective aparte). El vigésimo, en el cap. 15: los enlaces del examen no llevan gv. Para el portal: «Añadir» al pegar sustituye la tabla; unidades mezcladas (días y semanas) con Discretas o Réplicas y otras partes; sin aviso de red propia con el enunciado y los sucesos sin construir la PERT. No comprobados: el diálogo de impresión real, la lectura del QR, la carga de un .xml, papel carta. Portal comprobado en una copia local de project-network-lab dea441f (Chromium sin interfaz, Playwright): examen.html sin «#» (semilla al azar con crypto, media, Tiempos y Holguras, 1 modelo, A4, extras «ing»); el examen del cap. 10.8 (media, semilla 21, stmt-roy-pert-times-floats-tcl-read, sin la holgura de seguridad) con tres modelos: A semilla 21, B 7940, C 15859 (usada: 15860); 9 páginas de enunciado, 5 de solución y 3 de rúbrica en A4; puntos de la propuesta 0,5 / 0,75 (TCL: medias y varianzas, que va como parte 2) / 1 / 1 / 1 / 1 / 2,5 / 2,25; ejemplo de error consecuente de la rúbrica: EF de F = 22,5 en lugar de 21,5 → ES de G, EF de G, TF de G y FF de G (comprobado a mano: ES(G) = 22,5; EF(G) = 28,17; LS(G) = 23,83; TF = FF = 1,33; duración 29,5 sin cambios); con Desfases y el QR, los dos enlaces (xk=tcl y xk=lag, semilla 21); tabla propia cargada desde el enlace de la jornada del cap. 16 (aviso de los nombres; TCL, Leer, Discretas y Réplicas deshabilitadas con su razón; con «Del enunciado a la tabla», enunciado de un congreso en semanas escrito por el portal y aviso de que el enlace va en la solución; sin él, el QR abre la ruta con la tabla, v=route&t=…); detective con Tiempos y Holguras: ROY con 2 errores, solo de red, y la PERT de referencia como tabla de arcos para los sucesos; @page sin márgenes (exam.css, F6a revisión F3). Visto en el portal (para una sesión del portal): en «Cabecera del enunciado», al pasar de un campo a otro con Tab o con el ratón después de escribir, la página se rehace (onchange → set → render) y el foco se pierde; lo que se escribe a continuación no llega al campo (Convocatoria, Duración e Instrucciones quedan vacías si se rellenan seguidas). Figuras: figuras/18-capturas.cjs. -->
 
-::: {.callout-note title="En preparación"}
-Este capítulo explicará cómo se prepara con `examen.html` un examen en papel sobre un solo proyecto, con el enunciado, la solución y la rúbrica: las partes y sus puntos, varios modelos, la cabecera, la impresión y la corrección. Se escribirá cuando el examen admita una tabla propia y las extensiones.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), página [Examen imprimible](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3){target="_blank"}.
+
+::: {.callout-note .para-que title="Para qué sirve"}
+Para preparar en unos minutos un examen en papel con su solución y su rúbrica, y varios modelos a la vez. Al terminar sabrás elegir las partes y sus puntos, generar varios modelos o usar tu propia tabla, imprimir sin que la hoja delate la solución y corregir con la rúbrica aplicando el error consecuente.
+:::
+
+Los ejercicios del portal sirven para practicar, pero no para poner una nota (capítulo [](#sec-ejercicios-modos){.capitulo}). Para eso hay dos caminos: un cuestionario de Moodle (capítulo [](#sec-moodle){.capitulo}) o un examen en papel. La página **Examen imprimible** (`examen.html`) prepara el segundo. Se abre desde la barra de abajo del laboratorio («examen imprimible») o desde la página del profesorado (**Preparar un examen**).
+
+## Qué da {#sec-examen-que-da}
+
+Un examen del portal trata de **un solo proyecto**, de principio a fin, y sale de tres datos: el nivel, la semilla y las partes elegidas. Con ellos, la página escribe tres documentos, que se ven en sus pestañas sobre la vista previa:
+
+- **Enunciado**: lo que recibe el alumno, con las tablas en blanco para responder en la propia hoja.
+- **Solución**: todas las cifras, calculadas con el mismo núcleo que el laboratorio, y las redes resueltas.
+- **Rúbrica**: los puntos de cada apartado, cómo se corrige y un ejemplo de error consecuente sacado del propio modelo.
+
+Al abrir la página sin un enlace, el portal sortea una semilla, y cada examen nuevo es distinto. Empieza con el nivel Media, un modelo, papel A4, dos partes marcadas, **Tiempos** y **Holguras y caminos críticos**, y la notación del idioma: en español, la de los apuntes (tᵢ, fᵢ, HT…). Los enlaces de este libro llevan la inglesa (ES, EF, TF…), y el selector **Notación** de la cabecera cambia de una a otra (sección [-@sec-portal-ajustes]). Debajo de la vista previa, una línea de estado resume lo que se ve; en el examen del congreso del capítulo 10, «Modelo A · semilla 21 · 9 páginas en A4». Con un ejemplo o con una tabla propia, la línea de estado y los pies dicen su nombre en lugar de la semilla: «Modelo A · tabla del profesor · 4 páginas en A4».
+
+La semilla no sale en el enunciado: el pie de sus hojas dice solo «Modelo A · Enunciado» y la página. Sí sale en el pie de la solución y de la rúbrica («Modelo A · semilla 21 · Solución»), para que el profesor sepa siempre qué examen tiene delante.
+
+![La página del examen con el examen del congreso del capítulo 10, en tres modelos. A la izquierda, el nivel, la semilla, los modelos, el proyecto y las partes con sus puntos; a la derecha, las pestañas de los tres documentos, los botones y la primera hoja del enunciado. Captura del portal, generada con `figuras/18-capturas.cjs`.](figuras/18-examen.png){#fig-examen-pagina fig-alt="Página Examen imprimible. A la izquierda, Nivel Media, Semilla 21, Modelos 3 y Proyecto Tabla generada con la semilla; debajo, Partes, apartados y puntos, con Del enunciado a la tabla (0,5), Tiempos (1), Holguras y caminos críticos (1, con Holgura de seguridad desmarcada), Construir la red ROY (1), Construir la red PERT (1), sin marcar Mínimo de ficticias, Sucesores de cada suceso ni Detective, Probabilidad (TCL) (3,25, con La otra ruta desmarcada) y Leer una simulación (2,25). A la derecha, las pestañas Enunciado, Solución y Rúbrica, los botones Modelo A, B y C, Imprimir, Imprimir todos los enunciados y Copiar enlace, y la primera hoja: la cabecera con Nombre y apellidos e Identificación, la Parte 1, Del enunciado a la tabla, con el texto del congreso y la tabla de las estimaciones optimista y pesimista."}
+
+## Elegir las partes {#sec-examen-partes}
+
+La tabla **Partes, apartados y puntos** agrupa las trece partes en cinco grupos. En el examen salen en el orden del recorrido: del enunciado a las redes, el detective, los tiempos y las holguras, la probabilidad y, al final, Desfases. Cada parte se marca con su casilla; las que tienen apartados los enseñan al lado, y un apartado se quita desmarcándolo.
+
+| Grupo | Partes y apartados | Capítulos |
+|:--|:--|:-:|
+| Lo determinista | **Del enunciado a la tabla** · **Tiempos** (de las actividades, de los sucesos) · **Holguras y caminos críticos** (holguras, holgura de seguridad, actividades y caminos críticos) · **Mínimo de ficticias** · **Sucesores de cada suceso** | 2, 4, 5 y 6 |
+| Construir las redes | **Construir la red ROY** · **Construir la red PERT** | 3 y 4 |
+| Detective | **Detective** | 3 a 6 |
+| Probabilidad y Montecarlo | **Probabilidad (TCL)** (medias y varianzas, camino crítico, μ y σ² del proyecto, z y probabilidad del plazo, plazo de una probabilidad, la otra ruta) · **Leer una simulación** (percentil, probabilidad del plazo, índice de criticidad, preguntas de interpretación) · **Discretas a mano** (combinaciones, E[T], probabilidad del plazo, índice de criticidad) · **Réplicas a mano** (duración de cada réplica, críticas de cada réplica, probabilidad del plazo, índice de criticidad) | 7 a 9 |
+| Precedencias generalizadas | **Desfases** (tiempos y duración, holguras total y libre, actividades y relaciones críticas, clase de cada crítica) | 11 |
+
+: Las partes del examen. «La otra ruta», del TCL, empieza desmarcada. {#tbl-examen-partes}
+
+### Un proyecto encadenado
+
+Todas las partes, menos Desfases, trabajan sobre el mismo proyecto, y **ninguna da lo que pide una anterior**. Si el examen pide construir la red PERT, ninguna parte posterior la enseña. Si pide leer el enunciado, la tabla de precedencias no aparece en ninguna otra hoja. El portal busca una semilla con la que valgan todas las partes marcadas a la vez, a partir de la elegida («Buscando un proyecto que valga para todas las partes…»); si no la encuentra, lo dice y propone otra semilla o quitar alguna parte.
+
+Algunas combinaciones cambian lo que se pide:
+
+- **Con el TCL**, los tiempos y las holguras se calculan con las medias tₑ de dos decimales, y las medias y varianzas pasan a ser una parte propia, justo después de la tabla («Probabilidad (TCL): medias y varianzas»). El resto del TCL va después de las holguras.
+- **Tiempos de los sucesos** necesita una red PERT. Si el examen pide construirla, o pide «Del enunciado a la tabla» (una red dada daría la tabla), cada alumno calcula los sucesos **sobre su propia red**; con «Construir la red PERT», la página avisa: «cada alumno numera su propia red: sus sucesos se corrigen con su red, examen a examen». Si no, el enunciado da la red de las reglas de los conjuntos como tabla de arcos o, con «Sucesores de cada suceso», remite a la numeración de esa parte. **Sucesores de cada suceso** sigue la misma regla: sobre la red del alumno, o sobre la de las reglas, dada por lo que llega a cada suceso.
+- **El detective** no puede enseñar la red que otra parte pide construir. Con «Construir la red ROY», los errores van en la red PERT; con «Construir la red PERT», en la red ROY; sin ninguna, se elige en **Red del detective**. Con las dos construcciones (la red con errores daría una de ellas) o con «Del enunciado a la tabla» (daría la tabla), el detective usa otro proyecto, con su propia tabla, y la página lo avisa. Con Tiempos u Holguras en el examen, solo siembra errores de la red: los de cálculo darían esas respuestas. El número de errores sigue el nivel, como en «Ejercicios».
+- **Desfases** tiene su propio generador y su propia tabla (la solución dice de qué semilla sale), y va siempre la última.
+
+### Los puntos
+
+Al marcar las partes, cada una recibe una **propuesta** de puntos que suma 10: se reparten según los apartados que quedan marcados, con «Del enunciado a la tabla», el mínimo de ficticias y los sucesores como un apartado, y las dos construcciones y el detective como dos. Dentro de una parte, sus puntos se reparten entre los apartados según el trabajo de cada uno, las columnas que hay que rellenar, siempre en cuartos de punto.
+
+Cada parte tiene su casilla de puntos, de 0 a 10 y de 0,25 en 0,25. Si los puntos no suman 10, la página avisa («Los puntos suman 9,5, no 10. Puedes imprimir igual.»), y **Volver a la propuesta** deshace los cambios.
+
+## El proyecto {#sec-examen-proyecto}
+
+El desplegable **Proyecto** decide de dónde sale el proyecto del modelo A. Hay tres posibilidades.
+
+1. **Tabla generada con la semilla**, la opción de partida: el generador de «Ejercicios», con el nivel elegido (tabla -@tbl-ejercicios-niveles).
+2. **Un ejemplo de los apuntes**: Nave almacén, los Ejercicios 2, 3 y 7, el Proyecto industrial, Mecánicas del Sureste y los tres de los libros (Klastorin y Hillier y Lieberman). Solo se pueden marcar las partes que permiten sus datos: Nave almacén y los Ejercicios 2 y 3, sin duraciones, solo las de estructura (el enunciado, las redes, el detective, el mínimo de ficticias y los sucesores); los que tienen duraciones, también Tiempos y Holguras; los dos de tres tiempos, todas menos «Del enunciado a la tabla», «Leer una simulación» y las discretas; el de duraciones discretas, las dos redes y las discretas a mano. Desfases, con su propia tabla, vale con todos. Con un ejemplo o con una tabla propia, «La otra ruta» del TCL no se puede marcar.
+3. **Tabla propia**: abre el editor **Tu tabla**.
+
+Con un ejemplo o con la tabla propia, el modelo A es esa tabla, y los demás modelos son tablas generadas (sección [-@sec-examen-modelos]).
+
+### Tu tabla
+
+El editor admite **hasta 16 actividades**, con duraciones enteras de 0 a 99. Si se escriben a, m y b en todas las filas, la duración de cada actividad es su media tₑ y el examen puede llevar el TCL y las réplicas a mano. La tabla se escribe fila a fila o se trae de tres sitios:
+
+- **Pegar desde una hoja de cálculo**: actividad, duración y predecesoras, o actividad, a, m, b y predecesoras.
+- **Desde un enlace del laboratorio**: el de una tabla del taller, de «Duraciones inciertas» o de «Desfases» (capítulo [](#sec-taller-pestanas){.capitulo}). Los de Recursos y de Coste–tiempo no se traen.
+- **Abrir .xml de MS Project o ProjectLibre** (capítulo [](#sec-taller-programas){.capitulo}).
+
+Pegar, aunque el botón se llame **Añadir**, sustituye la tabla entera, sin preguntar. Cargar un enlace o un .xml también la sustituye, y antes pregunta si la tabla tiene datos. Al cargarla, el portal avisa de lo que quita: los nombres de las actividades no salen en el examen, ni los recursos. Una tabla de «Desfases» solo se carga si todas sus relaciones son fin–comienzo sin desfase; si no, el portal dice cuáles sobran. Las partes que la tabla no permite quedan sin poder marcarse, con la razón debajo: «Hace falta a, m y b en la tabla.», «Con tabla propia no hay simulación que leer.», «Con tabla propia no hay duraciones discretas.». También puede faltar el mínimo de ficticias, si no está demostrado cuál es, o una red que no cabe en una hoja con letra de 8 puntos. El TCL tiene sus propias razones: un camino crítico sin incertidumbre, dos caminos que empatan en media y en varianza, o unas críticas que cambian al redondear las medias.
+
+Con **Del enunciado a la tabla**, el portal escribe un enunciado para tu tabla con uno de sus contextos y tus duraciones (para el enunciado, ninguna puede ser 0 y, con a, m y b, cada m tiene que ser un entero de 1 en adelante). La jornada del capítulo [](#sec-taller-enunciado){.capitulo}, cargada desde su enlace del taller, sale como un congreso que se organiza en semanas: las precedencias son las tuyas, el texto es del portal. Un enunciado escrito por ti, como el de ese capítulo, no llega al examen.
+
+::: {.callout-note .en-app title="En el portal · Examen imprimible, «Tu tabla»"}
+[Abrir: la jornada como tabla propia, con «Del enunciado a la tabla»](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=stmt-pert-times-floats&sd=21&ee=own&et=A,2;B,1,A;C,3,A;D,2,B%20C;E,4,A;F,1,D%20E){.abrir target="_blank"}
+
+Lee el enunciado que ha escrito el portal y compáralo con la tabla del editor: ¿qué frase da la precedencia de D? Desmarca después «Del enunciado a la tabla» y mira qué cambia en la primera hoja. Prueba también a marcar el TCL: ¿qué tendrías que añadir a la tabla para poder hacerlo?
+:::
+
+## Varios modelos {#sec-examen-modelos}
+
+El desplegable **Modelos** va de 1 a 8, con las letras de la A a la H. Todos tienen las mismas partes, los mismos apartados y los mismos puntos, pero cada uno trata de un proyecto distinto. El modelo A sale de la semilla elegida y cada uno de los siguientes de otra, a 7919 de la anterior. Si esa semilla no vale para todas las partes, o su tabla repite la de un modelo anterior, el portal sigue buscando, y la línea de estado lo dice. Con la semilla 21 y tres modelos:
+
+- «Modelo A · semilla 21 · 9 páginas en A4»
+- «Modelo B · semilla 7940 · 9 páginas en A4»
+- «Modelo C · semilla 15859 (usada: 15860) · 9 páginas en A4»
+
+Los botones **Modelo A**, **Modelo B**… cambian el modelo de la vista previa, con sus tres documentos. **Imprimir todos los enunciados** prepara los de todos los modelos, cada uno desde una hoja nueva, y los manda a la vez a la impresora; mientras tanto, enseña el progreso («Preparando los enunciados: 2 de 3 modelos…»). La solución y la rúbrica se imprimen modelo a modelo, con **Imprimir**.
+
+Los modelos tienen el mismo nivel y piden lo mismo, pero no son idénticos en dificultad: un proyecto puede tener dos caminos críticos y otro uno, o una ficticia más. Si eso importa, mira la solución de cada modelo antes de imprimir y cambia la semilla del examen hasta tener unos modelos parecidos.
+
+## Cabecera, extras y papel {#sec-examen-cabecera}
+
+El desplegable **Cabecera, extras y papel** tiene el resto de las opciones.
+
+**Cabecera del enunciado.** Asignatura, Convocatoria, Fecha y Duración salen en el recuadro de arriba de la primera hoja: la asignatura en negrita y las otras tres en una línea. **Instrucciones** sustituye al texto de partida («Responde en el propio examen y justifica los resultados. Puedes usar calculadora.»). Entre todos los campos caben 600 caracteres, y un contador lo va diciendo.
+
+**Extras del enunciado.** Los tres primeros empiezan marcados:
+
+- **Casillas para el nombre y la identificación**: «Nombre y apellidos» e «Identificación», en un recuadro sobre la primera parte.
+- **Tabla de la normal (con probabilidad)**: la tabla de Φ(z), en una hoja al final. Solo sale con el TCL.
+- **Hojas para dibujar**: una rejilla de puntos al final, si alguna parte dibuja o marca sobre una red: las construcciones, el detective o la red PERT propia del alumno. Las dos partes de construir llevan además su propia rejilla.
+- **Enlace y código QR para repasarlo**: empieza desmarcado, y tiene sus riesgos (sección [-@sec-examen-enlaces]).
+
+**Papel**: A4 o carta. La vista previa y la cuenta de páginas son las del papel elegido. Una red o una rejilla que no cabe a lo ancho va en su propia página girada, y el pie lo dice: «Gira la hoja para leer esta página». La hoja se imprime en vertical igual que las demás.
+
+## Imprimir {#sec-examen-imprimir}
+
+1. Elige el documento (Enunciado, Solución o Rúbrica) y el modelo.
+2. Pulsa **Imprimir**, o **Imprimir todos los enunciados**.
+3. En el diálogo del navegador, elige la impresora o **Guardar como PDF**, el mismo papel que en la página, orientación vertical, márgenes **predeterminados** y escala al 100 % (o la predeterminada).
+4. Comprueba en la vista previa del navegador que el número de páginas coincide con el de la línea de estado.
+
+Solo se imprimen las hojas del documento: los controles y la cabecera de la página no salen.
+
+::: {.callout-caution .ojo title="Ojo: el pie del navegador"}
+La dirección de la página lleva la semilla, y con ella la solución. Por eso el examen pide al navegador una página sin márgenes (los suyos van dentro de la hoja), donde el navegador no tiene sitio para su encabezado y su pie con la fecha y la dirección. Si cambias los márgenes en el diálogo de impresión y marcas **Encabezados y pies de página**, la dirección saldrá impresa en cada hoja. Deja los márgenes predeterminados.
+:::
+
+En la vista previa, cada red del documento tiene su botón **Exportar**: en el enunciado, la red tal como la ve el alumno (la del detective, con sus errores, o la de Desfases); en la solución, resuelta. La rúbrica no lleva redes. Exporta en SVG, PNG o TikZ, por si quieres llevarla a un examen propio en LaTeX o a unas transparencias de la corrección (sección [-@sec-portal-exportar]). El botón no se imprime.
+
+## Dos enlaces {#sec-examen-enlaces}
+
+**Copiar enlace** copia la dirección de la página, con todo lo elegido: idioma y notación, nivel, semilla, partes, apartados y puntos, proyecto o tabla propia, modelos, cabecera, extras, papel, y el documento y el modelo que se ven. Es para el profesorado: abre el mismo examen, con sus soluciones, en cualquier navegador y en cualquier momento. Sirve para guardar el examen de una convocatoria o para pasárselo a un compañero de la asignatura. Lo que no guarda es el portal de hoy: si algún día cambia el generador, la misma semilla dará otro proyecto. Para el archivo de la asignatura, guarda también los PDF.
+
+**El enlace del alumno** es otra cosa. Con **Enlace y código QR para repasarlo** marcado, el enunciado lleva, tras la última parte y antes de la tabla de la normal y las hojas para dibujar, este texto, el enlace escrito y su código QR: «Después del examen, repasa este mismo proyecto en el laboratorio, con la solución paso a paso». El enlace abre el proyecto del modelo en el laboratorio: en «Ejercicios», con la misma semilla, en los tipos Cálculo, Probabilidad (TCL) o Montecarlo según las partes; con un ejemplo, en la ruta guiada o en «Duraciones inciertas»; con la tabla propia, en la ruta guiada, o en «Duraciones inciertas» si lleva a, m y b. Si el enlace de la tabla no cabe en un código QR, el enunciado lleva solo el enlace escrito, y la página lo avisa. Con Desfases, el enunciado lleva un segundo enlace a esa parte. Con la tabla propia y «Del enunciado a la tabla», el enlace llevaría la tabla, así que va en la solución y no en el enunciado.
+
+::: {.callout-caution .ojo title="Ojo: el QR lleva la solución"}
+- El enlace del QR lleva la semilla, y con ella **la solución paso a paso**. Un móvil en el aula basta para leerlo. Por eso empieza desmarcado.
+- Márcalo solo si el examen se hace sin móviles o si el enunciado se entrega después, para repasar. Una forma sencilla: imprime el examen sin el QR y, para la revisión, imprime otra vez el enunciado con él.
+- **Copiar enlace** tampoco es para el alumnado: abre el examen con la solución y la rúbrica a un clic.
+:::
+
+::: {.callout-note .en-app title="En el portal · Examen imprimible, «El congreso, en tres modelos»"}
+[Abrir: el enunciado](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3){.abrir target="_blank"}
+[Abrir: la solución](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3&dv=o){.abrir target="_blank"}
+[Abrir: la rúbrica](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3&dv=r){.abrir target="_blank"}
+
+Es el examen del congreso del capítulo [](#sec-caso-practica){.capitulo}, ahora en tres modelos. Compara la primera hoja de los modelos A y B: ¿cuántas actividades tiene cada uno? Mira después sus caminos críticos en la solución. Por último, abre **Cabecera, extras y papel**, marca **Enlace y código QR para repasarlo** y busca en qué hoja aparece y adónde lleva.
+:::
+
+## Corregir con la rúbrica {#sec-examen-corregir}
+
+La rúbrica de cada modelo empieza con dos reglas generales: cómo se reparten los puntos y qué es el **error consecuente**: «un valor que usa un dato equivocado del propio alumno, pero está bien calculado con ese dato, cuenta como bueno». Después, parte a parte y apartado a apartado, da sus puntos, el criterio y, debajo, los números: cuánto vale cada casilla, cada actividad, cada suceso o cada error (figura -@fig-examen-rubrica). En las partes de cálculo, un recuadro trae un **ejemplo de este modelo**: un error sembrado en una casilla y las casillas que, por arrastrarlo, se dan por buenas.
+
+![La segunda hoja de la rúbrica del modelo A del congreso: los apartados de Tiempos y de Holguras y caminos críticos, con su criterio, lo que vale cada casilla y el ejemplo de error consecuente del modelo. Captura del portal, generada con `figuras/18-capturas.cjs`.](figuras/18-rubrica.png){#fig-examen-rubrica fig-alt="Hoja de la rúbrica. Parte 5, Tiempos (1 punto): Tiempos de las actividades (0,5 puntos), celda a celda con error consecuente, cada casilla vale aproximadamente 0,012 (0,5 entre 41 casillas); Tiempos de los sucesos (0,5 puntos), con la red PERT del alumno, 30 casillas con la red de referencia. Recuadro: Ejemplo de este modelo: si el alumno escribe 22,5 en EF de F (lo correcto es 21,5) y sigue bien con sus datos, se dan por buenas, con error consecuente: ES de G, EF de G, TF de G, FF de G. Parte 6, Holguras y caminos críticos (1 punto): Holguras (0,75 puntos), cada casilla vale 0,025 (0,75 entre 30 casillas); Actividades y caminos críticos (0,25 puntos)."}
+
+**El ejemplo del congreso.** En el modelo A, F empieza en 8,33 y dura 13,17 semanas, así que EF(F) = 21,5. Un alumno suma mal y escribe 22,5. A partir de ahí sigue bien con su dato:
+
+1. G espera a E y a F: ES(G) = máx(16,33; 22,5) = 22,5, y EF(G) = 22,5 + 5,67 = 28,17.
+2. La duración no cambia: I y J siguen acabando en 29,5. Hacia atrás, nada cambia tampoco: LS(G) = 23,83.
+3. Las holguras de G: TF(G) = 23,83 − 22,5 = 1,33 y FF(G) = 29,5 − 28,17 = 1,33. La solución dice 2,33 en las dos.
+
+Corregido contra la solución, el alumno tendría mal cinco casillas. Con la rúbrica, tiene mal **una**, EF(F), donde empezó el error; ES(G), EF(G), TF(G) y FF(G) cuentan como buenas, porque salen bien de sus números. Es lo mismo que hace «Ejercicios» (capítulo [](#sec-ejercicios-corregir){.capitulo}), pero hecho a mano: para cada casilla que no coincide con la solución, rehaz la cuenta con los datos que escribió el alumno en la misma hoja.
+
+Tres consejos para la corrección:
+
+- **Corrige por apartados, no por hojas.** Con la tabla de la solución al lado, marca primero las casillas que coinciden; después, en las que no coinciden, busca la primera de cada cadena y comprueba las demás con los números del alumno.
+- **Cuenta casillas, y redondea al final.** Una casilla puede valer 0,012 puntos. Cuenta las incorrectas de cada apartado, multiplica por lo que vale cada una y redondea la nota del examen, no la de cada casilla.
+- **Mira los criterios que no son de casillas.** La red ROY se puntúa con una fórmula (aciertos menos arcos falsos, entre las precedencias y las uniones con Inicio y Fin); la red PERT, entera con el mínimo de ficticias, y cada ficticia de más resta un 5 %, hasta un 20 %; el detective da cada error entero o la mitad, y resta la mitad por cada falsa alarma. El TCL admite ±0,01 por actividad sumada y, para el 95 %, z = 1,64, 1,645 o 1,65; la lectura de la simulación, ± una clase del histograma o ±0,05. La rúbrica de cada modelo da las cifras exactas.
+
+::: {.callout-caution .ojo title="Ojo: el papel y Moodle no corrigen igual"}
+En las series de Moodle, un error temprano se paga en todas las preguntas que dependen de él, porque Moodle corrige cada hueco contra la solución (capítulo [](#sec-moodle-series){.capitulo}). La rúbrica del examen, en cambio, aplica el error consecuente. Si una asignatura usa las dos cosas, conviene decírselo al alumnado: el mismo error no cuesta lo mismo en un cuestionario que en el papel.
+:::
+
+## Resumen {.unnumbered #resumen}
+
+- `examen.html` genera, con una semilla, un examen en papel sobre un solo proyecto: el enunciado, la solución y la rúbrica.
+- Se eligen hasta trece partes, con sus apartados y sus puntos. Ninguna parte da lo que pide otra anterior, y los puntos propuestos suman 10.
+- El proyecto del modelo A puede ser una tabla generada, un ejemplo de los apuntes o una tabla propia de hasta 16 actividades. Hasta ocho modelos, cada uno con su proyecto.
+- El enunciado no lleva la semilla. El enlace y el QR para repasar sí, y con ella la solución: empiezan desmarcados.
+- La rúbrica aplica el error consecuente: cada error se penaliza una vez, en la casilla donde empieza.
+
+**Puedes seguir cuando** sepas preparar un examen con tres modelos y tu propia cabecera, imprimir sus enunciados sin que la hoja lleve la dirección, y explicar con la rúbrica por qué un alumno que se equivoca en una sola suma pierde una casilla y no cinco.
+
+::: {.callout-note .mas-portal title="Más en el portal"}
+- **Desfases en el examen:** la parte **Desfases** lleva su propia tabla generada, con relaciones de los cuatro tipos (no siempre salen todas) y la clase de cada crítica (capítulo [](#sec-desfases-clases){.capitulo}). [Abrir: un examen solo con Desfases](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en&ep=lag&sd=21){target="_blank"}.
+- **En inglés:** el selector **Idioma** de la cabecera escribe el examen entero en inglés, con la misma semilla y el mismo proyecto; **Notación** cambia las siglas de las tablas.
+- **La página del profesorado** (`profesorado.html`) enlaza con el examen y con los bancos de Moodle, y propone un guion de dos clases con el laboratorio.
 :::

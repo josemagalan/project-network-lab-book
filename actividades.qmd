@@ -164,11 +164,13 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 ### Examen imprimible {.unnumbered #h-examen}
 
-1 ejercicio.
+2 cajas «En el portal» y 1 ejercicio.
 
 | Actividad | Título | Sección | Nivel |
 |---|---|:-:|:-:|
 | [Ejercicio 10.8](10-caso.qmd#ejercicio-caso-practica) | El congreso, de principio a fin | [10.8](10-caso.qmd#sec-caso-practica) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [En el portal](18-examen.qmd#sec-examen-proyecto) | «Tu tabla» | [18.3](18-examen.qmd#sec-examen-proyecto) |  |
+| [En el portal](18-examen.qmd#sec-examen-enlaces) | «El congreso, en tres modelos» | [18.7](18-examen.qmd#sec-examen-enlaces) |  |
 
 ### Bancos de preguntas para Moodle {.unnumbered #h-moodle}
 
@@ -440,6 +442,13 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [En el portal](17-ejercicios.qmd#sec-ejercicios-generar) | «Un proyecto, varios ejercicios» | [17.1](17-ejercicios.qmd#sec-ejercicios-generar) | Ejercicios |  |
 | [En el portal](17-ejercicios.qmd#sec-ejercicios-corregir) | «Un error, una casilla» | [17.4](17-ejercicios.qmd#sec-ejercicios-corregir) | Ejercicios |  |
 | [En el portal](17-ejercicios.qmd#sec-ejercicios-asignatura) | «El proyecto como enunciado» | [17.5](17-ejercicios.qmd#sec-ejercicios-asignatura) | Ejercicios |  |
+
+### 18. Exámenes imprimibles {.unnumbered #a-cap-18}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [En el portal](18-examen.qmd#sec-examen-proyecto) | «Tu tabla» | [18.3](18-examen.qmd#sec-examen-proyecto) | Examen imprimible |  |
+| [En el portal](18-examen.qmd#sec-examen-enlaces) | «El congreso, en tres modelos» | [18.7](18-examen.qmd#sec-examen-enlaces) | Examen imprimible |  |
 
 ### 19. Bancos de preguntas para Moodle {.unnumbered #a-cap-19}
 
