@@ -257,6 +257,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 5.6](05-tiempos.qmd#ejemplo-tiempos-matriz) | La pasada en la matriz | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | Ruta guiada | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 5.6](05-tiempos.qmd#ejercicio-tiempos-matriz) | La matriz de la mudanza | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 5.7](05-tiempos.qmd#ejercicio-tiempos-dag) | La escalera | [5.7](05-tiempos.qmd#sec-tiempos-dag) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 5.8](05-tiempos.qmd#ejercicio-tiempos-pl) | La mudanza como programa lineal | [5.8](05-tiempos.qmd#sec-tiempos-pl) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 
 ### 6. Holguras y caminos críticos {.unnumbered #a-cap-6}
 
