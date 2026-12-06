@@ -446,3 +446,10 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | Actividad | Título | Sección | Pestaña | Nivel |
 |---|---|:-:|---|:-:|
 | [En el portal](19-moodle.qmd#sec-moodle-generar) | «Vista previa» | [19.2](19-moodle.qmd#sec-moodle-generar) | Bancos de preguntas para Moodle |  |
+
+### 20. Preparar una asignatura {.unnumbered #a-cap-20}
+
+| Actividad | Título | Sección | Pestaña | Nivel |
+|---|---|:-:|---|:-:|
+| [En el portal](20-asignatura.qmd#sec-asignatura-itinerarios) | Exploración libre | [20.3](20-asignatura.qmd#sec-asignatura-itinerarios) | — |  |
+| [En el portal](20-asignatura.qmd#sec-asignatura-sesion) | «Dos clases con el laboratorio» | [20.5](20-asignatura.qmd#sec-asignatura-sesion) | — |  |

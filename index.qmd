@@ -61,7 +61,7 @@ Las secciones llevan una etiqueta de nivel: [[Básico]{.largo}[B]{.corto}]{.nive
 - **Básico y avanzado.** Añade los algoritmos que hay detrás (ordenación topológica, construcción de la red PERT con el mínimo de ficticias), las holguras independiente y de suceso, las otras distribuciones y los índices de criticidad y crucialidad. Sirve para una asignatura más completa o para el máster.
 - **Para saber más.** Historia, resultados teóricos y lecturas para seguir por cuenta propia.
 
-El [índice general](indice.qmd) muestra todas las secciones con su nivel, y el [índice de actividades](actividades.qmd) reúne los ejemplos, las cajas «En el portal» y los ejercicios, por capítulo y por pestaña del portal.
+Qué secciones elegir para cada tipo de asignatura, de grado o de máster, lo propone el capítulo [](#sec-asignatura){.capitulo}. El [índice general](indice.qmd) muestra todas las secciones con su nivel, y el [índice de actividades](actividades.qmd) reúne los ejemplos, las cajas «En el portal» y los ejercicios, por capítulo y por pestaña del portal.
 
 ## Para el profesorado {.unnumbered #profesorado}
 

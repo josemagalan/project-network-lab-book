@@ -2,9 +2,9 @@
 
 <!-- Archivo generado por filtros/indices.py en cada «quarto render» (pre-render). No lo edites a mano: los cambios se perderían. Para cambiar el contenido, cambia los capítulos; para cambiar el formato, cambia el script. -->
 
-El libro tiene 20 capítulos y 127 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 25 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 21 secciones no llevan nivel.
+El libro tiene 20 capítulos y 135 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 25 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 29 secciones no llevan nivel.
 
-Las actividades —69 ejemplos reproducibles, 18 cajas «En el portal» y 90 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
+Las actividades —69 ejemplos reproducibles, 20 cajas «En el portal» y 90 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
 
 ## El libro de un vistazo {.unnumbered #vistazo}
 
@@ -29,8 +29,8 @@ Las actividades —69 ejemplos reproducibles, 18 cajas «En el portal» y 90 eje
 | [17. Los ejercicios del portal](17-ejercicios.qmd) | — | — | — | 0 | 3 | 0 |
 | [18. Exámenes imprimibles](18-examen.qmd) | — | — | — | 0 | 0 | 0 |
 | [19. Bancos de preguntas para Moodle](19-moodle.qmd) | — | — | — | 0 | 1 | 0 |
-| [20. Preparar una asignatura](20-asignatura.qmd) | — | — | — | 0 | 0 | 0 |
-| **Total** | **67** | **25** | **14** | **69** | **18** | **90** |
+| [20. Preparar una asignatura](20-asignatura.qmd) | — | — | — | 0 | 2 | 0 |
+| **Total** | **67** | **25** | **14** | **69** | **20** | **90** |
 
 ## 1. Proyectos, actividades y redes {.unnumbered #cap-1}
 
@@ -219,4 +219,11 @@ En preparación.
 
 ## 20. Preparar una asignatura {.unnumbered #cap-20}
 
-En preparación.
+- [20.1 Dónde se enseñan las redes de proyectos](20-asignatura.qmd#sec-asignatura-donde)
+- [20.2 Qué cubre el libro y qué no](20-asignatura.qmd#sec-asignatura-cubre)
+- [20.3 Itinerarios](20-asignatura.qmd#sec-asignatura-itinerarios)
+- [20.4 Por qué así](20-asignatura.qmd#sec-asignatura-porque)
+- [20.5 Una sesión tipo](20-asignatura.qmd#sec-asignatura-sesion)
+- [20.6 Evaluar](20-asignatura.qmd#sec-asignatura-evaluar)
+- [20.7 Materiales propios](20-asignatura.qmd#sec-asignatura-materiales)
+- [20.8 Reproducibilidad](20-asignatura.qmd#sec-asignatura-reproducibilidad)
