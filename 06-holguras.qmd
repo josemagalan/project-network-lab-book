@@ -371,7 +371,7 @@ Los tiempos son TE(4) = 10, TL(4) = 15, TE(7) = 19 y TL(7) = 19. Sobre los suces
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **La lista de todos los caminos**, en el último paso de la ruta guiada o del taller, con su duración; y el **Gantt**, con la holgura total de cada actividad como línea discontinua.
 - **¿Y si…?**, en la ruta guiada y en el taller: cambia la duración de una o varias actividades y mira cómo cambian las fechas, las holguras y los caminos críticos.
-- **Cálculo**, en la pestaña Ejercicios: además de las fechas, pide las cuatro holguras, las actividades críticas y los caminos críticos, y los corrige con error consecuente.
+- **Cálculo**, en la pestaña Ejercicios: además de las fechas, pide la holgura total, la libre y la independiente (y la de seguridad, si se marca), las actividades críticas y los caminos críticos, y los corrige con error consecuente.
 - **Detective**, con la red ROY o la PERT y los errores de cálculo: siembra holguras mal calculadas y actividades críticas equivocadas.
 :::
 

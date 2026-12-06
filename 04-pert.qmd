@@ -467,7 +467,7 @@ Con la tabla del caso tipo (A precede a C y a D; B precede a C y a E; D precede 
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Comparar métodos**, en la red PERT de la ruta guiada: la misma tabla con los siete métodos de este capítulo. Cada tarjeta tiene su «Aprende más», con lo que hace el método, qué garantiza y cómo lo aplica el portal; «Ver lado a lado» pone dos redes juntas, y el dibujo progresivo se puede seguir paso a paso.
-- **Construir la PERT**, en la pestaña Ejercicios: el portal genera una tabla nueva y corrige tu red, con la nota de la sección -@sec-pert-comprobar. En Practicar, «Ver la red mínima» y «Ver la red de las reglas» enseñan dos soluciones.
+- **Construir la PERT**, en la pestaña Ejercicios: el portal genera una tabla nueva y corrige tu red, con la nota de la sección -@sec-pert-comprobar. En Practicar, «Ver una solución» enseña una red correcta con el método que elijas; al entregar en el modo Examen, «Ver la red mínima» y «Ver la red de las reglas» enseñan dos.
 - **Detective**, con la red PERT y los errores de la red, de cálculo o todos. Los de cálculo, en el capítulo 5.
 - **Taller:** escribe o pega tu tabla y pasa a la red PERT para ver la ruta guiada de las reglas, compararla con otros métodos o hacer el Reto de ficticias.
 :::
