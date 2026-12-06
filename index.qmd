@@ -57,11 +57,11 @@ Lo que podrás hacer al terminar el recorrido básico del capítulo.
 
 Las secciones llevan una etiqueta de nivel: [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. En el índice lateral «En esta página» aparecen abreviadas como [[B]{.corto}]{.nivel .basico .solo-corto}, [[A]{.corto}]{.nivel .avanzado .solo-corto} y [[+]{.corto}]{.nivel .saber-mas .solo-corto}. El recorrido básico puede leerse de forma continua sin las ampliaciones: incluye los objetivos y el resumen de cada capítulo.
 
-- **Solo el recorrido básico.** Cubre lo que se enseña en una asignatura de grado: la tabla de precedencias, las redes ROY y PERT, el cálculo de tiempos y holguras, los caminos críticos, las tres estimaciones del PERT, la probabilidad de cumplir un plazo y la simulación de Montecarlo, con los índices de criticidad y crucialidad.
+- **El recorrido básico, en dos bloques.** El **núcleo**, capítulos 1 a 10, es lo que se enseña en casi cualquier asignatura que trate el tema: la tabla de precedencias, las redes ROY y PERT, el cálculo de tiempos y holguras, los caminos críticos, las tres estimaciones del PERT, la probabilidad de cumplir un plazo y la simulación de Montecarlo, con los índices de criticidad y crucialidad, y un caso completo. Las **extensiones**, capítulos 11 a 13 (desfases, coste–tiempo y recursos), son independientes entre sí: muchas asignaturas no las dan, y cada una puede elegir las que necesite. El capítulo [](#sec-asignatura){.capitulo} propone qué elegir según el tipo de asignatura.
 - **Básico y avanzado.** Añade los algoritmos que hay detrás (ordenación topológica, construcción de la red PERT con el mínimo de ficticias), las holguras independiente y de suceso, las otras distribuciones y más sobre los índices de criticidad y crucialidad (la criticidad como derivada, otros índices). Sirve para una asignatura más completa o para el máster.
 - **Para saber más.** Historia, resultados teóricos y lecturas para seguir por cuenta propia.
 
-Qué secciones elegir para cada tipo de asignatura, de grado o de máster, lo propone el capítulo [](#sec-asignatura){.capitulo}. El [índice general](indice.qmd) muestra todas las secciones con su nivel, y el [índice de actividades](actividades.qmd) reúne los ejemplos, las cajas «En el portal» y los ejercicios, por capítulo y por pestaña del portal.
+El [índice general](indice.qmd) muestra todas las secciones con su nivel, y el [índice de actividades](actividades.qmd) reúne los ejemplos, las cajas «En el portal» y los ejercicios, por capítulo y por pestaña del portal.
 
 ## Para el profesorado {.unnumbered #profesorado}
 
