@@ -403,7 +403,7 @@ Hasta aquí, cada actividad se ha sorteado con la beta-PERT de sus tres tiempos.
 
 Las cuatro primeras dan casi lo mismo, y las tres últimas, proyectos muy distintos. Van Slyke hizo la misma prueba con uniformes y triangulares: las medias cambiaban, pero las actividades más críticas eran las mismas, y concluyó que, para planificar, el resultado era esencialmente el mismo [@vanslyke1963, pp. 849–850]. En Mecánicas no pasa: con la triangular y la uniforme cambia hasta el camino más crítico. La razón está en la media y la varianza de cada curva:
 
-- La **normal truncada** y la **lognormal** se construyen con la media y la varianza de las fórmulas de examen, y la **beta clásica** es casi la beta-PERT (capítulo 7). Cambia la forma; el centro y la anchura apenas cambian (truncar en 0 solo los mueve si una actividad puede acercarse a 0).
+- La **normal truncada** y la **lognormal** se construyen con la media y la varianza de las fórmulas del PERT, y la **beta clásica** es casi la beta-PERT (capítulo 7). Cambia la forma; el centro y la anchura apenas cambian (truncar en 0 solo los mueve si una actividad puede acercarse a 0).
 - La **triangular** tiene media (a + m + b)/3, y la **uniforme**, (a + b)/2: no usa m. Con actividades sesgadas a la derecha, como B (2, 3, 8) o F (2, 3, 9), las medias crecen. La de F pasa de 3,83 con la beta-PERT a 4,67 con la triangular y a 5,5 con la uniforme, y B → F → I → J → K se convierte en el camino más largo.
 - La **discreta** de tres puntos conserva la media de la beta-PERT, pero con el 1/6 de probabilidad en cada extremo tiene mucha más varianza: la de B es 3,89, frente a 1,03. Más varianza en caminos paralelos, más retraso esperado: la media del proyecto sube a 15,87 sin que haya cambiado ninguna media. Como todas sus actividades son discretas, el portal da la cuenta exacta de las 19 683 combinaciones.
 
@@ -421,7 +421,7 @@ Las cuatro primeras dan casi lo mismo, y las tres últimas, proyectos muy distin
 <details>
 <summary>**Ver el resultado**</summary>
 
-Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más crítico es B → F → I → J → K (0,548), por delante del de las medias (0,315). La normal del portal, en cambio, sigue en N(14,17; 1,92), porque se calcula con las fórmulas de examen de a, m y b. En **Distribuciones por actividad** se puede elegir la curva de cada actividad por separado, y con **discreta**, editar sus valores y probabilidades.
+Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más crítico es B → F → I → J → K (0,548), por delante del de las medias (0,315). La normal del portal, en cambio, sigue en N(14,17; 1,92), porque se calcula con las fórmulas del PERT de a, m y b. En **Distribuciones por actividad** se puede elegir la curva de cada actividad por separado, y con **discreta**, editar sus valores y probabilidades.
 </details>
 :::
 

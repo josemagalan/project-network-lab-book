@@ -116,8 +116,8 @@ book:
     - avisos.qmd            # siempre al final: los apéndices nuevos van antes
 
 lang: es
-libro-version: "0.1"                         # borrador; la 1.0 será la primera edición archivada en Zenodo
-libro-revision: "6 de diciembre de 2026"     # fecha de la última revisión; cambiarla con cada versión
+libro-version: "0.8"                         # borrador; la 1.0 será la primera edición archivada en Zenodo
+libro-revision: "7 de diciembre de 2026"     # fecha de la última revisión; cambiarla con cada versión
 portal-url: https://josemagalan.github.io/project-network-lab/
 
 language:   # etiquetas accesibles

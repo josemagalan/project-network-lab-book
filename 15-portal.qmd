@@ -85,7 +85,7 @@ Cada paso trae su explicación y su fórmula con las cifras, y resalta en la red
 E espera a A, que acaba en 2, y a B, que acaba en 3. Escribe ES(E) = 2 y EF(E) = 6 y pulsa **Comprobar**. El portal responde, casilla a casilla: «Has tomado la que termina antes. ¿Puede empezar antes de que terminen todas?» y «La suma está bien; revisa el comienzo.». Debajo: «Te queda un intento.». Corrige y vuelve a comprobar.
 :::
 
-Hay modo predicción, con un solo intento, en la ruta de «Del enunciado a la tabla», en el cálculo de examen de «El TCL y sus trampas» y, tras pulsar **Paso a paso**, en «Tres tiempos» y en las tres extensiones. En «Réplica a réplica» de M7 se elige qué predecir: nada, la duración o el camino crítico. Los capítulos de la primera parte lo usan en casi todos sus ejemplos reproducibles.
+Hay modo predicción, con un solo intento, en la ruta de «Del enunciado a la tabla», en el cálculo del PERT de «El TCL y sus trampas» y, tras pulsar **Paso a paso**, en «Tres tiempos» y en las tres extensiones. En «Réplica a réplica» de M7 se elige qué predecir: nada, la duración o el camino crítico. Los capítulos de la primera parte lo usan en casi todos sus ejemplos reproducibles.
 
 **Proyectar.** En la ruta guiada, en la red ROY y en la PERT, y en la ruta de «Del enunciado a la tabla», el botón **Proyectar** pone la red a toda la pantalla y la explicación del paso debajo, en grande, con el reproductor (figura -@fig-portal-proyectar). Las flechas avanzan; Esc sale. Es el modo para el aula: la clase ve la red y la fórmula a la vez. La casilla del modo predicción no se ve al proyectar: márcala antes, y las preguntas seguirán ahí.
 

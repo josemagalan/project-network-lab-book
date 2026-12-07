@@ -2,7 +2,7 @@
 
 *Redes PERT, CPM y ROY en un laboratorio interactivo*
 
-> **Borrador, versión 0.1.** El libro se está escribiendo. La versión y la fecha de revisión están en `_quarto.yml` (`libro-version` y `libro-revision`).
+> **Borrador, versión 0.8.** Los 20 capítulos están escritos y en revisión. La versión y la fecha de revisión están en `_quarto.yml` (`libro-version` y `libro-revision`).
 
 Libro para aprender a planificar proyectos con redes, con actividades sobre el portal [Project Network Lab](https://josemagalan.github.io/project-network-lab/) ([repositorio](https://github.com/josemagalan/project-network-lab)). Está pensado para estudiantes de grado en ingeniería, y sus secciones avanzadas sirven también para el máster. Es el libro hermano de [*Evolución a la vista*](https://josemagalan.github.io/genetic-algorithms-lab-book/), y sigue sus convenciones.
 

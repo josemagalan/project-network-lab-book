@@ -71,7 +71,7 @@ Si una actividad dura entre a y b, ¿qué duración se pone en la red?
 <p style="text-align:center"><strong>tₑ = (a + 4m + b) / 6 &nbsp;&nbsp;&nbsp;&nbsp; σ² = ((b − a) / 6)²</strong></p>
 ```
 
-La media pesa cuatro veces la duración más probable y una vez cada extremo. La varianza supone que entre a y b caben unas seis desviaciones típicas, σ, como en la distribución normal, que tiene el 99,73 % de sus valores entre μ − 3σ y μ + 3σ [@hillier2001, p. 486]. La desviación típica es σ = (b − a)/6, y la varianza, su cuadrado. Son las **fórmulas de examen**: así las llama el portal, porque son las que se usan para calcular a mano.
+La media pesa cuatro veces la duración más probable y una vez cada extremo. La varianza supone que entre a y b caben unas seis desviaciones típicas, σ, como en la distribución normal, que tiene el 99,73 % de sus valores entre μ − 3σ y μ + 3σ [@hillier2001, p. 486]. La desviación típica es σ = (b − a)/6, y la varianza, su cuadrado. Son las **fórmulas del PERT**, las clásicas del método, y las que se usan para calcular a mano.
 
 En Mecánicas, F tiene a = 2, m = 3 y b = 9 días:
 
@@ -109,8 +109,8 @@ Con el ejemplo de Nicholas y Steyn, una actividad de 3, 5 y 13 días [@nicholas2
 **Errores frecuentes.** El paso a paso del portal reconoce tres, y te avisa si escribes uno de estos valores:
 
 - dar la desviación típica, (b − a)/6, como si fuera la varianza;
-- dar la media de la triangular, (a + m + b)/3, en lugar de la de examen, que cuenta m cuatro veces;
-- dar la varianza de la curva beta-PERT que dibuja el portal, que se parece, pero no es la fórmula de examen (sección -@sec-tres-betas).
+- dar la media de la triangular, (a + m + b)/3, en lugar de la del PERT, que cuenta m cuatro veces;
+- dar la varianza de la curva beta-PERT que dibuja el portal, que se parece, pero no es la fórmula del PERT (sección -@sec-tres-betas).
 
 Y un cuarto que no se ve en el número: la varianza se mide en **días al cuadrado**. Es fácil escribir, por inercia, «8,25 semanas» para una varianza que en realidad son 8,25 semanas².
 
@@ -267,13 +267,13 @@ Deja para el capítulo 8 la z, la probabilidad y el plazo.
 ## Resumen {.unnumbered #resumen}
 
 - Una duración incierta se describe con tres estimaciones: la optimista a, la más probable m (la moda) y la pesimista b. Lo habitual es que la curva tenga la cola a la derecha.
-- Las fórmulas de examen son tₑ = (a + 4m + b)/6 y σ² = ((b − a)/6)². La varianza se mide en unidades al cuadrado.
+- Las fórmulas del PERT son tₑ = (a + 4m + b)/6 y σ² = ((b − a)/6)². La varianza se mide en unidades al cuadrado.
 - La media no es el 50 %: con la cola a la derecha, más probable < mediana < media.
 - El PERT calcula el proyecto con las medias. La suma de las duraciones más probables sale corta, y la de las pesimistas no es un plan; el camino crítico depende de las duraciones.
 - La media de un camino es la suma de las medias; su varianza, la suma de las varianzas si las actividades son independientes. Nunca se suman las desviaciones, y conviene no redondear antes de sumar.
 - Tomar solo el camino crítico de las medias da una duración esperada que nunca es demasiado grande y suele ser demasiado pequeña: un camino casi crítico y más incierto puede acabar mandando.
 
-**Puedes seguir cuando** sepas calcular tₑ y σ² con las fórmulas de examen, y la media y la varianza del camino crítico de las medias.
+**Puedes seguir cuando** sepas calcular tₑ y σ² con las fórmulas del PERT, y la media y la varianza del camino crítico de las medias.
 
 Para seguir el recorrido básico, continúa por el [capítulo «El TCL y sus trampas»](08-tcl.qmd), donde la media y la varianza del camino crítico se convierten en la probabilidad de cumplir un plazo.
 
@@ -287,14 +287,14 @@ Para seguir el recorrido básico, continúa por el [capítulo «El TCL y sus tra
 
 Dos tercios de la moda y un tercio del punto medio del recorrido, que es lo mismo que (a + 4m + b)/6. Un aviso de notación: los exponentes de Malcolm et al. son los parámetros habituales de la beta menos 1. Una beta(4, 4), en su notación, tiene α = γ = 3.
 
-**Ninguna beta cumple siempre las dos fórmulas.** Fijados a, m y b, hay que elegir qué beta se dibuja, y no hay ninguna que tenga a la vez, en todos los casos, la media y la varianza de examen. El portal maneja dos («Aprende más» del apartado «Tres tiempos»):
+**Ninguna beta cumple siempre las dos fórmulas.** Fijados a, m y b, hay que elegir qué beta se dibuja, y no hay ninguna que tenga a la vez, en todos los casos, la media y la varianza del PERT. El portal maneja dos («Aprende más» del apartado «Tres tiempos»):
 
-- La **beta-PERT**, con parámetros α = 1 + 4(m − a)/(b − a) y β = 1 + 4(b − m)/(b − a). Su media es exactamente la de examen. Su varianza no: es (μ − a)(b − μ)/7, donde μ es la media. Si es simétrica, α = β = 3, y la varianza es (b − a)²/28, mayor que (b − a)²/36: el recorrido abarca entonces √28 ≈ 5,29 desviaciones, no 6. Es la que dibuja y simula el portal.
-- La **beta clásica**, la de Malcolm et al.: moda en m y desviación (b − a)/6. Su varianza es exactamente la de examen; su media se aparta un poco. Si es simétrica, es la beta(4, 4), y su media es m.
+- La **beta-PERT**, con parámetros α = 1 + 4(m − a)/(b − a) y β = 1 + 4(b − m)/(b − a). Su media es exactamente la del PERT. Su varianza no: es (μ − a)(b − μ)/7, donde μ es la media. Si es simétrica, α = β = 3, y la varianza es (b − a)²/28, mayor que (b − a)²/36: el recorrido abarca entonces √28 ≈ 5,29 desviaciones, no 6. Es la que dibuja y simula el portal.
+- La **beta clásica**, la de Malcolm et al.: moda en m y desviación (b − a)/6. Su varianza es exactamente la del PERT; su media se aparta un poco. Si es simétrica, es la beta(4, 4), y su media es m.
 
-¿Cuándo tiene la beta-PERT más varianza que la fórmula de examen? Llamando p = (m − a)/(b − a) a la posición de m en el recorrido, la beta-PERT tiene más varianza si p está entre ½ − √2/4 y ½ + √2/4, es decir, entre 0,146 y 0,854; si m está muy cerca de un extremo, tiene menos. En la actividad A de Klastorin, (2, 6, 14), la fórmula de examen da 6,67 y 4; la beta-PERT, 6,67 y 4,89; y la beta clásica, 6,54 y 4. En F de Mecánicas, (2, 3, 9), con p = 1/7 ≈ 0,143, la beta-PERT tiene varianza 1,35, un poco menos que 1,36.
+¿Cuándo tiene la beta-PERT más varianza que la fórmula del PERT? Llamando p = (m − a)/(b − a) a la posición de m en el recorrido, la beta-PERT tiene más varianza si p está entre ½ − √2/4 y ½ + √2/4, es decir, entre 0,146 y 0,854; si m está muy cerca de un extremo, tiene menos. En la actividad A de Klastorin, (2, 6, 14), la fórmula del PERT da 6,67 y 4; la beta-PERT, 6,67 y 4,89; y la beta clásica, 6,54 y 4. En F de Mecánicas, (2, 3, 9), con p = 1/7 ≈ 0,143, la beta-PERT tiene varianza 1,35, un poco menos que 1,36.
 
-Esto importa en los capítulos 8 y 9: la simulación del portal sortea con la beta-PERT, así que su varianza no es exactamente la de examen, unas veces mayor y otras menor.
+Esto importa en los capítulos 8 y 9: la simulación del portal sortea con la beta-PERT, así que su varianza no es exactamente la del PERT, unas veces mayor y otras menor.
 
 ::: {.callout-tip .ejemplo #ejemplo-tres-betas title="Ejemplo reproducible · Las dos betas de A"}
 **Datos.** La actividad A del proyecto de Klastorin, (2, 6, 14), con la beta clásica superpuesta.
@@ -306,14 +306,14 @@ Esto importa en los capítulos 8 y 9: la simulación del portal sortea con la be
 <details>
 <summary>**Ver el resultado**</summary>
 
-La beta clásica es más estrecha y tiene la joroba más alta: tiene menos varianza, 4, frente a 4,89 de la beta-PERT. La tabla de comparación lo resume: fórmula de examen 6,67 y 4; beta-PERT 6,67 y 4,89; beta clásica 6,54 y 4; triangular 7,33 y 6,22.
+La beta clásica es más estrecha y tiene la joroba más alta: tiene menos varianza, 4, frente a 4,89 de la beta-PERT. La tabla de comparación lo resume: fórmula del PERT 6,67 y 4; beta-PERT 6,67 y 4,89; beta clásica 6,54 y 4; triangular 7,33 y 6,22.
 </details>
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-tres-betas title="Ejercicio · ¿Más o menos varianza?"}
-1. Calcula la varianza de la beta-PERT de B de Mecánicas, (2, 3, 8), con (μ − a)(b − μ)/7, y compárala con la de examen.
+1. Calcula la varianza de la beta-PERT de B de Mecánicas, (2, 3, 8), con (μ − a)(b − μ)/7, y compárala con la del PERT.
 2. Haz lo mismo con C, (1, 2, 9).
-3. ¿Por qué una sale mayor que la de examen y la otra menor? Compruébalo en el portal eligiendo B y C en el ejemplo de Mecánicas.
+3. ¿Por qué una sale mayor que la del PERT y la otra menor? Compruébalo en el portal eligiendo B y C en el ejemplo de Mecánicas.
 
 <details>
 <summary>**Ver la solución**</summary>

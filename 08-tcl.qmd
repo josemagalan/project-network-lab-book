@@ -35,7 +35,7 @@ El caso «Pocas actividades» es esta misma demostración con la beta-PERT (0, 0
 [Abrir: el caso «Pocas actividades»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ux=few&nota=en){.abrir target="_blank"}
 :::
 
-### El cálculo de examen
+### El cálculo del PERT
 
 Si la duración del proyecto es la del camino crítico de las medias, y esa duración es una normal N(μ; σ²), la probabilidad de terminar en el plazo o antes es la de una normal. Se **tipifica**, es decir, se mide a cuántas desviaciones típicas de la media está el plazo, y se busca en la tabla de la normal estándar:
 
@@ -49,7 +49,7 @@ En Mecánicas, con el plazo de 16 días:
 - z = (16 − 14,17)/1,384 = 1,32;
 - en la tabla, Φ(1,32) = 0,9066. Sin redondear z, 0,9073.
 
-Según el cálculo de examen, el taller cumple el plazo de 16 días algo más de 9 veces de cada 10. Con 15 días, z = 0,60 y la probabilidad baja a 0,7257. Con el plazo igual a la media, z = 0 y la probabilidad es exactamente 0,5: la normal es simétrica. No es una contradicción con el capítulo 7, donde la media de una actividad asimétrica no era el 50 %: aquí se supone que la suma ya es normal.
+Según el cálculo del PERT, el taller cumple el plazo de 16 días algo más de 9 veces de cada 10. Con 15 días, z = 0,60 y la probabilidad baja a 0,7257. Con el plazo igual a la media, z = 0 y la probabilidad es exactamente 0,5: la normal es simétrica. No es una contradicción con el capítulo 7, donde la media de una actividad asimétrica no era el 50 %: aquí se supone que la suma ya es normal.
 
 **Al revés: el plazo para una probabilidad.** Si el taller quiere prometer una fecha que cumpla el 90 % de las veces, busca en la tabla la z que deja 0,90 a su izquierda, z = 1,28, y despeja el plazo:
 
@@ -132,19 +132,19 @@ En su ejemplo, el camino crítico de las medias dura 44 semanas, con varianza 9,
 | 2. Duraciones independientes | Causas comunes | Correlación | Sección -@sec-tcl-limites |
 | 3. Duración normal | Pocas actividades, asimétricas | Pocas actividades; Asimetría | Secciones -@sec-tcl-plazo y -@sec-tcl-limites |
 
-: Las tres aproximaciones del cálculo de examen y los casos del apartado «El TCL y sus trampas» del portal que las ponen a prueba. {#tbl-tcl-aproximaciones}
+: Las tres aproximaciones del cálculo del PERT y los casos del apartado «El TCL y sus trampas» del portal que las ponen a prueba. {#tbl-tcl-aproximaciones}
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-aproximaciones title="Ejemplo reproducible · El proyecto de Hillier y Lieberman"}
 **Datos.** El ejemplo «Reliable Construction Co. con tres tiempos» del portal, que tiene los mismos datos que el de Hillier y Lieberman, con el plazo de 47 semanas.
 
-**Predice.** ¿Qué probabilidad da el cálculo de examen? Después, pulsa «Compáralo con la simulación del proyecto entero»: ¿sube o baja?
+**Predice.** ¿Qué probabilidad da el cálculo del PERT? Después, pulsa «Compáralo con la simulación del proyecto entero»: ¿sube o baja?
 
 [Abrir: el ejemplo de Hillier y Lieberman en «El TCL y sus trampas»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ue=hl&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
 
-Con el cálculo de examen, A → B → C → E → F → J → L → N, μ = 44, σ² = 9, z = 1 y P = 0,8413. La simulación del proyecto entero baja a 0,81. La tabla de caminos explica parte de la diferencia: A → B → C → E → F → J → K → N tiene media 43, y A → B → C → I → J → L → N, 42; también pueden terminar los últimos.
+Con el cálculo del PERT, A → B → C → E → F → J → L → N, μ = 44, σ² = 9, z = 1 y P = 0,8413. La simulación del proyecto entero baja a 0,81. La tabla de caminos explica parte de la diferencia: A → B → C → E → F → J → K → N tiene media 43, y A → B → C → I → J → L → N, 42; también pueden terminar los últimos.
 </details>
 :::
 
@@ -172,17 +172,17 @@ Para cada situación, di cuál de las tres aproximaciones deja de valer:
 
 El proyecto termina cuando termina su **último** camino. Su duración es el máximo de las duraciones de los caminos, y para cumplir el plazo tienen que llegar a tiempo **todos**. Por eso la probabilidad de que el proyecto cumpla el plazo nunca es mayor que la del camino con menos probabilidad. Cada camino que llega al final con alguna posibilidad de retrasarse la baja un poco más. Es el **sesgo de la fusión** (en inglés, *merge bias*): donde se juntan varios caminos, se juntan también sus riesgos [@nicholas2012, p. 246]. Es la convergencia de caminos del capítulo 3, ahora con duraciones inciertas.
 
-El cálculo de examen mira un solo camino, así que no ve la fusión, y por eso su probabilidad tiende a salir demasiado alta. (La normal de ese camino también puede equivocarse por su cuenta, en los dos sentidos, si el camino no se parece a una normal.) Klastorin lo llama el mayor problema del PERT clásico: siempre que hay caminos en paralelo, da estimaciones optimistas [@klastorin2004, p. 140].
+El cálculo del PERT mira un solo camino, así que no ve la fusión, y por eso su probabilidad tiende a salir demasiado alta. (La normal de ese camino también puede equivocarse por su cuenta, en los dos sentidos, si el camino no se parece a una normal.) Klastorin lo llama el mayor problema del PERT clásico: siempre que hay caminos en paralelo, da estimaciones optimistas [@klastorin2004, p. 140].
 
 **Dos caminos independientes.** Si dos caminos no comparten ninguna actividad y las duraciones de las actividades son independientes (sin causas comunes, como el mismo equipo o el mismo proveedor), las duraciones de los caminos también lo son, y la probabilidad de que lleguen los dos a tiempo es el **producto** de sus probabilidades:
 
 - Dos caminos con un 50 % cada uno dan un 25 %; cinco, un 3 % [@nicholas2012, p. 246].
 - Dos tareas independientes en paralelo, cada una con un 50 % de probabilidad de acabar en 30 días (por ejemplo, normales de media 30), y plazo de 30 días: el proyecto lo cumple una de cada cuatro veces. La probabilidad de retraso es 0,75; con siete tareas en paralelo, del 99,2 % [@klastorin2004, p. 153].
-- El ejemplo de Klastorin con dos rutas: B → D, de media 15 y varianza 5, y A → C, de media 14 y varianza 7, con un plazo de 17. El cálculo de examen solo mira B → D: P = 0,81. Pero A → C llega a tiempo con P = 0,872, y la probabilidad de que lleguen los dos es 0,81 × 0,872 ≈ 0,706 [@klastorin2004, pp. 139–140].
+- El ejemplo de Klastorin con dos rutas: B → D, de media 15 y varianza 5, y A → C, de media 14 y varianza 7, con un plazo de 17. El cálculo del PERT solo mira B → D: P = 0,81. Pero A → C llega a tiempo con P = 0,872, y la probabilidad de que lleguen los dos es 0,81 × 0,872 ≈ 0,706 [@klastorin2004, pp. 139–140].
 
 **También crece la duración esperada.** Dos tareas en paralelo duran 6 o 10 semanas al 50 %. Cada una tiene media 8, pero el proyecto dura 6 solo si las dos duran 6, una vez de cada cuatro; las otras tres veces dura 10. Su media es 9, no 8; con tres tareas, 9,5 [@klastorin2004, pp. 200–201]. Es lo que advertían Malcolm et al.: los tiempos esperados que da el PERT son demasiado pequeños [@malcolm1959, p. 654]; nunca demasiado grandes.
 
-**Mecánicas.** El primer paso del cálculo de examen ya avisaba: «Casi crítico: B–F–I–J–K (14)». Por su cuenta, ese camino cumple el plazo de 16 días con P = 0,87, **menos** que el crítico de las medias (0,91), porque tiene casi el doble de varianza. La regla de tomar el crítico de las medias ni siquiera ha elegido el camino más arriesgado. ¿Se multiplican entonces 0,91 y 0,87? Tampoco: los dos caminos comparten B, I, J y K, y si B se retrasa, se retrasan los dos. No son independientes, y multiplicar como si lo fueran da una **cota por abajo**, 0,79, no la probabilidad. La probabilidad de que lleguen los dos a tiempo está entre esa cota y la del camino con menos probabilidad, 0,87 (sección -@sec-tcl-maximo).
+**Mecánicas.** El primer paso del cálculo del PERT ya avisaba: «Casi crítico: B–F–I–J–K (14)». Por su cuenta, ese camino cumple el plazo de 16 días con P = 0,87, **menos** que el crítico de las medias (0,91), porque tiene casi el doble de varianza. La regla de tomar el crítico de las medias ni siquiera ha elegido el camino más arriesgado. ¿Se multiplican entonces 0,91 y 0,87? Tampoco: los dos caminos comparten B, I, J y K, y si B se retrasa, se retrasan los dos. No son independientes, y multiplicar como si lo fueran da una **cota por abajo**, 0,79, no la probabilidad. La probabilidad de que lleguen los dos a tiempo está entre esa cota y la del camino con menos probabilidad, 0,87 (sección -@sec-tcl-maximo).
 
 **Cómo se mide: la simulación.** Para saber la probabilidad del proyecto entero se puede **simular**: sortear una duración para cada actividad según su curva, calcular el fin del proyecto con las fechas de siempre, repetirlo muchas veces y contar en cuántas se cumple el plazo. El portal hace 10 000 réplicas con la beta-PERT de cada actividad; con la misma semilla sale siempre lo mismo, y **Otra simulación** cambia la semilla. El capítulo 9 lo explica a fondo; aquí basta con la idea. En Mecánicas, el plazo de 16 días se cumple en el 81 % de las réplicas, frente al 91 % de la normal, y la duración media es de 14,66 días, medio día más que los 14,17 del camino crítico de las medias (figura -@fig-tcl-proyecto).
 
@@ -195,14 +195,14 @@ El cálculo de examen mira un solo camino, así que no ve la fusión, y por eso 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-fusion title="Ejemplo reproducible · ¿Una sola ruta crítica?"}
 **Datos.** El ejemplo de Klastorin con dos rutas en paralelo, «¿Una sola ruta crítica?», con plazo de 17 días. Sus actividades son normales, así que la cuenta del producto es exacta.
 
-**Predice.** ¿Qué probabilidad da el cálculo de examen? ¿Y la simulación del proyecto entero? Después, abre el caso **Fusión de caminos**: con 4 caminos a 1 día del crítico, ¿cuánto baja la probabilidad? ¿Y con 8 caminos de la misma media?
+**Predice.** ¿Qué probabilidad da el cálculo del PERT? ¿Y la simulación del proyecto entero? Después, abre el caso **Fusión de caminos**: con 4 caminos a 1 día del crítico, ¿cuánto baja la probabilidad? ¿Y con 8 caminos de la misma media?
 
 [Abrir: el ejemplo de las dos rutas en «El TCL y sus trampas»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ue=tr&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
 
-Cálculo de examen: B → D, z = 0,89 y P = 0,8133 (0,8145 sin redondear). En «El proyecto entero», la cuenta exacta da 0,710 y la simulación 0,713, con una duración media de 15,93 días en lugar de 15. En **Fusión de caminos**, el crítico es una normal de media 20 y varianza 4, y el plazo es de 22: la normal dice 0,841 hagan lo que hagan los deslizadores. Con 4 caminos a 1 día (el estado inicial), la simulación baja a 0,683 (cuenta exacta 0,684); con 8 caminos de la misma media, a 0,25, y la duración media sube a 22,86.
+Cálculo del PERT: B → D, z = 0,89 y P = 0,8133 (0,8145 sin redondear). En «El proyecto entero», la cuenta exacta da 0,710 y la simulación 0,713, con una duración media de 15,93 días en lugar de 15. En **Fusión de caminos**, el crítico es una normal de media 20 y varianza 4, y el plazo es de 22: la normal dice 0,841 hagan lo que hagan los deslizadores. Con 4 caminos a 1 día (el estado inicial), la simulación baja a 0,683 (cuenta exacta 0,684); con 8 caminos de la misma media, a 0,25, y la duración media sube a 22,86.
 </details>
 :::
 
@@ -226,7 +226,7 @@ Cálculo de examen: B → D, z = 0,89 y P = 0,8133 (0,8145 sin redondear). En «
 
 Los tres casos de esta sección son sintéticos: un solo camino de actividades iguales. En «Pocas actividades» y «Asimetría», el plazo es la media, donde la normal da exactamente 0,5; en «Correlación», la media más una desviación típica. El portal compara la normal con la simulación de ese camino. Dos avisos para leerlos:
 
-- La normal de estos casos usa la media y la varianza de la **beta-PERT**, la curva que se sortea, y no las fórmulas de examen. Así la diferencia mide solo la forma o la correlación. Como anunciaba el capítulo 7, la varianza de la beta-PERT es unas veces mayor que la de examen (en las actividades del camino crítico de Mecánicas) y otras menor: en (0, 0, 12) es 2,86, no 4.
+- La normal de estos casos usa la media y la varianza de la **beta-PERT**, la curva que se sortea, y no las fórmulas del PERT. Así la diferencia mide solo la forma o la correlación. Como anunciaba el capítulo 7, la varianza de la beta-PERT es unas veces mayor que la del PERT (en las actividades del camino crítico de Mecánicas) y otras menor: en (0, 0, 12) es 2,86, no 4.
 - La **distancia KS** (de Kolmogórov y Smirnov) es la mayor separación vertical entre la curva acumulada de la simulación y la de la normal. Cero es un ajuste perfecto; cuanto mayor, peor se parece la normal.
 
 **Pocas actividades.** El TCL necesita muchos sumandos. En el caso «Pocas actividades», cada actividad es una beta-PERT (0, 0, 12), muy asimétrica. Con 1 actividad, la probabilidad de terminar en la media o antes es 0,60, no 0,50, porque la mediana de una curva con la cola a la derecha queda por debajo de la media (capítulo 7); con 3 actividades, 0,55; con 10, 0,53; con 30, 0,51. La KS baja de 0,12 con 1 actividad a 0,05 con 3 y a 0,016 con 30. Las colas también se separan: con una actividad, la probabilidad de terminar en μ + 2σ o antes es 0,95, no 0,98 (cifra calculada con el núcleo del portal). Aquí la normal no siempre es optimista: en la media se queda corta. La forma puede equivocarse hacia los dos lados; la fusión, solo hacia abajo.
@@ -267,9 +267,9 @@ Con ρ = 0, σ² = 10 y σ = √10 ≈ 3,16. Con ρ = 0,5, σ² = 10 + 10 · 9 �
 
 ## Cuánto se equivoca la normal [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tcl-cuanto}
 
-Entonces, ¿sirve para algo el cálculo de examen?
+Entonces, ¿sirve para algo el cálculo del PERT?
 
-La tabla -@tbl-tcl-cuanto compara, en los cuatro proyectos del capítulo, la probabilidad de la normal con la de la simulación del proyecto entero. La columna del medio simula con duraciones normales, con las medias y varianzas de examen: así se separa lo que se debe a la fusión de caminos de lo que se debe a la beta-PERT.
+La tabla -@tbl-tcl-cuanto compara, en los cuatro proyectos del capítulo, la probabilidad de la normal con la de la simulación del proyecto entero. La columna del medio simula con duraciones normales, con las medias y varianzas del PERT: así se separa lo que se debe a la fusión de caminos de lo que se debe a la beta-PERT.
 
 | Proyecto | Plazo | Normal del camino crítico | Simulación con normales | Simulación con la beta-PERT |
 |:--|:-:|:-:|:-:|:-:|
@@ -300,7 +300,7 @@ La respuesta depende también de la curva que se suponga. Hillier y Lieberman si
 <details>
 <summary>**Ver el resultado**</summary>
 
-Normal, 0,907 y media 14,17; simulación, 0,813 y media 14,66. Con otras semillas, la simulación se mueve alrededor de 0,81 (entre 0,80 y 0,82): con 10 000 réplicas, el error de muestreo es de unas 4 milésimas. La tabla de caminos muestra B → F → I → J → K con 0,869, por debajo del crítico. El portal avisa también de que la simulación sortea con la beta-PERT, cuya varianza no es la de examen.
+Normal, 0,907 y media 14,17; simulación, 0,813 y media 14,66. Con otras semillas, la simulación se mueve alrededor de 0,81 (entre 0,80 y 0,82): con 10 000 réplicas, el error de muestreo es de unas 4 milésimas. La tabla de caminos muestra B → F → I → J → K con 0,869, por debajo del crítico. El portal avisa también de que la simulación sortea con la beta-PERT, cuya varianza no es la del PERT.
 </details>
 :::
 
@@ -317,7 +317,7 @@ Con 15,94 días, la simulación da 0,80: el plazo «del 90 %» solo se cumple 8 
 ## Resumen {.unnumbered #resumen}
 
 - El TCL dice que una suma de muchas duraciones independientes, sin que ninguna domine, se parece a una normal, sea cual sea la forma de cada una. Por eso la duración de un camino se modela con una normal de media la suma de las medias y varianza la suma de las varianzas.
-- El cálculo de examen: z = (plazo − μ)/σ y P = Φ(z) con el camino crítico de las medias; al revés, plazo = μ + z·σ. Si dos caminos empatan en media, se toma el de mayor varianza.
+- El cálculo del PERT: z = (plazo − μ)/σ y P = Φ(z) con el camino crítico de las medias; al revés, plazo = μ + z·σ. Si dos caminos empatan en media, se toma el de mayor varianza.
 - El cálculo hace tres aproximaciones: el crítico de las medias es el más largo, sus duraciones son independientes y su suma es normal.
 - La fusión de caminos: el proyecto termina con su último camino, así que su probabilidad de cumplir el plazo no pasa de la del camino con menos probabilidad, y la duración esperada crece. Con caminos independientes (sin actividades comunes y con duraciones independientes, sin causas comunes), las probabilidades se multiplican; si comparten actividades, con duraciones independientes, el producto es una cota por abajo.
 - Con pocas actividades, asimétricas, la normal no se ajusta, y puede errar hacia los dos lados; con duraciones correlacionadas, se queda estrecha.
@@ -336,7 +336,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «Montecarlo e ín
 - cov = 1 + 25/36 + 4/36 + 0 = 65/36 ≈ 1,81;
 - ρ = (65/36) / √(69/36 · 114/36) ≈ 0,73.
 
-**Cotas.** Con duraciones independientes, dos caminos que comparten actividades se mueven juntos: si una actividad común se retrasa, se retrasan los dos. Entonces la probabilidad de que lleguen los dos a tiempo está entre el **producto** de sus probabilidades y la **menor** de las dos. Para el proyecto entero, por debajo de eso y por encima del producto de las probabilidades de todos los caminos. En Mecánicas, con las normales de examen y el plazo de 16 días:
+**Cotas.** Con duraciones independientes, dos caminos que comparten actividades se mueven juntos: si una actividad común se retrasa, se retrasan los dos. Entonces la probabilidad de que lleguen los dos a tiempo está entre el **producto** de sus probabilidades y la **menor** de las dos. Para el proyecto entero, por debajo de eso y por encima del producto de las probabilidades de todos los caminos. En Mecánicas, con las normales del PERT y el plazo de 16 días:
 
 - producto de los dos caminos, 0,789; de todos los caminos, 0,784;
 - la menor de las dos, 0,870 (B → F → I → J → K);
@@ -344,7 +344,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «Montecarlo e ín
 
 Simulando el proyecto con duraciones normales sale lo mismo, 0,83; con la beta-PERT, 0,81.
 
-**Repartir la caída, con cuidado.** De 0,907 a 0,832, la causa es la fusión. De 0,832 a 0,813, la beta-PERT: en parte porque su varianza es mayor que la de examen (el camino crítico tiene σ² = 2,07 con la beta-PERT, frente a 1,92; con esa varianza, la normal ya daría 0,899) y en parte por la forma. El reparto depende del orden en que se descuenten las causas. Con 15 días es más limpio: la normal da 0,726, y las dos simulaciones, 0,61. Toda la caída es fusión.
+**Repartir la caída, con cuidado.** De 0,907 a 0,832, la causa es la fusión. De 0,832 a 0,813, la beta-PERT: en parte porque su varianza es mayor que la del PERT (el camino crítico tiene σ² = 2,07 con la beta-PERT, frente a 1,92; con esa varianza, la normal ya daría 0,899) y en parte por la forma. El reparto depende del orden en que se descuenten las causas. Con 15 días es más limpio: la normal da 0,726, y las dos simulaciones, 0,61. Toda la caída es fusión.
 
 **La media del máximo de dos normales.** Clark (1961) dio la fórmula para la media del máximo de dos normales, X~1~ y X~2~, con covarianza cov:
 
@@ -399,7 +399,7 @@ Con cov = 0, a = √8 ≈ 2,83 y α = 0: E[máx] = 20 + 2,83 · 0,399 ≈ 21,13.
 **El primer análisis de los supuestos.** MacCrimmon y Ryavec (1964) estudiaron con detalle matemático los supuestos del PERT, actividad a actividad y en la red, y midieron sus errores. El «Aprende más» del apartado «El TCL y sus trampas» del portal los cita junto a Schonberger.
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
-- **El TCL y sus trampas (M6)**, en la pestaña Duraciones inciertas: el cálculo de examen, con la probabilidad para un plazo o el plazo para una probabilidad, y el paso a paso con predicción, que reconoce los errores frecuentes; la fusión de caminos, pocas actividades, asimetría y correlación, con sus deslizadores; y el proyecto entero, con la simulación, el histograma, «Ver como tabla», la distancia KS y la tabla de caminos.
+- **El TCL y sus trampas (M6)**, en la pestaña Duraciones inciertas: el cálculo del PERT, con la probabilidad para un plazo o el plazo para una probabilidad, y el paso a paso con predicción, que reconoce los errores frecuentes; la fusión de caminos, pocas actividades, asimetría y correlación, con sus deslizadores; y el proyecto entero, con la simulación, el histograma, «Ver como tabla», la distancia KS y la tabla de caminos.
 - **Los ejemplos:** Mecánicas con tres tiempos, el de Klastorin, el de Hillier y Lieberman, las dos rutas, las dos tareas en paralelo y cualquier tabla propia.
 - **Aprende más**, en el apartado «El TCL y sus trampas»: por qué una normal, las tres aproximaciones, la fusión de caminos, los otros límites y la simulación.
 - **Probabilidad (TCL)**, en la pestaña Ejercicios: z, probabilidad y plazo, con error consecuente, y **La otra ruta**, con la probabilidad de que lleguen dos rutas a tiempo. **Ver la solución en M6** abre el mismo proyecto en este apartado.
