@@ -1,0 +1,28 @@
+{
+  "_nota": "Sustituciones exclusivas de la edición PDF. Cada «buscar» debe aparecer exactamente una vez en el HTML del archivo indicado; si la fuente cambia, el generador se detiene en lugar de imprimir un texto desajustado. No modifican los .qmd.",
+  "index.html": [
+    {
+      "buscar": "Intenta predecir el resultado antes de abrirlo; después abre el portal y explica qué coincide con tu predicción y qué te ha hecho cambiar de idea. El botón <strong>Abrir</strong> lleva al portal exactamente en el estado del ejemplo, de modo que el resultado coincide con el del libro.",
+      "poner": "Intenta predecir el resultado antes de leerlo: en esta edición aparece justo después del ejemplo, con el rótulo «Resultado». Después abre el portal y explica qué coincide con tu predicción y qué te ha hecho cambiar de idea. El enlace <strong>Abrir</strong> lleva al portal exactamente en el estado del ejemplo, de modo que el resultado coincide con el del libro."
+    },
+    {
+      "buscar": "El botón <strong>Explorar</strong> abre la pestaña correspondiente.",
+      "poner": "El enlace <strong>Explorar</strong> abre la pestaña correspondiente."
+    },
+    {
+      "buscar": "Cuando tiene solución, está plegada al final de la caja; intenta resolverlo antes de abrirla.",
+      "poner": "Cuando tiene solución, está al final del capítulo, en «Soluciones de los ejercicios»; intenta resolverlo antes de consultarla. Cada ejercicio enlaza con su solución, y cada solución con su ejercicio."
+    },
+    {
+      "buscar": "En el índice lateral «En esta página» aparecen abreviadas como",
+      "poner": "En el índice del libro aparecen abreviadas como"
+    }
+  ],
+  "avisos.html": [
+    {
+      "buscar": "Al final de cada página, y en el índice lateral, está el enlace <strong>Enviar un comentario sobre esta página</strong>. Abre un formulario de GitHub con la página y la versión del libro ya rellenas.",
+      "poner": "En la versión web, al final de cada página y en el índice lateral, está el enlace <strong>Enviar un comentario sobre esta página</strong>. Abre un formulario de GitHub con la página y la versión del libro ya rellenas. Si escribes a partir de este PDF, indica el número de la sección o de la actividad."
+    }
+  ],
+  "pdf_leer_final": "<section id=\"leer--edicion-pdf\" class=\"level2 unnumbered pdf-edicion\"><h2 class=\"unnumbered\">Esta edición en PDF</h2><p>Este PDF reproduce, en páginas, el texto de la versión web del libro y se genera a partir de las mismas fuentes. Conserva la numeración de capítulos, secciones, figuras y actividades, de modo que puede usarse junto con la web.</p><p><strong>La versión en línea es gratuita</strong> y está en <a href=\"{site}\">{site_text}</a>. Conviene tenerla a mano mientras lees: desde ella el portal se abre con un clic y siempre recoge la última revisión del texto.</p><p>El portal no se ejecuta dentro del PDF. Los enlaces <strong>Abrir</strong> llevan al laboratorio en la web, en el estado de cada ejemplo, y necesitan conexión. Los resultados de los ejemplos aparecen a continuación de cada ejemplo, y las soluciones de los ejercicios, al final de su capítulo.</p>{qr}<p>Las remisiones a otras partes del libro son enlaces internos del PDF.</p></section>"
+}

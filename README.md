@@ -38,6 +38,8 @@ node comprobaciones/html.cjs
 node comprobaciones/comprobar.cjs
 ```
 
+La edición en PDF se genera desde estas mismas fuentes con `pdf/generar.py`, el generador de *Evolución a la vista* adaptado a este libro: la web se imprime en Chromium con una hoja de impresión que lleva las soluciones al final de cada capítulo, añade portada, créditos e índice con páginas y comprueba el resultado. Mientras el libro esté en revisión, el PDF sale como borrador y sin DOI. Requisitos e instrucciones en [`pdf/LEEME.md`](pdf/LEEME.md).
+
 Las figuras propias están en `figuras/`, junto al guion que las genera; los SVG y PNG se versionan, así que para generar el libro no hace falta ejecutar los guiones. La [portada vectorial](figuras/portada.svg) aparece en la página inicial del libro. Su [guion editable](figuras/portada.py) genera también una [adaptación horizontal](figuras/portada-horizontal.svg); la [ficha de la portada](figuras/portada.md) explica cómo regenerarla y su licencia.
 
 ## Comentarios
@@ -57,6 +59,7 @@ Los autores agradecen el apoyo del plan Claude Team para científicos de Anthrop
 ## Licencia
 
 - Texto, figuras propias y ejercicios: [CC BY 4.0](LICENSE-CONTENT.md).
-- Código (`filtros/`, `comprobaciones/`, `figuras/` y `comentarios.js`): [MIT](LICENSE).
+- Código (`filtros/`, `comprobaciones/`, `figuras/`, `pdf/` y `comentarios.js`): [MIT](LICENSE).
+- La tipografía Noto Sans del PDF (`pdf/fuentes/`) conserva su licencia, SIL OFL 1.1 (`pdf/fuentes/OFL-NotoSans.txt`).
 - Los componentes de terceros conservan su licencia: KaTeX (MIT, `vendor/katex/LICENSE`) y el estilo APA de CSL (CC BY-SA 3.0, `vendor/csl/LEEME.md`).
 - La licencia del portal no se extiende al libro: cada recurso indica la suya.
