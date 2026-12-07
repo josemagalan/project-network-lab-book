@@ -121,7 +121,7 @@ El examen, `examen.html`, tiene sus propios parámetros, detrás de `#`:
 | `ee`, `et` | un ejemplo del portal, `own`; empaquetado | El proyecto del modelo A: un ejemplo o una tabla propia |
 | `dv` | `s`, `o`, `r` | El documento a la vista: enunciado, solución o rúbrica |
 
-La cabecera, los extras, el papel y los puntos también viajan en el enlace (`eh`, `ea`, `pp`, `pt`): se eligen en la página. El banco de Moodle, `moodle.html`, solo lee de su dirección `v=moodle`, `lang` y `nota`; lo demás se elige en la página.
+La cabecera, los extras, el papel, la escala y los puntos también viajan en el enlace (`eh`, `ea`, `pp`, `es`, `pt`): se eligen en la página. La escala, `es`, vale `10` (sin el parámetro), `20` o `100`. El banco de Moodle, `moodle.html`, solo lee de su dirección `v=moodle`, `lang` y `nota`; lo demás se elige en la página.
 
 ## Lo que se puede exportar {#sec-direcciones-exportar}
 

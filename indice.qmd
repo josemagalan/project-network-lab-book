@@ -2,7 +2,7 @@
 
 <!-- Archivo generado por filtros/indices.py en cada «quarto render» (pre-render). No lo edites a mano: los cambios se perderían. Para cambiar el contenido, cambia los capítulos; para cambiar el formato, cambia el script. -->
 
-El libro tiene 20 capítulos y 143 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 25 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 37 secciones no llevan nivel.
+El libro tiene 20 capítulos y 144 secciones. En la primera parte, 67 son de nivel [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, 25 de nivel [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y 14 de nivel [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. El **recorrido básico** son las secciones azules: se leen seguidas, capítulo a capítulo, sin las demás. Las avanzadas amplían el recorrido básico y suelen apoyarse en él; «Para saber más» cierra cada capítulo con lecturas y temas que el libro no desarrolla. La segunda parte, «El portal en clase», es para el profesorado: sus 38 secciones no llevan nivel.
 
 Las actividades —69 ejemplos reproducibles, 25 cajas «En el portal» y 90 ejercicios— están listadas en el [índice de actividades](actividades.qmd), por capítulo y por pestaña del portal.
 
@@ -223,6 +223,7 @@ Las actividades —69 ejemplos reproducibles, 25 cajas «En el portal» y 90 eje
 - [19.3 Importar y montar el cuestionario](19-moodle.qmd#sec-moodle-importar)
 - [19.4 Series encadenadas](19-moodle.qmd#sec-moodle-series)
 - [19.5 La semilla de cada pregunta](19-moodle.qmd#sec-moodle-semilla)
+- [19.6 Fuera de Moodle](19-moodle.qmd#sec-moodle-fuera)
 
 ## 20. Preparar una asignatura {.unnumbered #cap-20}
 

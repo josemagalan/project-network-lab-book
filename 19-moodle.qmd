@@ -117,12 +117,23 @@ El nombre da la etapa, el nivel, el número de actividades (`n`), la semilla (`s
 
 Con eso, una pregunta se puede reproducir ante una reclamación. La retroalimentación de cada pregunta enlaza con el mismo ejercicio o enunciado en el laboratorio y con su solución, paso a paso o en M6 y M7. Qué pasa si el generador del portal ha cambiado desde que se creó el banco, en la sección [-@sec-portal-enlace].
 
+## Fuera de Moodle {#sec-moodle-fuera}
+
+El banco es Moodle XML, el formato propio de Moodle, y otras plataformas no lo leen directamente. Lo que sí importan, comprobado en su documentación el 7 de diciembre de 2026:
+
+- **Canvas** importa paquetes QTI 1.2 y 2.1 y copias de seguridad de cursos de Moodle, pero no un archivo de preguntas de Moodle XML; y Moodle dejó de exportar QTI a partir de la versión 2.1 ([guía de Canvas](https://guides.instructure.com/m/4152/l/40724-how-do-i-import-quizzes-from-qti-packages); [herramienta de importación](https://community.canvaslms.com/docs/DOC-2676)).
+- **Blackboard Learn** importa paquetes QTI 2.1 como bancos o conjuntos de preguntas, y solo de verdadero o falso, opción múltiple, respuesta múltiple, rellenar un hueco y ensayo ([ayuda de Blackboard](https://help.blackboard.com/node/29551)).
+- **Brightspace** importa en su biblioteca de preguntas archivos CSV y paquetes QTI; el CSV no admite las preguntas de rellenar huecos ni las de varias respuestas cortas ([base de conocimiento de D2L](https://community.d2l.com/brightspace/kb/articles/3411-question-library)).
+
+Casi todas las etapas son preguntas Cloze, con varios huecos en una misma pregunta, y ninguno de esos caminos las conserva tal cual. Pasar el banco por un Moodle de prueba para sacar una copia de seguridad o un paquete QTI, o usar un conversor, puede funcionar con algunas etapas; nosotros no lo hemos probado, y cada pregunta habría que revisarla. Fuera de Moodle, el portal ofrece dos caminos que no dependen de la plataforma: el **examen imprimible** (capítulo [](#sec-examen){.capitulo}) y los **ejercicios con semilla** en modo Examen, que se reparten con un enlace; el enlace con la entrega sirve para revisarla, no como prueba de la nota (capítulo [](#sec-ejercicios){.capitulo}).
+
 ## Resumen {.unnumbered #resumen}
 
 - `moodle.html` genera un banco en Moodle XML con 24 etapas (de la 0 a la 22, con la 4a y la 4b), de la tabla al Montecarlo y los desfases, en tres niveles y con 1 a 50 ejemplares por categoría. Cada pregunta enlaza con su ejercicio en el laboratorio.
 - En las preguntas por etapas, cada pregunta de cálculo da los resultados correctos de la anterior. En las series, cada estudiante sigue con los suyos, y el error se arrastra.
 - Se importa en el banco de preguntas del curso (en Moodle 5, en uno de sus bancos), con una pregunta aleatoria por categoría en el cuestionario y la solución visible solo después de cerrarlo.
 - El nombre de cada pregunta lleva su semilla y la versión del generador, para reproducirla.
+- Canvas, Blackboard y Brightspace no importan Moodle XML, y sus formatos no conservan las preguntas Cloze; fuera de Moodle, el examen imprimible y los ejercicios con semilla.
 
 **Puedes seguir cuando** sepas generar un banco con las etapas que enseñas, importarlo y montar un cuestionario en el que cada estudiante reciba ejemplares distintos.
 
