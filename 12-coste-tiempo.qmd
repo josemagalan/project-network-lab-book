@@ -216,6 +216,14 @@ Con 7, **9 días** (136): compensan los pasos de 2, 3, 4 y 6, pero no el de 8. L
 </details>
 ::::
 
+::: {.callout-note .en-app title="En el portal · Extensiones, «Coste–tiempo»"}
+[Explorar Mecánicas con costes](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA){.explorar target="_blank"}
+
+- Elige una fila de la tabla de compresión, o un punto de la curva: las redes y el Gantt pasan a esa duración, y lo que se ha acortado lleva un −1.
+- Escribe un **Indirecto por periodo** y mira dónde queda el **Coste total mínimo**. Si lo subes, ¿la duración más barata se acorta o se alarga?
+- Con **Paso a paso** y el modo predicción, decide en cada paso qué acortar antes de ver lo que hace la regla.
+:::
+
 ## Resumen {.unnumbered #resumen}
 
 - Cada actividad tiene un punto normal y un punto urgente; entre los dos, una recta. La pendiente es lo que cuesta cada día que se le quita.

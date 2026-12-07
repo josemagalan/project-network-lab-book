@@ -231,6 +231,14 @@ La pestaña trae también Mecánicas con 6 operarios, con las duraciones de la t
 </details>
 ::::
 
+::: {.callout-note .en-app title="En el portal · Extensiones, «Recursos»"}
+[Explorar el perfil de Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=rs&step=0&nota=en&we=own&wt=LYxFhbLYiIIiFgihAiGULGMLiEJERdgYiIUREQzhcNiUdhUUgpDjEcjMYiEgEREjA4hcaj0nipFhZBFggi8JGkbk0SlBGhc3ksJh8vnkVI8_msihMkocKl8oJELIs1n1Ch07j8VJNSqk1o9Lq9ErMFJULrcJlwipsmlBLhZEmpImtlq1orETLpdgA&wr=Operarios%3A&wm=lev){.explorar target="_blank"}
+
+- En **Nivelar**, con el calendario **A mano**, retrasa D día a día: ¿cuándo deja de bajar el pico del perfil?
+- Cambia a **Recursos limitados**, pon 5 operarios y compara **El de la regla** con el **Óptimo**. ¿Alarga la regla el proyecto?
+- Prueba otras reglas de prioridad con los mismos 5 operarios: ¿cuál da el mejor calendario?
+:::
+
 ## Resumen {.unnumbered #resumen}
 
 - El perfil de un recurso suma, periodo a periodo, lo que usan las actividades en marcha. El trabajo total no depende del calendario; su reparto, sí.

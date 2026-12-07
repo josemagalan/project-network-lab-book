@@ -168,6 +168,10 @@ Con los resultados del ejercicio [](#ejercicio-tiempos-delante):
 - Activa **Matriz** en cualquier paso: la misma pasada se ve sobre la matriz de encadenamiento de la sección -@sec-tiempos-matriz.
 :::
 
+La figura -@fig-tiempos-roy recoge el resultado de las dos pasadas en Mecánicas: en cada caja, ES, d y EF arriba, y LS y LF abajo.
+
+![La red ROY de Mecánicas del Sureste con las cuatro fechas de cada actividad, al terminar la pasada hacia atrás (caja de 7 campos: ES, duración y EF arriba; LS, la holgura total, aún sin calcular, y LF abajo). Captura del portal, generada con `figuras/05-capturas.cjs`.](figuras/05-roy.png){#fig-tiempos-roy fig-alt="Red ROY de izquierda a derecha, de Inicio a Fin. Cada caja da arriba ES, duración y EF, y abajo LS, un punto y LF. A: 0 2 2, 1 3. B: 0 3 3, 0 3. C: 0 2 2, 3 5. D: 0 8 8, 4 12. E: 3 4 7, 3 7. F: 3 3 6, 4 7. G: 3 2 5, 5 7. H: 7 1 8, 11 12. I: 7 2 9, 7 9. J: 9 3 12, 9 12. K: 12 1 13, 12 13."}
+
 ## Los tiempos de los sucesos en la red PERT [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tiempos-sucesos}
 
 ¿Y si las actividades son flechas?
@@ -208,6 +212,8 @@ TE: 1: 0; 2: 3; 3: 3; 4: 3; 5: 7; 6: 7; 7: 9; 8: 12; 9: 13. TL: igual en todos m
 Sin f1, al suceso 3 solo llega A: TE(3) = 2. E empieza en 2 y termina en 6, así que TE(5) = máx {6, 6} = 6; TE(6) = máx {5, 6} = 6, TE(7) = 8 y TE(8) = máx {8, 7, 11} = 11. El proyecto duraría 12 días, uno menos: E ya no espera a B, y el cálculo da por buena una red que no es la del proyecto. Olvidar una ficticia de dependencia no da error en el cálculo; da una red equivocada, y fechas equivocadas.
 </details>
 :::
+
+![La red PERT de Mecánicas del Sureste con el tiempo temprano (a la izquierda, en negro) y el tardío (a la derecha, en rojo) de cada suceso. Solo el suceso 4 tiene holgura: TE = 3 y TL = 5. Captura del portal, generada con `figuras/05-capturas.cjs`.](figuras/05-pert.png){#fig-tiempos-pert fig-alt="Red PERT con nueve sucesos numerados y, sobre cada uno, dos casillas: TE y TL. 1: 0 y 0. 2: 3 y 3. 3: 3 y 3. 4: 3 y 5. 5: 7 y 7. 6: 7 y 7. 7: 9 y 9. 8: 12 y 12. 9: 13 y 13. Flechas: A = 2 del 1 al 3, B = 3 del 1 al 2, C = 2 del 1 al 4, D = 8 del 1 al 8, E = 4 del 3 al 5, F = 3 del 2 al 5, G = 2 del 4 al 6, H = 1 del 5 al 8, I = 2 del 6 al 7, J = 3 del 7 al 8, K = 1 del 8 al 9, y las ficticias f1 del 2 al 3, f2 del 2 al 4 y f3 del 5 al 6, de trazos."}
 
 :::: {.callout-note .ejercicio #ejercicio-tiempos-sucesos title="Ejercicio · La mudanza, con D más corta"}
 Supón que preparar el laboratorio nuevo, D, dura 3 días en lugar de 5. La red PERT de la mudanza es la del capítulo 4: A (1, 2), D (1, 3), C (2, 4), B (2, 5), E (5, 6), H (3, 7), G (6, 8) y F (7, 8), con las ficticias f1 del 4 al 5, f2 del 3 al 5 y f3 del 6 al 7.
@@ -335,6 +341,8 @@ La vista Matriz sigue los mismos pasos que la red: en cada uno se resaltan la fi
 La fila de K tiene un 8 en la columna de D, un 1 en la de H y un 3 en la de J: ES(K) = máx {0 + 8, 7 + 1, 9 + 3} = 12. La columna de B tiene un 3 en las filas de E, F y G: LS(B) = mín {3 − 3, 4 − 3, 5 − 3} = 0. Avanza hasta el paso 18 para ver K, y hasta el 30 para ver B.
 </details>
 :::
+
+![La matriz de encadenamiento de Mecánicas del Sureste al terminar las dos pasadas: en cada celda, la duración de la predecesora (columna) de la actividad de la fila; a la derecha, el ES de cada fila, y abajo, el LS de cada columna. Captura del portal, generada con `figuras/05-capturas.cjs`.](figuras/05-matriz.png){#fig-tiempos-matriz fig-alt="Tabla cuadrada con filas y columnas Inicio, A a K y Fin. Celdas con número: A, B, C y D tienen 0 en la columna de Inicio; E, 2 en A y 3 en B; F, 3 en B; G, 3 en B y 2 en C; H, 4 en E y 3 en F; I, 4 en E, 3 en F y 2 en G; J, 2 en I; K, 8 en D, 1 en H y 3 en J; Fin, 1 en K. Columna ES: 0, 0, 0, 0, 0, 3, 3, 3, 7, 7, 9, 12 y 13. Fila LS: Inicio 0, A 1, B 0, C 3, D 4, E 3, F 4, G 5, H 11, I 7, J 9, K 12 y Fin 13."}
 
 :::: {.callout-note .ejercicio #ejercicio-tiempos-matriz title="Ejercicio · La matriz de la mudanza"}
 1. Escribe la matriz de encadenamiento de la mudanza, con Inicio y Fin.

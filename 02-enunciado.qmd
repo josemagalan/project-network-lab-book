@@ -56,6 +56,10 @@ Dos frases no dan ninguna: la de la furgoneta y la de «D puede ir en paralelo c
 </details>
 :::
 
+La figura -@fig-enunciado-ruta es la ruta en el paso de la frase del transporte: el fragmento subrayado en el texto, lo que da arriba a la derecha y la tabla tal como va hasta ese paso.
+
+![La mudanza en la ruta paso a paso de «Del enunciado a la tabla», en el paso 13 de 26: la frase «El transporte empieza cuando acaban B, C y D» subrayada en el texto, las tres precedencias que da y la tabla hasta ese paso, con la fila de E resaltada. Captura del portal, generada con `figuras/02-capturas.cjs`.](figuras/02-ruta.png){#fig-enunciado-ruta fig-alt="Captura en dos columnas. A la izquierda, el texto del enunciado de la mudanza con la frase «El transporte empieza cuando acaban B, C y D» recuadrada en amarillo. A la derecha, arriba, el recuadro «Frase de dependencia» dice que la frase da B → E, C → E y D → E; en medio, el reproductor en el paso 13 de 26; abajo, la tabla hasta este paso: A Inventario 3 sin predecesoras; B Embalar el vidrio 2, A; C Embalar equipos 2, A; D Preparar el laboratorio 5 sin predecesoras; E Transporte, sin duración todavía, con predecesoras B, C y D, fila resaltada."}
+
 ::: {.callout-note .en-app title="En el portal · Del enunciado a la tabla, «Practicar»"}
 [Explorar la mudanza en «Practicar»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=m0&st=mudanza&nota=en){.explorar target="_blank"}
 
@@ -192,6 +196,8 @@ Una redundancia **no es un error**. La tabla con A → E describe el mismo proye
 Todo esto vale para las relaciones de fin a comienzo sin desfase, las únicas que usamos de momento. Con desfases (capítulo 11), A → B → C ya no implica necesariamente lo mismo que A → C.
 
 **Ciclos.** Un **ciclo** es una cadena de precedencias que vuelve a su punto de partida: A → C, C → B y B → A. Cada actividad del ciclo tendría que esperar a terminar ella misma, así que ninguna de ellas puede empezar, y el proyecto no se puede completar (las actividades que no dependen del ciclo sí podrían empezar). Un ciclo no es un aviso, sino un **error**: casi siempre viene de una frase leída al revés, y hay que corregirlo antes de seguir. Con un ciclo tampoco hay tabla depurada, porque no tiene sentido preguntarse qué precedencias sobran en un proyecto imposible.
+
+![Una precedencia redundante frente a un ciclo. A la izquierda, A → B y B → E ya implican A → E (de trazos): sobra, pero no es un error. A la derecha, A → C, C → B y B → A vuelven al punto de partida: ninguna de las tres puede empezar. Figura propia, generada con `figuras/02-redundancia.py`.](figuras/02-redundancia.svg){#fig-enunciado-redundancia fig-alt="Dos paneles con cajas y flechas. Precedencia redundante: flechas de A a B y de B a E, y una flecha curva de trazos de A a E; debajo, «sobra, pero no es un error». Ciclo: tres cajas rojas, A arriba, C abajo a la derecha y B abajo a la izquierda, con flechas rojas de A a C, de C a B y de B a A; debajo, «ninguna puede empezar: es un error»."}
 
 ::: {.callout-tip .ejemplo #ejemplo-enunciado-mudanza-depurar title="Ejemplo reproducible · La redundancia de la mudanza"}
 **Datos.** La tabla de la mudanza tal como sale de leer todas las frases, con A → E incluida: E tiene como predecesoras A, B, C y D.

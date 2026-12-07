@@ -128,6 +128,9 @@ Todas menos G son críticas, y hay cuatro caminos críticos: A → B → E → F
 1. ES, EF, LS, LF: A 0, 5, 0, 5; B 0, 3, 0, 3; C 5, 7, 5, 7; D 3, 7, 3, 7. Las cuatro tienen holgura total 0. Hay dos caminos críticos, A → C y B → D. B → C dura 5 y no es crítico: B termina en 3 y C empieza en 5.
 2. Todos menos el 4. El camino crítico es B (1, 2), f1 (2, 3), E (3, 5), f3 (5, 6), I (6, 7), J (7, 8) y K (8, 9).
 3. Porque el tiempo entre sus sucesos es mayor que su duración. A va del 1 al 3: tiene 3 días y dura 2. D, del 1 al 8: tiene 12 y dura 8. F, del 2 al 5: tiene 4 y dura 3. H, del 5 al 8: tiene 5 y dura 1. Las diferencias son sus holguras totales: 1, 4, 1 y 4.
+
+![La red de cuatro actividades en el taller, en el paso del camino crítico: las cuatro son críticas (en rojo), pero la flecha de B a C no lo es, porque B acaba en 3 y C empieza en 5. Captura del portal, generada con `figuras/06-capturas.cjs`.](figuras/06-cuatro.png){#fig-holguras-cuatro fig-alt="Red ROY de Inicio a Fin con cuatro cajas en rojo. Arriba, A (0, 5, 5; 0, 0, 5) y C (5, 2, 7; 5, 0, 7), unidas por una flecha roja. Abajo, B (0, 3, 3; 0, 0, 3) y D (3, 4, 7; 3, 0, 7), unidas por una flecha roja. Una flecha gris, fina, va de B a C. De Inicio a A y a B, y de C y D a Fin, flechas rojas."}
+
 </details>
 ::::
 
@@ -166,6 +169,10 @@ El portal pide la holgura libre de dos actividades de ejemplo: C, que tiene meno
 Holgura libre: A 1, B 0, C 1, D 4, E 0, F 1, G 2, H 4, I 0, J 0, K 0. Solo C tiene menos holgura libre que total (1 frente a 3): su sucesora, G, empieza en 3 porque espera a B. En las demás actividades con holgura, la sucesora espera a otra que termina más tarde, y la holgura libre es igual a la total.
 </details>
 :::
+
+La figura -@fig-holguras-gantt dibuja las dos holguras en el Gantt: la libre se puede gastar sin mover a nadie; lo que va de la libre a la total, solo moviendo a alguna sucesora.
+
+![Holgura libre y holgura total en el Gantt de Mecánicas del Sureste, a fechas tempranas. Detrás de cada actividad no crítica, el tramo relleno claro es su holgura libre y el de trazos, lo que le falta hasta la total. En C se ven las dos (1 y 3); en las demás coinciden. Figura propia, generada con `figuras/06-holguras.py`.](figuras/06-holguras.svg){#fig-holguras-gantt fig-alt="Diagrama de Gantt con once barras, de A a K, y un eje de 0 a 13. B, E, I, J y K, críticas, en rojo y sin holgura. A va de 0 a 2 con 1 de holgura libre; C, de 0 a 2, con 1 de libre (hasta 3) y 2 más de trazos (hasta 5): libre 1, total 3. D, de 0 a 8, con 4 de libre; F, de 3 a 6, con 1; G, de 3 a 5, con 2; H, de 7 a 8, con 4. Cada una lleva a la derecha el rótulo «libre x · total y»."}
 
 :::: {.callout-note .ejercicio #ejercicio-holguras-libre title="Ejercicio · Dónde está guardada la holgura"}
 En la mudanza con D de 3 días, D, H y G tienen holgura total 2.
@@ -244,6 +251,14 @@ Hay dos umbrales. G empieza más tarde a partir de 4 días, cuando el aumento pa
 4. Solo F, que está en los cuatro caminos críticos: con 2 días, los cuatro bajan a 8. Si se acorta cualquier otra crítica, queda al menos un camino crítico de 9 días que no pasa por ella; por ejemplo, D → H → F si se acorta E. Y acortar G, que no es crítica, no cambia nada. Compruébalo con **¿Y si…?** en el taller del ejemplo [](#ejemplo-holguras-criticos).
 </details>
 ::::
+
+::: {.callout-note .en-app title="En el portal · Ruta guiada, «Holguras»"}
+[Explorar las holguras de Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=31&rl=1&nota=en){.explorar target="_blank"}
+
+- En los pasos de las holguras, pulsa una actividad: el desglose (**Holguras de …**) hace la cuenta de cada holgura con sus números.
+- Con **¿Y si…?**, pon a C 5 días y después 6. ¿Cuándo se retrasa G? ¿Y cuándo el proyecto? Compáralo con su holgura libre y su holgura total.
+- En el último paso, el Gantt: ¿qué barras pueden moverse sin mover a ninguna otra?
+:::
 
 ## Resumen {.unnumbered #resumen}
 
