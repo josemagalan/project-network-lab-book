@@ -1,7 +1,5 @@
 # Cómo leer este libro {.unnumbered}
 
-<!-- BORRADOR (2026-11-25): adaptado de «Cómo leer este libro» del libro de algoritmos genéticos. Pendiente de la revisión del autor. -->
-
 ::: {.version-beta}
 **Borrador, versión {{< meta libro-version >}}**, revisado el {{< meta libro-revision >}}. Están ya los veinte capítulos y los apéndices, en revisión. Si encuentras una errata o un resultado que no coincide, [cuéntanoslo](avisos.qmd#contacto).
 :::

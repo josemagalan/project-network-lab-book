@@ -6,6 +6,7 @@
 | actividad crítica | *critical activity* | — | 6 |
 | adelanto | *lead (negative lag)* | — | 11 |
 | beta-PERT | *beta-PERT* | — | 7, 9 |
+| bicrítica (actividad) | *bicritical activity* | — | 11 |
 | cadena crítica | *critical chain* | — | 13 |
 | camino | *path* | ruta [@taha2012, p. 253] | 1 |
 | camino crítico | *critical path* | ruta crítica [@taha2012, p. 247; @hillier2010, p. 368] | 1, 6 |
@@ -24,7 +25,6 @@
 | coste total | *total cost* | — | 12 |
 | coste urgente | *crash cost* | costo de quiebre [@hillier2010, p. 373] | 12 |
 | crítica al revés | *reverse critical activity* | — | 11 |
-| crítica bicrítica | *bicritical activity* | — | 11 |
 | crítica neutra | *neutral critical activity* | — | 11 |
 | criticidad | *criticality index* | — | 9 |
 | cronograma | *schedule* | — | 1 |
@@ -49,7 +49,7 @@
 | fin–fin (FF) | *finish-to-finish (FF)* | — | 11 |
 | fin tardío (LF) | *late finish* | — | 5 |
 | fin temprano (EF) | *early finish* | — | 5 |
-| fusión de caminos | *merge bias* | — | 8 |
+| fusión de caminos | *merging paths* | — | 8 |
 | hito | *milestone* | — | 11 |
 | holgura | *float, slack* | margen [@taha2012, p. 256] | 6 |
 | holgura de seguridad (SF) | *safety float* | — | 6 |
@@ -83,9 +83,10 @@
 | red ROY | *activity-on-node network (AON)* | red de actividades en los nodos (AON) [@hillier2010, p. 370] | 3 |
 | regla de prioridad | *priority rule* | — | 13 |
 | reglas de los conjuntos | *set rules* | — | 4 |
-| réplica | *run* | — | 9 |
+| réplica | *run, replication* | — | 9 |
 | reserva para contingencias | *contingency reserve* [@pmi2025, guía, p. 60] | — | 10 |
 | semilla | *seed* | — | 9 |
+| sesgo de la fusión | *merge bias* | — | 8 |
 | simulación de Montecarlo | *Monte Carlo simulation* | — | 9 |
 | suceso | *event* | evento [@taha2012, p. 253] | 4 |
 | sucesora | *successor* | — | 2 |
@@ -97,4 +98,4 @@
 | tres tiempos | *three-point estimate* | — | 7 |
 | varianza (σ²) | *variance* | — | 7 |
 
-: Glosario español–inglés (94 términos). {#tbl-glosario}
+: Glosario español–inglés (95 términos). {#tbl-glosario}

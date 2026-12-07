@@ -52,6 +52,7 @@ HERRAMIENTAS = OrderedDict([
     ('ex', 'Ejercicios'),
     ('examen', 'Examen imprimible'),
     ('moodle', 'Bancos de preguntas para Moodle'),
+    ('profesorado', 'Para el profesorado'),
 ])
 PESTANA_DE_V = {'route': 'route', 'work': 'work', 'm0': 'm0', 'ex': 'ex', 'unc': 'unc',
                 'gpr': 'ext', 'ct': 'ext', 'rs': 'ext', 'moodle': 'moodle'}
@@ -86,6 +87,8 @@ def herramientas_de(texto):
             clave = 'examen'
         elif pagina == 'moodle.html':
             clave = 'moodle'
+        elif pagina == 'profesorado.html':
+            clave = 'profesorado'
         elif pagina == 'cpm.html':
             v = re.search(r'(?:^|&)v=([\w-]+)', hash_)
             clave = PESTANA_DE_V.get(v.group(1) if v else 'route')

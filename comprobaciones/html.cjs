@@ -16,6 +16,7 @@ function read(name) {
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size, ids.length, `${name}: identificadores duplicados`);
     assert.ok(!/quarto-unresolved-ref|katex-error|\?@(?:sec|fig)-/.test(html), `${name}: referencia sin resolver`);
+    assert.ok(!/<!--\s*(?:Seguimiento interno|BORRADOR|PENDIENTE)/.test(html), `${name}: seguimiento interno en la página (va en memoria/seguimiento/)`);
     cache.set(name, {html, ids: new Set(ids)});
   }
   return cache.get(name);

@@ -11,8 +11,8 @@ Libro para aprender a planificar proyectos con redes, con actividades sobre el p
 ## Estructura
 
 - **Parte I · Teoría y práctica.** Un capítulo de introducción, uno por módulo del portal (de la tabla de precedencias al Montecarlo), un caso de principio a fin, las extensiones (desfases, coste–tiempo y recursos) y la recapitulación.
-- **Parte II · El portal en clase.** Guías para el profesorado: el taller, los ejercicios, los exámenes imprimibles y los bancos de Moodle.
-- **Apéndices de referencia.** Catálogo de ejercicios, notaciones, glosario español–inglés, parámetros de la dirección y exportaciones.
+- **Parte II · El portal en clase.** Guías para el profesorado: un recorrido por el portal, el taller, los ejercicios, los exámenes imprimibles, los bancos de Moodle y cómo preparar una asignatura.
+- **Apéndices de referencia.** Notaciones, glosario español–inglés, referencias e índice de actividades. En preparación: parámetros de la dirección y exportaciones.
 
 Primero se escribe la edición en español; la inglesa, al final.
 
@@ -21,9 +21,10 @@ Primero se escribe la edición en español; la inglesa, al final.
 - Libro de [Quarto](https://quarto.org) (`_quarto.yml`); cada capítulo es un archivo `.qmd`.
 - Cada capítulo combina explicaciones, ejemplos reproducibles que abren el portal en un estado fijado, instrucciones para explorar en el portal, ejercicios y, al final del recorrido, una caja «Más en el portal». Las secciones se marcan por nivel: Básico, Avanzado y Para saber más.
 - La numeración es automática. Quarto numera capítulos, secciones y figuras, y las referencias se escriben con su identificador (`sección -@sec-redes-ejemplo`). Los ejemplos y ejercicios llevan el número de su sección; los escribe `filtros/numeracion.lua` a partir de `_numeracion.json`.
+- El seguimiento interno de cada capítulo (decisiones, cotejos, revisiones) no va en los `.qmd`, sino en `memoria/seguimiento/`, fuera de git; `comprobaciones/html.cjs` falla si aparece en una página.
 - `indice.qmd` (índice general) y `actividades.qmd` (índice de actividades) los genera `filtros/indices.py` en cada `quarto render`. No se editan a mano.
 - Bibliografía en `referencias.bib`, con estilo APA en castellano (`vendor/csl/`).
-- Sin dependencias externas en la página: KaTeX va en local (`vendor/katex/`).
+- KaTeX va en local (`vendor/katex/`). La única petición externa de la página es el contador de visitas (GoatCounter, sin cookies).
 - Al hacer *push* a `main`, GitHub Actions genera el libro, comprueba el HTML (`comprobaciones/html.cjs`) y lo publica en GitHub Pages (`.github/workflows/publish.yml`).
 - `comprobaciones/comprobar.cjs` avisa si el portal cambia o si una dirección del libro pide un estado que el portal no acepta; lo ejecuta `.github/workflows/comprobar.yml` en cada *push* y cada lunes (`comprobaciones/LEEME.md`).
 

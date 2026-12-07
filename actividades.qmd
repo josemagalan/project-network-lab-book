@@ -180,6 +180,15 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 |---|---|:-:|:-:|
 | [En el portal](19-moodle.qmd#sec-moodle-generar) | «Vista previa» | [19.2](19-moodle.qmd#sec-moodle-generar) |  |
 
+### Para el profesorado {.unnumbered #h-profesorado}
+
+2 cajas «En el portal».
+
+| Actividad | Título | Sección | Nivel |
+|---|---|:-:|:-:|
+| [En el portal](20-asignatura.qmd#sec-asignatura-itinerarios) | Exploración libre | [20.3](20-asignatura.qmd#sec-asignatura-itinerarios) |  |
+| [En el portal](20-asignatura.qmd#sec-asignatura-sesion) | «Dos clases con el laboratorio» | [20.5](20-asignatura.qmd#sec-asignatura-sesion) |  |
+
 ## Por capítulo {.unnumbered #por-capitulo}
 
 ### 1. Proyectos, actividades y redes {.unnumbered #a-cap-1}
@@ -460,5 +469,5 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 
 | Actividad | Título | Sección | Pestaña | Nivel |
 |---|---|:-:|---|:-:|
-| [En el portal](20-asignatura.qmd#sec-asignatura-itinerarios) | Exploración libre | [20.3](20-asignatura.qmd#sec-asignatura-itinerarios) | — |  |
-| [En el portal](20-asignatura.qmd#sec-asignatura-sesion) | «Dos clases con el laboratorio» | [20.5](20-asignatura.qmd#sec-asignatura-sesion) | — |  |
+| [En el portal](20-asignatura.qmd#sec-asignatura-itinerarios) | Exploración libre | [20.3](20-asignatura.qmd#sec-asignatura-itinerarios) | Para el profesorado |  |
+| [En el portal](20-asignatura.qmd#sec-asignatura-sesion) | «Dos clases con el laboratorio» | [20.5](20-asignatura.qmd#sec-asignatura-sesion) | Para el profesorado |  |

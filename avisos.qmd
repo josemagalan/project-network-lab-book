@@ -2,8 +2,6 @@
 
 ## Cómo citar este libro {#como-citar}
 
-<!-- PENDIENTE: la referencia y el DOI se añaden con la primera edición archivada en Zenodo (versión 1.0). -->
-
 Este libro es un borrador (versión {{< meta libro-version >}}). La forma de citarlo y su DOI se publicarán con la primera edición, que se archivará en Zenodo junto con la versión del portal que usa.
 
 ## Agradecimientos {#agradecimientos}

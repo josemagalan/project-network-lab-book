@@ -1,7 +1,5 @@
 # Notaciones {#sec-notaciones}
 
-<!-- Seguimiento interno (no visible): primer borrador del 2026-11-29, con el esquema de los apéndices aprobado (D037, memoria/esquemas/apendices.md). Las siglas de las dos notaciones y de las relaciones se comprueban contra el portal en comprobaciones/comprobar.cjs (NOTATION y EVENT_NOTATION de js/i18n.js; ES_NAME de js/core/gpr.js): las filas «| ES | tᵢ |»… tienen que estar aquí tal cual. -->
-
 Este apéndice reúne las notaciones del libro y del portal. El libro usa por defecto la **notación anglosajona**, la de la guía del PMI y la de casi todos los programas; muchos manuales en español usan la **española**. El portal ofrece las dos en **Ajustes**, y la elegida viaja en el enlace (`nota=en` o `nota=es`).
 
 ## Tiempos y holguras {#sec-notaciones-tiempos}
@@ -49,13 +47,14 @@ En la notación anglosajona, **FF** es a la vez la relación fin–fin y la holg
 | Símbolo | Significado | Cap. |
 |:-:|:--|:-:|
 | A → B | A tiene que terminar antes de que empiece B (fin–comienzo sin desfase) | 2 |
+| f1, f2…; F1, F2… | Ficticias de la red PERT: en minúscula si el proyecto tiene una actividad F | 4 |
 | post(X), pre(X) | Conjunto de las actividades posteriores y de las precedentes de X, en las reglas de los conjuntos | 4 |
 | a, m, b | Duración optimista, más probable y pesimista | 7 |
 | tₑ | Media de una duración: (a + 4m + b)/6 | 7 |
 | σ², σ | Varianza, ((b − a)/6)², y desviación típica de una duración o de un camino | 7 |
 | μ | Media de la duración de un camino o del proyecto | 8 |
-| T | Duración del proyecto; también, el plazo | 8 |
-| z, Φ | Valor tipificado, z = (T − μ)/σ, y función de distribución de la normal | 8 |
+| T | Duración del proyecto (en el capítulo 12, la que se pide) | 9 |
+| z, Φ | Valor tipificado, z = (plazo − μ)/σ, y función de distribución de la normal | 8 |
 | ρ | Coeficiente de correlación | 8 |
 | E[T] | Valor esperado de la duración del proyecto | 9 |
 | P50, P80, P90, P95 | Percentiles: el plazo que se cumple con esa probabilidad | 9 |

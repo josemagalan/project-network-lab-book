@@ -1,7 +1,5 @@
 # Preparar una asignatura {#sec-asignatura}
 
-<!-- Seguimiento interno (no visible): primer borrador del 2026-12-06, con el esquema aprobado por el autor (D039, memoria/esquemas/20-asignatura.md, versión 2, revisada por un agente independiente). Programas de asignaturas consultados en la web el 6-12-2026 (cada uno con su año); guías de la UBU de 2026-2027 descargadas por el autor y públicas en ubuvirtual.ubu.es. Fuentes cotejadas en los PDF de memoria/bibliografía: Hall (2016, pp. 368–370 y 372), ISE BoK 2026 (pp. 8, 15, 29 y 37 del PDF), SWEBOK V4 (cap. 9, §2.3), PMI (2015, vol. I, módulos T-PI y T-PS; variante PM-1 para ingenieros), Saad (2020, p. 28), Ballesteros-Pérez et al. (2018, p. 17), Sweller et al. (2019), Crouch et al. (2004), Kalyuga (2007), Hattie y Timperley (2007), Shute (2008), Black y Wiliam (1998), Felder y Brent (2016, cap. 2), Klastorin (2004), Taha (2012). Guion de dos clases: profesorado.html y js/portal-content.js del portal dea441f (F6h); cifras de Mecánicas, de los caps. 5 y 6. -->
-
 **Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), con la página [Para el profesorado](https://josemagalan.github.io/project-network-lab/profesorado.html?lang=es){target="_blank"} (`profesorado.html`) y todas las pestañas del laboratorio.
 
 ::: {.callout-note .para-que title="Para qué sirve"}
@@ -81,10 +79,10 @@ Las secciones del libro llevan un nivel: el recorrido básico [[B]{.corto}]{.niv
 | Gestión de proyectos en ingeniería | 1 [B] a 10 [B], 11.1–11.4, 12.1–12.4, 13 [B] | 9.7, 13.7 | Todo el recorrido; Extensiones | 15–20 |
 | Sistemas y desarrollo de producto | 1 [B], 3 [B], 5.1–5.3, 6.1–6.2, 7.1–7.4, 9.1–9.2, 13.4 | 11 [B] | Ruta guiada, Duraciones inciertas | 6–8 |
 | Software | 1 [B], 2 [B], 3 [B], 5.1–5.3, 6.1–6.2, 7.1–7.4, 9.1–9.2, 11.1–11.3, 13.4 | 13.7; la red PERT (4 [B]) | Del enunciado a la tabla, Duraciones inciertas, Extensiones → Desfases | 8–10 |
-| Construcción e infraestructuras | 3 [B], 5 [B], 6 [B], 11 [B], 12 [B], 13 [B] | 4 [B]; 7 [B] a 9 [B]; 11.5–11.7, 13.5–13.7; 4.10 | Ruta guiada, Extensiones (las tres) | 15–20 |
+| Construcción e infraestructuras | 3 [B], 5.1–5.3, 5.5, 6 [B], 11 [B], 12 [B], 13 [B] | la red PERT (4 [B], 5.4); 7 [B] a 9 [B]; 11.5–11.7, 13.5–13.7; 4.10 | Ruta guiada, Extensiones (las tres) | 15–20 |
 | ADE y MBA | 1 [B], 2 [B], 3 [B], 5.1–5.3, 6.1–6.2, 7.1–7.4, 9.2, 10.7, 12.1–12.2, 13.4 | 8.1, 8.3, 12.3–12.4 | Del enunciado a la tabla, Duraciones inciertas (M7), Extensiones → Coste–tiempo | 8–10 |
 | Preparación de certificaciones (PMI, IPMA, PRINCE2) | 1 [B], 3 [B], 5.1–5.3, 6.1–6.2, 7.1–7.4, 8.1, 12.1–12.2, 13.1–13.2, 13.4 | 4 [B], 6.3–6.4, 9 [B]; para la PMI-SP, además 11 [B], 12 [B] y 13 [B] | Ejercicios en modo Practicar (Cálculo, Detective, Probabilidad), Extensiones | Estudio personal |
-| Máster profesional | El itinerario de su familia, con 10 [B] entero y 13.4–13.7 | Las secciones [A] de su familia | El de su familia, Ejercicios en modo Examen | Según la familia |
+| Máster profesional | El itinerario de su familia, con 10 [B] entero, 13.4 y 13.7 | Las secciones [A] de su familia | El de su familia, Ejercicios en modo Examen | Según la familia |
 | Máster de investigación | Las secciones [A] de todo el libro, con 11.5–11.7, 13.6 y 14.6 | Las secciones [+] | Extensiones, con los ejemplos de las fuentes | Una asignatura |
 
 : Itinerarios por familia de asignaturas. Los números son capítulos o secciones; «3 [B]» es el recorrido básico del capítulo 3, y «2.5» o «13.6», una sección concreta, del nivel que tenga. Las horas son una estimación del libro, no un dato de las guías. {#tbl-asignatura-itinerarios}

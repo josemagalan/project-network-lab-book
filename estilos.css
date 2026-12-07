@@ -1,4 +1,4 @@
-/* Tipos de contenido, como en el libro de algoritmos genéticos: explicación (texto normal), ejemplo
+/* Tipos de contenido: explicación (texto normal), ejemplo
    reproducible, «En el portal» (explorar), ejercicio y, propia de este libro, «Más en el portal». */
 
 .callout.ejemplo {
@@ -94,17 +94,6 @@ a.explorar {
 a.explorar::after { content: " ↗"; }
 a.explorar:hover { background: #ecebf8; }
 
-/* Herramienta incrustada, desplegable */
-details.incrustada { margin-top: 0.6rem; }
-details.incrustada summary { cursor: pointer; font-weight: 600; }
-details.incrustada iframe {
-  width: 100%;
-  height: 720px;
-  border: 1px solid #ccc;
-  border-radius: 0.4rem;
-  margin-top: 0.5rem;
-}
-
 /* Ejercicio (papel y lápiz): actividad del alumno sin herramienta */
 .callout.ejercicio {
   border-left-color: #8a5a2b !important;
@@ -142,13 +131,6 @@ details.incrustada iframe {
   font-weight: 700;
   color: #b07b00;
   background-image: none !important;
-}
-
-/* Nota de verificación (ya no se usa en el texto: pasa a comentarios en el .qmd) */
-.verificado {
-  font-size: 0.82rem;
-  color: #666;
-  margin-top: 0.5rem;
 }
 
 /* Etiqueta de nivel. Código de las pistas de esquí:

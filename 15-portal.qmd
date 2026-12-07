@@ -1,7 +1,5 @@
 # Un recorrido por el portal {#sec-portal}
 
-<!-- Seguimiento interno (no visible): revisado el 2026-12-06 con un agente independiente (D038; 17 hallazgos, aplicados salvo matices de redacción). Primer borrador del 2026-12-05, con el esquema de la Parte II aprobado por el autor (D034, memoria/esquemas/parte-ii.md), puesto al día con las fases F6a–F6j del portal: cinco páginas (profesorado.html), Proyectar, la barra de módulos, la notación por idioma, la predicción con diagnóstico y segundo intento, Exportar en un menú. Portal comprobado en una copia local de project-network-lab 32f23a5 (Chromium sin interfaz): textos literales de la portada, de la página del profesorado, de Ajustes, del reproductor, de la predicción (paso 12, E, con ES 2 y EF 6: «Has tomado la que termina antes…», «La suma está bien; revisa el comienzo.», «Te queda un intento…»), de Exportar y de los avisos del enlace (i18n.js, i18n-lab.js). Dónde hay Proyectar (ruta ROY y PERT, ruta de M0), Ver como tabla y ¿Y si…?, comprobado pestaña a pestaña. El guion de dos clases de profesorado.html se explica en el cap. 20 (20.5), sin copiar la tabla (decisión del autor del 5-12-2026). -->
-
 **Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), con la [portada](https://josemagalan.github.io/project-network-lab/index.html?lang=es){target="_blank"}, el [laboratorio](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0&rl=1&nota=en){target="_blank"} y la página [Para el profesorado](https://josemagalan.github.io/project-network-lab/profesorado.html?lang=es){target="_blank"}.
 
 ::: {.callout-note .para-que title="Para qué sirve"}
@@ -52,7 +50,7 @@ El laboratorio tiene seis pestañas. En las de los módulos, la barra de arriba 
 El botón **Ajustes**, arriba a la derecha, tiene tres opciones:
 
 - **Idioma:** español o inglés. Cambia toda la interfaz, también los nombres de los ejemplos.
-- **Notación:** la anglosajona (ES, EF, LS, LF, TF, FF, IF, SF) o la española (tᵢ, fᵢ, tᵢ\*, fᵢ\*, HT, HL, HI, HS), en las cajas, las tablas, las fórmulas y la explicación de cada paso. Las dos están en el [apéndice A](a-notaciones.qmd).
+- **Notación:** la anglosajona (ES, EF, LS, LF, TF, FF, IF, SF) o la española (tᵢ, fᵢ, tᵢ\*, fᵢ\*, HT, HL, HI, HS), en las cajas, las tablas, las fórmulas y la explicación de cada paso. Las dos están en el apéndice -@sec-notaciones.
 - **Caja:** de 7 campos, de 4 campos o compacta, para que la red ROY se parezca a la de tus apuntes (capítulo [](#sec-tiempos){.capitulo}).
 
 El portal sigue el tema claro u oscuro del sistema operativo.

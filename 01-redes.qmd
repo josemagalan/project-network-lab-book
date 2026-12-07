@@ -1,7 +1,5 @@
 # Proyectos, actividades y redes {#sec-redes}
 
-<!-- Seguimiento interno (no visible): primer borrador del 2026-11-25, con el esquema aprobado por el autor tras la revisión crítica de un agente (sección 1.3 sin historia; historia en Ampliaciones; recuento de nodos con Inicio y Fin; ejercicio del Gantt reordenado; aclaración de ROY, PERT y CPM). Estados del portal comprobados el 2026-11-25 en una copia de project-network-lab 709ec05 servida en local (Chromium sin interfaz): la ruta guiada de ej6 tiene 32 pasos en ROY (paso 1 tabla, paso 2 red ROY, paso 31 camino crítico B → E → I → J → K) y 27 en PERT (paso 6, «Numerar los sucesos», con 9 sucesos y las ficticias F1, F2 y F3). «Lado a lado» solo existe en PERT y muestra la red ROY ya calculada: por eso el ejemplo 1.3 avisa de los números. Cifras de la red cotejadas con js/core/examples.js (ej6: duración 13, ES, LF, TF). Fuentes cotejadas en memoria/bibliografía: PMBOK 8.ª ed. (definición de proyecto, p. 5; los siete dominios de desempeño, p. 37 del estándar; el dominio del cronograma, p. 47, y su relación con el alcance y las finanzas, p. 57, añadidos el 2026-11-26 a petición del autor; tipos de relación lógica, pp. 185–186, y adelantos y retrasos, p. 180, en la ampliación del autor sobre las precedencias; CPM, p. 160; método de diagramación por precedencias, p. 185); Malcolm et al. (1959, pp. 646–647); Kelley y Walker (1959, pp. 160–161); Kelley, Walker y Sayer (1989), versión web del PMI, sin paginación; Weaver (2007, pp. 2–3); Fondahl (1962, p. 20); boletín 40 de la ROADEF (Bouyssou y Vanderpooten, p. 5; Carlier et al., p. 11), que discrepan en qué aplicación fue la primera; Söderlund y Geraldi (2012, p. 570), que resumen a Engwall (2012) sobre Sapolsky (1972), no leídos directamente. Roy (1959a, en los Comptes rendus 248: 2437–2439) y Roy (1962, Revue Française de Recherche Opérationnelle 25: 323–333) se citan de forma indirecta, a través de Bouyssou y Vanderpooten (2019, p. 5), por decisión del autor el 2026-11-25: no se han conseguido los originales. -->
-
 **Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestaña [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=0&rl=1&nota=en){target="_blank"}.
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
@@ -65,7 +63,7 @@ La forma más habitual de mostrar un plan es el **diagrama de Gantt**: una barra
 El Gantt responde bien a la pregunta *¿cuándo?*: qué se hace cada día y cuándo termina todo. Pero un Gantt de barras, sin flechas entre ellas, no dice *quién espera a quién*. Y para saber si una actividad puede retrasarse hace falta saberlo.
 
 :::: {.callout-note .ejercicio #ejercicio-redes-gantt title="Ejercicio · ¿Cuánto puede retrasarse C?"}
-En el Gantt, C ocupa los días 0 a 2 y nada empieza hasta el día 3.
+En el Gantt, C ocupa los dos primeros días, de 0 a 2, y después no empieza nada hasta 3.
 
 1. Mirando solo el Gantt, ¿cuántos días puede retrasarse C sin que termine más tarde el proyecto?
 2. Ahora sabes, por la tabla, que la única sucesora de C es G, y que la única sucesora de G es I, que empieza el día 7. ¿Cuántos días puede retrasarse C?

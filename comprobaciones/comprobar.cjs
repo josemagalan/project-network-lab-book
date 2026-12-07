@@ -71,7 +71,7 @@ function ignorado(archivo) {
 
 // Pestaña o página del portal de una dirección, como en filtros/indices.py: la página (examen.html,
 // moodle.html) o el parámetro v= de cpm.html; desfases (gpr) y coste–tiempo (ct) son «Extensiones».
-const PESTANA_DE_V = { route: 'route', work: 'work', m0: 'm0', ex: 'ex', unc: 'unc', gpr: 'ext', ct: 'ext', moodle: 'moodle' };
+const PESTANA_DE_V = { route: 'route', work: 'work', m0: 'm0', ex: 'ex', unc: 'unc', gpr: 'ext', ct: 'ext', rs: 'ext', moodle: 'moodle' };
 function pestana(url) {
   let u;
   try { u = new URL(url); } catch { return null; }
@@ -79,6 +79,7 @@ function pestana(url) {
   if (pagina === 'index.html') return 'portada';
   if (pagina === 'examen.html') return 'examen';
   if (pagina === 'moodle.html') return 'moodle';
+  if (pagina === 'profesorado.html') return 'profesorado';
   if (pagina === 'cpm.html') return PESTANA_DE_V[new URLSearchParams(u.hash.slice(1)).get('v') || 'route'] || null;
   return null;
 }
@@ -132,6 +133,13 @@ function comprobarEnlaces(dir, lista) {
         continue;
       }
       // Lo que el portal decide cuando el enlace no lo dice ha cambiado con el tiempo (F6c, F6d, D2): el libro lo escribe.
+      if (pagina === 'moodle.html' || pagina === 'examen.html') {
+        const h = new URLSearchParams(u.hash.slice(1));
+        if ((h.get('lang') || lang || 'es') !== 'en' && !h.has('nota')) {
+          anotar('error', `sin nota: en español el portal abre la notación de los apuntes, no ES · EF · LS · LF (añadir nota=en): ${url}`, archivo, linea);
+          continue;
+        }
+      }
       if (pagina === 'cpm.html') {
         const h = new URLSearchParams(u.hash.slice(1));
         const idioma = h.get('lang') || lang || 'es';

@@ -3,13 +3,14 @@
 El estilo de citas (CSL) siempre escribe «y» («Galán y Izquierdo»), y en los libros de Quarto
 las citas se resuelven al final, así que un filtro Lua no llega a verlas. Este script se ejecuta
 como «post-render» del proyecto y solo toca el texto entre etiquetas, nunca atributos ni código.
-No cambia «y» ante diptongo (hie-, hia-, io-…: «y hierro», «y Iowa»).
+No cambia «y» ante diptongo (hie-, hia-, io-…: «y hierro», «y Iowa») ni ante siglas que empiezan
+por H, que se leen «hache» («y HI», holgura independiente).
 """
 import os
 import re
 import sys
 
-PATRON = re.compile(r'(?<![\w-])y(\s+)(?=(?:[Hh])?[IiÍí](?![aeoáéóAEOÁÉÓ]))')
+PATRON = re.compile(r'(?<![\w-])y(\s+)(?!H[IÍ](?![a-záéíóúñ]))(?=(?:[Hh])?[IiÍí](?![aeoáéóAEOÁÉÓ]))')
 TROZO = re.compile(r'(<(script|style|pre|code)\b.*?</\2>)|(<[^>]*>)|([^<]+)', re.S | re.I)
 
 

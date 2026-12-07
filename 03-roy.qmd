@@ -1,7 +1,5 @@
 # La red ROY {#sec-roy}
 
-<!-- Seguimiento interno (no visible): primer borrador del 2026-11-26, con el esquema aprobado por el autor tras la revisión crítica de un agente (la red que se construye es la mudanza depurada, no Mecánicas, que ya salió en el capítulo 1; el orden topológico intuitivo pasa al recorrido básico porque el capítulo 5 lo necesita; la matriz de encadenamiento pasa al capítulo 5; el corrector compara por cierre transitivo; ejercicio de 3.4 con el Detective en lugar de una figura nueva). El autor pidió no citar sus apuntes (Tema 6b), que solo guían el contenido: normas de construcción y tipos de prelación. Estados del portal comprobados el 2026-11-26 en una copia de project-network-lab 9f55e73 servida en local (Chromium sin interfaz): el taller con la mudanza depurada (paso 2) dibuja 10 nodos y 13 flechas en las columnas Inicio | A D | B C H | E | F G | Fin, con D → E y H → F saltando columnas (figura 3.1, generada con figuras/03-capturas.cjs); el Reto ROY de ej6 (fichas, Unir, Mover, Borrar, «Colocar por niveles», Comprobar, «Ver la red correcta»); el Detective con red ROY, solo errores de la red, nivel difícil y semilla 11 siembra «C → G, arco que sobra», «H → B, arco que cierra un ciclo» y «E → J, falta un arco» sobre la tabla A 13 —; B 15 —; C 1 —; D 6 A, B; E 7 A, B; F 2 D; G 13 A; H 2 C, F; I 1 G, H; J 5 E; K 3 H, J; L 6 I, J. Mensajes del corrector copiados de js/i18n-build.js (xb.issue). Niveles comprobados con js/core/topo.js: Mecánicas A–D 1, E–G 2, H–I 3, J 4, K 5, Fin 6; mudanza A, D 1, B, C, H 2, E 3, F, G 4, Fin 5; orden de Kahn con desempate alfabético de la mudanza: A, B, C, D, E, G, H, F. Fuentes cotejadas en memoria/bibliografía: PMBOK 8.ª ed., guía, p. 127 (convergencia y divergencia de caminos); Kahn (1962, pp. 558–559: motivación en PERT, orden topológico, cuenta de predecesoras); Sugiyama, Tagawa y Toda (1981, pp. 110–111: jerarquías de PERT, los cuatro pasos, vértices ficticios, método baricéntrico). -->
-
 **Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestañas [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&nota=en), [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&view=reto&nota=en) (Reto ROY) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=roy&nota=en) (Construir el ROY, Detective).
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
@@ -54,7 +52,7 @@ Diez nodos: las ocho actividades más Inicio y Fin. Trece flechas: 9 precedencia
 
 ## Tipos de prelación [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-prelaciones}
 
-Mirada de cerca, una red ROY está hecha de unas pocas piezas que se repiten. Los manuales en español las llaman **tipos de prelación**, según cuántas flechas entran y salen de cada nodo:
+Mirada de cerca, una red ROY está hecha de unas pocas piezas que se repiten. Los manuales en español las llaman **tipos de prelación**, según cómo se enlazan unas actividades con otras:
 
 - **Lineal:** una actividad tiene una sola predecesora, y esta una sola sucesora. A → B, en fila.
 - **Convergente:** varias actividades tienen que terminar para que empiece otra. A → C y B → C.
