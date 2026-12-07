@@ -306,7 +306,7 @@ Esto importa en los capítulos 8 y 9: la simulación del portal sortea con la be
 <details>
 <summary>**Ver el resultado**</summary>
 
-La beta clásica es más estrecha y tiene la joroba más alta: tiene menos varianza, 4, frente a 4,89 de la beta-PERT. La tabla de comparación lo resume: fórmula del PERT 6,67 y 4; beta-PERT 6,67 y 4,89; beta clásica 6,54 y 4; triangular 7,33 y 6,22.
+La beta clásica es más estrecha y tiene la joroba más alta: tiene menos varianza, 4, frente a 4,89 de la beta-PERT. La tabla de comparación lo resume: fórmula del PERT 6,67 y 4; beta-PERT 6,67 y 4,89; beta clásica 6,54 y 4; triangular 7,33 y 6,22. Sus dos últimas filas dan la probabilidad de no pasar de m y de la media del PERT: con la beta-PERT, 0,417 y 0,525; con la triangular, 0,333 y 0,440. Con la cola a la derecha, la media no deja la mitad de la probabilidad a cada lado.
 </details>
 :::
 

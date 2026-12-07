@@ -231,7 +231,7 @@ Klastorin simula su ejemplo discreto con 100 réplicas y obtiene P(≤ 20) = 0,1
 <details>
 <summary>**Ver el resultado**</summary>
 
-Diez veces: de ± 0,28 a ± 0,03. La vista **Convergencia** dibuja la media, P(duración ≤ 16), el percentil elegido (aquí, el 90) y la criticidad de una actividad (aquí, F) a medida que se añaden réplicas, en escala logarítmica, con la banda del intervalo al 95 %. Al principio las curvas bailan; a partir de unos miles de réplicas, apenas se mueven. El percentil no lleva banda en el portal: se ve cómo se asienta (la sección -@sec-mc-indices da un intervalo para él).
+Diez veces: de ± 0,28 a ± 0,03. La vista **Convergencia** dibuja la media, P(duración ≤ 16), el percentil elegido (aquí, el 90) y la criticidad de una actividad (aquí, F) a medida que se añaden réplicas, en escala logarítmica y con 10, 100, 1000… entre sus puntos, con la banda del intervalo al 95 %. Al principio las curvas bailan; a partir de unos miles de réplicas, apenas se mueven. El percentil no lleva banda en el portal: se ve cómo se asienta (la sección -@sec-mc-indices da un intervalo para él).
 </details>
 :::
 
