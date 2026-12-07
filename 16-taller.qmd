@@ -110,7 +110,7 @@ Si no hace falta un texto propio, hay dos alternativas. **Enunciado al azar**, e
 
 El taller lo recuerda junto a la validación: «El enlace de la barra de direcciones guarda siempre tu tabla: puedes recargar o compartirlo». Para compartir una tabla, basta con copiar la dirección y pegarla en el aula virtual o en un correo (sección [-@sec-portal-enlace]).
 
-El enlace tiene un tamaño máximo, unos 8000 caracteres. Por actividad, el nombre puede tener hasta 80 caracteres, la duración 12 y las precedencias 200; lo que pase de ahí se corta, sin aviso, al recargar o compartir. Una tabla de 30 actividades cabe si los nombres son cortos; con 30 nombres largos, ya no.
+El enlace tiene un tamaño máximo, y cada campo de la tabla también (las cifras, en el apéndice -@sec-direcciones); lo que pase de ahí se corta, sin aviso, al recargar o compartir. Una tabla de 30 actividades cabe si los nombres son cortos; con 30 nombres largos, ya no.
 
 ::: {.callout-caution .ojo title="Ojo"}
 - Si la tabla deja de caber, el portal avisa de que **la dirección ya no recoge los últimos cambios**. Un enlace copiado entonces está desfasado: acorta los nombres o quita filas antes de compartirlo.

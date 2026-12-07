@@ -55,5 +55,47 @@ module.exports = function comprobarApendices(raiz, dir, anotar) {
     buscados++;
     if (!new RegExp(c[2], 'i').test(texto)) { anotar('error', `«${c[1]}» (${c[0]}) no aparece en el portal en inglés`, glos, i + 1); faltan++; }
   });
-  anotar('notice', `apéndices: ${pares.length - malas} de ${pares.length} siglas y ${buscados - faltan} de ${buscados} términos del glosario coinciden con el portal`);
+  // Direcciones (c-direcciones.qmd, L7): cada parámetro de las tablas existe en el portal: en KEYS de js/core/urlstate.js
+  // (laboratorio) o, en la sección del examen, en KEYS de js/exam-app.js. Y al revés: los que el libro usa en sus enlaces
+  // están en el apéndice (lo comprueba comprobar.cjs con la lista de direcciones).
+  const dirArch = 'c-direcciones.qmd';
+  const claves = (f) => {
+    const m = fs.readFileSync(path.join(dir, 'js', ...f), 'utf8').match(/const KEYS = (\[[^\]]*\]);/);
+    return m ? new Set(Function(`return ${m[1]}`)()) : null;
+  };
+  const LAB = claves(['core', 'urlstate.js']); const EXA = claves(['exam-app.js']);
+  let params = 0; let noHay = 0;
+  if (!LAB || !EXA) anotar('error', 'no se encontraron las KEYS de urlstate.js o de exam-app.js del portal');
+  else {
+    let examen = false;
+    fs.readFileSync(path.join(raiz, dirArch), 'utf8').split('\n').forEach((l, i) => {
+      if (/^## /.test(l)) examen = /\{#sec-direcciones-examen\}/.test(l);
+      const m = l.match(/^\| ((?:`[a-z]+`(?:, )?)+) \|/);
+      if (!m) return;
+      for (const k of m[1].match(/`([a-z]+)`/g).map((x) => x.slice(1, -1))) {
+        params++;
+        if (!(examen ? EXA : LAB).has(k)) { anotar('error', `el parámetro ${k} del apéndice no existe en el portal`, dirArch, i + 1); noHay++; }
+      }
+    });
+  }
+  // Al revés: lo que usan los enlaces del libro está en el apéndice (salvo lo que guarda el portal solo: ans y own).
+  const enApendice = { lab: new Set(['ans', 'own']), exa: new Set(['eh', 'ea', 'pp', 'pt']) };
+  {
+    let examen = false;
+    for (const l of fs.readFileSync(path.join(raiz, dirArch), 'utf8').split('\n')) {
+      if (/^## /.test(l)) examen = /\{#sec-direcciones-examen\}/.test(l);
+      const m = l.match(/^\| ((?:`[a-z]+`(?:, )?)+) \|/);
+      if (m) for (const k of m[1].match(/`([a-z]+)`/g)) (examen ? enApendice.exa : enApendice.lab).add(k.slice(1, -1));
+    }
+  }
+  const sinDoc = new Set();
+  for (const f of fs.readdirSync(raiz).filter((x) => x.endsWith('.qmd'))) {
+    const t = fs.readFileSync(path.join(raiz, f), 'utf8');
+    for (const m of t.matchAll(/project-network-lab\/(cpm|examen|moodle)\.html[^#)\s]*#([^)\s"]*)/g)) {
+      const conjunto = m[1] === 'examen' ? enApendice.exa : enApendice.lab;
+      for (const par of m[2].split('&')) { const k = par.split('=')[0]; if (k && !conjunto.has(k)) sinDoc.add(`${m[1]}.html: ${k}`); }
+    }
+  }
+  for (const k of sinDoc) anotar('error', `el libro usa el parámetro ${k}, que no está en el apéndice de las direcciones`, dirArch);
+  anotar('notice', `apéndices: ${pares.length - malas} de ${pares.length} siglas, ${buscados - faltan} de ${buscados} términos del glosario y ${params - noHay} de ${params} parámetros de las direcciones coinciden con el portal`);
 };

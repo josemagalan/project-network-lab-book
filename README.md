@@ -12,7 +12,7 @@ Libro para aprender a planificar proyectos con redes, con actividades sobre el p
 
 - **Parte I · Teoría y práctica.** Un capítulo de introducción, uno por módulo del portal (de la tabla de precedencias al Montecarlo), un caso de principio a fin, las extensiones (desfases, coste–tiempo y recursos) y la recapitulación.
 - **Parte II · El portal en clase.** Guías para el profesorado: un recorrido por el portal, el taller, los ejercicios, los exámenes imprimibles, los bancos de Moodle y cómo preparar una asignatura.
-- **Apéndices de referencia.** Notaciones, glosario español–inglés, referencias e índice de actividades. En preparación: parámetros de la dirección y exportaciones.
+- **Apéndices de referencia.** Notaciones; glosario español–inglés; direcciones del portal, exportaciones y qué hay en cada herramienta; referencias e índice de actividades.
 
 Primero se escribe la edición en español; la inglesa, al final.
 

@@ -112,6 +112,7 @@ book:
   appendices:   # D037: Quarto los pone siempre detrás de los capítulos; los que no llevan letra son {.unnumbered}
     - a-notaciones.qmd
     - b-glosario.qmd        # la tabla la genera filtros/glosario.py (apendices/_glosario.md)
+    - c-direcciones.qmd     # L7: parámetros de las direcciones (los comprueba comprobaciones/apendices.cjs), exportaciones y cobertura
     - referencias.qmd
     - actividades.qmd       # generado por filtros/indices.py
     - avisos.qmd            # siempre al final: los apéndices nuevos van antes
