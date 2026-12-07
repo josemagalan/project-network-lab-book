@@ -132,7 +132,7 @@ Escribe las precedencias que da cada frase, o «ninguna». Las cuatro primeras s
 
 No: hay tres, y las tres dicen lo mismo. En el capítulo 1 escribimos la tabla de Mecánicas del Sureste **por sucesoras**: para cada actividad, las que van inmediatamente después. La forma más habitual, y la que usa el portal por defecto, es **por predecesoras**: para cada actividad, las que tienen que terminar antes de que empiece.
 
-Los nombres varían según el texto. Las **predecesoras** también se llaman *precedentes*, y las **sucesoras**, *posteriores*, que es como las llama el portal. Los apuntes de los que sale Mecánicas del Sureste hablan de **prelaciones**, y escriben las precedencias con el signo <: «A, B < E» quiere decir que A y B preceden a E.
+Los nombres varían según el texto. Las **predecesoras** también se llaman *precedentes*, y las **sucesoras**, *posteriores*, que es como las llama el portal. Muchos manuales en español hablan de **prelaciones**, y escriben las precedencias con el signo <: «A, B < E» quiere decir que A y B preceden a E.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-predecesoras title="Ejercicio · De sucesoras a predecesoras"}
 Escribe la tabla de Mecánicas del Sureste (tabla -@tbl-redes-mecanicas, en el capítulo 1) por predecesoras. Truco: recorre la tabla de sucesoras y, cada vez que veas que X tiene como sucesora a Y, apunta X en la fila de Y.
@@ -291,7 +291,7 @@ Un proyecto tiene cuatro actividades y estas precedencias: A → B, A → C, B �
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-enunciado-ampliaciones}
 
-**Electrona: un enunciado sin frases de dependencia.** Al abrir la pestaña «Del enunciado a la tabla», el portal muestra el ejercicio 5 de los apuntes, Electrona. Describe las once fases de fabricación de un producto XYZ, y ninguna frase dice qué espera a qué: todas las precedencias hay que deducirlas de lo que hace cada fase. Es el tipo de enunciado más parecido a un proyecto real, en el que nadie escribe las precedencias por nosotros.
+**Electrona: un enunciado sin frases de dependencia.** Al abrir la pestaña «Del enunciado a la tabla», el portal muestra su ejercicio 5, Electrona. Describe las once fases de fabricación de un producto XYZ, y ninguna frase dice qué espera a qué: todas las precedencias hay que deducirlas de lo que hace cada fase. Es el tipo de enunciado más parecido a un proyecto real, en el que nadie escribe las precedencias por nosotros.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-electrona title="Ejercicio · Electrona"}
 Las fases de fabricación del producto XYZ, con su duración en días, son: A) aprovisionamiento de materiales para fabricar los componentes X e Y (3); B) puesta a punto de la maquinaria que elabora los componentes X, Y y Z (1); C) aprovisionamiento de materiales para fabricar el componente Z (2); D) fabricar el componente Y (7); E) fabricar el componente Z (5); F) fabricar el componente X (6); G) transportar el componente X a la segunda sección (1); H) ensamblar los componentes Y y Z (2); I) transportar el subproducto YZ, ya ensamblado, a la segunda sección (1); J) ensamblar el componente X con el subproducto YZ, para obtener el producto final XYZ (3); K) envasado del producto (1).

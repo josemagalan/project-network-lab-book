@@ -40,6 +40,7 @@
 | duración urgente | *crash duration* | tiempo de quiebre [@hillier2010, p. 374] | 12 |
 | ejecución rápida | *fast tracking* [@pmi2025, guía, pp. 196–197] | — | 12 |
 | enunciado | *problem statement* | — | 2 |
+| error consecuente | *carried error (follow-through marking)* | — | 17, 18 |
 | esquema paralelo | *parallel scheme* | — | 13 |
 | esquema serie | *serial scheme* | — | 13 |
 | ficticia | *dummy (dummy activity)* | actividad ficticia [@taha2012, p. 247] | 4 |
@@ -50,6 +51,7 @@
 | fin tardío (LF) | *late finish* | — | 5 |
 | fin temprano (EF) | *early finish* | — | 5 |
 | fusión de caminos | *merging paths* | — | 8 |
+| grafo dirigido acíclico (DAG) | *directed acyclic graph (DAG)* | — | 2 |
 | hito | *milestone* | — | 11 |
 | holgura | *float, slack* | margen [@taha2012, p. 256] | 6 |
 | holgura de seguridad (SF) | *safety float* | — | 6 |
@@ -62,6 +64,7 @@
 | línea base del cronograma | *schedule baseline* [@pmi2025, guía, p. 47] | — | 10 |
 | matriz de encadenamiento | *precedence matrix, chain matrix* | — | 2, 5 |
 | media (tₑ) | *mean* | — | 7 |
+| método de diagramación por precedencias (PDM) | *precedence diagramming method (PDM)* | — | 11, 20 |
 | nivel | *level* | — | 3 |
 | nivelar | *resource levelling (resource smoothing en la guía del PMI)* | — | 13 |
 | nodo | *node* | — | 3 |
@@ -98,4 +101,4 @@
 | tres tiempos | *three-point estimate* | — | 7 |
 | varianza (σ²) | *variance* | — | 7 |
 
-: Glosario español–inglés (95 términos). {#tbl-glosario}
+: Glosario español–inglés (98 términos). {#tbl-glosario}

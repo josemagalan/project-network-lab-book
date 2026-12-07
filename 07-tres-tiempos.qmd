@@ -27,7 +27,7 @@ Las tres estimaciones son:
 
 La más probable puede estar en cualquier punto entre las otras dos [@malcolm1959, p. 651]. Sobre los extremos, los manuales no dicen exactamente lo mismo. Para Hillier y Lieberman, a y b están en los extremos de lo posible [@hillier2001, p. 486]. Para Domínguez Machuca et al., la probabilidad de terminar en a, o de llegar hasta b, es como mucho del 1 % [@machuca1995, p. 337]. Y para Nicholas y Steyn, la pesimista cuenta con los problemas que es razonable esperar, pero no con catástrofes como un desastre natural [@nicholas2012, p. 248]. Lo que tienen en común es que a y b son poco probables, y m es lo normal.
 
-**La forma de la curva.** Con las tres estimaciones se dibuja una curva de probabilidad con una sola joroba, en m, y muy poca probabilidad de llegar a a o a b [@malcolm1959, p. 651]. Lo habitual es que la curva no sea simétrica: casi siempre es más fácil llegar tarde que llegar pronto. Nicholas y Steyn lo explican con un trayecto en coche: si todo va bien, se llega pronto; lo más probable es tardar un poco más; y con un atasco o una avería se puede tardar mucho más [@nicholas2012, p. 245]. La curva tiene entonces una **cola a la derecha**, larga, hacia b.
+**La forma de la curva.** Con las tres estimaciones se dibuja una curva de probabilidad con un solo pico, en m, y muy poca probabilidad de llegar a a o a b [@malcolm1959, p. 651]. Lo habitual es que la curva no sea simétrica: casi siempre es más fácil llegar tarde que llegar pronto. Nicholas y Steyn lo explican con un trayecto en coche: si todo va bien, se llega pronto; lo más probable es tardar un poco más; y con un atasco o una avería se puede tardar mucho más [@nicholas2012, p. 245]. La curva tiene entonces una **cola a la derecha**, larga, hacia b.
 
 El PERT supone que esa curva es una **distribución beta** [@malcolm1959, p. 651]. El portal dibuja una beta concreta, la **beta-PERT**, cuya media es exactamente la fórmula de la sección siguiente; sus parámetros se ven en la sección -@sec-tres-betas. Junto a ella dibuja la **triangular**, que sube en línea recta de a hasta m y baja de m hasta b.
 
@@ -102,7 +102,7 @@ En los ejemplos del libro y del portal, a y b son los **extremos** de la curva: 
 
 **La media no es el 50 %.** Es tentador leer tₑ como la duración que tiene la mitad de probabilidad de quedarse corta y la mitad de pasarse. Si la curva es simétrica, la media y la mediana coinciden [@klastorin2004, p. 53]; si no, en general no. En las beta-PERT con la cola a la derecha, como las de este capítulo, el orden es **más probable < mediana < media**. En F, con la beta-PERT: la más probable es 3, la mediana 3,64 y la media 3,83 (figura -@fig-tres-media). F termina en 3 días o antes solo el 28 % de las veces, y en su media o antes, el 56 %.
 
-![La beta-PERT de F (a = 2, m = 3, b = 9) con la duración más probable, la mediana y la media. La zona sombreada es la probabilidad de terminar en 3 días o antes. Figura propia, generada con `figuras/07-media-mediana.py`; las cifras salen del núcleo del portal.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curva con una joroba en 3 y una cola larga hacia la derecha, entre 2 y 9 días. Tres líneas verticales: más probable, 3; mediana, 3,64, de trazos; y media, 3,83. El área bajo la curva entre 2 y 3 está sombreada y marcada con un 28 %. A la derecha, P(F ≤ 3) = 0,28, P(F ≤ media) = 0,56 y P(F ≤ mediana) = 0,50."}
+![La beta-PERT de F (a = 2, m = 3, b = 9) con la duración más probable, la mediana y la media. La zona sombreada es la probabilidad de terminar en 3 días o antes. Figura propia, generada con `figuras/07-media-mediana.py`; las cifras salen del núcleo del portal.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curva con un pico en 3 y una cola larga hacia la derecha, entre 2 y 9 días. Tres líneas verticales: más probable, 3; mediana, 3,64, de trazos; y media, 3,83. El área bajo la curva entre 2 y 3 está sombreada y marcada con un 28 %. A la derecha, P(F ≤ 3) = 0,28, P(F ≤ media) = 0,56 y P(F ≤ mediana) = 0,50."}
 
 Con el ejemplo de Nicholas y Steyn, una actividad de 3, 5 y 13 días [@nicholas2012, p. 248], la probabilidad de terminar en la media o antes es del 55 % con la beta-PERT, y no del 50 %. El portal no dibuja estas probabilidades en el apartado «Tres tiempos»; aquí las hemos calculado con su núcleo, y en el capítulo 9 se pueden ver simulando.
 
@@ -255,7 +255,7 @@ Deja para el capítulo 8 la z, la probabilidad y el plazo.
 
 | Supuesto | Qué dice | Dónde se revisa |
 |:--|:--|:--|
-| La forma | La duración sigue una beta entre a y b, con la joroba en m. | Secciones -@sec-tres-betas y -@sec-tres-triangular |
+| La forma | La duración sigue una beta entre a y b, con el pico en m. | Secciones -@sec-tres-betas y -@sec-tres-triangular |
 | Los extremos | En el modelo, la duración nunca sale de [a, b]. En la realidad puede salir: b deja fuera las catástrofes, y si a y b se estiman como percentiles, se salen alguna vez por definición. | Sección -@sec-tres-triangular |
 | La independencia | Lo que tarda una actividad no dice nada de lo que tarda otra. Por eso se suman las varianzas. | Capítulo 8 (correlación) |
 | El camino crítico de las medias | Marca la duración del proyecto, como si los demás caminos no pudieran adelantarlo. | Capítulos 8 y 9 |

@@ -55,7 +55,7 @@ El botón **Ajustes**, arriba a la derecha, tiene tres opciones:
 
 El portal sigue el tema claro u oscuro del sistema operativo.
 
-**Los ajustes viajan en el enlace,** no se guardan en el navegador (la portada y la página del profesorado recuerdan el idioma; el laboratorio, si el enlace no lo dice, toma el del navegador). Un enlace sin notación abre la del idioma: en español, la de los apuntes españoles; en inglés, la anglosajona. Cambiar el idioma en **Ajustes** no cambia la notación. Este libro usa la anglosajona, y por eso sus enlaces llevan la notación, casi siempre `nota=en`. Los botones de la portada y de la página del profesorado no la llevan: quien entre por ellos en español verá tᵢ, fᵢ…, no las siglas de las figuras del libro. La caja, si el enlace no dice nada, es la de 7 campos.
+**Los ajustes viajan en el enlace,** no se guardan en el navegador (la portada y la página del profesorado recuerdan el idioma; el laboratorio, si el enlace no lo dice, toma el del navegador). Un enlace sin notación abre la del idioma: en español, la española; en inglés, la anglosajona. Cambiar el idioma en **Ajustes** no cambia la notación. Este libro usa la anglosajona, y por eso sus enlaces llevan la notación, casi siempre `nota=en`. Los botones de la portada y de la página del profesorado no la llevan: quien entre por ellos en español verá tᵢ, fᵢ…, no las siglas de las figuras del libro. La caja, si el enlace no dice nada, es la de 7 campos.
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Las dos notaciones»"}
 [Explorar: el paso 30 con la caja de 4 campos y la notación española](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=29&box=4&nota=es&rl=1){.explorar target="_blank"}

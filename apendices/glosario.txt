@@ -94,3 +94,6 @@ tiempo tardío de un suceso (TL)|latest event time|latest time of event||tiempo 
 tiempo temprano de un suceso (TE)|earliest event time|earliest time of event||tiempo de ocurrencia más temprano [@taha2012, p. 253]|5
 tres tiempos|three-point estimate|three-point estimate|||7
 varianza (σ²)|variance|\bvariance\b|||7
+error consecuente|carried error (follow-through marking)|carried errors|||17, 18
+grafo dirigido acíclico (DAG)|directed acyclic graph (DAG)||||2
+método de diagramación por precedencias (PDM)|precedence diagramming method (PDM)|[Pp]recedence diagramming method|||11, 20
