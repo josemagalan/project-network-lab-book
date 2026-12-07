@@ -73,7 +73,7 @@ La ruta guiada, el taller y la ruta de «Del enunciado a la tabla» comparten un
 
 Cada paso trae su explicación y su fórmula con las cifras, y resalta en la red lo que interviene: la actividad del paso, la que decide el máximo o el mínimo y las que se comparan. Alrededor hay tres ayudas, en las pestañas donde tienen sentido:
 
-- **Aprende más**, en todas: la teoría de la pestaña, más detallada, con sus fuentes.
+- **Aprende más**, en todas: la teoría de la pestaña, más detallada, con sus fuentes. Empieza con un enlace a la sección o al capítulo de este libro que lo explica, que se abre en otra pestaña. La portada lleva también, en cada tarjeta, el capítulo del libro que le corresponde.
 - **Ver como tabla**, bajo las redes de la ruta y del taller, y también en el Gantt de Desfases, en M7, en «Comparar métodos» y en los retos: lo mismo que el dibujo, como tabla, para leerlo sin dibujo o con un lector de pantalla.
 - **¿Y si…?**, en la ruta, el taller y Desfases: cambia una duración y enseña qué tiempos, holguras y caminos críticos se mueven (capítulo [](#sec-holguras){.capitulo}).
 

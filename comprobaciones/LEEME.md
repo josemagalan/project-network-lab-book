@@ -17,6 +17,8 @@ Los ejemplos del libro abren el portal [Project Network Lab](https://josemagalan
 
 3. **Cifras.** Recalcula con el núcleo del portal unas pocas cifras que el texto da por buenas (`cifras.cjs`: la duración y el ES de H de Mecánicas, la regla frente al óptimo del cap. 12, las duraciones con 5, 6 y 7 operarios y las fechas comprometidas de 13.4) y falla si alguna ha cambiado.
 
+4. **Enlaces del portal al libro.** El portal guarda en `js/core/booklinks.js` el archivo, el número y el título de cada capítulo al que enlaza, y el ancla y el título de cada sección (`libro-en-portal.cjs`). Falla si alguno ya no coincide con los `.qmd`: al renombrar una sección o un capítulo enlazado, hay que cambiar también el mapa del portal.
+
 `.github/workflows/comprobar.yml` lo ejecuta en cada *push* y *pull request*, cada lunes y a mano. No bloquea la publicación.
 
 En local: `node comprobaciones/comprobar.cjs` (con `--sin-versiones`, solo las direcciones; con `PNL_PORTAL=/ruta/al/portal`, usa esa copia en lugar de clonar).

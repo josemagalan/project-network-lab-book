@@ -13,6 +13,8 @@
  *    el portal abriría su estado por defecto y el ejemplo no coincidiría con el libro). Comprueba
  *    también que la página enlazada existe en el portal. Las de examen.html se descodifican con
  *    js/exam-app.js, que tiene su propio estado.
+ * 3. Apéndices y cifras de referencia (apendices.cjs, cifras.cjs), y los enlaces del portal al libro
+ *    (libro-en-portal.cjs): que las anclas, los títulos y los números de js/core/booklinks.js existan en el libro.
  *
  * Uso: node comprobaciones/comprobar.cjs                 (necesita git y conexión)
  *      node comprobaciones/comprobar.cjs --sin-versiones  (solo los enlaces)
@@ -178,6 +180,7 @@ if (dir) {
   comprobarEnlaces(dir, lista);
   require('./apendices.cjs')(RAIZ, dir, anotar);
   require('./cifras.cjs')(dir, anotar);
+  require('./libro-en-portal.cjs')(RAIZ, dir, anotar);
 }
 
 if (process.env.GITHUB_STEP_SUMMARY) {
