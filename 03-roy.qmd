@@ -28,9 +28,9 @@ La red se dibuja a partir de la **tabla depurada** del capítulo 2. Si la tabla 
 
 Con estas normas, el número de flechas se puede prever antes de dibujar, y sirve para comprobar el dibujo al terminar:
 
-```{=html}
-<p style="text-align:center"><strong>flechas = precedencias inmediatas + actividades iniciales + actividades finales</strong></p>
-```
+$$
+\text{flechas} = \text{precedencias inmediatas} + \text{actividades iniciales} + \text{actividades finales}
+$$
 
 En Mecánicas del Sureste son 14 precedencias, 4 iniciales (A, B, C y D) y 1 final (K): 19 flechas, las de la figura -@fig-redes-roy.
 

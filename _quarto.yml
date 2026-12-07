@@ -11,6 +11,7 @@ project:
     - vendor/
     - comentarios.js
     - contador.js
+    - imprimir.js
     - favicon.svg
 
 book:
@@ -146,6 +147,7 @@ format:
     include-after-body:   # contador.js: páginas vistas con GoatCounter, todas en una sola ruta (avisos.qmd#estadisticas)
       text: |
         <script src="comentarios.js"></script>
+        <script src="imprimir.js"></script>
         <script data-goatcounter="https://josemagalan.goatcounter.com/count" data-goatcounter-settings='{"path": "/project-network-lab-book/"}' async src="https://gc.zgo.at/count.js"></script>
         <script src="contador.js"></script>
     html-math-method:

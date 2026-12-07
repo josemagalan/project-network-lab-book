@@ -24,9 +24,9 @@ En el capítulo 1 sumamos las duraciones de dos caminos de Mecánicas del Surest
 
 Las cuatro no son independientes. Una actividad que empieza en ES termina una duración d después, y lo mismo con las tardías:
 
-```{=html}
-<p style="text-align:center"><strong>EF = ES + d &nbsp;&nbsp;&nbsp;&nbsp; LS = LF − d</strong></p>
-```
+$$
+\mathrm{EF} = \mathrm{ES} + d \qquad \mathrm{LS} = \mathrm{LF} - d
+$$
 
 Basta, por tanto, con calcular dos: las tempranas se calculan recorriendo la red hacia delante, y las tardías, hacia atrás. Es el cálculo que la guía del PMI llama **método del camino crítico** (CPM): las fechas tempranas y tardías de cada actividad, obtenidas con una pasada hacia delante y otra hacia atrás por la red [@pmi2025, guía, p. 160].
 
@@ -58,9 +58,9 @@ En Mecánicas del Sureste, la actividad F dura 3 días y tiene ES = 3 y LS = 4.
 
 Una actividad no puede empezar hasta que terminen **todas** sus predecesoras. Así que su comienzo temprano es el **mayor** de los fines tempranos de sus predecesoras:
 
-```{=html}
-<p style="text-align:center"><strong>ES = máx { EF de las predecesoras } &nbsp;&nbsp;&nbsp;&nbsp; EF = ES + d</strong></p>
-```
+$$
+\mathrm{ES} = \mathop{\text{máx}}\,\{\mathrm{EF}\ \text{de las predecesoras}\} \qquad \mathrm{EF} = \mathrm{ES} + d
+$$
 
 Las actividades iniciales, cuya única predecesora es Inicio, tienen ES = 0. La predecesora que da el máximo es la que **manda**: si se retrasa, retrasa a la sucesora. Si varias empatan, mandan todas; para la cifra da igual, pero en el capítulo 6 veremos que el empate importa.
 
@@ -108,9 +108,9 @@ La tabla depurada de la mudanza (capítulo 2) es: A 3 días, sin predecesoras; B
 
 La pasada hacia atrás empieza por el final. Si el proyecto dura 13 días, lo más tarde que puede terminar es en 13: ese es el **fin tardío de Fin**. Desde ahí, se recorre la red en orden topológico **inverso**, de derecha a izquierda. Una actividad tiene que terminar a tiempo de que empiece la **más urgente** de sus sucesoras, la de menor comienzo tardío:
 
-```{=html}
-<p style="text-align:center"><strong>LF = mín { LS de las sucesoras } &nbsp;&nbsp;&nbsp;&nbsp; LS = LF − d</strong></p>
-```
+$$
+\mathrm{LF} = \mathop{\text{mín}}\,\{\mathrm{LS}\ \text{de las sucesoras}\} \qquad \mathrm{LS} = \mathrm{LF} - d
+$$
 
 En Mecánicas, K es la única actividad final: LF = 13 y LS = 13 − 1 = 12. J termina antes de K: LF = 12 y LS = 9. K espera a D, H y J, así que las tres tienen LF = 12. E tiene dos sucesoras, H (LS = 11) e I (LS = 7): manda I, y LF = 7.
 
@@ -401,11 +401,19 @@ Los cursos de investigación operativa suelen presentar el cálculo de las fecha
 
 **Las fechas como variables.** Sea s(X) el comienzo de cada actividad X, y s(Fin) el fin del proyecto. Inicio no necesita variable: está fijo en el instante 0. Cada precedencia de X a Y es una desigualdad: Y no empieza hasta que acaba X,
 
-s(Y) ≥ s(X) + d(X),
+$$
+s(Y) \ge s(X) + d(X),
+$$
 
 y todas las actividades empiezan en el instante 0 o después: s(X) ≥ 0. El programa lineal pide el fin más temprano que cumple todas esas condiciones [@klastorin2004, pp. 93–94]:
 
-minimizar s(Fin) sujeto a s(Y) − s(X) ≥ d(X) para cada precedencia de X a Y, y s ≥ 0.
+$$
+\begin{aligned}
+\text{minimizar}\quad & s(\text{Fin})\\
+\text{sujeto a}\quad & s(Y) - s(X) \ge d(X) \quad \text{para cada precedencia de } X \text{ a } Y,\\
+& s \ge 0.
+\end{aligned}
+$$
 
 En Mecánicas hay quince desigualdades, una por cada flecha de la red ROY que no sale de Inicio (las cuatro que salen de Inicio las cubre s ≥ 0): s(E) ≥ s(A) + 2, s(E) ≥ s(B) + 3, s(F) ≥ s(B) + 3, s(G) ≥ s(B) + 3, s(G) ≥ s(C) + 2, s(H) ≥ s(E) + 4, s(H) ≥ s(F) + 3, s(I) ≥ s(E) + 4, s(I) ≥ s(F) + 3, s(I) ≥ s(G) + 2, s(J) ≥ s(I) + 2, s(K) ≥ s(D) + 8, s(K) ≥ s(H) + 1, s(K) ≥ s(J) + 3 y s(Fin) ≥ s(K) + 1. El mínimo de s(Fin) es 13, la duración del proyecto.
 

@@ -17,9 +17,9 @@ En Mecánicas, ¿por qué G puede empezar en 3 o en 5, y E solo en 3?
 
 En el capítulo 5 vimos que en algunas actividades el comienzo temprano y el tardío coinciden, y en otras no. La diferencia es la **holgura total** (TF, *total float*):
 
-```{=html}
-<p style="text-align:center"><strong>TF = LS − ES = LF − EF</strong></p>
-```
+$$
+\mathrm{TF} = \mathrm{LS} - \mathrm{ES} = \mathrm{LF} - \mathrm{EF}
+$$
 
 Es cuánto puede retrasarse una actividad sin retrasar el proyecto, suponiendo que lo anterior va a fechas tempranas y que lo posterior puede ir a fechas tardías [@pmi2025, guía, p. 161; @klastorin2004, p. 91]. Es el campo central de abajo de la caja de 7 campos. En la notación española del portal se escribe HT.
 
@@ -137,9 +137,9 @@ Todas menos G son críticas, y hay cuatro caminos críticos: A → B → E → F
 
 La holgura total dice cuánto puede retrasarse una actividad sin retrasar el **proyecto**, pero puede retrasar a sus sucesoras. La **holgura libre** (FF, *free float*; HL en la notación española) es cuánto puede retrasarse sin retrasar el comienzo temprano de **ninguna sucesora** [@klastorin2004, p. 91]:
 
-```{=html}
-<p style="text-align:center"><strong>FF = mín { ES de las sucesoras } − EF</strong></p>
-```
+$$
+\mathrm{FF} = \mathop{\text{mín}}\,\{\mathrm{ES}\ \text{de las sucesoras}\} - \mathrm{EF}
+$$
 
 Para las actividades finales, la sucesora es Fin, cuyo ES es la duración del proyecto.
 
@@ -280,9 +280,9 @@ Las cuatro son antiguas. Kelley y Walker ya daban en 1959 la holgura total, la l
 
 **Una relación entre las cuatro.** Si llamamos IF* a la holgura independiente sin acotar en 0, es decir, mín ES sucesoras − máx LF predecesoras − d, se cumple siempre:
 
-```{=html}
-<p style="text-align:center"><strong>TF + IF* = FF + SF</strong></p>
-```
+$$
+\mathrm{TF} + \mathrm{IF}^{*} = \mathrm{FF} + \mathrm{SF}
+$$
 
 Basta con escribir las cuatro fórmulas y sumar: los ES y los LF de la propia actividad se cancelan. Con G: 2 + 0 = 2 + 0. Con C: 3 + 1 = 1 + 3.
 

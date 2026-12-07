@@ -39,9 +39,9 @@ El caso «Pocas actividades» es esta misma demostración con la beta-PERT (0, 0
 
 Si la duración del proyecto es la del camino crítico de las medias, y esa duración es una normal N(μ; σ²), la probabilidad de terminar en el plazo o antes es la de una normal. Se **tipifica**, es decir, se mide a cuántas desviaciones típicas de la media está el plazo, y se busca en la tabla de la normal estándar:
 
-```{=html}
-<p style="text-align:center"><strong>z = (plazo − μ) / σ &nbsp;&nbsp;&nbsp;&nbsp; P(duración ≤ plazo) = Φ(z)</strong></p>
-```
+$$
+z = \frac{\text{plazo} - \mu}{\sigma} \qquad P(\text{duración} \le \text{plazo}) = \Phi(z)
+$$
 
 En Mecánicas, con el plazo de 16 días:
 
@@ -53,9 +53,9 @@ Según el cálculo del PERT, el taller cumple el plazo de 16 días algo más de 
 
 **Al revés: el plazo para una probabilidad.** Si el taller quiere prometer una fecha que cumpla el 90 % de las veces, busca en la tabla la z que deja 0,90 a su izquierda, z = 1,28, y despeja el plazo:
 
-```{=html}
-<p style="text-align:center"><strong>plazo = μ + z · σ = 14,17 + 1,28 · 1,384 ≈ 15,94 días</strong></p>
-```
+$$
+\text{plazo} = \mu + z\,\sigma = 14{,}17 + 1{,}28 \cdot 1{,}384 \approx 15{,}94\ \text{días}
+$$
 
 Para el 95 %, la tabla da 1,64 o 1,65 (o 1,645, entre las dos), y el plazo sale de 16,44 a 16,45 días. Los ejercicios del portal aceptan las tres.
 
@@ -235,9 +235,9 @@ Los tres casos de esta sección son sintéticos: un solo camino de actividades i
 
 **Correlación.** Si unas mismas circunstancias desvían a la vez varias actividades, sus duraciones no son independientes [@hillier2001, p. 489]. Williams pone el ejemplo de un sistema de sonar: lo bien o mal que se haga la definición del proyecto afecta a las cuatro actividades que vienen después [@williams2002, p. 91]. Otros ejemplos de causa común: el mismo equipo en varias actividades o el mismo mal tiempo en varias obras. Con duraciones correlacionadas, la varianza del camino suma también las covarianzas. Con n actividades iguales, de varianza σ² y correlación ρ entre cada par:
 
-```{=html}
-<p style="text-align:center"><strong>σ²(camino) = n σ² + n (n − 1) ρ σ²</strong></p>
-```
+$$
+\sigma^2(\text{camino}) = n\,\sigma^2 + n\,(n - 1)\,\rho\,\sigma^2
+$$
 
 Con ρ = 0 es la suma de varianzas de siempre; con ρ = 1, las desviaciones se suman, y el camino es tan incierto como una sola actividad multiplicada por n. En el caso «Correlación», 10 actividades (0, 6, 12): con ρ = 0,9, la probabilidad de cumplir el plazo baja de 0,84 a 0,62; con ρ = 0,5, a 0,66. La normal, calculada como si fueran independientes, se queda estrecha. (El portal correlaciona las actividades con una cópula gaussiana de parámetro ρ; la correlación entre las duraciones sale algo menor.)
 
@@ -348,9 +348,12 @@ Simulando el proyecto con duraciones normales sale lo mismo, 0,83; con la beta-P
 
 **La media del máximo de dos normales.** Clark (1961) dio la fórmula para la media del máximo de dos normales, X~1~ y X~2~, con covarianza cov:
 
-```{=html}
-<p style="text-align:center"><strong>E[máx] = μ₁ Φ(α) + μ₂ Φ(−α) + a φ(α), con a² = σ₁² + σ₂² − 2 cov y α = (μ₁ − μ₂)/a</strong></p>
-```
+$$
+\begin{gathered}
+E[\mathop{\text{máx}}] = \mu_1\,\Phi(\alpha) + \mu_2\,\Phi(-\alpha) + a\,\varphi(\alpha),\\
+\text{con } a^2 = \sigma_1^2 + \sigma_2^2 - 2\,\mathrm{cov} \ \text{ y } \ \alpha = \frac{\mu_1 - \mu_2}{a}
+\end{gathered}
+$$
 
 donde φ es la densidad de la normal estándar. Clark es el autor del trabajo, entonces sin publicar, que Malcolm et al. citan sobre el sesgo de los tiempos esperados [-@malcolm1959, p. 654, nota]. En Mecánicas, con los dos caminos, da 14,57 días; la simulación, 14,66. Con dos caminos independientes de la misma normal, N(20; 4), da 20 + √8 · φ(0) ≈ 21,13, y el caso **Fusión de caminos** con 2 caminos y holgura 0 simula 21,14.
 

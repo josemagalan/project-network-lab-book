@@ -273,3 +273,19 @@ a.ampliar-figura { display: inline-block; margin: 0 0 1rem; font-size: 0.9rem; }
   color: #b3261e;
   background-image: none !important;
 }
+
+/* Impresión (L3 de la revisión detallada, 7-12-2026): solo el texto del capítulo, sin la navegación ni los botones
+   de la página; las cajas y las figuras no se parten; los enlaces al portal se leen como texto. imprimir.js abre
+   los desplegables antes de imprimir. */
+@media print {
+  #quarto-header, #quarto-sidebar, #quarto-margin-sidebar, .quarto-secondary-nav, nav.page-navigation,
+  .toc-actions, .quarto-search, #quarto-search, .comentario-pagina, footer.footer { display: none !important; }
+  #quarto-content, main.content { margin: 0 !important; padding: 0 !important; max-width: none !important; grid-column: 1 / -1 !important; }
+  body { font-size: 11pt; color: #000; background: #fff; }
+  h1, h2, h3 { break-after: avoid; }
+  .callout, figure, .quarto-figure, table, pre, .katex-display { break-inside: avoid; }
+  img, svg { max-width: 100% !important; }
+  a.abrir, a.explorar { background: none !important; color: #000 !important; border: 1px solid #999; box-shadow: none; }
+  a.abrir::after, a.explorar::after { content: ""; }
+  details > summary { list-style: none; font-weight: 600; }
+}

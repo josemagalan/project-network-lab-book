@@ -24,6 +24,7 @@ Primero se escribe la edición en español; la inglesa, al final.
 - El seguimiento interno de cada capítulo (decisiones, cotejos, revisiones) no va en los `.qmd`, sino en `memoria/seguimiento/`, fuera de git; `comprobaciones/html.cjs` falla si aparece en una página.
 - `indice.qmd` (índice general) y `actividades.qmd` (índice de actividades) los genera `filtros/indices.py` en cada `quarto render`. No se editan a mano.
 - Bibliografía en `referencias.bib`, con estilo APA en castellano (`vendor/csl/`).
+- Las fórmulas destacadas van en LaTeX (`$$ … $$`), que KaTeX dibuja en la página y que también sirve para un PDF. Al imprimir, `estilos.css` (`@media print`) deja solo el texto y `imprimir.js` abre los desplegables de las soluciones.
 - KaTeX va en local (`vendor/katex/`). La única petición externa de la página es el contador de visitas (GoatCounter, sin cookies).
 - Al hacer *push* a `main`, GitHub Actions genera el libro, comprueba el HTML (`comprobaciones/html.cjs`) y lo publica en GitHub Pages (`.github/workflows/publish.yml`).
 - `comprobaciones/comprobar.cjs` avisa si el portal cambia o si una dirección del libro pide un estado que el portal no acepta; lo ejecuta `.github/workflows/comprobar.yml` en cada *push* y cada lunes (`comprobaciones/LEEME.md`).
