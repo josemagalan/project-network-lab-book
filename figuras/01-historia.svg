@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 359" width="720" height="359" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<line x1="96" y1="24" x2="96" y2="303" stroke="#cfcac2" stroke-width="2"/>
+<rect x="89" y="66.5" width="14" height="8" fill="#ffffff"/>
+<line x1="88" y1="68.5" x2="104" y2="64.5" stroke="#cfcac2" stroke-width="2"/>
+<line x1="88" y1="76.5" x2="104" y2="72.5" stroke="#cfcac2" stroke-width="2"/>
+<circle cx="96" cy="24" r="6.5" fill="#b9770e"/>
+<text x="80.0" y="29.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1765</text>
+<text x="114.0" y="29.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Joseph Priestley, <tspan font-style="italic">A Chart of Biography</tspan>: cada vida, una barra sobre el tiempo</text>
+<circle cx="96" cy="55" r="6.5" fill="#b9770e"/>
+<text x="80.0" y="60.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1786</text>
+<text x="114.0" y="60.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">William Playfair: datos dibujados sobre un eje de tiempo</text>
+<circle cx="96" cy="86" r="6.5" fill="#b9770e"/>
+<text x="80.0" y="91.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1922</text>
+<text x="114.0" y="91.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Wallace Clark, <tspan font-style="italic">The Gantt Chart</tspan>: un libro entero sobre el diagrama de Henry Gantt</text>
+<circle cx="96" cy="117" r="6.5" fill="#a3271d"/>
+<text x="80.0" y="122.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1956</text>
+<text x="114.0" y="122.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">DuPont y Remington Rand UNIVAC empiezan el trabajo que será el CPM</text>
+<circle cx="96" cy="148" r="6.5" fill="#a3271d"/>
+<text x="80.0" y="153.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1957</text>
+<text x="114.0" y="153.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Kelley y Walker dan con las ficticias en una pizarra</text>
+<circle cx="96" cy="179" r="6.5" fill="#a3271d"/>
+<text x="80.0" y="184.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1958</text>
+<text x="114.0" y="184.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">La Marina estadounidense implanta el PERT para el programa Polaris</text>
+<circle cx="96" cy="210" r="6.5" fill="#1f5f8b"/>
+<text x="80.0" y="215.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">h. 1958</text>
+<text x="114.0" y="215.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Bernard Roy, en SEMA (París): el método de los potenciales, con las actividades en los nodos</text>
+<circle cx="96" cy="241" r="6.5" fill="#a3271d"/>
+<text x="80.0" y="246.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1959</text>
+<text x="114.0" y="246.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Se publican el CPM (Kelley y Walker) y el PERT (Malcolm y otros)</text>
+<circle cx="96" cy="272" r="6.5" fill="#1f5f8b"/>
+<text x="80.0" y="277.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1961</text>
+<text x="114.0" y="277.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">John W. Fondahl propone sus círculos; de ahí sale el método de precedencias</text>
+<circle cx="96" cy="303" r="6.5" fill="#1f5f8b"/>
+<text x="80.0" y="308.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">años 90</text>
+<text x="114.0" y="308.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Las redes de nodos ya son las más usadas</text>
+<circle cx="30" cy="342" r="6" fill="#b9770e"/>
+<text x="42.0" y="347.0" text-anchor="start" font-size="13" font-weight="400" fill="#6b6862">diagramas de barras</text>
+<circle cx="230" cy="342" r="6" fill="#a3271d"/>
+<text x="242.0" y="347.0" text-anchor="start" font-size="13" font-weight="400" fill="#6b6862">redes de flechas: CPM y PERT</text>
+<circle cx="480" cy="342" r="6" fill="#1f5f8b"/>
+<text x="492.0" y="347.0" text-anchor="start" font-size="13" font-weight="400" fill="#6b6862">redes de nodos: ROY, MPM y PDM</text>
+</svg>

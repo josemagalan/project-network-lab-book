@@ -43,6 +43,10 @@ Mecánicas tiene 9 caminos de Inicio a Fin, los que el portal lista en el últim
 
 : Los caminos de Mecánicas del Sureste, con un proyecto de 13 días. {#tbl-holguras-caminos}
 
+La figura -@fig-holguras-caminos dibuja la misma tabla: cada camino es una fila de actividades puestas una detrás de otra, y el tramo de trazos es lo que le falta para llegar a 13.
+
+![Los 9 caminos de Mecánicas del Sureste, cada uno con sus actividades seguidas y su holgura de trazos hasta los 13 días del proyecto. Las actividades críticas van en rojo, como en el portal. Las barras no son un calendario: cada actividad empieza donde acaba la anterior del camino. Figura propia, generada con `figuras/06-caminos.py`.](figuras/06-caminos.svg){#fig-holguras-caminos fig-alt="Nueve filas de barras sobre un eje de 0 a 13 días, una por camino, con la holgura a la derecha. B → E → I → J → K llega a 13, holgura 0, todo en rojo. A → E → I → J → K y B → F → I → J → K llegan a 12, holgura 1. B → G → I → J → K, 11, holgura 2. C → G → I → J → K, 10, holgura 3. B → E → H → K y D → K, 9, holgura 4. A → E → H → K y B → F → H → K, 8, holgura 5. B, E, I, J y K van en rojo; A, C, D, F, G y H, en azul claro. El tramo hasta 13 va con un rectángulo de trazos."}
+
 G está en dos caminos, con holguras 2 y 3: su holgura total es 2. C solo está en uno, con holgura 3. H está en tres, con 4, 5 y 5: su holgura total es 4.
 
 Esta manera de verlo evita un error frecuente: **sumar las holguras** de actividades de un mismo camino. C y G están las dos en C → G → I → J → K, que tiene 3 días de holgura. C tiene 3 y G tiene 2, pero entre las dos no tienen 5: si C gasta sus 3 días, G empieza 2 días tarde y se queda sin nada. La holgura de un camino es una sola, y la comparten todas sus actividades.
