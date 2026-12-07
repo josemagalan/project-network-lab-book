@@ -97,3 +97,11 @@ varianza (σ²)|variance|\bvariance\b|||7
 error consecuente|carried error (follow-through marking)|carried errors|||17, 18
 grafo dirigido acíclico (DAG)|directed acyclic graph (DAG)||||2
 método de diagramación por precedencias (PDM)|precedence diagramming method (PDM)|[Pp]recedence diagramming method|||11, 20
+matriz de distancias|distance matrix||[@demeulemeester2002, p. 118]||11
+colchón de recurso|resource buffer||[@newbold1998, p. 61]||13
+índice de protección del colchón (BPI)|buffer protection index (BPI)||[@pmi2025, guía, p. 160]||13
+estructura de desglose del trabajo (EDT)|work breakdown structure (WBS)||[@pmi2025, guía, p. 38]||14
+paquete de trabajo|work package||[@demeulemeester2002, p. 15]||14
+valor ganado (EV)|earned value (EV)||[@pmi2025, guía, pp. 169 y 207]||14
+cronograma ganado (ES)|earned schedule (ES)||[@lipke2003]||14
+RCPSP estocástico|stochastic resource-constrained project scheduling problem (stochastic RCPSP)||[@demeulemeester2002, p. 559]||14

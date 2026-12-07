@@ -13,6 +13,7 @@
 | casi crítico | *near-critical* | — | 8 |
 | ciclo | *cycle* | — | 2 |
 | colchón | *buffer* | amortiguador, acumulador (capítulo 13) | 13 |
+| colchón de recurso | *resource buffer* [@newbold1998, p. 61] | — | 13 |
 | comienzo–comienzo (CC) | *start-to-start (SS)* | — | 11 |
 | comienzo–fin (CF) | *start-to-finish (SF)* | — | 11 |
 | comienzo tardío (LS) | *late start* | tiempo máximo de comienzo (capítulo 5) | 5 |
@@ -28,6 +29,7 @@
 | crítica neutra | *neutral critical activity* | — | 11 |
 | criticidad | *criticality index* | — | 9 |
 | cronograma | *schedule* | — | 1 |
+| cronograma ganado (ES) | *earned schedule (ES)* [@lipke2003] | — | 14 |
 | crucialidad | *cruciality index* | — | 9 |
 | desfase | *lag* | retardo, posposición [@microsoft-retardo] | 11 |
 | diagrama de Gantt | *Gantt chart* | — | 1 |
@@ -43,6 +45,7 @@
 | error consecuente | *carried error (follow-through marking)* | — | 17, 18 |
 | esquema paralelo | *parallel scheme* | — | 13 |
 | esquema serie | *serial scheme* | — | 13 |
+| estructura de desglose del trabajo (EDT) | *work breakdown structure (WBS)* [@pmi2025, guía, p. 38] | — | 14 |
 | ficticia | *dummy (dummy activity)* | actividad ficticia [@taha2012, p. 247] | 4 |
 | ficticia de dependencia | *dependency dummy* | — | 4 |
 | ficticia de unicidad | *uniqueness dummy (identity dummy)* | — | 4 |
@@ -59,9 +62,11 @@
 | holgura independiente (IF) | *independent float* | — | 6 |
 | holgura libre (FF) | *free float* | — | 6 |
 | holgura total (TF) | *total float, total slack* | — | 6 |
+| índice de protección del colchón (BPI) | *buffer protection index (BPI)* [@pmi2025, guía, p. 160] | — | 13 |
 | índice de significación | *significance index* | — | 9 |
 | intensificación | *crashing* | — | 12 |
 | línea base del cronograma | *schedule baseline* [@pmi2025, guía, p. 47] | — | 10 |
+| matriz de distancias | *distance matrix* [@demeulemeester2002, p. 118] | — | 11 |
 | matriz de encadenamiento | *precedence matrix, chain matrix* | — | 2, 5 |
 | media (tₑ) | *mean* | — | 7 |
 | método de diagramación por precedencias (PDM) | *precedence diagramming method (PDM)* | — | 11, 20 |
@@ -69,6 +74,7 @@
 | nivelar | *resource levelling (resource smoothing en la guía del PMI)* | — | 13 |
 | nodo | *node* | — | 3 |
 | orden topológico | *topological order* | — | 3 |
+| paquete de trabajo | *work package* [@demeulemeester2002, p. 15] | — | 14 |
 | pasada hacia atrás | *backward pass* | — | 5 |
 | pasada hacia delante | *forward pass* | — | 5 |
 | pendiente | *cost slope* | — | 12 |
@@ -81,6 +87,7 @@
 | predecesora | *predecessor* | precedente (capítulo 4) | 2 |
 | programar con recursos limitados | *resource-constrained scheduling* | — | 13 |
 | proyecto | *project* | — | 1 |
+| RCPSP estocástico | *stochastic resource-constrained project scheduling problem (stochastic RCPSP)* [@demeulemeester2002, p. 559] | — | 14 |
 | red | *network* | — | 1 |
 | red PERT | *activity-on-arrow network (AOA)* | red de actividades en los arcos (AOA) [@hillier2010, p. 370] | 4 |
 | red ROY | *activity-on-node network (AON)* | red de actividades en los nodos (AON) [@hillier2010, p. 370] | 3 |
@@ -99,6 +106,7 @@
 | tiempo tardío de un suceso (TL) | *latest event time* | tiempo de ocurrencia más tardío [@taha2012, p. 253] | 5 |
 | tiempo temprano de un suceso (TE) | *earliest event time* | tiempo de ocurrencia más temprano [@taha2012, p. 253] | 5 |
 | tres tiempos | *three-point estimate* | — | 7 |
+| valor ganado (EV) | *earned value (EV)* [@pmi2025, guía, pp. 169 y 207] | — | 14 |
 | varianza (σ²) | *variance* | — | 7 |
 
-: Glosario español–inglés (98 términos). {#tbl-glosario}
+: Glosario español–inglés (106 términos). {#tbl-glosario}

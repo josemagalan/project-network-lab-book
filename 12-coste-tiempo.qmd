@@ -256,7 +256,15 @@ Klastorin lo resuelve con una hoja de cálculo [@klastorin2004, pp. 117–119]. 
 **El corte mínimo y los métodos exactos.** Fulkerson y Kelley dieron la primera solución exacta, con flujos en redes [@phillips1977, p. 394]. Phillips y Dessouky la plantean como un corte mínimo en una red de flujo construida a partir del proyecto, en la que un arco del corte puede ser una actividad que se acorta o una que se vuelve a alargar (pp. 394 y 396): es lo que hace el óptimo con C en el ejemplo. El corte mínimo puede no ser único (p. 396); la pestaña da entonces la alternativa entre paréntesis («A y B (o B y E)»).
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-rf title="Ejemplo reproducible · La regla se queda por encima"}
-**Datos.** El ejemplo «Cuando la regla no da el mínimo» de la pestaña, con la fila de 8 periodos elegida.
+**Datos.** El ejemplo «Cuando la regla no da el mínimo» de la pestaña, con la fila de 8 periodos elegida. Es el más pequeño que se encontró al azar en que la regla paso a paso no da el mínimo. Los caminos son A → E, de 10 periodos; B → C → E, de 11; y B → D, de 12, que es la duración normal, con un coste directo de 60.
+
+| Actividad | Predecesoras | Normal (periodos) | Urgente (periodos) | Coste normal | Coste urgente | Pendiente (por periodo) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| A | — | 5 | 3 | 10 | 18 | 4 |
+| B | — | 4 | 2 | 20 | 32 | 6 |
+| C | B | 2 | 1 | 5 | 7 | 2 |
+| D | B | 8 | 5 | 15 | 24 | 3 |
+| E | A, C | 5 | 3 | 10 | 18 | 4 |
 
 **Predice.** ¿Qué conjunto elige la regla de 9 a 8 periodos, y cuánto cuesta? ¿Y el óptimo?
 
