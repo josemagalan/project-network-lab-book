@@ -19,7 +19,7 @@ SUCESOS = [
     ('1956', 'flechas', 'DuPont y Remington Rand UNIVAC empiezan el trabajo que será el CPM'),
     ('1957', 'flechas', 'Kelley y Walker dan con las ficticias en una pizarra'),
     ('1958', 'flechas', 'La Marina estadounidense implanta el PERT para el programa Polaris'),
-    ('h. 1958', 'nodos', 'Bernard Roy, en SEMA (París): el método de los potenciales, con las actividades en los nodos'),
+    ('1958', 'nodos', 'Bernard Roy, en SEMA (París): el método de los potenciales, con las actividades en los nodos'),
     ('1959', 'flechas', 'Se publican el CPM (Kelley y Walker) y el PERT (Malcolm y otros)'),
     ('1961', 'nodos', 'John W. Fondahl propone sus círculos; de ahí sale el método de precedencias'),
     ('años 90', 'nodos', 'Las redes de nodos ya son las más usadas'),
