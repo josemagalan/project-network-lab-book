@@ -130,7 +130,7 @@ Con eso, una pregunta se puede reproducir ante una reclamación. La retroaliment
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **«Pedir también la holgura de seguridad en la etapa 3»**, al final de la lista de etapas.
-- **La etapa 7** enlaza en su enunciado el ejercicio «Construir la PERT» en modo Examen, para construir la red mínima en el laboratorio.
+- **La etapa 7** enlaza en su enunciado el ejercicio «Construir el PERT» en modo Examen, para construir la red mínima en el laboratorio.
 - **Los gráficos de la etapa 15** van dentro del XML como imágenes, con su texto alternativo, y sus datos van también en una tabla plegada.
 :::
 

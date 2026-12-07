@@ -24,20 +24,20 @@ Desde el capítulo 1, el libro ha hecho preguntas sobre la misma red: Mecánicas
 
 ¿Qué hay que calcular, y con qué regla, para responder cada pregunta?
 
-La tabla amplía la del capítulo 1 (tabla [-@tbl-redes-preguntas]) con la regla de cada paso. Sirve de hoja de fórmulas; las respuestas para Electrona están en la tabla [-@tbl-caso-preguntas].
+La tabla amplía la del capítulo 1 (tabla [-@tbl-redes-preguntas]) con la regla de cada paso y la condición para usarla. Sirve de hoja de fórmulas, siempre que se lea con la columna «Cuándo se aplica»; las respuestas para Electrona están en la tabla [-@tbl-caso-preguntas].
 
-| Pregunta | Qué se calcula | La regla, en una línea | Cap. |
-|:--|:--|:--|:-:|
-| ¿Qué hay que hacer y en qué orden? | La tabla de precedencias depurada | Cada frase de dependencia da A → B; se quitan las redundantes | 2 |
-| ¿Cómo se dibuja? | La red ROY y la red PERT | ROY: una flecha por precedencia inmediata. PERT: actividades en flechas, ficticias donde hagan falta, sucesos numerados con i < j | 3, 4 |
-| ¿Cuándo acaba? | ES, EF, LS y LF de cada actividad | ES = máx EF de las predecesoras; LF = mín LS de las sucesoras; EF = ES + d | 5 |
-| ¿Qué no puede retrasarse? | Las holguras y los caminos críticos | TF = LS − ES; FF = mín ES de las sucesoras − EF; crítica si TF = 0 | 6 |
-| ¿Cuánto dura una actividad incierta? | La media y la varianza | tₑ = (a + 4m + b)/6; σ² = ((b − a)/6)²; se suman varianzas, no desviaciones | 7 |
-| ¿Con qué probabilidad se cumple un plazo? | La normal del camino crítico de las medias | z = (T − μ)/σ; P = Φ(z); al revés, T = μ + z·σ | 8 |
-| ¿Y si los caminos se funden? | Una simulación de Montecarlo | Muchas réplicas con semilla; percentiles, criticidad y crucialidad | 9 |
-| ¿Y si las precedencias tienen desfases? | Las fechas con cuatro relaciones | Cada relación suma su peso; con fin–fin y comienzo–fin se resta la duración de la sucesora | 11 |
-| ¿Cuánto cuesta acortar? | La curva de coste directo, el coste total y la duración de coste total mínimo | Se acortan las críticas, todos los caminos críticos a la vez, con el conjunto más barato (menor suma de pendientes) | 12 |
-| ¿Y si los recursos no alcanzan? | El perfil, un calendario nivelado o uno con recursos limitados, y los colchones de la cadena crítica | Nivelar dentro de las holguras; con límite, esquema paralelo y menor holgura; los colchones, con el 50 % o la raíz de la suma de cuadrados de los recortes | 13 |
+| Pregunta | Qué se calcula | La regla, en una línea | Cuándo se aplica | Cap. |
+|:--|:--|:--|:--|:-:|
+| ¿Qué hay que hacer y en qué orden? | La tabla de precedencias depurada | Cada frase de dependencia da A → B; se quitan las redundantes | Siempre | 2 |
+| ¿Cómo se dibuja? | La red ROY y la red PERT | ROY: una flecha por precedencia inmediata. PERT: actividades en flechas, ficticias donde hagan falta, sucesos numerados con i < j | Con relaciones de fin a comienzo sin desfase; con desfases, el ROY lleva etiquetas y el PERT parte actividades (cap. 11) | 3, 4 |
+| ¿Cuándo acaba? | ES, EF, LS y LF de cada actividad | ES = máx EF de las predecesoras; LF = mín LS de las sucesoras; EF = ES + d | Duraciones fijas y actividades que no se interrumpen. Inicio en 0; Fin, en la duración del proyecto o en un plazo | 5 |
+| ¿Qué no puede retrasarse? | Las holguras y los caminos críticos | TF = LS − ES; FF = mín ES de las sucesoras − EF; crítica, la de TF mínima | TF = 0 para las críticas solo si la pasada hacia atrás parte de la duración. Con un plazo, todas las TF se desplazan: con uno más corto, las críticas tienen TF negativa y alguna con TF = 0 no es crítica | 6 |
+| ¿Cuánto dura una actividad incierta? | La media y la varianza | tₑ = (a + 4m + b)/6; σ² = ((b − a)/6)²; se suman varianzas, no desviaciones | Las fórmulas, con los tres tiempos leídos como una beta-PERT. Sumar varianzas exige que las covarianzas sumen 0; basta con duraciones independientes, sin causas comunes | 7 |
+| ¿Con qué probabilidad se cumple un plazo? | La normal del camino crítico de las medias | z = (T − μ)/σ; P = Φ(z); al revés, T = μ + z·σ | Un camino de bastantes actividades independientes, sin que ninguna domine. Da la probabilidad de ese camino: la del proyecto no puede ser mayor, y con caminos en paralelo suele ser menor | 8 |
+| ¿Y si los caminos se funden? | Una simulación de Montecarlo | Muchas réplicas con semilla; percentiles, criticidad y crucialidad | Siempre que el modelo valga (curvas, independencia). Las réplicas reducen el error de muestreo, no el de los supuestos | 9 |
+| ¿Y si las precedencias tienen desfases? | Las fechas con cuatro relaciones | Cada relación suma su peso; con fin–fin y comienzo–fin se resta la duración de la sucesora | Actividades que no se interrumpen; desfases mínimos y fijos | 11 |
+| ¿Cuánto cuesta acortar? | La curva de coste directo, el coste total y la duración de coste total mínimo | Se acortan las críticas, todos los caminos críticos a la vez, con el conjunto más barato (menor suma de pendientes) | Coste directo en recta entre el punto normal y el urgente | 12 |
+| ¿Y si los recursos no alcanzan? | El perfil, un calendario nivelado o uno con recursos limitados, y los colchones de la cadena crítica | Nivelar dentro de las holguras; con límite, esquema paralelo y menor holgura; los colchones, con el 50 % o la raíz de la suma de cuadrados de los recortes | Nivelar no alarga el proyecto; con límite, las reglas dan un buen calendario, no siempre el óptimo | 13 |
 
 : Las preguntas del libro, con la regla de cada paso. {#tbl-recap-preguntas}
 
@@ -76,17 +76,17 @@ Con relaciones de fin a comienzo, las dos son dibujos del mismo modelo: la misma
 
 : La red ROY y la red PERT, tarea por tarea. {#tbl-recap-redes}
 
-La conclusión del libro: la red ROY es la de calcular y la de ampliar el modelo; la PERT enseña los sucesos, que son los hitos del proyecto, y se sigue usando, así que hay que saber leerla y dibujarla (capítulo [](#sec-pert-ampliaciones){.capitulo}). Con relaciones de fin a comienzo, las dos dan la misma tabla, el mismo camino crítico y las mismas holguras de las actividades.
+La conclusión del libro: la red ROY es la de calcular y la de ampliar el modelo; la red PERT enseña los sucesos, que son los hitos del proyecto, y se sigue usando, así que hay que saber leerla y dibujarla (capítulo [](#sec-pert-ampliaciones){.capitulo}). Con relaciones de fin a comienzo, las dos dan la misma tabla, el mismo camino crítico y las mismas holguras de las actividades.
 
 :::: {.callout-note .ejercicio #ejercicio-recap-redes title="Ejercicio · Un solape en las dos redes"}
-Tres actividades: A dura 4 días; B dura 3 y puede empezar 1 día después de que empiece A (comienzo–comienzo +1); C dura 2 y espera a que acaben A y B. Dibuja la red ROY y calcula cuánto dura el proyecto. ¿Qué hace falta para dibujar la PERT?
+Tres actividades: A dura 4 días; B dura 3 y puede empezar 1 día después de que empiece A (comienzo–comienzo +1); C dura 2 y espera a que acaben A y B. Dibuja la red ROY y calcula cuánto dura el proyecto. ¿Qué hace falta para dibujar la red PERT?
 
 <details>
 <summary>**Ver la solución**</summary>
 
 En la **ROY** bastan tres cajas, con Inicio y Fin, y una flecha de A a B con la etiqueta «comienzo–comienzo +1». A va de 0 a 4, B de 1 a 4 y C de 4 a 6: el proyecto dura **6 días**, y las tres actividades son críticas.
 
-En la **PERT**, la relación se engancha a mitad de A, donde no hay ningún suceso. Hay que partir A en dos trozos, A₁ (1 día) y A₂ (3 días): B sale del suceso que hay entre los dos. A₂ y B irían del mismo suceso al mismo suceso, así que hace falta una ficticia. Quedan 5 sucesos. Como en las reglas del capítulo 4, el suceso propio es para la que va después en el alfabeto, B: A₁ del 1 al 2, A₂ del 2 al 4, B del 2 al 3, una ficticia del 3 al 4 y C del 4 al 5. Dura lo mismo, pero la PERT no obliga a que A₂ empiece justo cuando acaba A₁: admite calendarios en los que A se interrumpe (capítulo [](#sec-desfases-pert){.capitulo}).
+En la **PERT**, la relación se engancha a mitad de A, donde no hay ningún suceso. Hay que partir A en dos trozos, A₁ (1 día) y A₂ (3 días): B sale del suceso que hay entre los dos. A₂ y B irían del mismo suceso al mismo suceso, así que hace falta una ficticia. Quedan 5 sucesos. Como en las reglas del capítulo 4, el suceso propio es para la que va después en el alfabeto, B: A₁ del 1 al 2, A₂ del 2 al 4, B del 2 al 3, una ficticia del 3 al 4 y C del 4 al 5. Dura lo mismo, pero la red PERT no obliga a que A₂ empiece justo cuando acaba A₁: admite calendarios en los que A se interrumpe (capítulo [](#sec-desfases-pert){.capitulo}).
 </details>
 ::::
 
@@ -162,12 +162,13 @@ Antes de la lista, una distinción que el libro ha hecho desde el capítulo 2. A
 | Cambiar máx por mín en las pasadas | ES es el máximo de los EF de las predecesoras; LF, el mínimo de los LS de las sucesoras | 5 |
 | Leer en los sucesos el EF o el LS de una actividad | El suceso da ES = TE(i) y LF = TL(j); EF y LS se calculan con la duración | 5 |
 | Sumar las holguras de un camino | Las actividades de un camino comparten su holgura; no se suman | 6 |
+| Llamar crítica a toda actividad con TF = 0 cuando hay un plazo | Con un plazo, las holguras totales se desplazan: críticas son las de holgura mínima | 6 |
 | Acortar una actividad no crítica, o solo uno de varios caminos críticos | El proyecto no se acorta | 6, 12 |
-| Sumar desviaciones en lugar de varianzas, o redondear antes de sumar | La varianza de un camino es la suma de las varianzas; σ es su raíz | 7 |
+| Sumar desviaciones en lugar de varianzas, o redondear antes de sumar | Con duraciones independientes, la varianza de un camino es la suma de las varianzas; σ es su raíz | 7 |
 | Tomar la media como el 50 % | Con la cola a la derecha, la mediana queda por debajo de la media | 7 |
 | Dividir por σ² en lugar de por σ, o dar 1 − P | z = (T − μ)/σ, y Φ(z) es la probabilidad de acabar antes de T | 8 |
 | Multiplicar las probabilidades de dos caminos que comparten actividades | No son independientes: el producto es solo una cota por abajo | 8 |
-| Dar la normal del camino crítico como la probabilidad del proyecto | Casi siempre es un techo: otros caminos pueden alargarlo | 8 |
+| Dar la normal del camino crítico como la probabilidad del proyecto | Es la de un solo camino. La del proyecto no puede ser mayor y, con caminos en paralelo, suele ser menor; la normal, además, puede errar en los dos sentidos | 8 |
 | Dar una simulación sin réplicas ni semilla | No se puede repetir ni saber su error | 9 |
 | Confundir la relación fin–fin con la holgura libre | Comparten las siglas FF, pero son cosas distintas | 11 |
 | Con desfases, mirar solo las actividades finales | El proyecto acaba con el mayor fin de todas las actividades | 11 |
@@ -233,7 +234,7 @@ Antes de firmar, la dirección tiene que **comprobar ese supuesto**: es el dato 
 ## Resumen {.unnumbered #resumen}
 
 - El libro responde una serie de preguntas sobre un proyecto, cada una con su regla: la tabla, las redes, las fechas, las holguras, los tres tiempos, la normal, la simulación y las tres extensiones. El orden importa: cada respuesta usa la anterior.
-- Con relaciones de fin a comienzo, la red ROY y la PERT son dos dibujos del mismo modelo. La ROY es la de calcular y ampliar; la PERT enseña los sucesos y se sigue usando.
+- Con relaciones de fin a comienzo, la red ROY y la PERT son dos dibujos del mismo modelo. El ROY es el de calcular y ampliar; el PERT enseña los sucesos y se sigue usando.
 - Con duraciones inciertas, cada número se convierte en una distribución, y «crítico», en una probabilidad. Con desfases y recursos, lo crítico deja de ser solo el camino más largo.
 - Una redundancia es un aviso, y una ficticia de más no cambia el proyecto pero no es la red mínima; sumar holguras o desviaciones, o dar la normal del camino crítico como la probabilidad del proyecto, son errores.
 - El resultado de una planificación es un informe: un plazo con su probabilidad, una reserva, qué vigilar y con qué supuestos.

@@ -329,14 +329,14 @@ La red tiene 14 trozos, una espera, 5 ficticias y 13 sucesos, y dura 13 días, c
 
 ![La red PERT de Mecánicas con desfases, con las actividades partidas (D₁ y D₂, I₁ e I₂, J₁ y J₂), la espera de 2 días después de A y cinco ficticias en trazo discontinuo. Captura del portal, generada con `figuras/11-capturas.cjs`.](figuras/11-pert.png){#fig-desfases-pert fig-alt="Red PERT con trece sucesos numerados. Del suceso 1 salen A 2 al 2, B 3 al 3, C 2 al 4 y D₁ 6 al 5. Del 2 sale la espera 2 al 6, y del 6, E 4 al 7. Del 3 salen F 3 al 7 y ficticias al 4 y al 6. Del 4 sale G 2 al 8. Del 7 salen H 1 al 12 y una ficticia al 8. Del 8 sale I₁ 1 al 9. Del 9 salen J₁ 2 al 10 e I₂ 1 al 11; del 10, una ficticia al 11; del 11, J₂ 1 al 12. Del 5 salen D₂ 2 al 13 y una ficticia al 12. Del 12 sale K 1 al 13."}
 
-**Un nombre con cuidado.** El portal la llama «red PERT equivalente». Aquí las dos redes dan la misma duración mínima, 13 días, pero no admiten los mismos calendarios, y en otros proyectos ni siquiera dan la misma duración. En la PERT, nada obliga a que el trozo I₂ empiece justo cuando acaba I₁: los trozos de una actividad pueden separarse, como si la actividad se pudiera interrumpir. En Mecánicas, la PERT permite retrasar I₂ del instante 9 al 10 sin mover el final; I tendría un hueco que la ROY, con actividades que no se interrumpen, no admite. Por eso la PERT dura lo mismo que la ROY o menos. En el ejemplo de la crítica al revés, la PERT dura 10 días y la ROY 14 ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=gpr&step=0&nota=en&qe=rv){target="_blank"}): B se para 4 días entre sus trozos, cosa que en la ROY no puede hacer. Si las actividades no se pueden interrumpir, la que vale es la ROY. Además, un adelanto que no cabe en ninguna de las dos actividades (por ejemplo, una fin–comienzo −5 entre dos actividades de 3 días) necesitaría un arco de duración negativa, y la PERT lo deja fuera. Por eso, en el libro, la llamamos **la PERT con actividades partidas**.
+**Un nombre con cuidado.** El portal la llama «red PERT equivalente». Aquí las dos redes dan la misma duración mínima, 13 días, pero no admiten los mismos calendarios, y en otros proyectos ni siquiera dan la misma duración. En el PERT, nada obliga a que el trozo I₂ empiece justo cuando acaba I₁: los trozos de una actividad pueden separarse, como si la actividad se pudiera interrumpir. En Mecánicas, el PERT permite retrasar I₂ del instante 9 al 10 sin mover el final; I tendría un hueco que el ROY, con actividades que no se interrumpen, no admite. Por eso el PERT dura lo mismo que el ROY o menos. En el ejemplo de la crítica al revés, el PERT dura 10 días y el ROY 14 ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=gpr&step=0&nota=en&qe=rv){target="_blank"}): B se para 4 días entre sus trozos, cosa que en el ROY no puede hacer. Si las actividades no se pueden interrumpir, el que vale es el ROY. Además, un adelanto que no cabe en ninguna de las dos actividades (por ejemplo, una fin–comienzo −5 entre dos actividades de 3 días) necesitaría un arco de duración negativa, y el PERT lo deja fuera. Por eso, en el libro, lo llamamos **el PERT con actividades partidas**.
 
-**Las dos redes, otra vez.** Desde el capítulo 1, el libro compara las dos maneras de dibujar un proyecto. Con desfases, la ROY dibuja cualquier relación con una etiqueta, y la PERT necesita trozos, esperas y ficticias. Wiest ya lo señalaba: el método de diagramación por precedencias se ahorra las ficticias, y en la red de flechas habría que partir actividades en trozos y añadir ficticias [@wiest1981, pp. 121–122]. Es una de las razones por las que hoy se considera superior la red de nodos: no necesita trucos como las ficticias y admite con facilidad restricciones nuevas [@bouyssou2019, p. 5].
+**Las dos redes, otra vez.** Desde el capítulo 1, el libro compara las dos maneras de dibujar un proyecto. Con desfases, el ROY dibuja cualquier relación con una etiqueta, y el PERT necesita trozos, esperas y ficticias. Wiest ya lo señalaba: el método de diagramación por precedencias se ahorra las ficticias, y en la red de flechas habría que partir actividades en trozos y añadir ficticias [@wiest1981, pp. 121–122]. Es una de las razones por las que hoy se considera superior la red de nodos: no necesita trucos como las ficticias y admite con facilidad restricciones nuevas [@bouyssou2019, p. 5].
 
 ::: {.callout-tip .ejemplo #ejemplo-desfases-relacion title="Ejemplo reproducible · Una relación en las dos redes"}
 **Datos.** Mecánicas con desfases, con las dos redes y la relación comienzo–comienzo de I a J resaltada.
 
-**Predice.** ¿Qué trozos y qué sucesos de la PERT representan esa relación?
+**Predice.** ¿Qué trozos y qué sucesos del PERT representan esa relación?
 
 [Abrir: la comienzo–comienzo de I a J en las dos redes](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qr=10){.abrir target="_blank"}
 
@@ -347,8 +347,8 @@ El trozo I₁, del suceso 8 al 9: J₁ empieza en el 9, el suceso donde acaba el
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-pert title="Ejercicio · La PERT de una comienzo–comienzo"}
-Dibuja a mano la PERT con actividades partidas de A (8 días) y B (7 días) con una comienzo–comienzo +3 de A a B. ¿Cuántos sucesos y ficticias tiene? ¿Cuánto dura?
+:::: {.callout-note .ejercicio #ejercicio-desfases-pert title="Ejercicio · El PERT de una comienzo–comienzo"}
+Dibuja a mano el PERT con actividades partidas de A (8 días) y B (7 días) con una comienzo–comienzo +3 de A a B. ¿Cuántos sucesos y ficticias tiene? ¿Cuánto dura?
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -385,7 +385,7 @@ A se parte en A₁ (3 días) y A₂ (5 días). B sale del suceso que hay entre l
 <details>
 <summary>**Ver el resultado**</summary>
 
-Y y W. El camino crítico es G → M → V → Y → W → X, de 24 semanas. A Y le llega por el fin (la fin–fin +6 desde V) y le sale por el fin (la fin–fin hacia W). A W también: le llega por el fin (la fin–fin desde Y: W no puede acabar antes que Y) y le sale por el fin (la fin–comienzo +1 hacia X). Con las dos redes, la PERT dura también 24, pero con huecos en L, Y y W.
+Y y W. El camino crítico es G → M → V → Y → W → X, de 24 semanas. A Y le llega por el fin (la fin–fin +6 desde V) y le sale por el fin (la fin–fin hacia W). A W también: le llega por el fin (la fin–fin desde Y: W no puede acabar antes que Y) y le sale por el fin (la fin–comienzo +1 hacia X). Con las dos redes, el PERT dura también 24, pero con huecos en L, Y y W.
 </details>
 :::
 
@@ -405,7 +405,7 @@ G 0; M 6; L = máx(0 + 3; 0 + 6 − 2) = 4; V 10; Q 6; Y = máx(10 + 2; 10 + 6 +
 
 **Electrona con desfases.** El capítulo 10 dejó apuntado que el transporte de X podría empezar cuando sale la primera caja. El ejercicio [](#ejercicio-desfases-electrona) lo calcula.
 
-**Lo que la pestaña no hace.** Desfases máximos; calendarios con días no laborables; desfases expresados como un porcentaje de la duración de la predecesora, que ofrecen programas como Microsoft Project [@microsoft-retardo]; y desfases inciertos en la simulación del capítulo 9. También es un modelo con actividades que no se interrumpen: si se pudieran partir, la red que valdría sería la PERT con actividades partidas.
+**Lo que la pestaña no hace.** Desfases máximos; calendarios con días no laborables; desfases expresados como un porcentaje de la duración de la predecesora, que ofrecen programas como Microsoft Project [@microsoft-retardo]; y desfases inciertos en la simulación del capítulo 9. También es un modelo con actividades que no se interrumpen: si se pudieran partir, la red que valdría sería la del PERT con actividades partidas.
 
 **Con desfases, todo se complica un poco.** El coste–tiempo (capítulo 12) y los recursos (capítulo -@sec-recursos) se estudian en el portal con relaciones de fin a comienzo sin desfase. Con desfases, acortar una actividad al revés alarga el proyecto, y la elección de qué acortar ya no se puede hacer solo con el camino crítico.
 
@@ -426,7 +426,7 @@ Electrona (capítulo 10) dura 17 días, con el camino crítico A → D → H →
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Aprende más** de la pestaña: las cuatro relaciones y cómo se escriben, las fechas, ROY frente a PERT, las seis clases, ROSEBUD y por qué solo hay dos holguras.
 - **La tabla, en la dirección:** una tabla propia se comparte con un enlace; se puede pegar desde una hoja de cálculo («Pegar desde una hoja de cálculo») y partir de cualquier tabla del taller con **Partir del taller**.
-- **Para leer sin dibujo:** «La PERT como tabla» y, en el Gantt, «Ver como tabla», con las relaciones que llegan a cada actividad.
+- **Para leer sin dibujo:** «El PERT como tabla» y, en el Gantt, «Ver como tabla», con las relaciones que llegan a cada actividad.
 - **Ejercicios de desfases:** en «Ejercicios», el tipo **Desfases** genera una tabla con relaciones y desfases y corrige los tiempos, las holguras total y libre, las actividades y relaciones críticas y la clase de cada crítica.
 - **Para evaluar:** la parte **Desfases** del examen imprimible (capítulo [](#sec-examen){.capitulo}) y las etapas 18 a 22 de los bancos de Moodle (capítulo [](#sec-moodle-etapas){.capitulo}).
 - **Llevar la red a otro sitio:** **Exportar a MS Project o ProjectLibre (.xml)** descarga la tabla con sus relaciones y desfases (capítulo [](#sec-taller-programas){.capitulo}). En el examen imprimible, «Exportar» da la red de la parte Desfases en SVG, PNG o TikZ.

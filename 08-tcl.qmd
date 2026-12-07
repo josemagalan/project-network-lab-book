@@ -10,7 +10,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 - calcular la probabilidad de cumplir un plazo con la normal del camino crítico de las medias, y el plazo que corresponde a una probabilidad;
 - explicar por qué se usa una normal y qué tres aproximaciones hace el cálculo;
 - explicar la fusión de caminos y por qué baja la probabilidad de cumplir el plazo, y calcularla con dos caminos independientes;
-- reconocer los otros límites del método (pocas actividades, asimetría y correlación) y leer el resultado clásico como lo que casi siempre es: un techo.
+- reconocer los otros límites del método (pocas actividades, asimetría y correlación) y separar dos ideas: en un mismo modelo, la probabilidad del proyecto nunca supera la de ninguno de sus caminos (una cota exacta); la normal del camino crítico suele salir alta en las redes con fusiones, pero no es una cota, porque por sí sola puede equivocarse en los dos sentidos.
 :::
 
 ## La probabilidad de cumplir un plazo [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tcl-plazo}
@@ -290,7 +290,7 @@ Tres lecturas:
 
 La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. La triangular tiene las colas más pesadas (capítulo 7). El capítulo 9 permite elegir la curva de cada actividad.
 
-**Qué hacer con la normal.** Leerla como un techo, casi siempre por encima de la probabilidad real; mirar los caminos casi críticos y su varianza, no solo el crítico, sobre todo donde se juntan muchos [@schonberger1981, pp. 69–70]; reservar un margen en el plazo; y, si la decisión importa, simular.
+**Qué hacer con la normal.** Leerla como lo que es, la probabilidad de un solo camino. En un mismo modelo, la del proyecto nunca es mayor que la de ese camino, y por eso la normal suele quedar por encima de la real en cuanto hay caminos en paralelo. Pero no es una cota: la normal puede equivocarse por su cuenta en los dos sentidos (en «Pocas actividades», 0,500 frente a 0,596). Además, mirar los caminos casi críticos y su varianza, no solo el crítico, sobre todo donde se juntan muchos [@schonberger1981, pp. 69–70]; reservar un margen en el plazo; y, si la decisión importa, simular.
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-cuanto title="Ejemplo reproducible · El proyecto entero"}
 **Datos.** Mecánicas del Sureste en el caso «El proyecto entero», con el plazo de 16 días.
@@ -323,7 +323,7 @@ Con 15,94 días, la simulación da 0,80: el plazo «del 90 %» solo se cumple 8 
 - El cálculo hace tres aproximaciones: el crítico de las medias es el más largo, sus duraciones son independientes y su suma es normal.
 - La fusión de caminos: el proyecto termina con su último camino, así que su probabilidad de cumplir el plazo no pasa de la del camino con menos probabilidad, y la duración esperada crece. Con caminos independientes (sin actividades comunes y con duraciones independientes, sin causas comunes), las probabilidades se multiplican; si comparten actividades, con duraciones independientes, el producto es una cota por abajo.
 - Con pocas actividades, asimétricas, la normal no se ajusta, y puede errar hacia los dos lados; con duraciones correlacionadas, se queda estrecha.
-- En la práctica, la normal del camino crítico es casi siempre un techo: en Mecánicas, 0,91 frente a 0,81. Hay que vigilar los caminos casi críticos y, si la decisión importa, simular.
+- Hay una cota y un sesgo. La cota es exacta: en un mismo modelo, la probabilidad del proyecto no supera la de ninguno de sus caminos. El sesgo es una tendencia: la normal del camino crítico ignora los demás caminos y suele salir alta (en Mecánicas, 0,91 frente a 0,81), aunque no es una cota, porque la normal puede errar en los dos sentidos. Hay que vigilar los caminos casi críticos y, si la decisión importa, simular.
 
 **Puedes seguir cuando** sepas calcular con la normal la probabilidad de cumplir un plazo, y el plazo para una probabilidad, y explicar por qué esa probabilidad suele salir demasiado alta.
 

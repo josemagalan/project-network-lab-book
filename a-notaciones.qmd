@@ -23,6 +23,8 @@ Este apéndice reúne las notaciones del libro y del portal. El libro usa por de
 
 Las fechas son **instantes**, medidos desde el comienzo del proyecto en el instante 0: una actividad con ES = 0 y d = 3 ocupa los días 1, 2 y 3 (capítulo [](#sec-tiempos-fechas){.capitulo}).
 
+**Dónde empiezan las pasadas.** La pasada hacia delante parte de Inicio en el instante 0. La pasada hacia atrás parte de Fin en la duración del proyecto, el mayor EF, salvo que se dé un plazo. Con la duración, las críticas son las de TF = 0 y la holgura libre nunca supera a la total. Con un plazo, todas las holguras totales se desplazan lo que el plazo se separa de la duración, y las críticas son las de holgura total mínima, que ya no es 0; con un plazo más corto, alguna holgura libre puede superar a la total (capítulo [](#sec-holguras){.capitulo}). Cuando una fórmula de este apéndice dice «la duración o el plazo», se refiere a esta elección.
+
 ## Las cajas del nodo {#sec-notaciones-cajas}
 
 El portal dibuja cada actividad de la red ROY en uno de tres formatos, también en **Ajustes** (figura [-@fig-notaciones-cajas]): la caja de **7 campos** (ES · d · EF arriba, la actividad en medio, LS · TF · LF abajo), que es la de este libro; la de **4 campos** (la actividad arriba, ES a la izquierda, LS a la derecha y la duración abajo); y la **compacta** (ES / d / LS sobre el nodo).

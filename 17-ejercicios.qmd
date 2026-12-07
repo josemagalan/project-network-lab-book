@@ -13,14 +13,14 @@ Los ejemplos de la primera parte del libro son fijos: Mecánicas, Electrona y la
 ## Generar un ejercicio {#sec-ejercicios-generar}
 
 1. Abre la pestaña **Ejercicios**. Si el enlace no trae una semilla, el portal sortea una.
-2. Elige el **Tipo**: Cálculo, Construir la ROY, Construir la PERT, Detective, Probabilidad (TCL), Montecarlo o Desfases (sección [-@sec-ejercicios-tipos]).
+2. Elige el **Tipo**: Cálculo, Construir el ROY, Construir el PERT, Detective, Probabilidad (TCL), Montecarlo o Desfases (sección [-@sec-ejercicios-tipos]).
 3. Elige el **Nivel**: Fácil, Media o Difícil. Al lado, una línea resume lo que da ese nivel (tabla -@tbl-ejercicios-niveles); en el detective, en su lugar, van los mandos de la red y de los errores.
 4. Elige el **Modo**: Practicar o Examen (sección [-@sec-ejercicios-modos]).
 5. **Otro ejercicio** sortea otra semilla. Si ya has escrito algo, el portal pregunta antes, porque el ejercicio nuevo lo borra.
 
 Cambiar el nivel, el modo o el tipo conserva la semilla, pero empieza de cero: lo escrito se pierde, y el portal también lo pregunta. Cambiar el idioma o la notación no cambia el ejercicio.
 
-El desplegable **Más opciones: semilla, Personalizar, qué se pide y enunciado** tiene el resto:
+El desplegable **Más opciones** tiene el resto, y su rótulo dice lo que trae en cada tipo: en Cálculo, «Más opciones: semilla, Personalizar, qué se pide y enunciado»; en Probabilidad, «semilla, Personalizar y qué se pide»; en Desfases, solo «semilla»; en los demás, «semilla y Personalizar».
 
 - **Semilla**, para escribir una concreta, de 1 a 999 999. Es la forma de que dos personas vean el mismo ejercicio sin pasarse un enlace.
 - **Personalizar**, en todos los tipos menos Desfases, para fijar los parámetros de la tabla en lugar de un nivel: de 4 a 30 actividades, de 1,0 a 3,0 predecesoras por actividad de media, las ficticias de la red PERT mínima (solo hasta 16 actividades, y como mucho un tercio de ellas), de 1 a 3 caminos críticos y una duración máxima entera de 2 a 30. **Generar** busca una tabla así. Si los valores no casan entre sí, el portal lo dice antes de buscar; si no encuentra ninguna, dice qué ha fallado más y qué conviene relajar.
@@ -29,7 +29,7 @@ El desplegable **Más opciones: semilla, Personalizar, qué se pide y enunciado*
 
 | Tipo | Fácil | Media | Difícil |
 |:--|:--|:--|:--|
-| Cálculo, Construir la ROY, Construir la PERT y Detective | 6–7 actividades, 1,2 predecesoras de media, 0–1 ficticias, 1 camino crítico, d de 1 a 9 | 9–10 actividades, 1,6 predecesoras, 2–3 ficticias, 1–2 caminos críticos, d de 1 a 12 | 12–14 actividades, 2 predecesoras, 3–5 ficticias, 2–3 caminos críticos, d de 1 a 15 |
+| Cálculo, Construir el ROY, Construir el PERT y Detective | 6–7 actividades, 1,2 predecesoras de media, 0–1 ficticias, 1 camino crítico, d de 1 a 9 | 9–10 actividades, 1,6 predecesoras, 2–3 ficticias, 1–2 caminos críticos, d de 1 a 12 | 12–14 actividades, 2 predecesoras, 3–5 ficticias, 2–3 caminos críticos, d de 1 a 15 |
 | Detective: errores sembrados | 1 | 2 | 3 |
 | Probabilidad (TCL) | 6–7 actividades, 1 camino crítico, un 30 % de duraciones fijas (a = m = b) | 9–10 actividades, 1–2 caminos críticos, un 20 % fijas | 12–14 actividades, 2–3 caminos críticos, un 15 % fijas |
 | Montecarlo: Leer una simulación | Una red de ese nivel, con la beta-PERT en todas las actividades y 10 000 réplicas | Ídem | Ídem |
@@ -43,9 +43,9 @@ Las tablas generadas tienen algunas propiedades fijas: las actividades se llaman
 
 ::: {.callout-note .en-app title="En el portal · Ejercicios, «Un proyecto, varios ejercicios»"}
 [Abrir: Cálculo, fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
-[Abrir: Construir la ROY con la misma semilla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=roy&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
+[Abrir: Construir el ROY con la misma semilla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=roy&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
 
-Seis actividades, de A a F, con un solo camino crítico. Abre los dos enlaces y compara las tablas: son la misma. Después pulsa **Construir la PERT**, que abre otra vez el mismo proyecto (si has dibujado algo, el portal pregunta antes, porque se perdería). ¿Hará falta alguna ficticia?
+Seis actividades, de A a F, con un solo camino crítico. Abre los dos enlaces y compara las tablas: son la misma. Después pulsa **Construir el PERT**, que abre otra vez el mismo proyecto (si has dibujado algo, el portal pregunta antes, porque se perdería). ¿Hará falta alguna ficticia?
 :::
 
 ## Los siete tipos {#sec-ejercicios-tipos}
@@ -55,8 +55,8 @@ Cada tipo practica lo que enseña un capítulo de la primera parte, y cada capí
 | Tipo | Qué se hace | Capítulos |
 |:--|:--|:-:|
 | Cálculo | Rellenar la tabla de respuestas: ES, EF, LS y LF, la duración, las holguras, las críticas y los caminos críticos; si se piden, también los tiempos de los sucesos, en la red PERT de las reglas | 5 y 6 |
-| Construir la ROY | Dibujar la red de actividades en los nodos en un lienzo, con el ratón o con el teclado, o escribirla en «Tu red como tabla» | 3 |
-| Construir la PERT | Dibujar la red de actividades en las flechas, con el menor número de ficticias, en el lienzo o en la tabla de sucesos | 4 |
+| Construir el ROY | Dibujar la red de actividades en los nodos en un lienzo, con el ratón o con el teclado, o escribirla en «Tu red como tabla» | 3 |
+| Construir el PERT | Dibujar la red de actividades en las flechas, con el menor número de ficticias, en el lienzo o en la tabla de sucesos | 4 |
 | Detective | Encontrar los errores sembrados en una red ya hecha, ROY o PERT: en la red, en los cálculos (tiempos, holguras y críticas) o en las dos cosas | 3 a 6 |
 | Probabilidad (TCL) | Con tres duraciones por actividad: tₑ y σ², el camino crítico de las medias, la probabilidad de un plazo y el plazo de una probabilidad | 7 y 8 |
 | Montecarlo | Tres variantes: leer una simulación de 10 000 réplicas, enumerar a mano las combinaciones de unas duraciones discretas, o resolver a mano unas pocas réplicas ya sorteadas | 9 |
@@ -78,7 +78,7 @@ Los dos modos dan el mismo ejercicio. Cambia lo que se ve mientras se resuelve.
 
 : Lo que se ve en cada modo. {#tbl-ejercicios-modos}
 
-**Ver la solución paso a paso**, en Cálculo, abre la tabla del ejercicio en la ruta guiada, como si viniera del taller, con su reproductor, el modo predicción y **Proyectar** (sección [-@sec-portal-reproductor]). Empieza en la tabla y pasa por la construcción de la red antes de llegar a los tiempos. Si se piden a la vez los tiempos de actividad y los de suceso, las respuestas tienen dos pestañas, «Actividades» y «Sucesos»; con «Sucesos», la red de al lado es la PERT de las reglas y el paso a paso se abre en ella. En Probabilidad y Montecarlo, **Ver la solución en M6** y **en M7** abren el proyecto en «Duraciones inciertas»; en Desfases, **Ver la solución paso a paso en «Desfases»** lo abre en esa extensión. En Construir la PERT, después de entregar, **Ver la red mínima** y **Ver la red de las reglas** enseñan dos soluciones correctas. En el detective, **Comprobar** en Practicar enseña también los errores que no se han encontrado, con su explicación: es casi ver la solución.
+**Ver la solución paso a paso**, en Cálculo, abre la tabla del ejercicio en la ruta guiada, como si viniera del taller, con su reproductor, el modo predicción y **Proyectar** (sección [-@sec-portal-reproductor]). Empieza en la tabla y pasa por la construcción de la red antes de llegar a los tiempos. Si se piden a la vez los tiempos de actividad y los de suceso, las respuestas tienen dos pestañas, «Actividades» y «Sucesos»; con «Sucesos», la red de al lado es la red PERT de las reglas y el paso a paso se abre en ella. En Probabilidad y Montecarlo, **Ver la solución en M6** y **en M7** abren el proyecto en «Duraciones inciertas»; en Desfases, **Ver la solución paso a paso en «Desfases»** lo abre en esa extensión. En Construir el PERT, después de entregar, **Ver la red mínima** y **Ver la red de las reglas** enseñan dos soluciones correctas. En el detective, **Comprobar** en Practicar enseña también los errores que no se han encontrado, con su explicación: es casi ver la solución.
 
 ::: {.callout-caution .ojo title="Ojo: el modo Examen es una autoevaluación"}
 - En Cálculo, Probabilidad, Montecarlo y Desfases, el portal lo dice en la propia página: no hay marcas, pistas ni enlace a la solución hasta entregar, pero **la semilla reproduce el ejercicio**. Vale igual para los demás tipos. Con la misma semilla en Practicar se ve la solución, y el botón **Practicar** abre el mismo ejercicio, vacío.
@@ -103,7 +103,7 @@ Un error se penaliza una sola vez, en la casilla donde empieza, y la explicació
 **Un ejemplo.** El ejercicio de Cálculo fácil con la semilla 7, pidiendo solo los tiempos de actividad. C sigue a A y a B. A acaba en 5 y B en 7, así que ES(C) = 7. El proyecto dura 23 días, y su camino crítico es B C D F. Un estudiante toma la predecesora que acaba antes, escribe ES(C) = 5 y sigue con ese dato, sin más errores: EF(C) = 6, D de 6 a 15, F de 15 a 21, una duración de 21 y, hacia atrás, unos tiempos tardíos que encajan con ella. Al comprobar, el portal da «Nota: 96 % (24 de 25) 1 incorrecta · 18 con error consecuente». Al pulsar cada casilla, explica la corrección (figura -@fig-ejercicios-corregir):
 
 - ES de C, incorrecta: «Has escrito 5. Con tus datos esperaba 7: ES de C = máx(EF de A = 5, EF de B = 7) = 7.».
-- EF de C, error consecuente: «Has escrito 6, que sale bien de tus datos: EF de C = ES de C = 5 + 1 = 6. No coincide con la solución porque arrastra un error anterior (empieza en ES de C): no se penaliza.». El portal escribe así ES(C) + d: «ES de C = 5», más 1.
+- EF de C, error consecuente: «Has escrito 6, que sale bien de tus datos: EF de C = ES de C + d de C = 5 + 1 = 6. No coincide con la solución porque arrastra un error anterior (empieza en ES de C): no se penaliza.». Primero va la fórmula y después las cifras.
 - La duración, error consecuente: «duración del proyecto = máx(EF de E = 10, EF de F = 21) = 21», con el mismo error de origen.
 
 ![La corrección del ejemplo: la tabla de respuestas con sus marcas (correcta, error consecuente, incorrecta) y, a la derecha, la nota y la explicación de la casilla ES de C. Captura del portal, generada con `figuras/17-capturas.cjs`.](figuras/17-corregir.png){#fig-ejercicios-corregir fig-alt="Pestaña Ejercicios, tipo Cálculo, nivel Fácil, modo Practicar. A la izquierda, los datos del proyecto (A 5; B 7; C 1, con A y B; D 9, con C; E 5, con A; F 6, con D) y la red ROY sin cifras. En el centro, la tabla de respuestas con ES, EF, LS y LF: las casillas de A, B y E en los tiempos tempranos llevan la marca de correcta; ES de C, con un 5, la de incorrecta; todas las demás, la de error consecuente, entre ellas LS de B con −2. A la derecha, Nota: 96 % (24 de 25), 1 incorrecta, 18 con error consecuente; la leyenda de las marcas; la duración del proyecto, 21, con error consecuente; y el recuadro Incorrecta · ES de C: Has escrito 5. Con tus datos esperaba 7: ES de C = máx(EF de A = 5, EF de B = 7) = 7."}
@@ -130,8 +130,8 @@ Una casilla **Crítica** sin marcar es una respuesta: «no es crítica». Quien 
 
 | Tipo | Cómo se corrige |
 |:--|:--|
-| Construir la ROY | Al entregar, en Examen. Compara la red con la tabla, sin mirar dónde están los nodos. Suma cada precedencia inmediata representada por un arco o por un camino de arcos, y cada unión bien hecha con Inicio y Fin. Un arco falso o al revés resta uno; un ciclo deja la nota en el 50 % como mucho; un arco redundante solo da un aviso |
-| Construir la PERT | Al entregar, en Examen. Correcta con el mínimo de ficticias, 100; con k ficticias de más, 100 − 5k, sin bajar de 80; incorrecta, el porcentaje de precedencias inmediatas que representa, con un máximo de 60 (sección [-@sec-pert-comprobar]) |
+| Construir el ROY | Al entregar, en Examen. Compara la red con la tabla, sin mirar dónde están los nodos. Suma cada precedencia inmediata representada por un arco o por un camino de arcos, y cada unión bien hecha con Inicio y Fin. Un arco falso o al revés resta uno; un ciclo deja la nota en el 50 % como mucho; un arco redundante solo da un aviso |
+| Construir el PERT | Al entregar, en Examen. Correcta con el mínimo de ficticias, 100; con k ficticias de más, 100 − 5k, sin bajar de 80; incorrecta, el porcentaje de precedencias inmediatas que representa, con un máximo de 60 (sección [-@sec-pert-comprobar]) |
 | Detective | Cada marca en el elemento del error y con su tipo vale 1; en el elemento, con otro tipo, ½; en un elemento sin error, −½. La nota es la suma sobre los errores sembrados, sin bajar de cero |
 | Probabilidad (TCL) | Con error consecuente. Tolerancias: ±0,01 en medias, varianzas y z (en μ y σ² del proyecto, ±0,01 por actividad sumada); la probabilidad, la de la tabla, con cuatro decimales, o la exacta; el plazo, ±0,05. Para el 95 %, valen z = 1,64, 1,645 y 1,65 |
 | Montecarlo | Al leer la simulación, un tiempo vale con ± una clase del histograma y una probabilidad o un índice con ±0,05. A mano, las cifras con ±0,001 (las probabilidades, también como fracción: 2/27), y la duración y las críticas de cada réplica, exactas; con error consecuente en E[T], la probabilidad y la criticidad |
@@ -145,7 +145,7 @@ Lo que da «Ejercicios» a un curso es práctica sin límite y corregida al mome
 
 1. **Un mismo ejercicio para toda la clase.** Elige tipo, nivel y semilla, y comparte el enlace. En clase, cada uno lo resuelve en Practicar, y después se proyecta la solución con **Ver la solución paso a paso** y **Proyectar**, parando en las casillas donde más se han equivocado.
 2. **Un ejercicio distinto para cada estudiante.** Basta con que cada uno pulse **Otro ejercicio**. Si quieres poder reproducir el de cada uno, asigna tú la semilla (por ejemplo, el número de lista) y que la escriban en **Más opciones**: con el tipo, el nivel y la semilla (y, en el detective, Montecarlo y Probabilidad, sus mandos), abres el mismo ejercicio cuando alguien pregunte.
-3. **Un proyecto, varios pasos.** Con la misma semilla y el mismo nivel, Construir la ROY, Construir la PERT, Cálculo y el detective trabajan sobre la misma tabla, salvo que el detective avise de otra semilla: una secuencia de tareas sobre un único proyecto, como la ruta guiada, pero sin ejemplos conocidos.
+3. **Un proyecto, varios pasos.** Con la misma semilla y el mismo nivel, Construir el ROY, Construir el PERT, Cálculo y el detective trabajan sobre la misma tabla, salvo que el detective avise de otra semilla: una secuencia de tareas sobre un único proyecto, como la ruta guiada, pero sin ejemplos conocidos.
 4. **Del texto a los números.** **Dar el proyecto como enunciado** añade la lectura del enunciado (capítulo [](#sec-enunciado){.capitulo}) antes del cálculo.
 
 ::: {.callout-note .en-app title="En el portal · Ejercicios, «El proyecto como enunciado»"}

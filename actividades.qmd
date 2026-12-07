@@ -89,7 +89,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 11.4](11-desfases.qmd#ejemplo-desfases-gantt) | El Gantt con las relaciones | [11.4](11-desfases.qmd#sec-desfases-holguras) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 11.5](11-desfases.qmd#ejemplo-desfases-neutra) | Una crítica neutra | [11.5](11-desfases.qmd#sec-desfases-clases) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 11.6](11-desfases.qmd#ejemplo-desfases-relacion) | Una relación en las dos redes | [11.6](11-desfases.qmd#sec-desfases-pert) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Ejercicio 11.6](11-desfases.qmd#ejercicio-desfases-pert) | La PERT de una comienzo–comienzo | [11.6](11-desfases.qmd#sec-desfases-pert) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 11.6](11-desfases.qmd#ejercicio-desfases-pert) | El PERT de una comienzo–comienzo | [11.6](11-desfases.qmd#sec-desfases-pert) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 11.7](11-desfases.qmd#ejemplo-desfases-rosebud) | ROSEBUD | [11.7](11-desfases.qmd#sec-desfases-fondo) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 12.1](12-coste-tiempo.qmd#ejemplo-coste-tabla) | Mecánicas con costes | [12.1](12-coste-tiempo.qmd#sec-coste-puntos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 12.2](12-coste-tiempo.qmd#ejemplo-coste-paso) | Elige el conjunto | [12.2](12-coste-tiempo.qmd#sec-coste-que) | [[B]{.corto}]{.nivel .basico .solo-corto} |
@@ -368,7 +368,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 11.5](11-desfases.qmd#ejemplo-desfases-neutra) | Una crítica neutra | [11.5](11-desfases.qmd#sec-desfases-clases) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 11.5](11-desfases.qmd#ejercicio-desfases-clase) | La clase de A | [11.5](11-desfases.qmd#sec-desfases-clases) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 11.6](11-desfases.qmd#ejemplo-desfases-relacion) | Una relación en las dos redes | [11.6](11-desfases.qmd#sec-desfases-pert) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Ejercicio 11.6](11-desfases.qmd#ejercicio-desfases-pert) | La PERT de una comienzo–comienzo | [11.6](11-desfases.qmd#sec-desfases-pert) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejercicio 11.6](11-desfases.qmd#ejercicio-desfases-pert) | El PERT de una comienzo–comienzo | [11.6](11-desfases.qmd#sec-desfases-pert) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejemplo 11.7](11-desfases.qmd#ejemplo-desfases-rosebud) | ROSEBUD | [11.7](11-desfases.qmd#sec-desfases-fondo) | Extensiones | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 11.7](11-desfases.qmd#ejercicio-desfases-rosebud) | ROSEBUD a mano | [11.7](11-desfases.qmd#sec-desfases-fondo) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 11.8](11-desfases.qmd#ejercicio-desfases-electrona) | Electrona con desfases | [11.8](11-desfases.qmd#sec-desfases-ampliaciones) | — | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
