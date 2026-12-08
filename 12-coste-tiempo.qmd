@@ -308,7 +308,7 @@ C solo está en el camino B → C → E. Al acortar B y E un periodo cada una, e
 
 **Con desfases.** Con los desfases del capítulo [](#sec-desfases){.capitulo}, I es neutra en Mecánicas: pagar 7 por acortarla no ganaría nada. Y una actividad crítica al revés se acorta y el proyecto se alarga. La regla de este capítulo, y la pestaña, suponen relaciones de fin a comienzo sin desfase.
 
-**Con duraciones inciertas.** Johnson y Schou (1990) proponen tres reglas para acortar un proyecto con duraciones inciertas: acortar la actividad del camino crítico esperado con menor pendiente, la de mayor índice de criticidad, o la de menor coste marginal esperado por periodo [citados por @klastorin2004, p. 157]. La segunda usa la criticidad del capítulo [](#sec-montecarlo){.capitulo}.
+**Con duraciones inciertas.** @johnson1990 proponen tres reglas para acortar un proyecto con duraciones inciertas: acortar la actividad del camino crítico esperado con menor pendiente, la de mayor índice de criticidad, o la de menor coste marginal esperado por periodo [citados por @klastorin2004, p. 157]. La segunda usa la criticidad del capítulo [](#sec-montecarlo){.capitulo}.
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-atajo title="Ejemplo reproducible · El atajo en Mecánicas"}
 **Datos.** Mecánicas con costes y el **Atajo** de Nicholas en lugar de la compresión.

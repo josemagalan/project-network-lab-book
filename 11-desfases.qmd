@@ -418,7 +418,7 @@ G 0; M 6; L = máx(0 + 3; 0 + 6 − 2) = 4; V 10; Q 6; Y = máx(10 + 2; 10 + 6 +
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-desfases-ampliaciones}
 
-**Dos orígenes.** El método de los potenciales de Roy trabajaba desde el principio con restricciones de potencial, que incluyen los desfases; en Estados Unidos, la red de nodos la propuso de forma independiente Fondahl en 1961, y de su trabajo deriva el método de diagramación por precedencias [@bouyssou2019, p. 5; @fondahl1962]. El primer tratamiento sistemático de las relaciones generalizadas, con desfases mínimos y máximos, se atribuye a Kerbosch y Schell (1975), a partir del trabajo de Roy [citados por @elmaghraby1992, p. 1246]. Las dos tradiciones coinciden en lo esencial: las actividades en los nodos y las relaciones en las flechas, con su tipo y su desfase.
+**Dos orígenes.** El método de los potenciales de Roy trabajaba desde el principio con restricciones de potencial, que incluyen los desfases; en Estados Unidos, la red de nodos la propuso de forma independiente Fondahl en 1961, y de su trabajo deriva el método de diagramación por precedencias [@bouyssou2019, p. 5; @fondahl1962]. El primer tratamiento sistemático de las relaciones generalizadas, con desfases mínimos y máximos, se atribuye a @kerbosch1975, a partir del trabajo de Roy [citados por @elmaghraby1992, p. 1246]. Las dos tradiciones coinciden en lo esencial: las actividades en los nodos y las relaciones en las flechas, con su tipo y su desfase.
 
 **Electrona con desfases.** El capítulo [](#sec-caso){.capitulo} dejó apuntado que el transporte de X podría empezar cuando sale la primera caja. El ejercicio [](#ejercicio-desfases-electrona) lo calcula.
 

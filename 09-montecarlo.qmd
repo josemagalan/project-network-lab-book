@@ -309,7 +309,7 @@ K, I y J, B, E, F, C y G, D, A y H, con los valores de la tabla de arriba. K tie
 
 El ejemplo (a) de Williams del ejercicio anterior enseña el primer límite de la criticidad: solo mira **probabilidades**, no cuánto alarga el proyecto cada actividad. A es crítica el 99 % de las veces, pero el riesgo está en B. Y hay un segundo límite: si A pasa a durar 10 o 20 días (ejemplo b), o 2 o 99 (ejemplo c), su peso en el proyecto cambia por completo, y la criticidad sigue en 99 % y 1 %. Engaña y no distingue situaciones muy distintas [@williams2002, pp. 105–107]. Hay un tercero: con recursos limitados, el camino crítico deja de estar bien definido, y con él la criticidad [@williams2002, p. 107]; el capítulo -@sec-recursos vuelve sobre ello (sección -@sec-recursos-limitados).
 
-Por eso Williams propuso otro índice, que Bowers llamó **crucialidad**: la correlación entre la duración de la actividad y la del proyecto [Williams, 1992, citado por @williams2002, p. 107]. Si el proyecto se alarga cuando se alarga la actividad y se acorta cuando se acorta, la actividad explica buena parte de la incertidumbre del proyecto. Con los ejemplos de Williams, la cuenta exacta del portal da:
+Por eso Williams propuso otro índice, que Bowers llamó **crucialidad**: la correlación entre la duración de la actividad y la del proyecto [@williams1992; citado por @williams2002, p. 107]. Si el proyecto se alarga cuando se alarga la actividad y se acorta cuando se acorta, la actividad explica buena parte de la incertidumbre del proyecto. Con los ejemplos de Williams, la cuenta exacta del portal da:
 
 | Ejemplo | Criticidad de A | Criticidad de B | Crucialidad de A | Crucialidad de B |
 |:-|:-:|:-:|:-:|:-:|
@@ -461,7 +461,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «Un caso completo
 
 **Pearson o Spearman.** La correlación de Pearson mide la relación lineal, y la dominan los valores extremos. La de Spearman usa los rangos (el puesto de cada valor en la lista ordenada) y no cambia si una duración se transforma de forma estrictamente creciente. En Mecánicas casi coinciden: la crucialidad de B es 0,62 con Pearson y 0,59 con Spearman. En el ejemplo (a) de Williams, en cambio, el orden se invierte: con Pearson, A 0,01 y B 1,00; con Spearman, A 0,97 y B 0,21. Casi siempre, el orden de la duración del proyecto lo marca A (0,1 o 0,2 días); pero la varianza la explica casi entera B, con su 1 % de 100 días. Con duraciones muy asimétricas o con pocos valores distintos conviene mirar las dos. La cuenta exacta del portal es solo de Pearson.
 
-**El índice de significación.** Williams propuso también un índice que pesa cada actividad por lo que dura frente a lo que podría durar sin retrasar el proyecto. Con la fórmula que recogen Acebes et al. [-@acebes2021, ec. 6], que es la del portal [Williams, 1992, citado por @acebes2021]:
+**El índice de significación.** Williams propuso también un índice que pesa cada actividad por lo que dura frente a lo que podría durar sin retrasar el proyecto. Con la fórmula que recogen Acebes et al. [-@acebes2021, ec. 6], que es la del portal [@williams1992; citado por @acebes2021]:
 
 $$
 \mathrm{SI} = E\!\left[\frac{d}{d + \mathrm{TF}} \cdot \frac{T}{E(T)}\right]
