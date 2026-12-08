@@ -25,7 +25,7 @@ Es cuánto puede retrasarse una actividad sin retrasar el proyecto, suponiendo q
 
 En Mecánicas del Sureste, A tiene TF = 1 − 0 = 1; C, 3; D, 4; F, 1; G, 2; H, 4. B, E, I, J y K tienen holgura total 0.
 
-**La holgura vista desde los caminos.** La holgura de un **camino** es lo que le falta para durar lo que el proyecto: la duración del proyecto menos la del camino. La holgura total de una actividad es la **menor** de las holguras de los caminos que pasan por ella. Domínguez Machuca et al. lo explican así: la holgura total pertenece en realidad al camino de la actividad, y si la actividad está en varios caminos, es la menor de ellas [@machuca1995, p. 339].
+**La holgura vista desde los caminos.** La holgura de un **camino** es lo que le falta para durar lo que el proyecto: la duración del proyecto menos la del camino. La holgura total de una actividad es la **menor** de las holguras de los caminos que pasan por ella. Domínguez Machuca et al. lo explican así: la holgura total pertenece en realidad al camino de la actividad, y si la actividad está en varios caminos, es la menor de las de esos caminos [@machuca1995, p. 339].
 
 Mecánicas tiene 9 caminos de Inicio a Fin, los que el portal lista en el último paso de la ruta guiada:
 
@@ -101,7 +101,7 @@ En Mecánicas, las críticas son B, E, I, J y K, y forman un solo camino crític
 
 **Con un plazo.** Si la pasada hacia atrás parte de un plazo en lugar de la duración, todas las holguras totales se desplazan lo que el plazo se separa de la duración. Con un plazo más largo, ninguna actividad tiene holgura 0. Kelley y Walker solo llamaban críticos a los trabajos de un proyecto cuyo fin fijado coincide con el más temprano [@kelley1959, p. 163]; Domínguez Machuca et al. llaman críticas, en ese caso, a las de **menor** holgura [@machuca1995, p. 339]. Con un plazo más corto, la holgura total sale **negativa**: el plan no cabe en el plazo, y las actividades con holgura negativa son las que habría que acelerar [@pmi2025, guía, p. 161]. Con un plazo de 12 días, Mecánicas tiene B, E, I, J y K con holgura −1. A y F tienen holgura 0, pero no son críticas: las críticas son las de holgura mínima, −1.
 
-**En la red PERT.** Cada suceso tiene su **holgura**, el tiempo tardío menos el temprano. El artículo de 1959 que presentó PERT la llamaba *slack*, y unía los sucesos con holgura 0 para obtener el camino crítico [@malcolm1959, pp. 656–657]. En Mecánicas todos los sucesos tienen holgura 0 menos el 4, que tiene 2. El camino crítico en flechas es 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, y pasa por dos ficticias, f1 y f3, que también son críticas.
+**En la red PERT.** Cada suceso tiene su **holgura**, el tiempo tardío menos el temprano. El artículo de 1959 que presentó el PERT la llamaba *slack*, y unía los sucesos con holgura 0 para obtener el camino crítico [@malcolm1959, pp. 656–657]. En Mecánicas todos los sucesos tienen holgura 0 menos el 4, que tiene 2. El camino crítico en flechas es 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, y pasa por dos ficticias, f1 y f3, que también son críticas.
 
 Pero un suceso crítico no hace crítica a la actividad que sale de él. Para que una actividad sea crítica, además de que sus dos sucesos lo sean, el tiempo entre ellos tiene que ser igual a su duración [@taha2012, p. 255]. F va del suceso 2 al 5, los dos con holgura 0, y tiene holgura total 1: entre TE(2) = 3 y TL(5) = 7 hay 4 días, y F dura 3. En la mudanza, todos los sucesos tienen holgura 0, y G no es crítica.
 
@@ -115,7 +115,7 @@ Pero un suceso crítico no hace crítica a la actividad que sale de él. Para qu
 <details>
 <summary>**Ver el resultado**</summary>
 
-Todas menos G son críticas, y hay cuatro caminos críticos: A → B → E → F, A → C → E → F, D → E → F y D → H → F. Se separan al empezar, en A y D, y después de A, en B y C; se juntan en E y en F. El panel del paso dice cuántos caminos críticos hay, y la tabla de resultados los lista, con su duración, 9 días.
+Todas menos G son críticas, y hay cuatro caminos críticos: A → B → E → F, A → C → E → F, D → E → F y D → H → F. Se separan al empezar, en A y D; después de A, en B y C, y después de D, en E y H; se juntan en E y en F. El panel del paso dice cuántos caminos críticos hay, y la tabla de resultados los lista, con su duración, 9 días.
 </details>
 :::
 
@@ -295,7 +295,7 @@ La **holgura de seguridad** es el margen que queda aunque todas las predecesoras
 
 En Mecánicas, G tiene holgura total y libre 2, pero de seguridad e independiente 0. Sus dos días existen solo si C termina pronto: si C termina en su fin tardío, 5, G ya no tiene margen. C, en cambio, no tiene predecesoras, y su holgura de seguridad es igual a la total, 3.
 
-Las cuatro son antiguas. Kelley y Walker ya daban en 1959 la holgura total, la libre, la independiente y una cuarta, la **interferente** (*interfering float*), que equivale a la diferencia entre la total y la libre: la parte de la holgura que, si se gasta, interfiere con otras actividades [@kelley1959, p. 163].
+Tres de las cuatro son tan antiguas como el CPM. Kelley y Walker ya daban en 1959 la holgura total, la libre, la independiente y una cuarta que el portal no calcula, la **interferente** (*interfering float*), que equivale a la diferencia entre la total y la libre: la parte de la holgura que, si se gasta, interfiere con otras actividades [@kelley1959, p. 163].
 
 **Una relación entre las cuatro.** Si llamamos IF* a la holgura independiente sin acotar en 0, es decir, mín ES sucesoras − máx LF predecesoras − d, se cumple siempre:
 
@@ -303,7 +303,7 @@ $$
 \mathrm{TF} + \mathrm{IF}^{*} = \mathrm{FF} + \mathrm{SF}
 $$
 
-Basta con escribir las cuatro fórmulas y sumar: los ES y los LF de la propia actividad se cancelan. Con G: 2 + 0 = 2 + 0. Con C: 3 + 1 = 1 + 3.
+Basta con escribir las cuatro fórmulas y sumar: a los dos lados quedan los mismos términos, LF − ES + mín ES de las sucesoras − máx LF de las predecesoras − 2d. Con G: 2 + 0 = 2 + 0. Con C: 3 + 1 = 1 + 3.
 
 ::: {.callout-tip .ejemplo #ejemplo-holguras-cuatro title="Ejemplo reproducible · Una independiente más pequeña"}
 **Datos.** Un proyecto de seis actividades: A 1 día, B 3 y C 5, sin predecesoras; D 3, que espera a A; E 1, que espera a A; F 1, que espera a B y a E.

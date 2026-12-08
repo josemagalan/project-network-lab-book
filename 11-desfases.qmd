@@ -25,7 +25,7 @@ Una relación de precedencia une un punto de la predecesora i con un punto de la
 - **Fin–fin (FF):** j no puede acabar hasta que acabe i. La revisión de un documento no puede terminar antes que su redacción.
 - **Comienzo–fin (SF):** j no puede acabar hasta que empiece i. Se usa muy poco; el ejemplo clásico es el cambio de un sistema por otro: el sistema viejo (sucesora) no se apaga hasta que arranca el nuevo (predecesora) [@nicholas2012, p. 213; @pmi2025, guía, pp. 185–186].
 
-Las siglas son las inglesas, de *finish* y *start*, como el resto de la notación del libro (capítulo 5) y como el portal por defecto. Con la notación española de **Ajustes**, el portal escribe FC, CC, FF y CF. Hay un choque que conviene ver desde el principio: **FF** es también la holgura libre. Para no confundirlas, en este capítulo la relación se escribe con palabras, «fin–fin», y en las tablas va siempre pegada a su predecesora («I FF+1»), como hace el portal.
+Las siglas son las inglesas, de *finish* y *start*, como el resto de la notación del libro (capítulo 5) y como el portal por defecto. Con la notación española de **Ajustes**, el portal escribe FC, CC, FF y CF. Hay dos choques que conviene ver desde el principio: **FF** es también la holgura libre, y **SF**, la holgura de seguridad (la pestaña no la calcula con desfases, así que aquí SF es siempre la relación). Para no confundirlas, en este capítulo la relación se escribe con palabras, «fin–fin», y en las tablas va siempre pegada a su predecesora («I FF+1»), como hace el portal.
 
 **El desfase.** Cada relación puede llevar un desfase l, que se suma al punto de salida. Si es positivo, es una **espera**: el andamio se quita al menos 5 días después de terminar el enlucido, una fin–comienzo +5 [@nicholas2012, p. 214]. Si es negativo, es un **adelanto**: el ajardinamiento de un edificio puede empezar 2 semanas antes de que termine la lista de remates, una fin–comienzo con un adelanto de 2 semanas, que los programas escriben como un desfase de −2 [@pmi2025, guía, pp. 179–180]. El capítulo 1 hablaba de «solapamiento»: el adelanto es lo que lo permite. Un desfase también puede ir con las demás relaciones: un equipo de redacción técnica puede empezar a editar un documento largo 15 días después de empezar a escribirlo, una comienzo–comienzo +15 (p. 180). Los programas no siempre usan estos nombres. En la versión española de Microsoft Project, el desfase se llama **posposición** (o tiempo de posposición; la ayuda también lo llama retardo), la columna de las predecesoras donde se escribe lleva ese nombre, y un adelanto se escribe como una posposición negativa, en días o en porcentaje de la duración de la predecesora [@microsoft-retardo].
 
@@ -44,7 +44,7 @@ Los cuatro tipos con su desfase se escriben como cuatro desigualdades entre las 
 
 **Son desfases mínimos.** Todas las relaciones dicen «al menos»: con una fin–comienzo +5, el andamio puede quitarse el día 5 después del enlucido, o el 8, pero no el 3. Un desfase máximo («como mucho 5 días después») es otra restricción, que la pestaña no admite; se comenta en las secciones avanzadas.
 
-**Dos equivalencias.** Una fin–comienzo sin desfase es la relación de siempre. Y una comienzo–comienzo con un desfase igual o mayor que la duración de la predecesora equivale a una fin–comienzo con desfase l − d(i): si j tiene que esperar 10 días desde que empieza una i de 8, espera 2 desde que acaba. El portal lo avisa y calcula igualmente.
+**Dos equivalencias.** Una fin–comienzo sin desfase es la relación de siempre. Y una comienzo–comienzo con un desfase igual o mayor que la duración de la predecesora equivale a una fin–comienzo con desfase l − d(i): si j tiene que esperar 10 días desde que empieza una i de 8, espera 2 desde que acaba. Equivale mientras la duración de i no cambie: con la comienzo–comienzo, alargar i no retrasa a j; con la fin–comienzo, sí (sección -@sec-desfases-clases). El portal lo avisa y calcula igualmente.
 
 **En las dos redes.** En la red ROY, una relación generalizada es solo una etiqueta en la flecha: «SS+2», «FF», «FS−1». Los nodos no cambian, como anunciaba el capítulo 3. En la red PERT, en cambio, las flechas son las actividades, y una relación que no sale de un fin ni llega a un comienzo no tiene dónde engancharse: habría que partir la actividad en trozos. Por eso los desfases se trabajan casi siempre en la red ROY, y así lo hace el recorrido básico de este capítulo; cómo queda la red PERT se ve en la sección avanzada -@sec-desfases-pert.
 
@@ -108,7 +108,7 @@ Mecánicas del Sureste dura 13 días sin desfases, con el camino crítico B → 
 
 Así se escribe en la pestaña: en la columna de predecesoras, cada predecesora sola es una fin–comienzo sin desfase, y detrás puede llevar el tipo y el desfase con su signo. La red ROY (figura -@fig-desfases-roy) es la de siempre con cuatro etiquetas: FS+2 en la flecha de A a E, SS+1 y FF+1 en la de I a J y FS−2 en la de D a K.
 
-![La red ROY de Mecánicas con desfases, con los tiempos ya calculados (caja: ES · d · EF arriba, LS · TF · LF abajo). Las flechas sin etiqueta son fin–comienzo sin desfase; las críticas, en rojo. Captura del portal, generada con `figuras/11-capturas.cjs`.](figuras/11-roy.png){#fig-desfases-roy fig-alt="Red ROY de Mecánicas del Sureste con Inicio y Fin. Del Inicio salen flechas a D, A, B y C. A va a E con la etiqueta FS+2; B va a E, F y G; C va a G. E y F van a H; E, F y G van a I. I va a J con dos etiquetas, SS+1 y FF+1. D va a K con la etiqueta FS-2; H y J van a K, y K a Fin. En rojo, el camino crítico Inicio, A, E, I, J, K, Fin. Cada caja lleva sus tiempos; por ejemplo, E 4, 4, 8 arriba y 4, 0, 8 abajo; J 9, 3, 12 y 9, 0, 12; K 12, 1, 13 y 12, 0, 13."}
+![La red ROY de Mecánicas con desfases, con los tiempos ya calculados (caja: ES · d · EF arriba, LS · TF · LF abajo). Las flechas sin etiqueta son fin–comienzo sin desfase; las críticas, en rojo. Captura del portal, generada con `figuras/11-capturas.cjs`.](figuras/11-roy.png){#fig-desfases-roy fig-alt="Red ROY de Mecánicas del Sureste con Inicio y Fin. Del Inicio salen flechas a D, A, B y C. A va a E con la etiqueta FS+2; B va a E, F y G; C va a G. E y F van a H; E, F y G van a I. I va a J con dos etiquetas, SS+1 y FF+1. D va a K con la etiqueta FS−2; H y J van a K, y K a Fin. En rojo, el camino crítico Inicio, A, E, I, J, K, Fin. Cada caja lleva sus tiempos; por ejemplo, E 4, 4, 8 arriba y 4, 0, 8 abajo; J 9, 3, 12 y 9, 0, 12; K 12, 1, 13 y 12, 0, 13."}
 
 Antes de calcular nada, una predicción con el Gantt del capítulo 5 en la cabeza. Si solo hubiera la espera de A, ¿el proyecto pasaría de 13 a 15 días? ¿Y el solape de I y J, gana tiempo o lo pierde? Las respuestas, con el cálculo de la sección siguiente y el balance del final de la sección -@sec-desfases-holguras.
 
@@ -122,7 +122,7 @@ Antes de calcular nada, una predicción con el Gantt del capítulo 5 en la cabez
 <details>
 <summary>**Ver el resultado**</summary>
 
-Dura 13 días, como sin desfases, pero el camino crítico es otro: A → E → I → J → K. B tiene ahora 1 día de holgura. Para llegar aquí desde el taller, con Mecánicas en el taller, se pulsa **Partir del taller**: la pestaña copia la tabla con todas las relaciones fin–comienzo sin desfase (el taller no cambia), y basta con escribir los tres desfases en las filas de E, J y K.
+Dura 13 días, como sin desfases, pero el camino crítico es otro: A → E → I → J → K. B tiene ahora 1 día de holgura. Para llegar aquí desde el taller, con Mecánicas en el taller, se pulsa **Partir del taller**: la pestaña copia la tabla con todas las relaciones fin–comienzo sin desfase (el taller no cambia), y basta con escribir las cuatro relaciones con desfase en las filas de E, J y K.
 </details>
 :::
 
@@ -214,7 +214,7 @@ Con desfases, la holgura total es lo que puede **retrasarse el comienzo** de la 
 
 : Fechas y holguras de Mecánicas con desfases, en días. {#tbl-desfases-fechas}
 
-**Cómo se leen.** B tiene 1 día de holgura total y 0 de libre: si se retrasa, F y G empiezan tarde, aunque el proyecto no se retrase hasta el segundo día. D tiene 5 y 5: puede acabar en 13, con el proyecto, porque K solo necesita que D acabe 2 días después de que empiece K.
+**Cómo se leen.** B tiene 1 día de holgura total y 0 de libre: si se retrasa, F y G empiezan tarde, aunque el proyecto no se retrase hasta el segundo día. D tiene 5 y 5: puede acabar en 13, con el proyecto, porque a K le basta con que D acabe, como muy tarde, 2 días después de que empiece K.
 
 **El camino crítico** son las actividades con holgura total 0 unidas por las relaciones que mandan (las flechas críticas): A → E → I → J → K, con la espera entre A y E y la comienzo–comienzo entre I y J. La fin–fin de I a J no es crítica. Su duración ya no es la suma de las duraciones: es la **suma de los pesos** de sus relaciones más la duración de la última actividad. 2 + 2 (la espera) + 4 + 1 (la comienzo–comienzo) + 3 + 1 = 13. **La duración de I no cuenta**: J espera al comienzo de I, no a su fin. Valls y Lino definen el camino crítico así, como una sucesión de actividades y relaciones críticas que empieza en 0 y acaba en T, y avisan de que la longitud de un camino ya no es la suma de las duraciones de sus actividades [@valls2001, pp. 21–22]. En el capítulo 6, la holgura de una actividad se leía con los caminos que pasan por ella; con desfases se puede seguir haciendo, con caminos medidos en pesos.
 
@@ -251,7 +251,7 @@ Dos flechas unen I con J: la de la comienzo–comienzo, en rojo, sale del comien
 <details>
 <summary>**Ver la solución**</summary>
 
-1. C: total 4, libre 1. La libre la limita G, que empieza en 3 y podría empezar después de que C acabe en 2. La total, el camino C → G → I → J → K. H: total 3 y libre 3, las dos por K: H acaba en 9 y K, su sucesora, empieza en 12.
+1. C: total 4, libre 1. La libre la limita G: C acaba en 2 y G no empieza hasta 3. La total, el camino C → G → I → J → K. H: total 3 y libre 3, las dos por K: H acaba en 9 y K, su sucesora, empieza en 12.
 2. Con el par, 12 días: el crítico sigue siendo B → E → I → J → K, y J empieza en 8, un día después que I. Con la fin–fin sola, 11: J dura más que I, así que podría empezar a la vez que I (en 7) y acabar 1 día después. Cuál de las dos relaciones manda depende de las duraciones.
 </details>
 ::::
@@ -260,7 +260,7 @@ Dos flechas unen I con J: la de la comienzo–comienzo, en rojo, sale del comien
 
 - Hay cuatro relaciones de precedencia: fin–comienzo, comienzo–comienzo, fin–fin y comienzo–fin. La primera palabra dice de dónde sale en la predecesora y la segunda dónde actúa en la sucesora.
 - Un desfase positivo es una espera; uno negativo, un adelanto. Son mínimos: «al menos».
-- La pasada hacia delante y la hacia atrás son las de siempre, con un peso por relación; con fin–fin y comienzo–fin se resta la duración de la sucesora.
+- La pasada hacia delante y la pasada hacia atrás son las de siempre, con un peso por relación; con fin–fin y comienzo–fin se resta la duración de la sucesora.
 - Dos sorpresas: si una relación pide un comienzo antes de 0, manda el inicio; y el proyecto acaba con el mayor fin de todas las actividades, que puede no ser una final.
 - La holgura total y la libre se generalizan; el camino crítico es una suma de pesos, y la duración de una actividad crítica puede no contar.
 - Con desfases, alargar una actividad crítica puede no alargar el proyecto: hay que mirar por dónde le llega y le sale el camino crítico.
@@ -410,7 +410,7 @@ G 0; M 6; L = máx(0 + 3; 0 + 6 − 2) = 4; V 10; Q 6; Y = máx(10 + 2; 10 + 6 +
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-desfases-ampliaciones}
 
-**Dos orígenes.** El método de los potenciales de Roy trabajaba desde el principio con restricciones de potencial, que incluyen los desfases; en Estados Unidos, la red de nodos se propuso de forma independiente con el nombre de método de diagramación por precedencias, a partir de Fondahl (1961) [@bouyssou2019, p. 5; @fondahl1962]. El primer tratamiento sistemático de las relaciones generalizadas, con desfases mínimos y máximos, se atribuye a Kerbosch y Schell (1975), a partir del trabajo de Roy [citados por @elmaghraby1992, p. 1246]. Las dos tradiciones coinciden en lo esencial: las actividades en los nodos y las relaciones en las flechas, con su tipo y su desfase.
+**Dos orígenes.** El método de los potenciales de Roy trabajaba desde el principio con restricciones de potencial, que incluyen los desfases; en Estados Unidos, la red de nodos la propuso de forma independiente Fondahl en 1961, y de su trabajo deriva el método de diagramación por precedencias [@bouyssou2019, p. 5; @fondahl1962]. El primer tratamiento sistemático de las relaciones generalizadas, con desfases mínimos y máximos, se atribuye a Kerbosch y Schell (1975), a partir del trabajo de Roy [citados por @elmaghraby1992, p. 1246]. Las dos tradiciones coinciden en lo esencial: las actividades en los nodos y las relaciones en las flechas, con su tipo y su desfase.
 
 **Electrona con desfases.** El capítulo 10 dejó apuntado que el transporte de X podría empezar cuando sale la primera caja. El ejercicio [](#ejercicio-desfases-electrona) lo calcula.
 
@@ -427,7 +427,7 @@ Electrona (capítulo 10) dura 17 días, con el camino crítico A → D → H →
 <details>
 <summary>**Ver la solución**</summary>
 
-1. No. La comienzo–comienzo pide 3 + 2 = 5, pero la fin–fin pide 3 + 6 − 1 = 8: G empieza en 8 y acaba con F, en 9. Con un transporte de 1 día, manda la fin–fin y el solape solo gana 1 día (antes, G empezaba el 9). Como F no es crítica, el proyecto sigue en 17 días; la holgura total de F y de G pasa de 3 a 4. ¿Es creíble que el último viaje acabe justo cuando sale la última pieza? Si no, haría falta una fin–fin +1, y entonces no se ganaría nada.
+1. No. La comienzo–comienzo pide 3 + 2 = 5, pero la fin–fin pide 3 + 6 − 1 = 8: G empieza en 8 y acaba con F, en 9. Con un transporte de 1 día, manda la fin–fin y el solape solo gana 1 día (antes, G empezaba en 9). Como F no es crítica, el proyecto sigue en 17 días; la holgura total de F y de G pasa de 3 a 4. ¿Es creíble que el último viaje acabe justo cuando sale la última pieza? Si no, haría falta una fin–fin +1, y entonces no se ganaría nada.
 2. 16 días. La comienzo–comienzo pide 3 + 5 = 8; la fin–fin, 3 + 7 + 1 − 2 = 9: H empieza en 9 y acaba en 11, un día antes que sin desfases. H sigue siendo crítica, pero es **neutra**: el camino le llega por el fin (la fin–fin desde D) y le sale por el fin (hacia I). Si H durara 3 días, empezaría en 8 y acabaría en 11, igual.
 </details>
 ::::

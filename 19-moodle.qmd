@@ -63,7 +63,7 @@ Las etapas de coste–tiempo y de recursos aún no están en el banco. Esta tabl
 ::: {.callout-note .en-app title="En el portal · Bancos de preguntas para Moodle, «Vista previa»"}
 [Abrir: bancos de preguntas para Moodle](https://josemagalan.github.io/project-network-lab/moodle.html#v=moodle&lang=es&nota=en){.abrir .configurar target="_blank"}
 
-La página no guarda en la dirección lo que marcas. El enlace abre la página en español, y por tanto con la notación española. Elige la etapa 1 en el desplegable **Etapa** de la vista previa y cambia la notación a la inglesa: ¿qué cambia en la pregunta? Después marca la etapa 13, elígela en **Etapa** y mírala: ¿qué respuestas acepta para la probabilidad?
+La página no guarda en la dirección lo que marcas. El enlace abre la página en español y, como todos los de este libro, con la notación anglosajona. Elige la etapa 1 en el desplegable **Etapa** de la vista previa y cambia la notación a la española: ¿qué cambia en la pregunta? Después marca la etapa 13, elígela en **Etapa** y mírala: ¿qué respuestas acepta para la probabilidad?
 :::
 
 Dos cosas que conviene saber antes de descargar:

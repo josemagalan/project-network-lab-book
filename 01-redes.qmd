@@ -15,7 +15,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 ## Proyecto, actividades y precedencias [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-proyecto}
 
-¿Qué tienen en común montar una máquina por encargo, reformar una cocina y organizar la fase final de un mundial de fútbol o unos Juegos Olímpicos?
+¿Qué tienen en común montar una máquina por encargo, reformar una cocina, organizar la fase final de un mundial de fútbol y preparar unos Juegos Olímpicos?
 
 Los cuatro son **proyectos**. La guía del Project Management Institute (PMI), una de las referencias de la profesión, define un proyecto como una iniciativa temporal, en un contexto único, que se emprende para crear valor [@pmi2025, estándar, p. 5]. *Temporal* quiere decir que tiene un comienzo y un fin. *Único* quiere decir que no se repite igual: cada máquina por encargo, cada reforma, cada mundial y cada edición de los Juegos Olímpicos tienen sus propias condiciones.
 
@@ -25,7 +25,7 @@ La gestión del plazo es esencial, pero es solo una parte del trabajo de quien d
 
 Para planificar un proyecto se descompone en **actividades**: trabajos con un comienzo y un fin que se pueden asignar y medir. Cada actividad tiene una **duración**, el tiempo que se estima que tardará. Y entre las actividades hay **precedencias**: relaciones de dependencia, lógicas o temporales, que condicionan el orden en que pueden empezar o terminar. La más sencilla es que una actividad no pueda empezar hasta que termine otra: no se pueden poner azulejos en una pared antes de levantarla. Levantar la pared es la actividad **predecesora**; poner los azulejos, la **sucesora**; y la relación entre ellas es **de fin a comienzo**.
 
-Las relaciones de fin a comienzo son las más habituales, y por ellas empezaremos [@pmi2025, guía, p. 186]. Hay otras tres: **de comienzo a comienzo** (la sucesora no puede empezar hasta que empiece la predecesora), **de fin a fin** (no puede terminar hasta que termine la predecesora) y **de comienzo a fin**, que se usa muy poco [@pmi2025, guía, pp. 185–186]. Además, una relación puede llevar un **desfase**: una espera añadida, si es positivo, o un solapamiento, si es negativo [@pmi2025, guía, p. 180]. Todo esto se trata en el capítulo 11; hasta entonces, todas las relaciones serán de fin a comienzo y sin desfase.
+Las relaciones de fin a comienzo son las más habituales, y por ellas empezaremos [@pmi2025, guía, p. 186]. Hay otras tres: **de comienzo a comienzo** (la sucesora no puede empezar hasta que empiece la predecesora), **de fin a fin** (no puede terminar hasta que termine la predecesora) y **de comienzo a fin**, que se usa muy poco [@pmi2025, guía, pp. 185–186]. Además, una relación puede llevar un **desfase**: una espera añadida, si es positivo, o un adelanto, si es negativo [@pmi2025, guía, p. 180]. Todo esto se trata en el capítulo 11; hasta entonces, todas las relaciones serán de fin a comienzo y sin desfase.
 
 Con las actividades, sus duraciones y sus precedencias se escribe la **tabla de precedencias**. En este libro nos acompañará siempre la misma, la de la ruta guiada del portal. Es un pedido de la empresa Mecánicas del Sureste: once actividades, de la A a la K, con sus duraciones en días. En forma de lista, la tabla se puede escribir de dos maneras. Aquí, para cada actividad, se indican las que van inmediatamente detrás, sus **sucesoras**; la otra manera, con las **predecesoras**, la veremos en el capítulo siguiente, junto con una tercera forma de escribirla: la matriz.
 
@@ -166,7 +166,7 @@ B → E → I → J → K dura 3 + 4 + 2 + 3 + 1 = 13 días, y D → K, 8 + 1 = 
 
 - El enlace abre el paso 36 de la ruta guiada, «Camino crítico». Comprueba que las actividades en rojo son las del camino B → E → I → J → K.
 - Pulsa **→** para ver el paso 37, el diagrama de Gantt del portal, y compáralo con el de la figura -@fig-redes-gantt.
-- Vuelve al principio con **Inicio** y recorre la ruta paso a paso. Aún no hace falta entender cada cálculo: fíjate en el orden en que se recorren las actividades, primero hacia delante y después hacia atrás.
+- Vuelve al principio con **⏮** (o la tecla Inicio) y recorre la ruta paso a paso. Aún no hace falta entender cada cálculo: fíjate en el orden en que se recorren las actividades, primero hacia delante y después hacia atrás.
 :::
 
 ## Resumen {.unnumbered #resumen}
@@ -207,7 +207,7 @@ El libro de Wallace Clark de 1922, *The Gantt Chart*, explica los diagramas que 
 ![Un diagrama de progreso de Gantt para una fábrica que trabaja por pedidos: siete pedidos de manivelas, de enero a marzo, revisados el 3 de marzo (la V). Figura 24 de Clark (1922, p. 86), girada y recortada. Libro de dominio público, digitalizado por la Biblioteca de la Universidad Cornell en Internet Archive.](figuras/01-clark.png){#fig-redes-clark fig-alt="Diagrama dibujado a mano en una cuadrícula. A la izquierda, siete filas con el tipo de manivela, la cantidad y el número de pedido, como No. 14-F-Spec., 90, 59031. Arriba, los días de enero, febrero y marzo, y una V grande sobre el 3 de marzo. En cada fila, un ángulo marca el comienzo, una serie de números las operaciones (1, 2, 3…), una S con un ángulo el envío, y una barra gruesa lo hecho. Unas barras acaban antes de la V, con una letra debajo (T, R, H), y otra pasa de largo."}
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
-- En la pestaña **Taller**, el selector **Elige un ejemplo** carga otras redes, y también puedes escribir o pegar una tabla tuya. El portal la dibuja como red ROY y como red PERT y la recorre paso a paso, como la ruta guiada. La usaremos en los capítulos 2 a 4.
+- En la pestaña **Taller**, el selector **Cargar un ejemplo** carga otras redes, y también puedes escribir o pegar una tabla tuya. El portal la dibuja como red ROY y como red PERT y la recorre paso a paso, como la ruta guiada. La usaremos en los capítulos 3 y 4.
 - El portal está en español y en inglés: el idioma se cambia en **Ajustes**.
 :::
 

@@ -30,7 +30,7 @@ Con solo las flechas de las actividades, a veces no hay manera de cumplir las do
 
 Lo más importante de una ficticia es que **une sucesos, no actividades**. Todo lo que llega a su suceso de origen pasa a preceder a todo lo que sale de su suceso de destino, directamente o a través de otras ficticias. Por eso una sola ficticia puede representar varias precedencias, y una sola ficticia mal puesta puede crear varias precedencias falsas.
 
-**Cómo se llaman.** El portal numera las ficticias F1, F2…, salvo que el proyecto tenga una actividad llamada F: entonces, para no confundirlas con ella, f1, f2… El libro sigue la misma regla, así que en Mecánicas, que tiene una F, son f1, f2 y f3.
+**Cómo se llaman.** El portal numera las ficticias F1, F2…, salvo que el proyecto tenga una actividad llamada F (o F1, F2…): entonces, para no confundirlas con ella, f1, f2… El libro sigue la misma regla, así que en Mecánicas, que tiene una F, son f1, f2 y f3.
 
 Los tipos de prelación del capítulo 3 se dibujan en PERT sin ficticias: las flechas que convergen llegan a un suceso, y las que divergen salen de él (figura -@fig-pert-prelaciones). Incluso la convergente-divergente, con A y B delante de C y D, cabe en un solo suceso. Las ficticias aparecen cuando un grupo de actividades comparte solo una parte de sus sucesoras: A y B preceden a C, pero solo B precede a D. Llamaremos a este caso **convergente-divergente incompleta**. La red ROY lo dibuja con tres flechas; la red PERT necesita una ficticia.
 
@@ -38,7 +38,7 @@ Los tipos de prelación del capítulo 3 se dibujan en PERT sin ficticias: las fl
 
 Son fragmentos. En una tabla completa, las actividades iniciales salen todas del suceso inicial y las finales llegan todas al final, directamente o a través de una ficticia de unicidad (como I en el ejercicio [](#ejercicio-pert-ej7)), que puede hacer falta: si la tabla fuera solo «A y B preceden a C y a D», A y B irían las dos del suceso inicial al mismo suceso.
 
-De aquí sale un criterio práctico. En una tabla depurada no hace falta ninguna ficticia si se cumplen dos condiciones: dos actividades cualesquiera tienen las mismas sucesoras o no comparten ninguna, y no hay dos actividades con las mismas predecesoras y las mismas sucesoras. La sección -@sec-pert-cuantas explica de dónde sale.
+De aquí sale un criterio práctico. En una tabla depurada no hace falta ninguna ficticia si, y solo si, se cumplen dos condiciones: dos actividades cualesquiera tienen las mismas sucesoras o no comparten ninguna, y no hay dos actividades con las mismas predecesoras y las mismas sucesoras. La sección -@sec-pert-cuantas explica de dónde sale.
 
 ::: {.callout-tip .ejemplo #ejemplo-pert-lado title="Ejemplo reproducible · ROY y PERT lado a lado"}
 **Datos.** Las redes ROY y PERT de Mecánicas del Sureste (figuras -@fig-redes-roy y -@fig-redes-pert).
@@ -126,7 +126,7 @@ Dibuja con el dibujo progresivo la red PERT del ejercicio 1 del portal, la const
 
 ¿Se pueden colocar las ficticias sin tantear?
 
-El dibujo progresivo depende del orden en que se añaden las actividades. Las **reglas de los conjuntos** miran la tabla entera de una vez. Las enunció José Manuel Galán, coautor de este libro, que las utiliza en sus clases, y son las que sigue la ruta guiada del portal. Las reglas no están publicadas en ningún otro sitio: si quieres citarlas, cita este libro (véase [Cómo citar este libro](avisos.qmd#como-citar)). Usan el vocabulario del portal: las **posteriores** de una actividad son sus sucesoras inmediatas, y sus **precedentes**, sus predecesoras inmediatas. Escribiremos post(X) para el conjunto de posteriores de X, y pre(X) para el de sus precedentes.
+El dibujo progresivo depende del orden en que se añaden las actividades. Las **reglas de los conjuntos** miran la tabla entera de una vez. Esta formulación en tres reglas, pensada para aplicarla a mano sobre la tabla, es de José Manuel Galán, coautor de este libro, que la utiliza en sus clases, y es la que sigue la ruta guiada del portal; si quieres citarla, cita este libro (véase [Cómo citar este libro](avisos.qmd#como-citar)). Las ideas que la sostienen se conocen desde los primeros programas que dibujaban la red por ordenador. Dimsdale, en 1963, ya agrupaba las actividades por su conjunto de sucesoras, sacaba cada una del suceso que corresponde a lo que comparten las sucesoras de sus predecesoras y quitaba después las ficticias redundantes [@dimsdale1963, pp. 31–33; @fisher1968, pp. 495–496], y dos actividades pueden terminar en el mismo suceso si y solo si tienen las mismas sucesoras [@syslo1981, p. 250]. Mouhoub, Benhocine y Belouadah proponen unas reglas, también en un orden fijo, que se parecen a estas: juntar el final de las actividades con las mismas sucesoras; si las sucesoras de una están contenidas en las de otra, unir sus finales con una ficticia, de la segunda a la primera, y quitar las ficticias transitivas; y cambiar un grupo de ficticias que se cruzan por un suceso común [@mouhoub2011, pp. 4579–4581]. Lo propio de las reglas de este libro es la forma: tres reglas con nombre que se aplican a mano sobre la tabla de posteriores. Usan el vocabulario del portal: las **posteriores** de una actividad son sus sucesoras inmediatas, y sus **precedentes**, sus predecesoras inmediatas. Escribiremos post(X) para el conjunto de posteriores de X, y pre(X) para el de sus precedentes.
 
 Se parte de la **tabla depurada** del capítulo 2. Una precedencia redundante, que en la red ROY era una flecha de más, aquí puede convertirse en una ficticia de más. En la mudanza sin depurar, la precedencia A → E añade una ficticia del final de A al suceso del que sale E, que no hace ninguna falta. El portal depura la tabla antes de aplicar las reglas.
 
@@ -236,11 +236,11 @@ Una red PERT se comprueba, como la ROY, comparando lo que dice el dibujo con lo 
 - **Sin pares repetidos.** «A y B van del mismo suceso al mismo suceso: falta una ficticia de unicidad que las distinga».
 - **Un solo suceso inicial y uno final, sin sucesos sueltos ni ciclos.**
 - **Las precedencias, exactas.** A precede a B exactamente cuando hay un camino de flechas, de actividades o ficticias, desde el suceso donde termina A hasta el suceso donde empieza B. Si no, «Precedencia falsa: la red hace esperar a B a que termine A, y la tabla no lo pide» o «Falta una precedencia: A tiene que ir antes de B, y ningún camino de la red los une».
-- **La numeración, aparte.** Números distintos, y cada flecha, también las ficticias, de menor a mayor: «La flecha de A no cumple i < j».
+- **La numeración, aparte.** Números distintos, y cada flecha, también las ficticias, de menor a mayor: «La flecha de A no cumple i < j…».
 
 Una red que cumple todo esto es **correcta**. Pero dos redes correctas pueden tener distinto número de ficticias, así que hay un segundo nivel: una red correcta puede tener ficticias que **sobran**. «La ficticia F4 sobra: si se borra, la red sigue representando las mismas precedencias»; otras veces sobra porque se pueden fundir sus dos sucesos en uno. Y hay un tercer nivel: la red **mínima**, la que tiene el menor número de ficticias posible.
 
-A diferencia de la flecha redundante del capítulo 3, que era solo un aviso, una ficticia de más tiene un precio. En el ejercicio **Construir el PERT** del portal, una red correcta con el mínimo de ficticias vale 100; con k ficticias por encima del mínimo, 100 − 5k, sin bajar de 80; una red incorrecta, como mucho 60.
+A diferencia de la flecha redundante del capítulo 3, que era solo un aviso, una ficticia de más tiene un precio. En el ejercicio **Construir el PERT** del portal, una red correcta con el mínimo de ficticias vale 100 %; con k ficticias por encima del mínimo, 100 − 5k %, sin bajar del 80 %; una red incorrecta, como mucho el 60 %.
 
 Cuidado con la palabra «sobra», que el portal usa en dos sentidos. En el Reto de ficticias, «la ficticia sobra» quiere decir que la red es correcta, pero tiene una ficticia innecesaria. En el Detective, «Sobra: crea una precedencia falsa» es un error: la ficticia cambia el proyecto.
 
@@ -295,7 +295,7 @@ Si no los encuentras todos, **Ver los errores** los marca en la red.
 - El dibujo progresivo añade las actividades una a una, en orden topológico, y pone una ficticia cuando una predecesora no puede terminar directamente en el suceso del que sale la actividad.
 - Las reglas de los conjuntos parten de la tabla depurada de posteriores: iguales, contenidos (ficticia del conjunto mayor al menor) y compartidos (un suceso para la parte común).
 - Los sucesos se numeran de modo que cada flecha, también las ficticias, vaya de un número menor a uno mayor. Es un orden topológico de los sucesos, y no es único.
-- Una red puede ser incorrecta, correcta con ficticias que sobran, o mínima. Una ficticia de más no cambia el proyecto, pero no es la mejor red.
+- Una red puede ser incorrecta, correcta con ficticias que sobran, o mínima. Una ficticia de más no cambia el proyecto, pero la red deja de ser la mejor.
 
 **Puedes seguir cuando** sepas dibujar una red PERT válida con uno de los dos métodos, el dibujo progresivo o las reglas de los conjuntos, numerar sus sucesos y explicar qué espera representa cada ficticia. El otro método y las comparaciones pueden esperar a una segunda lectura.
 
@@ -303,7 +303,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «Calcular los tie
 
 ## Agrupar por precedentes [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-cs}
 
-Las reglas de los conjuntos agrupan las actividades por sus **posteriores**: las que tienen las mismas terminan en el mismo suceso. Cohen y Sadeh proponen lo simétrico: agrupar por **precedentes**. En su red, cada suceso corresponde a una fila distinta de la tabla de predecesoras inmediatas: le llegan las predecesoras de esa fila, y de él salen las actividades que la tienen. Así, la red es única para cada tabla, y se puede volver a leer la tabla en ella; los autores no buscan el mínimo de ficticias, aunque advierten que su método da pocas como consecuencia [@cohen2007, resumen]. Sus siete pasos se resumen así [@cohen2007, sec. 5]:
+Las reglas de los conjuntos agrupan las actividades por sus **posteriores**: las que tienen las mismas terminan en el mismo suceso. Cohen y Sadeh proponen lo simétrico: agrupar por **precedentes**. En su red, cada suceso corresponde a una fila distinta de la tabla de predecesoras inmediatas: le llegan las predecesoras de esa fila, y de él salen las actividades que la tienen. Así, la red es única para cada tabla, y se puede volver a leer la tabla en ella; los autores no buscan el mínimo de ficticias, aunque señalan que, de paso, su método da pocas [@cohen2007, resumen]. Sus siete pasos se resumen así [@cohen2007, sec. 5]:
 
 1. Se escribe la tabla de predecesoras inmediatas.
 2. Cada conjunto distinto de predecesoras es un suceso, también el vacío, que es el suceso inicial; de él salen todas las actividades que tienen ese conjunto. Se añade además un suceso final, al que llegan todas las actividades sin sucesoras.
@@ -437,7 +437,7 @@ Es el criterio práctico de la sección -@sec-pert-flechas, con un matiz: Sysło
 
 Kelley contaba la construcción inversa (capítulo 1): sustituir cada nodo por una flecha y quitar las flechas de unión que sobren; las que quedan son las ficticias. Sysło describe la misma idea: si cada actividad tiene sus dos sucesos propios y cada precedencia es una ficticia, la red es correcta, pero tiene tantas ficticias como precedencias; el problema es cuántas se pueden ahorrar [@syslo1981, pp. 252–253]. Es también el punto de partida del modelo de Spinrad.
 
-**El mínimo es difícil.** Krishnamoorthy y Deo demostraron en 1979 que el problema de decisión asociado, ¿existe una red con k ficticias o menos?, es NP-completo [@krishnamoorthy1979, p. 189]. No se conoce ningún método rápido que encuentre siempre la red mínima, y por eso todos los métodos de este capítulo son heurísticos. El portal la busca con una búsqueda exacta entre dos cotas: la superior son las ficticias de las reglas, y la inferior sale de contar los sucesos que no se pueden fundir. La búsqueda tiene un presupuesto fijo de trabajo; si se agota, el portal da un intervalo, «entre L y V ficticias», y el mismo enlace da el mismo intervalo en cualquier ordenador.
+**El mínimo es difícil.** Krishnamoorthy y Deo demostraron en 1979 que el problema de decisión asociado, ¿existe una red con k ficticias o menos?, es NP-completo [@krishnamoorthy1979, p. 189]. No se conoce ningún método rápido que encuentre siempre la red mínima, y por eso los métodos que se aplican a mano en este capítulo son heurísticos: dan una red correcta, pero no garantizan la mínima. El portal la busca con una búsqueda exacta entre dos cotas: la superior son las ficticias de las reglas, y la inferior sale de contar los sucesos que no se pueden fundir. La búsqueda tiene un presupuesto fijo de trabajo; si se agota, el portal da un intervalo, «entre L y V ficticias», y el mismo enlace da el mismo intervalo en cualquier ordenador.
 
 **Cuando las reglas no llegan.** Las reglas trabajan con la tabla depurada y no aprovechan las precedencias implícitas. En el **caso tipo** del portal, A precede a C y a D; B precede a C y a E; D precede a E. Las reglas dan 3 ficticias, y el mínimo es 2 (figura -@fig-pert-tipo). La red mínima hace que E espere a A, cosa que la tabla no dice directamente, pero que ya era cierta: A precede a D, y D precede a E. En el comparador, la red de las reglas marca F3 en rojo: se puede quitar fundiendo sus dos sucesos.
 

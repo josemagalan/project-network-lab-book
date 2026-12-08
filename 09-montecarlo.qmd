@@ -26,24 +26,24 @@ Al primer autor de este libro le pusieron este problema, cuando era estudiante, 
 
 ```
 aciertos ← 0
-repetir N veces:
+repetir n veces:
     sacar 6 números distintos entre 1 y 49
     si tres de ellos forman una diagonal del boleto:
         aciertos ← aciertos + 1
-probabilidad ≈ aciertos / N
+probabilidad ≈ aciertos / n
 ```
 
 Comprobar si hay una diagonal es fácil. El número n está en la fila de sus unidades y en la columna de sus decenas: 27 está en la fila 7 y la columna 2. Una diagonal hacia abajo y a la derecha es n, n + 11 y n + 22; una hacia arriba y a la derecha, n, n + 9 y n + 18, siempre que las tres casillas estén en la cuadrícula. Con un millón de sorteos simulados, la proporción de sorteos con diagonal es 0,0485. El valor exacto, que se puede calcular haciendo que un ordenador recorra las 13 983 816 combinaciones posibles, es 0,0487: casi 5 sorteos de cada 100. Lo que a mano era casi imposible se aproxima con unas pocas líneas de código.
 
 ### El nombre: Montecarlo
 
-Es lo mismo que le pasó a Stanislaw Ulam en 1946. Mientras se recuperaba de una enfermedad jugando a los solitarios, se preguntó con qué probabilidad sale un solitario. Después de mucho tiempo intentando calcularla con combinatoria, pensó que sería más práctico jugarlo, por ejemplo, cien veces y contar cuántas salían. Enseguida vio que los nuevos ordenadores electrónicos podían hacer eso con problemas de física, y se lo contó a John von Neumann [@eckhardt1987, p. 131]. En Los Álamos lo aplicaron a la difusión de neutrones, con el ENIAC, uno de los primeros ordenadores electrónicos [@metropolis1987, pp. 125–128]. El nombre se lo puso Nicholas Metropolis: Ulam tenía un tío que pedía dinero prestado a la familia porque «tenía que ir a Montecarlo» [@metropolis1987, p. 127]. El primer artículo con ese nombre lo explica con el mismo ejemplo: calcular la probabilidad de que salga un solitario es una tarea «completamente intratable», y lo práctico es producir muchos ejemplos y mirar la proporción de éxitos, sabiendo que la estimación nunca queda dentro de unos límites con seguridad, sino solo, si hay muchos intentos, con mucha probabilidad [@metropolis1949, p. 336]. Los tres aparecen en la figura -@fig-mc-pioneros.
+Es lo mismo que le pasó a Stanislaw Ulam en 1946. Mientras se recuperaba de una enfermedad jugando a los solitarios, se preguntó con qué probabilidad sale un solitario. Después de mucho tiempo intentando calcularla con combinatoria, pensó que sería más práctico jugarlo, por ejemplo, cien veces y contar cuántas salían. Enseguida vio que los nuevos ordenadores electrónicos podían hacer eso con problemas de física, y se lo contó a John von Neumann [@eckhardt1987, p. 131]. El grupo de Los Álamos lo aplicó a la difusión de neutrones y lo programó en el ENIAC, uno de los primeros ordenadores electrónicos [@metropolis1987, pp. 125–128]. El nombre se lo puso Nicholas Metropolis: Ulam tenía un tío que pedía dinero prestado a la familia porque «tenía que ir a Montecarlo» [@metropolis1987, p. 127]. El primer artículo con ese nombre lo explica con el mismo ejemplo: calcular la probabilidad de que salga un solitario es una tarea «completamente intratable», y lo práctico es producir muchos ejemplos y mirar la proporción de éxitos, sabiendo que la estimación nunca queda dentro de unos límites con seguridad, sino solo, si hay muchos intentos, con mucha probabilidad [@metropolis1949, p. 336]. Los tres aparecen en la figura -@fig-mc-pioneros.
 
 :::: {#fig-mc-pioneros layout-ncol=3}
 
 ![Stanislaw Ulam](figuras/09-ulam.jpg){fig-alt="Retrato de Stanislaw Ulam para su identificación en Los Álamos, con traje y corbata y una placa delante del pecho."}
 
-![John von Neumann](figuras/09-von-neumann.gif){fig-alt="Retrato en blanco y negro de John von Neumann, con traje y corbata, mirando a la cámara."}
+![John von Neumann](figuras/09-von-neumann.gif){fig-alt="Retrato en blanco y negro de John von Neumann, con traje y corbata, mirando casi de frente."}
 
 ![Nicholas Metropolis](figuras/09-metropolis.jpg){fig-alt="Retrato de Nicholas Metropolis para su identificación en Los Álamos, con traje y corbata y una placa delante del pecho."}
 
@@ -52,9 +52,9 @@ Stanislaw Ulam, John von Neumann y Nicholas Metropolis. Fotografías del Los Ala
 
 ![La sala de juego nueva del casino de Montecarlo, hacia 1890–1900. Fotocromía de la Detroit Publishing Co., en la colección de la Biblioteca del Congreso de Estados Unidos (LCCN 2001699313), de dominio público.](figuras/09-casino.jpg){#fig-mc-casino fig-alt="Fotografía antigua coloreada de una gran sala del casino de Montecarlo, vacía: techos dorados con relieves, una cúpula de cristal, cuatro lámparas de araña, pinturas en las paredes y, abajo, varias mesas de juego cubiertas de tapete verde rodeadas de sillas de madera." width=85%}
 
-La idea llegó a los proyectos enseguida. Van Slyke la explicó así: «hacer Montecarlo» con una red PERT es aplicar el algoritmo del camino más largo a una serie larga de realizaciones, cada una con una duración sorteada para cada actividad según su distribución [@vanslyke1963, p. 843]. Ya entonces hacía 10 000 réplicas [@vanslyke1963, p. 849], las mismas que el portal, y señalaba la ventaja principal: la media del PERT clásico sale siempre corta, mientras que la de la simulación no tiene sesgo y no necesita el teorema central del límite [@vanslyke1963, p. 844].
+La idea llegó a los proyectos pocos años después de nacer el PERT. Van Slyke la explicó así: «hacer Montecarlo» con una red PERT es aplicar el algoritmo del camino más largo a una serie larga de realizaciones, cada una con una duración sorteada para cada actividad según su distribución [@vanslyke1963, p. 843]. Ya entonces hacía 10 000 réplicas [@vanslyke1963, p. 849], las mismas que el portal, y señalaba la ventaja principal: la media del PERT clásico nunca sale larga y casi siempre sale corta, mientras que la de la simulación no tiene sesgo y no necesita el teorema central del límite [@vanslyke1963, p. 844].
 
-Un proyecto se parece a la Primitiva más de lo que parece. En el capítulo 8, el taller de Mecánicas del Sureste cumplía el plazo de 16 días con una probabilidad de 0,91 según la normal del camino crítico, y de 0,81 «simulando». La segunda cifra sale de sortear duraciones en lugar de números, y de mirar caminos en lugar de diagonales. Este capítulo lo cuenta despacio y saca de la simulación todo lo que da, que es bastante más que una probabilidad.
+Un proyecto tiene más en común con la Primitiva de lo que parece. En el capítulo 8, el taller de Mecánicas del Sureste cumplía el plazo de 16 días con una probabilidad de 0,91 según la normal del camino crítico, y de 0,81 «simulando». La segunda cifra sale de sortear duraciones en lugar de números, y de mirar caminos en lugar de diagonales. Este capítulo lo cuenta despacio y saca de la simulación todo lo que da, que es bastante más que una probabilidad.
 
 ### La receta
 
@@ -83,7 +83,7 @@ Mecánicas tiene once actividades, nueve de ellas inciertas (H y K duran siempre
 | 4 | 1,47 | 4,13 | 5,37 | 8,21 | 3,92 | 3,35 | 1,94 | 1,16 | 3,53 | 13,73 | B E I J K |
 | 5 | 2,25 | 3,77 | 2,07 | 8,11 | 4,51 | 4,93 | 2,38 | 1,46 | 2,49 | 13,64 | B F I J K |
 
-Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimales, y la del proyecto se calcula sin redondear: al sumar las celdas puede salir una centésima de diferencia). En la primera, el camino crítico es el de las medias, B → E → I → J → K: 2,97 + 4,49 + 1,69 + 3,55 + 1 = 13,70 días. En la segunda, C se alarga hasta 6,11 días y el crítico es C → G → I → J → K, un camino que en la red de las medias tiene 2,67 días de holgura (14,17 − 11,50). En la quinta, F dura 4,93 y manda B → F → I → J → K, el casi crítico de los capítulos 6 a 8. En cada réplica hay al menos un camino crítico; cuál es, cambia de una a otra.
+Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimales, y la del proyecto se calcula sin redondear: al sumar las celdas puede salir una centésima de diferencia). En la primera, el camino crítico es el de las medias, B → E → I → J → K: 2,97 + 4,49 + 1,69 + 3,55 + 1 = 13,70 días. En la segunda, C se alarga hasta 6,11 días y el crítico es C → G → I → J → K, un camino que en la red de las medias tiene 2,67 días de holgura (14,17 − 11,50). En la quinta, F dura 4,93 y manda B → F → I → J → K, el casi crítico de los capítulos 7 y 8 (en el 6, el camino con 1 día de holgura). En cada réplica hay al menos un camino crítico; cuál es, cambia de una a otra.
 
 **Los empates.** Si en una réplica dos caminos duran lo mismo y son los más largos, los dos son críticos, y todas sus actividades tienen holgura total 0. Con duraciones continuas casi no pasa; con duraciones enteras o discretas pasa a menudo. El portal cuenta como críticas, en cada réplica, todas las actividades con holgura total 0.
 
@@ -105,7 +105,7 @@ Con más actividades, las combinaciones se disparan. Si cada una de las nueve ac
 <details>
 <summary>**Ver el resultado**</summary>
 
-Las cinco primeras son las de la tabla de arriba: 13,70, 15,57, 15,68, 13,73 y 13,64 días. Si en la réplica 2 escribes 14,17, el portal avisa de que esa es la duración del camino crítico de las medias, y de que en esa réplica manda C → G → I → J → K. De las 20 primeras réplicas, 18 terminan en 16 días o antes: con tan pocas, 0,9 es todavía una estimación muy gruesa (sección -@sec-mc-replicas).
+Las cinco primeras son las de la tabla de arriba: 13,70, 15,57, 15,68, 13,73 y 13,64 días. Si en la réplica 2 escribes 15,07, la suma de B, E, I, J y K con las duraciones de esa réplica, el portal avisa de que eso es lo que dura el camino crítico de las medias, y de que en esa réplica manda C → G → I → J → K. De las 20 primeras réplicas, 18 terminan en 16 días o antes: con tan pocas, 0,9 es todavía una estimación muy gruesa (sección -@sec-mc-replicas).
 </details>
 :::
 
@@ -231,7 +231,7 @@ Klastorin simula su ejemplo discreto con 100 réplicas y obtiene P(≤ 20) = 0,1
 <details>
 <summary>**Ver el resultado**</summary>
 
-Diez veces: de ± 0,28 a ± 0,03. La vista **Convergencia** dibuja la media, P(duración ≤ 16), el percentil elegido (aquí, el 90) y la criticidad de una actividad (aquí, F) a medida que se añaden réplicas, en escala logarítmica y con 10, 100, 1000… entre sus puntos, con la banda del intervalo al 95 %. Al principio las curvas bailan; a partir de unos miles de réplicas, apenas se mueven. El percentil no lleva banda en el portal: se ve cómo se asienta (la sección -@sec-mc-indices da un intervalo para él).
+Diez veces: de ± 0,28 a ± 0,03. La vista **Convergencia** dibuja la media, P(duración ≤ 16), el percentil elegido (aquí, el 90) y la criticidad de una actividad (aquí, F) a medida que se añaden réplicas, en escala logarítmica y con 10, 100, 1 000… entre sus puntos, con la banda del intervalo al 95 %. Al principio las curvas bailan; a partir de unos miles de réplicas, apenas se mueven. El percentil no lleva banda en el portal: se ve cómo se asienta (la sección -@sec-mc-indices da un intervalo para él).
 </details>
 :::
 
@@ -243,7 +243,7 @@ Diez veces: de ± 0,28 a ± 0,03. La vista **Convergencia** dibuja la media, P(d
 <details>
 <summary>**Ver la solución**</summary>
 
-1. Media: ± 1,96 · 1,54/√1000 ≈ ± 0,095. Probabilidad: ± 1,96 · √(0,83 · 0,17/1000) ≈ ± 0,023.
+1. Media: ± 1,96 · 1,54/√1 000 ≈ ± 0,095. Probabilidad: ± 1,96 · √(0,83 · 0,17/1 000) ≈ ± 0,023.
 2. n = 1,96² · 0,81 · 0,19/0,005² ≈ 23 650 réplicas: unas 25 000, o directamente 100 000. Con 0,83, la de 1 000 réplicas, saldrían 21 682: cerca de 0,8, el resultado cambia poco con p.
 3. ± 1,96 · √(0,25/400) ≈ ± 0,049. La regla de Williams da ± 0,1, el doble: es una cota prudente, fácil de calcular de cabeza.
 </details>
@@ -265,7 +265,7 @@ En Mecánicas (figura -@fig-mc-indices):
 
 Y por caminos: B → E → I → J → K es crítico en el 52,9 % de las réplicas; B → F → I → J → K, en el 37,6 %; C → G → I → J → K, en el 5,2 %; D → K, en el 2,6 %, y A → E → I → J → K, en el 1,7 %. Los demás, nunca.
 
-La lectura cambia la idea de «camino crítico». El de las medias solo lo es la mitad de las veces. B → F → I → J → K, con 1/6 de día de holgura en la red de las medias, lo es más de un tercio de las veces: es el camino casi crítico y muy incierto que el capítulo 6 pedía vigilar. Sin empates, la criticidad de una actividad es la suma de la de sus caminos: E está en B → E → I → J → K y en A → E → I → J → K, y 0,529 + 0,017 = 0,546.
+La lectura cambia la idea de «camino crítico». El de las medias solo lo es la mitad de las veces. B → F → I → J → K, con 1/6 de día de holgura en la red de las medias, lo es más de un tercio de las veces: es el camino casi crítico y muy incierto que los capítulos 7 y 8 pedían vigilar. Sin empates, la criticidad de una actividad es la suma de la de sus caminos: E está en B → E → I → J → K y en A → E → I → J → K, y 0,529 + 0,017 = 0,546.
 
 **Los empates, otra vez.** En el ejemplo discreto de Klastorin, la cuenta exacta da a A, B, C y D criticidades de 0,068, 0,320, 0,660 y 0,388. El PERT señalaba B y D, pero la actividad con más probabilidad de ser crítica es C [@klastorin2004, p. 143]: el 60 % de las veces dura 25 semanas, más que cualquier otro camino. Como hay empates, la criticidad de los tres caminos suma 1,048 y no 1. La sección -@sec-mc-indices lo explica.
 
@@ -335,7 +335,7 @@ Williams lo cuenta con un programa de defensa con tres líneas de trabajo: const
 - **F**, crítica solo el 38 % de las veces, es más crucial que J (crítica el 97 %) y que E. Su incertidumbre importa.
 - **K**, crítica siempre, tiene crucialidad 0: dura siempre 1 día. Es el ejemplo (d) dentro de Mecánicas.
 
-Para verlos juntos, el portal usa un **diagrama de tornado**. Es un gráfico de barras horizontales, una por elemento (aquí, una por actividad), ordenadas de la más larga, arriba, a la más corta, abajo: la silueta se estrecha hacia abajo como un embudo, y de ahí el nombre. Se lee de un vistazo qué pocos elementos mueven el resultado y cuáles casi no importan. La guía del PMI lo recoge entre las herramientas del análisis cuantitativo de riesgos, con los elementos ordenados por su correlación con el resultado [@pmi2025, guía, pp. 197–198]: la mitad derecha del gráfico del portal, la de la crucialidad, es exactamente eso. El portal lo hace **en espejo**: dos tornados espalda con espalda, con la criticidad hacia la izquierda y la crucialidad hacia la derecha, y las actividades ordenadas por uno de los dos índices (figura -@fig-mc-indices). Las actividades con barras largas a los dos lados, como B, piden las dos clases de atención; las que solo la tienen a un lado, como K o F, solo una.
+Para verlos juntos, el portal usa un **diagrama de tornado**. Es un gráfico de barras horizontales, una por elemento (aquí, una por actividad), ordenadas de la más larga, arriba, a la más corta, abajo: la silueta se estrecha hacia abajo como un embudo, y de ahí el nombre. Se lee de un vistazo qué pocos elementos mueven el resultado y cuáles casi no importan. La guía del PMI lo recoge entre las herramientas del análisis cuantitativo de riesgos, con los elementos ordenados por su correlación con el resultado [@pmi2025, guía, pp. 197–198]: la mitad derecha del gráfico del portal, la de la crucialidad, es exactamente eso. El portal lo hace **en espejo**: dos tornados espalda con espalda, con la criticidad hacia la izquierda y la crucialidad hacia la derecha, y las actividades ordenadas por uno de los dos índices (figura -@fig-mc-indices). Las actividades con barras largas a los dos lados, como B, piden las dos clases de atención; las que solo la tienen a un lado, como K (crítica siempre, crucialidad 0), solo una.
 
 **Más incertidumbre, más retraso.** Schonberger sostuvo que, con caminos en paralelo, más variabilidad en las duraciones alarga la duración esperada del proyecto [@schonberger1981, pp. 66–67]; el capítulo 8 lo vio con un ejemplo de Klastorin. Acebes et al. [-@acebes2015, p. 26] lo comprueban por simulación y añaden que, al hacer más incierta una actividad, su criticidad apenas cambia y su crucialidad crece. En Mecánicas se ve haciendo F más incierta sin tocar su media, 3,83:
 
@@ -435,7 +435,7 @@ Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más cr
 <details>
 <summary>**Ver la solución**</summary>
 
-1. Con la beta-PERT, 0,814; con la triangular, 0,600. La media sube porque la triangular tiene media (a + m + b)/3, mayor que (a + 4m + b)/6 en las actividades con la cola a la derecha, que son la mayoría (C, de 6, 9 y 18 semanas, pasa de 10 a 11).
+1. Con la beta-PERT, 0,814; con la triangular, 0,600. La media sube porque la triangular tiene media (a + m + b)/3, mayor que (a + 4m + b)/6 en las actividades con la cola a la derecha, que son la mitad, 7 de 14, y solo 4 la tienen a la izquierda (C, de 6, 9 y 18 semanas, pasa de 10 a 11).
 2. La simulación da P(≤ 6) = 0,547 ± 0,010 (exacta, 0,548), y la normal, 0,5. La media de una actividad asimétrica no es su mediana: la mediana simulada es 5,79.
 </details>
 ::::
@@ -445,7 +445,7 @@ Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más cr
 - Simular una red es sortear una duración para cada actividad, calcular las fechas, las holguras y la duración del proyecto, y repetirlo muchas veces. La misma semilla da siempre la misma simulación.
 - De la simulación se leen el histograma, la función de distribución y los **percentiles**: el percentil 90 es el plazo que se cumple el 90 % de las veces. En Mecánicas, 16,7 días, frente a los 15,94 de la normal.
 - Las cifras de una simulación son estimaciones: su error baja como 1/√n. Con 10 000 réplicas, una probabilidad se conoce con ± 0,01 como mucho. Cerca de 0 o de 1, el intervalo de Wilson; con 0 casos en n réplicas, como mucho 3/n. Ese error es el de la simulación, no el de los supuestos del modelo.
-- La **criticidad** de una actividad es la probabilidad de que esté en un camino crítico. Dice dónde compensa acortar: acortar un poco δ una actividad de criticidad c baja la duración esperada unas c·δ, con duraciones continuas (con empates frecuentes, como en las discretas, la cuenta cambia).
+- La **criticidad** de una actividad es la probabilidad de que esté en un camino crítico. Dice dónde compensa acortar: acortar un poco δ una actividad de criticidad c baja la duración esperada en torno a c·δ, con duraciones continuas (con empates frecuentes, como en las discretas, la cuenta cambia).
 - La **crucialidad** es la correlación entre la duración de la actividad y la del proyecto. Señala dónde puede compensar reducir la incertidumbre; para saber cuánto, se simula el escenario con la incertidumbre reducida. Hacen falta las dos: una actividad fija puede ser crítica siempre y tener crucialidad 0.
 - La curva que se elige para cada actividad cambia la respuesta, a veces mucho más que la fusión de caminos. Los tres tiempos tienen que interpretarse con la curva que tenía en mente quien los dio.
 
@@ -467,7 +467,7 @@ $$
 \mathrm{SI} = E\!\left[\frac{d}{d + \mathrm{TF}} \cdot \frac{T}{E(T)}\right]
 $$
 
-donde d es la duración de la actividad en la réplica, TF su holgura total y T la duración del proyecto. En una réplica en que la actividad es crítica, el primer factor vale 1 (si dura algo; con d = 0 se toma 0); con mucha holgura, casi 0; y el factor T/E(T) da más peso a las réplicas en que el proyecto se alarga. En Mecánicas, K vale 1; J, I y B, más de 0,98; E, 0,91; F, 0,85; D, 0,66; G, A y C, en torno a 0,5; H, 0,18. Ordena casi como la criticidad, pero no deja a ninguna actividad en 0: H, que nunca es crítica, todavía cuenta algo.
+donde d es la duración de la actividad en la réplica, TF su holgura total y T la duración del proyecto. En una réplica en que la actividad es crítica, el primer factor vale 1 (también si d = 0: con holgura total 0, el portal toma 1); con mucha holgura, casi 0; y el factor T/E[T] da más peso a las réplicas en que el proyecto se alarga. En Mecánicas, K vale 1; J, I y B, más de 0,98; E, 0,91; F, 0,85; D, 0,66; G, A y C, en torno a 0,5; H, 0,18. Ordena casi como la criticidad, pero no deja a ninguna actividad en 0: H, que nunca es crítica, todavía cuenta algo.
 
 **El intervalo de Wilson.** Su centro es (p + z²/2n)/(1 + z²/n) y su semianchura, z/(1 + z²/n)·√(p(1 − p)/n + z²/4n²), con z = 1,96 [@wilson1927]. Con 0 retrasos en 1 000 réplicas va de 0 a 0,0038; con 10 000, de 0 a 0,00038 (intervalos bilaterales al 95 %). La regla del tres (sección -@sec-mc-replicas) es una cota unilateral, que deja el 5 % en un solo lado; por eso queda algo por debajo del extremo de Wilson, que deja un 2,5 % a cada lado. Lejos de 0 y de 1, el intervalo de Wilson y el de la sección -@sec-mc-replicas casi coinciden: para la probabilidad de Mecánicas con 10 000 réplicas, los dos dan de 0,805 a 0,821.
 

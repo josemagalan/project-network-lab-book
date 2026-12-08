@@ -134,7 +134,7 @@ La pasada hacia delante y la pasada hacia atrás del capítulo 5 dan una duraci�
 
 En la red PERT, los tiempos de los sucesos (temprano y tardío) son: 1 (0, 0), 2 (1, 3), 3 (3, 3), 4 (2, 5), 5 (10, 10), 6 (9, 12), 7 (12, 12), 8 (13, 13), 9 (16, 16) y 10 (17, 17).
 
-**Cómo se leen las holguras.** La puesta a punto (B) tiene 2 días de holgura total y 1 de holgura libre. Si se retrasa 1 día, no retrasa a nadie. Si se retrasa 2, termina en 3: D y F empiezan igualmente en 3, porque esperan también a A, pero E empieza un día tarde; el proyecto, no. Con 3 días de retraso, se retrasa el proyecto. Las ramas C → E y A → F → G tienen 3 días de holgura cada una, y la holgura está «guardada» al final de cada rama, en E y en G (capítulo 6): C y F tienen holgura libre 0, porque consumirla retrasa a su sucesora, aunque no al proyecto.
+**Cómo se leen las holguras.** La puesta a punto (B) tiene 2 días de holgura total y 1 de holgura libre. Si se retrasa 1 día, no retrasa a nadie. Si se retrasa 2, termina en 3: D y F empiezan igualmente en 3, porque esperan también a A, pero E empieza un día tarde; el proyecto, no. Con 3 días de retraso, se retrasa el proyecto. Las ramas C → E y F → G tienen 3 días de holgura cada una, y la holgura está «guardada» al final de cada rama, en E y en G (capítulo 6): C y F tienen holgura libre 0, porque consumirla retrasa a su sucesora, aunque no al proyecto.
 
 Los seis caminos, de más largo a más corto, son A D H I J K (17 días), B D H I J K (15), A F G J K (14), C E H I J K (14), B E H I J K (13) y B F G J K (12). El segundo y el tercero quedan a 2 y 3 días del crítico. Con duraciones fijas, eso parece mucho margen. Con duraciones inciertas, no tanto.
 
@@ -192,7 +192,7 @@ Todas las medias de las actividades inciertas suben respecto a m, porque sus cur
 Con las medias, ¿sigue siendo crítico A → D → H → I → J → K? Sí: dura 3,33 + 7,17 + 2,17 + 1 + 3,17 + 1 = **17,83 días**, con una varianza de 0,444 + 0,25 + 0,028 + 0 + 0,25 + 0 = **0,972** (σ ≈ 0,99). Pero A → F → G → J → K ha subido de 14 a 16,33 días, y su varianza es 5,39, más de cinco veces la del crítico. Ese camino es el protagonista de las dos secciones siguientes.
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-tres title="Ejemplo reproducible · Fabricar X"}
-**Datos.** Electrona con tres tiempos como tabla propia del apartado «Tres tiempos», con F elegida.
+**Datos.** Electrona con tres tiempos, ejemplo del apartado «Tres tiempos», con F elegida.
 
 **Predice.** ¿Dónde estará la media de F, a la izquierda o a la derecha de su moda? ¿Por cuánto?
 
@@ -223,7 +223,7 @@ $$
 z = \frac{19 - 17{,}833}{0{,}986} = 1{,}18 \qquad P(T \le 19) = 0{,}881.
 $$
 
-Con la tabla de la normal, 0,881; el portal, que no redondea z, da 0,882. Según esta cuenta, firmar 19 días es aceptar un riesgo de algo más del 10 %. Y el plazo con un 90 % de probabilidad sería 17,833 + 1,28 · 0,986 = 19,10 días. (μ = 107/6 se escribe con tres decimales: con 17,83, z saldría 1,19.)
+Es el valor de la tabla de la normal; el portal, que no redondea z, da 0,882. Según esta cuenta, firmar 19 días es aceptar un riesgo de algo más del 10 %. Y el plazo con un 90 % de probabilidad sería 17,833 + 1,28 · 0,986 = 19,10 días. (μ = 107/6 se escribe con tres decimales: con 17,83, z saldría 1,19.)
 
 **La trampa.** El camino A → F → G → J → K, por sí solo, cumple los 19 días con una probabilidad de 0,875: casi la misma que el crítico. La normal del camino crítico no lo ve, porque sus medias suman menos, aunque su varianza sea cinco veces mayor. Pero el proyecto necesita que se cumplan **los dos**: si cada uno se cumple unas 88 veces de cada 100, el proyecto no puede llegar a 88. Es la fusión de caminos del capítulo 8.
 
@@ -331,7 +331,7 @@ Lo que se entrega a la dirección no es una red, ni un histograma: es una respue
 
 **Dónde acortar,** si se puede y compensa: los materiales de X e Y, el ensamblaje final y el envasado, que son críticos casi siempre. El coste de hacerlo se estudia aparte.
 
-**Supuestos.** Una línea de fabricación por componente; duraciones independientes entre sí; los tres tiempos del jefe de producción, leídos como una beta-PERT. Si dos fases en paralelo necesitan a la vez el mismo equipo o la misma máquina, no caben juntas: es una restricción de recursos (capítulo 13), el calendario cambia y el plazo se alarga. Si solo comparten una causa común de retraso (el mismo proveedor, una especificación mal cerrada), depende de dónde estén: en un mismo camino, ensancha su curva y baja la probabilidad de cumplir 20 días; en caminos paralelos, y con la misma curva para cada fase, hace que lleguen juntos y la sube hacia la del camino peor (sección -@sec-tcl-maximo). Si los tres tiempos se pensaron como una triangular, mucho mayor: con la triangular, 20 días se cumplen solo 6 veces de cada 10 (0,605).
+**Supuestos.** Una línea de fabricación por componente; duraciones independientes entre sí; los tres tiempos del jefe de producción, leídos como una beta-PERT. Si dos fases en paralelo necesitan a la vez el mismo equipo o la misma máquina, no caben juntas: es una restricción de recursos (capítulo 13), el calendario cambia y el plazo se alarga. Si solo comparten una causa común de retraso (el mismo proveedor, una especificación mal cerrada), depende de dónde estén: en un mismo camino, ensancha su curva y baja la probabilidad de cumplir 20 días; en caminos paralelos, y con la misma curva para cada fase, hace que lleguen juntos y la sube hacia la del camino peor (sección -@sec-tcl-maximo). Si los tres tiempos se pensaron como una triangular, el riesgo es mucho mayor: con la triangular, 20 días se cumplen solo 6 veces de cada 10 (0,605).
 
 **Seguimiento.** Volver a calcular con las duraciones reales a medida que terminen las fases, y comparar con la línea base.
 :::
@@ -410,7 +410,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «Precedencias con
 
 **Cuántas réplicas.** Con 100 réplicas, P(T ≤ 19) = 0,73 ± 0,09; con 1 000, 0,766 ± 0,026; con 100 000, 0,764 ± 0,003. Con 100 réplicas ya se ve la diferencia con la normal (0,882), aunque la probabilidad se estima todavía con poca precisión.
 
-**Con discretas de tres puntos.** Si cada actividad incierta toma a, m o b con probabilidades 1/6, 4/6 y 1/6, hay 3⁸ = 6 561 combinaciones (ocho actividades inciertas), y el portal las cuenta todas: la media es 19,43 días, P(T ≤ 19) = 0,664 y P(T ≤ 20) = 0,759. La misma media por actividad que la beta-PERT y mucha más varianza, como en el capítulo 9.
+**Con discretas de tres puntos.** Si cada actividad incierta toma a, m o b con probabilidades 1/6, 4/6 y 1/6, hay 2² · 3⁶ = 2 916 combinaciones (B y H, con a = m, solo tienen dos valores: m con 5/6 y b con 1/6), y el portal las cuenta todas: la media es 19,43 días, P(T ≤ 19) = 0,664 y P(T ≤ 20) = 0,759. La misma media por actividad que la beta-PERT y mucha más varianza, como en el capítulo 9.
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-fondo title="Ejemplo reproducible · Pearson y Spearman en Electrona"}
 **Datos.** Electrona en la vista **Índices**, con la **Crucialidad** de Spearman.

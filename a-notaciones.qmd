@@ -9,7 +9,7 @@ Este apéndice reúne las notaciones del libro y del portal. El libro usa por de
 | Comienzo temprano | ES | tᵢ | ES = máx EF de las predecesoras (0 si no tiene) | 5 |
 | Fin temprano | EF | fᵢ | EF = ES + d | 5 |
 | Comienzo tardío | LS | tᵢ* | LS = LF − d | 5 |
-| Fin tardío | LF | fᵢ* | LF = mín LS de las sucesoras (la duración o el plazo si no tiene) | 5 |
+| Fin tardío | LF | fᵢ* | LF = mín LS de las sucesoras (la duración del proyecto o el plazo si no tiene) | 5 |
 | Holgura total | TF | HT | TF = LS − ES = LF − EF | 6 |
 | Holgura libre | FF | HL | FF = mín ES de las sucesoras − EF | 6 |
 | Holgura independiente | IF | HI | IF = máx (0, mín ES de las sucesoras − máx LF de las predecesoras − d) | 6 |
@@ -40,19 +40,19 @@ El portal dibuja cada actividad de la red ROY en uno de tres formatos, también 
 
 : Las cuatro relaciones de precedencia, de i a j. Un desfase positivo es una espera; uno negativo, un adelanto. {#tbl-notaciones-desfases}
 
-En la notación anglosajona, **FF** es a la vez la relación fin–fin y la holgura libre. Por eso el capítulo [](#sec-desfases-relaciones){.capitulo} escribe la relación con palabras.
+En la notación anglosajona, **FF** es a la vez la relación fin–fin y la holgura libre, y **SF**, la relación comienzo–fin y la holgura de seguridad. Por eso el capítulo [](#sec-desfases-relaciones){.capitulo} escribe la relación con palabras.
 
 ## Otros símbolos {#sec-notaciones-simbolos}
 
 | Símbolo | Significado | Cap. |
 |:-:|:--|:-:|
 | A → B | A tiene que terminar antes de que empiece B (fin–comienzo sin desfase) | 2 |
-| f1, f2…; F1, F2… | Ficticias de la red PERT: en minúscula si el proyecto tiene una actividad F | 4 |
+| f1, f2…; F1, F2… | Ficticias de la red PERT: en minúscula si el proyecto tiene una actividad F (o F1, F2…) | 4 |
 | post(X), pre(X) | Conjunto de las actividades posteriores y de las precedentes de X, en las reglas de los conjuntos | 4 |
 | a, m, b | Duración optimista, más probable y pesimista | 7 |
 | tₑ | Media de una duración: (a + 4m + b)/6 | 7 |
 | σ², σ | Varianza, ((b − a)/6)², y desviación típica de una duración o de un camino | 7 |
-| μ | Media de la duración de un camino o del proyecto | 8 |
+| μ | Media de la duración de un camino o del proyecto | 7 |
 | T | Duración del proyecto (en el capítulo 12, la que se pide) | 9 |
 | z, Φ | Valor tipificado, z = (plazo − μ)/σ, y función de distribución de la normal | 8 |
 | ρ | Coeficiente de correlación | 8 |

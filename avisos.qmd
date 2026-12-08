@@ -18,7 +18,7 @@ El texto, las figuras propias y los ejercicios se distribuyen con la licencia [C
 
 ## Créditos de los retratos del capítulo 9 {#creditos-retratos-mc}
 
-Las tres fotografías se atribuyen al **Los Alamos National Laboratory (LANL)**. Se reproducen sin modificaciones a partir de los archivos descargados por el autor. Las fichas de Wikimedia Commons indican su procedencia y permiten su uso con atribución y reproducción del aviso de LANL:
+Las tres fotografías se atribuyen al **Los Alamos National Laboratory (LANL)**. Se reproducen sin modificaciones a partir de los archivos descargados por los autores. Las fichas de Wikimedia Commons indican su procedencia y permiten su uso con atribución y reproducción del aviso de LANL:
 
 - [Stanislaw Ulam](https://commons.wikimedia.org/wiki/File:Ulam-stanislaw_m.jpg).
 - [John von Neumann](https://commons.wikimedia.org/wiki/File:JohnvonNeumann-LosAlamos.gif).

@@ -67,7 +67,8 @@
 | intensificación | *crashing* | — | 12 |
 | línea base del cronograma | *schedule baseline* [@pmi2025, guía, p. 47] | — | 10 |
 | matriz de distancias | *distance matrix* [@demeulemeester2002, p. 118] | — | 11 |
-| matriz de encadenamiento | *precedence matrix, chain matrix* | — | 2, 5 |
+| matriz de encadenamiento | *chain matrix* | — | 5 |
+| matriz de precedencias | *precedence matrix* | — | 2 |
 | media (tₑ) | *mean* | — | 7 |
 | método de diagramación por precedencias (PDM) | *precedence diagramming method (PDM)* | — | 11, 20 |
 | nivel | *level* | — | 3 |
@@ -109,4 +110,4 @@
 | valor ganado (EV) | *earned value (EV)* [@pmi2025, guía, pp. 169 y 207] | — | 14 |
 | varianza (σ²) | *variance* | — | 7 |
 
-: Glosario español–inglés (106 términos). {#tbl-glosario}
+: Glosario español–inglés (107 términos). {#tbl-glosario}

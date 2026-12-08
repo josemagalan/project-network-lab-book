@@ -112,7 +112,7 @@ Escribe las precedencias que da cada frase, o «ninguna». Las cuatro primeras s
 2. C → D.
 3. Ninguna: van en paralelo.
 4. D → F y E → F. Cuidado con el sentido: F va después.
-5. A → B y A → C. La frase no nombra la actividad A; la deduce de «con la cocina vacía».
+5. A → B y A → C. La frase no nombra la actividad A; se deduce de «con la cocina vacía».
 6. Ninguna: es un recurso compartido.
 7. A → E.
 8. D → F y E → F.
@@ -310,7 +310,7 @@ Escribe la tabla por predecesoras, justificando cada precedencia con lo que hace
 - J (ensamblaje final, en la segunda sección) espera a que hayan llegado X e YZ: G, I.
 - K (envasar) espera al producto final: J.
 
-Es la tabla validada por el autor para el portal. Pulsa **Comprobar** con tu tabla para compararla.
+Es la tabla que el portal da por correcta. Pulsa **Comprobar** con tu tabla para compararla.
 </details>
 ::::
 

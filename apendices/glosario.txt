@@ -58,7 +58,8 @@ hito|milestone|\bmilestone\b|||11
 índice de significación|significance index|significance index|||9
 intensificación|crashing|crashing|||12
 línea base del cronograma|schedule baseline||[@pmi2025, guía, p. 47]||10
-matriz de encadenamiento|precedence matrix, chain matrix|precedence matrix|||2, 5
+matriz de encadenamiento|chain matrix|chain matrix|||5
+matriz de precedencias|precedence matrix|precedence matrix|||2
 media (tₑ)|mean|\bmean\b|||7
 nivel|level|\blevel\b|||3
 nivelar|resource levelling (resource smoothing en la guía del PMI)|levelling|||13

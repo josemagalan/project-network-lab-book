@@ -56,7 +56,7 @@ for nombre, c in filas.items():
     MATRIZ[nombre] = (fila, c[4])
 # comprobaciones a mano de unas cuantas celdas
 assert MATRIZ['Gestión de proyectos en ingeniería'][0][10] == 'lleno'
-assert MATRIZ['Gestión de proyectos en ingeniería'][0][11] == 'medio'
+assert MATRIZ['Gestión de proyectos en ingeniería'][0][11] == 'lleno'
 assert MATRIZ['Organización (bloque corto)'][0][4] == 'vacio' and MATRIZ['Organización (bloque corto)'][0][1] == 'lleno'
 assert MATRIZ['Investigación operativa'][0][14] == 'medio' and MATRIZ['Investigación operativa'][0][11] == 'vacio'
 assert MATRIZ['Construcción e infraestructuras'][0][8] == 'vacio' and MATRIZ['Software'][0][13] == 'medio'

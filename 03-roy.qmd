@@ -59,7 +59,7 @@ Mirada de cerca, una red ROY está hecha de unas pocas piezas que se repiten. Lo
 - **Divergente:** varias actividades pueden empezar al terminar una. A → B y A → C.
 - **Convergente-divergente:** varias actividades empiezan al terminar varias otras. A y B preceden a C y a D.
 
-La figura -@fig-roy-prelaciones dibuja los cuatro en una red ROY.
+Aplicados a un nodo, los tipos dicen cuántas flechas le llegan y cuántas salen: es lineal con una y una, convergente si le llegan varias, divergente si salen varias y convergente-divergente si pasan las dos cosas. La figura -@fig-roy-prelaciones dibuja los cuatro en una red ROY.
 
 ![Los cuatro tipos de prelación en una red ROY. Figura propia, generada con `figuras/03-prelaciones.py`.](figuras/03-prelaciones.svg){#fig-roy-prelaciones fig-alt="Cuatro paneles con cajas y flechas de izquierda a derecha. Lineal: A va a B. Convergente: A y B van a C. Divergente: A va a B y a C. Convergente-divergente: A va a C y a D, y B también va a C y a D, con dos flechas que se cruzan."}
 
@@ -80,7 +80,7 @@ Con la red ROY de Mecánicas del Sureste (figura -@fig-redes-roy), sin contar In
 
 1. B (sucesoras E, F y G) y F (H e I). También E, que aparece en la respuesta 3.
 2. G (B y C), H (E y F), I (E, F y G) y K (D, H y J). También E (A y B), que aparece en la respuesta 3.
-3. Sí: E, con dos predecesoras (A y B) y dos sucesoras (H e I). Por eso aparece en las dos respuestas anteriores: las categorías no se excluyen.
+3. Sí: E, con dos predecesoras (A y B) y dos sucesoras (H e I), es convergente-divergente. Por eso aparece en las dos respuestas anteriores: las categorías no se excluyen.
 4. Donde varias actividades comparten solo una parte de sus predecesoras. E espera a A y B; F, solo a B; G, a B y C: B aparece en las tres, cada vez con compañías distintas. Y H espera a E y F, mientras que I espera a E, F y G. Son justo los lugares de las ficticias f1, f2 y f3 de la figura -@fig-redes-pert: las dos primeras salen del suceso donde termina B, y la tercera une E y F con el comienzo de I. El capítulo 4 explica por qué.
 </details>
 ::::
@@ -143,7 +143,7 @@ La comparación se hace, como en el capítulo 2, por lo que **implican** el dibu
 - **Uniones con Inicio y Fin:** «A no tiene predecesoras: sale de Inicio», «A tiene predecesoras: no sale de Inicio», y lo mismo con Fin.
 - **Aviso de redundancia:** «El arco A → C ya lo implica A → B → C: sobra, pero no resta».
 
-Que la comparación sea por lo que implican las dos tiene una consecuencia. Si falta una flecha, pero hay otro camino que une las dos actividades, el corrector no dice que falta: ese otro camino hace que alguna actividad espere a otra sin que la tabla lo pida, y el aviso es de **precedencia falsa** en una de sus flechas. «Falta una precedencia» solo aparece cuando ningún camino une las dos actividades.
+Que la comparación sea por lo que implican las dos tiene una consecuencia. Si falta una flecha, pero hay otro camino que une las dos actividades, el corrector no dice que falta: ese otro camino hace que alguna actividad espere a otra sin que la tabla lo pida, y el error es de **precedencia falsa** en una de sus flechas. «Falta una precedencia» solo aparece cuando ningún camino une las dos actividades.
 
 Como en la tabla, una flecha redundante es un **aviso**, no un error: la red sigue diciendo lo mismo que la tabla. Los demás problemas sí son errores, porque cambian el proyecto.
 
@@ -198,7 +198,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «La red PERT y la
 
 ## Orden topológico y dibujo por capas [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-roy-topologico}
 
-**Existe si y solo si no hay ciclos**, es decir, si la red es un grafo dirigido acíclico o DAG (sección -@sec-enunciado-transitiva). Si la red tiene un ciclo, ninguna de sus actividades puede ir la primera: cada una espera a otra del ciclo, y no hay orden topológico. Si no hay ciclos, siempre hay al menos una actividad sin predecesoras pendientes, porque si no, recorriendo predecesoras hacia atrás volveríamos a pasar por una actividad ya vista, y eso sería un ciclo. Se pone esa actividad la primera, se quita de la red y se repite.
+Un orden topológico **existe si y solo si no hay ciclos**, es decir, si la red es un grafo dirigido acíclico o DAG (sección -@sec-enunciado-transitiva). Si la red tiene un ciclo, ninguna de sus actividades puede ir la primera: cada una espera a otra del ciclo, y no hay orden topológico. Si no hay ciclos, siempre hay al menos una actividad sin predecesoras pendientes, porque si no, recorriendo predecesoras hacia atrás volveríamos a pasar por una actividad ya vista, y eso sería un ciclo. Se pone esa actividad la primera, se quita de la red y se repite.
 
 Ese razonamiento es un algoritmo, y Kahn lo publicó en 1962 pensando precisamente en las redes PERT. Explicaba que, en el cálculo de una red PERT, ordenarla topológicamente era la parte más difícil desde el punto de vista computacional, y que la solución manual, numerar los sucesos de modo que los números crezcan a lo largo de cada camino, se volvía inmanejable en redes grandes que se revisan periódicamente [@kahn1962, p. 558]. Su método lleva la cuenta de cuántas predecesoras le quedan a cada elemento: los que llegan a 0 pasan a la lista ordenada, y su salida descuenta una predecesora a cada uno de sus sucesores [@kahn1962, p. 559]. Con él estimaba ordenar una red PERT de 30 000 actividades en menos de una hora de un IBM 7090 [@kahn1962, p. 558].
 

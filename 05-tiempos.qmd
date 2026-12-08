@@ -112,7 +112,7 @@ $$
 \mathrm{LF} = \mathop{\text{mín}}\,\{\mathrm{LS}\ \text{de las sucesoras}\} \qquad \mathrm{LS} = \mathrm{LF} - d
 $$
 
-En Mecánicas, K es la única actividad final: LF = 13 y LS = 13 − 1 = 12. J termina antes de K: LF = 12 y LS = 9. K espera a D, H y J, así que las tres tienen LF = 12. E tiene dos sucesoras, H (LS = 11) e I (LS = 7): manda I, y LF = 7.
+En Mecánicas, K es la única actividad final: LF = 13 y LS = 13 − 1 = 12. J precede a K: LF = 12 y LS = 9. K espera a D, H y J, así que las tres tienen LF = 12. E tiene dos sucesoras, H (LS = 11) e I (LS = 7): manda I, y LF = 7.
 
 Cuando termina la pasada hacia atrás, se puede comprobar el cálculo. Si se ha partido de la duración, el menor de los LS de las actividades iniciales tiene que ser 0: si fuera mayor, el proyecto podría empezar más tarde y seguir terminando a tiempo, y eso contradice que su duración sea la mínima. Taha lo dice así para la red de flechas: los cálculos correctos siempre terminan con un tiempo tardío 0 en el suceso inicial [@taha2012, p. 255]. Y en cada actividad, ES ≤ LS.
 
@@ -163,7 +163,7 @@ Con los resultados del ejercicio [](#ejercicio-tiempos-delante):
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Pasada hacia atrás»"}
 [Explorar la pasada hacia atrás en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=19&pred=1&rl=1&nota=en){.explorar target="_blank"}
 
-- Calcula en papel el LF y el LS de Mecánicas y comprueba cada uno en los pasos 20 a 31. La sucesora que manda se resalta en la red.
+- Calcula en papel el LF y el LS de Mecánicas y comprueba cada uno en los pasos 21 a 31 (el 20 fija el fin tardío de Fin). La sucesora que manda se resalta en la red.
 - En el paso 27, E: ¿cuál de sus dos sucesoras manda? En el paso 28, D, que solo precede a K: ¿de dónde sale su LF?
 - Activa **Matriz** en cualquier paso: la misma pasada se ve sobre la matriz de encadenamiento de la sección -@sec-tiempos-matriz.
 :::
@@ -320,7 +320,7 @@ La matriz es la misma que la del capítulo 2, pero con duraciones en lugar de ma
 
 **Hacia delante.** El ES de Inicio es 0. Para cada fila, de arriba abajo: se suma a cada celda de la fila el ES de su columna, que ya está calculado, porque la columna es una predecesora y su fila está más arriba; el **máximo** de esas sumas es el ES de la fila. Cada suma es ES(Y) + d(Y), es decir, el EF de la predecesora Y.
 
-**Hacia atrás.** El LS de Fin es su ES, la duración del proyecto. Para cada columna, de derecha a izquierda: se resta cada celda de la columna al LS de su fila, que ya está calculado, porque la fila es una sucesora; el **mínimo** de esas restas es el LS de la columna. Cada resta es LS(X) − d(Y), es decir, el LF de Y menos su duración.
+**Hacia atrás.** El LS de Fin es su ES, la duración del proyecto. Para cada columna, de derecha a izquierda: se resta cada celda de la columna al LS de su fila, que ya está calculado, porque la fila es una sucesora; el **mínimo** de esas restas es el LS de la columna. Cada resta es LS(X) − d(Y); el mínimo de los LS(X) es el LF de Y, y al restarle d(Y) queda su LS.
 
 En Mecánicas, la fila de E tiene un 2 en la columna de A y un 3 en la de B: ES(E) = máx {0 + 2, 0 + 3} = 3. La columna de E tiene un 4 en la fila de H y otro en la de I: LS(E) = mín {11 − 4, 7 − 4} = 3.
 

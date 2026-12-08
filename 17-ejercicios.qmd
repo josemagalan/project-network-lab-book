@@ -62,7 +62,7 @@ Cada tipo practica lo que enseña un capítulo de la primera parte, y cada capí
 
 : Los siete tipos de ejercicio. {#tbl-ejercicios-tipos}
 
-Algunos tipos tienen sus propios mandos, junto al nivel. El **detective** elige la red (ROY o PERT) y los errores (de la red, de cálculo o todos), y dice cuántos ha sembrado: «Esta red tiene 2 errores. Encuéntralos y di qué les pasa.». Se pulsa el elemento que está mal y se elige qué le pasa; lo que falta, como un arco, se marca en uno de sus dos extremos. **Montecarlo** elige la variante. **Probabilidad**, con **La otra ruta**, añade un camino sin actividades en común con el crítico, y pide la probabilidad de que lleguen a tiempo los dos; trae también una **Tabla de la normal**. Si dos caminos empatan con las medias, el crítico es el de mayor varianza, y el ejercicio lo recuerda.
+Algunos tipos tienen sus propios mandos, junto al nivel. El **detective** elige la red (ROY o PERT) y los errores (de la red, de cálculo o todos), y dice cuántos ha sembrado: «Esta red tiene 2 errores. Encuéntralos y di qué les pasa». Se pulsa el elemento que está mal y se elige qué le pasa; lo que falta, como un arco, se marca en uno de sus dos extremos. **Montecarlo** elige la variante. **Probabilidad**, con **La otra ruta**, añade un camino sin actividades en común con el crítico, y pide la probabilidad de que lleguen a tiempo los dos; trae también una **Tabla de la normal**. Si dos caminos empatan con las medias, el crítico es el de mayor varianza, y el ejercicio lo recuerda.
 
 ## Practicar y Examen {#sec-ejercicios-modos}
 
@@ -100,8 +100,8 @@ Un error se penaliza una sola vez, en la casilla donde empieza, y la explicació
 
 **Un ejemplo.** El ejercicio de Cálculo fácil con la semilla 7, pidiendo solo los tiempos de actividad. C sigue a A y a B. A acaba en 5 y B en 7, así que ES(C) = 7. El proyecto dura 23 días, y su camino crítico es B C D F. Un estudiante toma la predecesora que acaba antes, escribe ES(C) = 5 y sigue con ese dato, sin más errores: EF(C) = 6, D de 6 a 15, F de 15 a 21, una duración de 21 y, hacia atrás, unos tiempos tardíos que encajan con ella. Al comprobar, el portal da «Nota: 96 % (24 de 25) 1 incorrecta · 18 con error consecuente». Al pulsar cada casilla, explica la corrección (figura -@fig-ejercicios-corregir):
 
-- ES de C, incorrecta: «Has escrito 5. Con tus datos esperaba 7: ES de C = máx(EF de A = 5, EF de B = 7) = 7.».
-- EF de C, error consecuente: «Has escrito 6, que sale bien de tus datos: EF de C = ES de C + d de C = 5 + 1 = 6. No coincide con la solución porque arrastra un error anterior (empieza en ES de C): no se penaliza.». Primero va la fórmula y después las cifras.
+- ES de C, incorrecta: «Has escrito 5. Con tus datos esperaba 7: ES de C = máx(EF de A = 5, EF de B = 7) = 7».
+- EF de C, error consecuente: «Has escrito 6, que sale bien de tus datos: EF de C = ES de C + d de C = 5 + 1 = 6. No coincide con la solución porque arrastra un error anterior (empieza en ES de C): no se penaliza». Primero va la fórmula y después las cifras.
 - La duración, error consecuente: «duración del proyecto = máx(EF de E = 10, EF de F = 21) = 21», con el mismo error de origen.
 
 ![La corrección del ejemplo: la tabla de respuestas con sus marcas (correcta, error consecuente, incorrecta) y, a la derecha, la nota y la explicación de la casilla ES de C. Captura del portal, generada con `figuras/17-capturas.cjs`.](figuras/17-corregir.png){#fig-ejercicios-corregir fig-alt="Pestaña Ejercicios, tipo Cálculo, nivel Fácil, modo Practicar. A la izquierda, los datos del proyecto (A 5; B 7; C 1, con A y B; D 9, con C; E 5, con A; F 6, con D) y la red ROY sin cifras. En el centro, la tabla de respuestas con ES, EF, LS y LF: las casillas de A, B y E en los tiempos tempranos llevan la marca de correcta; ES de C, con un 5, la de incorrecta; todas las demás, la de error consecuente, entre ellas LS de B con −2. A la derecha, Nota: 96 % (24 de 25), 1 incorrecta, 18 con error consecuente; la leyenda de las marcas; la duración del proyecto, 21, con error consecuente; y el recuadro Incorrecta · ES de C: Has escrito 5. Con tus datos esperaba 7: ES de C = máx(EF de A = 5, EF de B = 7) = 7."}
@@ -154,7 +154,7 @@ Una pequeña empresa quiere lanzar un producto nuevo, y el ejercicio da sus diez
 
 ::: {.callout-caution .ojo title="Ojo"}
 - **La notación del curso.** Pon `nota=es` o `nota=en` en los enlaces que compartas, para que la tabla de respuestas use las mismas siglas que tus apuntes (sección [-@sec-portal-ajustes]).
-- **La versión del generador.** El enlace que copias de «Ejercicios» la lleva (`gv`). Si algún día cambia el generador, ese enlace abrirá el ejercicio de la versión nueva, que no será el mismo, y el portal lo dirá (sección [-@sec-portal-enlace]). Si escribes un enlace a mano, añade tú `gv=1`. Para un material que vaya a durar varios cursos, guarda también la tabla del ejercicio, por ejemplo con la red en blanco de **Exportar**, que lleva las duraciones.
+- **La versión del generador.** El enlace que copias de «Ejercicios» la lleva (`gv`). Si algún día cambia el generador, ese enlace abrirá el ejercicio de la versión nueva, que no será el mismo, y el portal lo dirá (sección [-@sec-portal-enlace]). Si escribes un enlace a mano, añade tú `gv=1`; en Desfases, que tiene su propio generador, `lgv=1`. Para un material que vaya a durar varios cursos, guarda también la tabla del ejercicio, por ejemplo con la red en blanco de **Exportar**, que lleva las duraciones.
 - **Lo escrito va en el enlace.** Si un estudiante te manda el suyo para que lo mires, te manda también sus respuestas; y quien lo vea en un foro, también (sección [-@sec-portal-enlace]).
 :::
 

@@ -31,12 +31,13 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 
 | Parámetro | Valores | Qué hace |
 |:--|:--|:--|
-| `ex` | `ej6` (Mecánicas del Sureste), `ej1`… `ej7`, `tipo`, `syslo1981`… | El ejemplo de la ruta guiada |
+| `ex` | `ej6` (Mecánicas del Sureste, por defecto), `ej1`, `ej2`, `ej3`, `ej4`, `ej7`, `roy10`, `roy6`, `klastorin`, `hillier`, `kim2008`, `cs2007`, `syslo1981`, `tipo` | El ejemplo de la ruta guiada |
 | `t` | empaquetado | La tabla propia del taller |
+| `mode` | `pred`, `succ` | La tabla del taller por predecesoras (por defecto) o por sucesoras |
 | `rl` | `1`, `2` | La numeración de los pasos de ahora: `1` en la red ROY, `2` en la PERT. Sin ella, el portal toma el enlace por uno antiguo y lo lleva al paso equivalente |
 | `graph` | `aon`, `aoa` | Red ROY (por defecto) o PERT |
 | `m` | `rules`, `prog` | Cómo se construye la red PERT: reglas de los conjuntos (por defecto) o dibujo progresivo |
-| `view` | `net`, `matrix`, `side`, `cmp`, `reto` | La red, la matriz de encadenamiento, las dos redes lado a lado, el comparador de métodos o el reto ROY |
+| `view` | `net`, `matrix`, `side`, `cmp`, `reto` | La red, la matriz de encadenamiento, las dos redes lado a lado, el comparador de métodos o el reto: con `graph=aoa`, el de ficticias; con `graph=aon`, el reto ROY |
 | `pair`, `ms` | métodos separados por comas | En el comparador, los dos métodos que se comparan y los que se ven |
 | `wi` | `C:5` | «¿Y si…?»: la actividad y su nueva duración |
 
@@ -56,6 +57,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 | `lv` | `easy`, `medium`, `hard`, `custom` | El nivel |
 | `sd` | número | La semilla |
 | `gv` | número | La versión del generador con la que se hizo el enlace (sección -@sec-portal-enlace) |
+| `lgv` | número | En Desfases, la versión de su propio generador |
 | `xm` | `practice`, `exam` | Modo Practicar o Examen |
 | `ask` | letras: `t`, `e`, `f`, `s`, `c` | En Cálculo, qué se pide: tiempos, sucesos, holguras, holgura de seguridad y caminos críticos |
 | `xt`, `sv` | `1`; número | En Cálculo, el proyecto como enunciado y la versión del enunciado |
@@ -80,6 +82,7 @@ Lo que el estudiante escribe (sus respuestas y, en el detective, sus marcas) tam
 | `uy` | `dist`, `idx`, `rep`, `conv` | En M7, la vista: duración del proyecto, índices, réplica a réplica o convergencia |
 | `ug` | `pert`, `classic`, `tri`, `unif`, `norm`, `logn` | En M7, la curva de todas las actividades |
 | `ur` | `2` a `5` | En M7, 10², 10³, 10⁴ o 10⁵ réplicas (por defecto, 10⁴) |
+| `us` | número | En M7, la semilla de la simulación |
 | `uv` | número | En M7, el percentil que se marca |
 | `uo` | `p`, `s` | En M7, la crucialidad con Pearson o con Spearman |
 | `ui` | `cr`, `cu`, `si` | En M7, el color de la red: criticidad, crucialidad o significación |
@@ -102,6 +105,7 @@ Lo que el estudiante escribe (sus respuestas y, en el detective, sus marcas) tam
 | `we`, `wt` | `k81`, `k85`, `lg`, `lgi`, `gb`, `n723`, `ns74`, `mec6`, `own`; empaquetado | Recursos: el ejemplo o la tabla propia |
 | `wr` | `Operarios:6` | Recursos: el nombre y el límite de cada recurso (sin número, sin límite) |
 | `wm` | `lev`, `lim` | Recursos: nivelar o recursos limitados |
+| `wk` | `0`, `1`, `2` | Recursos, al nivelar: qué recurso se nivela, por su orden (por defecto, el primero) |
 | `wc` | `es`, `ls`, `man`, `bur`, `min`, `sgs`, `opt` | Recursos: el calendario (temprano, tardío, a mano, Burgess, mínima suma de cuadrados, el de la regla u óptimo) |
 | `ws` | `sf`, `sb`, `pf`, `pb` | Recursos: el esquema de la regla (en serie o en paralelo, hacia delante o hacia atrás) |
 | `wp` | `slk`, `lft`, `spt`, `res`, `act`, `esf`, `lsf` | Recursos: la regla de prioridad |
@@ -120,6 +124,8 @@ El examen, `examen.html`, tiene sus propios parámetros, detrás de `#`:
 | `eq` | `parte.apartado`, separados por `-` | Los apartados que se quitan, como `floats.sf` |
 | `ee`, `et` | un ejemplo del portal, `own`; empaquetado | El proyecto del modelo A: un ejemplo o una tabla propia |
 | `dv` | `s`, `o`, `r` | El documento a la vista: enunciado, solución o rúbrica |
+| `ed` | `aon`, `aoa` | En la parte del detective, la red: ROY (por defecto) o PERT |
+| `mi` | número | El modelo a la vista, contando desde 0 (el A) |
 
 La cabecera, los extras, el papel, la escala y los puntos también viajan en el enlace (`eh`, `ea`, `pp`, `es`, `pt`): se eligen en la página. La escala, `es`, vale `10` (sin el parámetro), `20` o `100`. El banco de Moodle, `moodle.html`, solo lee de su dirección `v=moodle`, `lang` y `nota`; lo demás se elige en la página.
 
@@ -132,10 +138,11 @@ La cabecera, los extras, el papel, la escala y los puntos también viajan en el 
 | La tabla del taller | Taller → **Más opciones** | XML de Microsoft Project y ProjectLibre (y se abre un .xml de esos programas) | -@sec-taller-programas |
 | Un banco de preguntas | `moodle.html` | Moodle XML | -@sec-moodle-generar |
 | Un examen | `examen.html` | Impresión del navegador (también a PDF) y su enlace | -@sec-examen-imprimir |
+| El proyecto de M7 y su simulación | Duraciones inciertas → M7, **Descargar** | Proyecto en JSON y código en Python que repite el Montecarlo | -@sec-mc-ampliaciones |
 
 ## Qué hay en Ejercicios, Moodle y el examen {#sec-direcciones-cobertura}
 
-La misma tabla, con la misma semilla, abre el mismo proyecto en las tres herramientas. Estos son los contenidos que trae cada una:
+Las tres herramientas comparten el generador: la semilla de una pregunta de Moodle o de un modelo del examen abre el mismo proyecto en «Ejercicios» (Desfases tiene su propio generador). Estos son los contenidos que trae cada una:
 
 | Contenido | Ejercicios (tipo) | Moodle (etapa) | Examen (parte) |
 |:--|:--|:--|:--|

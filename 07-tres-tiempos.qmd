@@ -1,6 +1,6 @@
 # Duraciones inciertas: tres tiempos {#sec-tres}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestaña [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&nota=en), apartado «Tres tiempos (M5)», y pestaña [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&nota=en) (Probabilidad (TCL)).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestaña [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&nota=en), apartado «Tres tiempos (M5)», y pestaña [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&nota=en) («Probabilidad (TCL)»).
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
@@ -25,7 +25,7 @@ Las tres estimaciones son:
 - la **más probable**, *m*: la duración que más se repetiría si la actividad se hiciera muchas veces [@nicholas2012, p. 248], el punto más alto de la curva [@hillier2001, p. 486]. En estadística, la **moda**;
 - la **pesimista**, *b*: lo que dura si todo va extremadamente mal [@taha2012, p. 262].
 
-La más probable puede estar en cualquier punto entre las otras dos [@malcolm1959, p. 651]. Sobre los extremos, los manuales no dicen exactamente lo mismo. Para Hillier y Lieberman, a y b están en los extremos de lo posible [@hillier2001, p. 486]. Para Domínguez Machuca et al., la probabilidad de terminar en a, o de llegar hasta b, es como mucho del 1 % [@machuca1995, p. 337]. Y para Nicholas y Steyn, la pesimista cuenta con los problemas que es razonable esperar, pero no con catástrofes como un desastre natural [@nicholas2012, p. 248]. Lo que tienen en común es que a y b son poco probables, y m es lo normal.
+La más probable puede estar en cualquier punto entre las otras dos [@malcolm1959, p. 651]. Sobre los extremos, los manuales no dicen exactamente lo mismo. Para Hillier y Lieberman, a y b están en los extremos de lo posible [@hillier2001, p. 486]. Para Domínguez Machuca et al., la probabilidad de terminar antes de a, o de pasar de b, es como mucho del 1 % [@machuca1995, p. 337]. Y para Nicholas y Steyn, la pesimista cuenta con los problemas que es razonable esperar, pero no con catástrofes como un desastre natural [@nicholas2012, p. 248]. Lo que tienen en común es que a y b son poco probables, y m es lo normal.
 
 **La forma de la curva.** Con las tres estimaciones se dibuja una curva de probabilidad con un solo pico, en m, y muy poca probabilidad de llegar a a o a b [@malcolm1959, p. 651]. Lo habitual es que la curva no sea simétrica: casi siempre es más fácil llegar tarde que llegar pronto. Nicholas y Steyn lo explican con un trayecto en coche: si todo va bien, se llega pronto; lo más probable es tardar un poco más; y con un atasco o una avería se puede tardar mucho más [@nicholas2012, p. 245]. La curva tiene entonces una **cola a la derecha**, larga, hacia b.
 
@@ -104,7 +104,7 @@ En los ejemplos del libro y del portal, a y b son los **extremos** de la curva: 
 
 ![La beta-PERT de F (a = 2, m = 3, b = 9) con la duración más probable, la mediana y la media. La zona sombreada es la probabilidad de terminar en 3 días o antes. Figura propia, generada con `figuras/07-media-mediana.py`; las cifras salen del núcleo del portal.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curva con un pico en 3 y una cola larga hacia la derecha, entre 2 y 9 días. Tres líneas verticales: más probable, 3; mediana, 3,64, de trazos; y media, 3,83. El área bajo la curva entre 2 y 3 está sombreada y marcada con un 28 %. A la derecha, P(F ≤ 3) = 0,28, P(F ≤ media) = 0,56 y P(F ≤ mediana) = 0,50."}
 
-Con el ejemplo de Nicholas y Steyn, una actividad de 3, 5 y 13 días [@nicholas2012, p. 248], la probabilidad de terminar en la media o antes es del 55 % con la beta-PERT, y no del 50 %. El portal no dibuja estas probabilidades en el apartado «Tres tiempos»; aquí las hemos calculado con su núcleo, y en el capítulo 9 se pueden ver simulando.
+Con el ejemplo de Nicholas y Steyn, una actividad de 3, 5 y 13 días [@nicholas2012, p. 248], la probabilidad de terminar en la media o antes es del 55 % con la beta-PERT, y no del 50 %. El portal las da en las dos últimas filas de la tabla de comparación del apartado «Tres tiempos» (sección -@sec-tres-betas), y en el capítulo 9 se pueden ver simulando.
 
 **Errores frecuentes.** El paso a paso del portal reconoce tres, y te avisa si escribes uno de estos valores:
 
@@ -207,7 +207,7 @@ En Mecánicas, con los valores exactos:
 - B → E → I → J → K: μ = 22/6 + 4 + 2,5 + 3 + 1 = 85/6 ≈ 14,17 días, y σ² = 1 + 4/36 + 25/36 + 4/36 + 0 = 69/36 ≈ 1,92 días² (σ ≈ 1,38).
 - B → F → I → J → K: μ = 22/6 + 23/6 + 2,5 + 3 + 1 = 14 días, y σ² = 1 + 49/36 + 25/36 + 4/36 + 0 = 114/36 ≈ 3,17 días² (σ ≈ 1,78).
 
-El camino crítico de las medias es el menos incierto de los dos. El otro está a 1/6 de día y tiene casi el doble de varianza. Domínguez Machuca et al. advierten de este caso: un camino no crítico con una varianza mayor que la del crítico, y con una duración cercana, puede volverse crítico en cualquier momento, y es una posible fuente de incumplimiento de plazos [@machuca1995, pp. 342–343]. Es lo que anunciaba el capítulo 6: un camino con holgura, pero con mucha incertidumbre, puede acabar marcando el fin del proyecto. Qué probabilidad tiene cada camino de terminar a tiempo, y qué pasa con los dos a la vez, es la pregunta del capítulo 8.
+El camino crítico de las medias es el menos incierto de los dos. El otro está a 1/6 de día y tiene bastante más varianza (3,17 frente a 1,92). Domínguez Machuca et al. advierten de este caso: un camino no crítico con una varianza mayor que la del crítico, y con una duración cercana, puede volverse crítico en cualquier momento, y es una posible fuente de incumplimiento de plazos [@machuca1995, pp. 342–343]. Es lo que anunciaba el capítulo 6: un camino con holgura, pero con mucha incertidumbre, puede acabar marcando el fin del proyecto. Qué probabilidad tiene cada camino de terminar a tiempo, y qué pasa con los dos a la vez, es la pregunta del capítulo 8.
 
 **Errores frecuentes.**
 
