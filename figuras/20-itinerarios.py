@@ -21,7 +21,7 @@ CORTO = {  # nombre en la figura
     'Sistemas y desarrollo de producto': 'Sistemas y desarrollo de producto',
     'Software': 'Software',
     'Construcción e infraestructuras': 'Construcción e infraestructuras',
-    'ADE y MBA': 'ADE y MBA',
+    'Empresa y MBA': 'Empresa y MBA',
     'Preparación de certificaciones (PMI, IPMA, PRINCE2)': 'Certificaciones (PMI, IPMA, PRINCE2)',
 }
 
