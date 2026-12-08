@@ -41,7 +41,7 @@ esquema paralelo|parallel scheme|parallel scheme|||13
 esquema serie|serial scheme|serial scheme|||13
 ficticia|dummy (dummy activity)|\bdummy\b||actividad ficticia [@taha2012, p. 247]|1, 4
 ficticia de dependencia|dependency dummy|dependency dummy|||4
-ficticia de unicidad|uniqueness dummy (identity dummy)|uniqueness dummy|||4
+ficticia de unicidad|uniqueness dummy|uniqueness dummy|||4
 fin temprano (EF)|early finish|early finish|||5
 fin tardío (LF)|late finish|late finish|||5
 fin–comienzo (FC)|finish-to-start (FS)|finish-to-start|||11
@@ -62,7 +62,7 @@ matriz de encadenamiento|chain matrix|chain matrix|||5
 matriz de precedencias|precedence matrix|precedence matrix|||2
 media (tₑ)|mean|\bmean\b|||7
 nivel|level|\blevel\b|||3
-nivelar|resource levelling (resource smoothing en la guía del PMI)|levelling|||13
+nivelar|resource smoothing (resource leveling en otros textos)|[Rr]esource smoothing|||13
 nodo|node|\bnode\b|||1, 3
 orden topológico|topological order|topological order|||3
 pasada hacia atrás|backward pass|backward pass|||5
@@ -82,7 +82,7 @@ red PERT|activity-on-arrow network (AOA)|activity-on-arrow||red de actividades e
 red ROY|activity-on-node network (AON)|activity-on-node||red de actividades en los nodos (AON) [@hillier2010, p. 370]|1, 3
 regla de prioridad|priority rule|priority rule|||13
 reglas de los conjuntos|set rules|set rules|||4
-réplica|run, replication|\bruns?\b|||9
+réplica|replication|\breplications?\b|||9
 reserva para contingencias|contingency reserve||[@pmi2025, guía, p. 60]||10
 semilla|seed|\bseed\b|||9
 simulación de Montecarlo|Monte Carlo simulation|Monte Carlo simulation|||9
@@ -95,7 +95,7 @@ tiempo tardío de un suceso (TL)|latest event time|latest time of event||tiempo 
 tiempo temprano de un suceso (TE)|earliest event time|earliest time of event||tiempo de ocurrencia más temprano [@taha2012, p. 253]|5
 tres tiempos|three-point estimate|three-point estimate|||7
 varianza (σ²)|variance|\bvariance\b|||7
-error consecuente|carried error (follow-through marking)|carried errors|||17, 18
+error consecuente|error carried forward (follow-through marking)|carried forward|||17, 18
 grafo dirigido acíclico (DAG)|directed acyclic graph (DAG)||||2
 método de diagramación por precedencias (PDM)|precedence diagramming method (PDM)|[Pp]recedence diagramming method|||11, 20
 matriz de distancias|distance matrix||[@demeulemeester2002, p. 118]||11

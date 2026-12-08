@@ -45,13 +45,13 @@
 | duración urgente | *crash duration* | tiempo de quiebre [@hillier2010, p. 374] | 12 |
 | ejecución rápida | *fast tracking* [@pmi2025, guía, pp. 196–197] | — | 12 |
 | enunciado | *problem statement* | — | 2 |
-| error consecuente | *carried error (follow-through marking)* | — | 17, 18 |
+| error consecuente | *error carried forward (follow-through marking)* | — | 17, 18 |
 | esquema paralelo | *parallel scheme* | — | 13 |
 | esquema serie | *serial scheme* | — | 13 |
 | estructura de desglose del trabajo (EDT) | *work breakdown structure (WBS)* [@pmi2025, guía, p. 38] | — | 14 |
 | ficticia | *dummy (dummy activity)* | actividad ficticia [@taha2012, p. 247] | 1, 4 |
 | ficticia de dependencia | *dependency dummy* | — | 4 |
-| ficticia de unicidad | *uniqueness dummy (identity dummy)* | — | 4 |
+| ficticia de unicidad | *uniqueness dummy* | — | 4 |
 | fin–comienzo (FC) | *finish-to-start (FS)* | — | 11 |
 | fin–fin (FF) | *finish-to-finish (FF)* | — | 11 |
 | fin tardío (LF) | *late finish* | — | 5 |
@@ -77,7 +77,7 @@
 | método de los potenciales (MPM) | *Metra potential method (MPM)* | — | 1 |
 | método del camino crítico (CPM) | *critical path method (CPM)* | — | 1 |
 | nivel | *level* | — | 3 |
-| nivelar | *resource levelling (resource smoothing en la guía del PMI)* | — | 13 |
+| nivelar | *resource smoothing (resource leveling en otros textos)* | — | 13 |
 | nodo | *node* | — | 1, 3 |
 | orden topológico | *topological order* | — | 3 |
 | paquete de trabajo | *work package* [@demeulemeester2002, p. 15] | — | 14 |
@@ -101,7 +101,7 @@
 | reducción transitiva | *transitive reduction* | — | 2 |
 | regla de prioridad | *priority rule* | — | 13 |
 | reglas de los conjuntos | *set rules* | — | 4 |
-| réplica | *run, replication* | — | 9 |
+| réplica | *replication* | — | 9 |
 | reserva para contingencias | *contingency reserve* [@pmi2025, guía, p. 60] | — | 10 |
 | semilla | *seed* | — | 9 |
 | sesgo de la fusión | *merge bias* | — | 8 |

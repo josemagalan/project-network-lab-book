@@ -20,7 +20,7 @@ Con recursos hay dos problemas distintos [@klastorin2004, p. 175; @nicholas2012,
 - **nivelar**: el plazo está fijado y hay gente suficiente, pero lo que se necesita sube y baja. Se mueven las actividades con holgura, sin alargar el proyecto, para que el uso del recurso sea lo más llano posible;
 - **programar con recursos limitados**: lo disponible es un tope que no se puede pasar. Hay que retrasar actividades más allá de su holgura, y el proyecto se alarga lo menos posible.
 
-**Un aviso sobre los nombres.** La guía del PMI llama *resource smoothing* a lo que aquí es nivelar (solo se usan las holguras; el camino crítico y la fecha de fin no cambian) y *resource leveling* a ajustar las fechas a los recursos disponibles, aunque cambie el camino crítico [@pmi2025, guía, pp. 193–194]. Este libro sigue a la pestaña y a los manuales de Nicholas y Steyn y de Domínguez Machuca: «nivelar» es lo primero. La guía coloca este paso antes de aprobar la línea base: hay que ver si hace falta nivelar antes de dar el cronograma por bueno (p. 53).
+**Un aviso sobre los nombres.** La guía del PMI llama *resource smoothing* a lo que aquí es nivelar (solo se usan las holguras; el camino crítico y la fecha de fin no cambian) y *resource leveling* a ajustar las fechas a los recursos disponibles, aunque cambie el camino crítico [@pmi2025, guía, pp. 193–194]. Este libro sigue a la pestaña y a los manuales de Nicholas y Steyn y de Domínguez Machuca: «nivelar» es lo primero, y el portal en inglés lo llama *resource smoothing*, como la guía. La guía coloca este paso antes de aprobar la línea base: hay que ver si hace falta nivelar antes de dar el cronograma por bueno (p. 53).
 
 ## El perfil de un recurso [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-recursos-perfil}
 
