@@ -26,7 +26,7 @@ Con recursos hay dos problemas distintos [@klastorin2004, p. 175; @nicholas2012,
 
 Como en el capítulo [](#sec-tiempos){.capitulo}, los comienzos y los fines son **instantes**. Para contar recursos hacen falta además los **periodos**: el periodo 1 va del instante 0 al 1, el periodo 2, del 1 al 2, y así. Una actividad que empieza en el instante s y dura d días ocupa los periodos s + 1 a s + d.
 
-Cada actividad usa una cantidad de cada recurso en todos los periodos que dura; es el supuesto de la pestaña, que tampoco parte las actividades. El **perfil** de un recurso, que algunos manuales llaman **diagrama de cargas** [@machuca1995, p. 349], suma en cada periodo lo que usan las actividades en marcha [@nicholas2012, p. 218; @klastorin2004, pp. 177–179].
+Cada actividad usa una cantidad de cada recurso en todos los periodos que dura; es el supuesto de la pestaña, que tampoco parte las actividades. El **perfil** de un recurso, que algunos manuales llaman **diagrama de cargas** [@machuca1995, p. 349]<!-- EN: reescribir con @meredith2009, p. 394 («resource loading») -->, suma en cada periodo lo que usan las actividades en marcha [@nicholas2012, p. 218; @klastorin2004, pp. 177–179].
 
 Para Mecánicas, el libro propone estos operarios por día. B, la preparación, la hace una pareja; C y D, los trabajos más pesados del principio, tres operarios cada una; K, el montaje final, también tres:
 

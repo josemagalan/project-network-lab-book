@@ -28,7 +28,7 @@ Entre los dos se supone una recta: cada día que se quita cuesta lo mismo. Ese c
 
 $$\text{pendiente} = \frac{\text{coste urgente} - \text{coste normal}}{\text{duración normal} - \text{duración urgente}}.$$
 
-Por debajo del punto urgente no se puede bajar, por mucho que se gaste. Una actividad cuya duración urgente es igual a la normal **no se puede acortar**: no tiene pendiente. Otra cosa sería una actividad que se acorta sin coste (los dos costes iguales y la duración urgente menor): su pendiente sería 0, y se acortaría la primera. Algunos manuales en español llaman al punto urgente **punto récord**, con su duración récord y su coste récord [@machuca1995, p. 345].
+Por debajo del punto urgente no se puede bajar, por mucho que se gaste. Una actividad cuya duración urgente es igual a la normal **no se puede acortar**: no tiene pendiente. Otra cosa sería una actividad que se acorta sin coste (los dos costes iguales y la duración urgente menor): su pendiente sería 0, y se acortaría la primera. Algunos manuales en español llaman al punto urgente **punto récord**, con su duración récord y su coste récord [@machuca1995, p. 345]<!-- EN: reescribir: la observación es sobre los nombres en español; en inglés, «crash point», «crash time» y «crash cost» -->.
 
 ![La recta coste–duración de la actividad I de Mecánicas, entre su punto urgente (1 día, 13 000 euros) y su punto normal (2 días, 6 000 euros): cada día que se le quita cuesta 7 000 euros. El triángulo de trazos lo enseña: 1 día menos, 7 000 euros más. Figura propia, generada con `figuras/12-recta.py`.](figuras/12-recta.svg){#fig-coste-recta fig-alt="Gráfico con la duración de I en días en el eje horizontal y su coste directo en miles de euros en el vertical. Una recta une el punto urgente, en 1 día y 13, con el punto normal, en 2 días y 6. Un rótulo dice: pendiente igual a 13 menos 6 entre 2 menos 1, 7 por día. Bajo la recta, un triángulo de trazos: una flecha horizontal de 2 a 1 día, «1 día menos», y otra vertical de 6 a 13, «7 000 € más». La zona a la izquierda de 1 día está sombreada: no se puede bajar de ahí."}
 
@@ -190,7 +190,7 @@ Si el contrato añade una **penalización** por cada día de retraso sobre un pl
 
 ![La curva de costes de Mecánicas en la pestaña: el coste directo (óptimo), los indirectos y el coste total, con su mínimo de 117 a 10 días. Captura del portal, generada con `figuras/12-capturas.cjs`.](figuras/12-curva.png){#fig-coste-curva fig-alt="Gráfico con la duración del proyecto, de 8 a 13 días, en el eje horizontal. La línea del coste total va de 121 a 8 días a 117 a 10 días, marcado con un punto verde, y sube hasta 123 a 13 días. El coste directo baja de 81 a 58; los indirectos suben de 40 a 65, en trazos."}
 
-Domínguez Machuca y sus coautores señalan un uso práctico de estas curvas: discutir con la dirección o con los clientes cuando piden menos plazo sin ver lo que cuesta [@machuca1995, p. 346].
+Domínguez Machuca y sus coautores señalan un uso práctico de estas curvas: discutir con la dirección o con los clientes cuando piden menos plazo sin ver lo que cuesta [@machuca1995, p. 346]<!-- EN: añadir @meredith2009, p. 390 -->.
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-total title="Ejemplo reproducible · La duración más barata"}
 **Datos.** Mecánicas con costes y unos indirectos de 5 por día, con la tabla de la compresión y la curva de costes.
