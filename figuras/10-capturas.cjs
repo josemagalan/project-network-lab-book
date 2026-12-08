@@ -41,7 +41,7 @@ const M7 = [
   for (const [archivo, estado, listo, css] of M7) {
     await pagina.goto('about:blank');
     await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
-    await pagina.getByText('10.000 réplicas simuladas', { exact: false }).first().waitFor({ timeout: 60000 });
+    await pagina.getByText(/\d réplicas simuladas/).first().waitFor({ timeout: 60000 });
     await pagina.getByText(listo, { exact: false }).first().waitFor({ timeout: 60000 });
     await pagina.waitForTimeout(1500);
     if (css) await pagina.addStyleTag({ content: css });

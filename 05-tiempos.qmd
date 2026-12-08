@@ -15,7 +15,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 ¿Cuándo puede empezar cada actividad? ¿Y hasta cuándo puede esperar?
 
-En el capítulo 1 sumamos las duraciones de dos caminos de Mecánicas del Sureste y vimos que el proyecto no puede durar menos de 13 días. Ahora vamos a ponerle fechas a cada actividad. Son cuatro:
+En el capítulo [](#sec-redes){.capitulo} sumamos las duraciones de dos caminos de Mecánicas del Sureste y vimos que el proyecto no puede durar menos de 13 días. Ahora vamos a ponerle fechas a cada actividad. Son cuatro:
 
 - **Comienzo temprano** (ES, *early start*): lo antes que puede empezar la actividad, si todo lo anterior va lo más rápido posible.
 - **Fin temprano** (EF, *early finish*): lo antes que puede terminar.
@@ -34,7 +34,7 @@ Basta, por tanto, con calcular dos: las tempranas se calculan recorriendo la red
 
 Los calendarios funcionan de otra manera: un trabajo de 3 días que empieza el día 1 ocupa los días 1, 2 y 3, y el siguiente empieza el día 4. La guía del PMI usa ese convenio en su ejemplo (ES = día 1 y EF = ES + d − 1) y advierte que hay otros igual de aceptados [@pmi2025, guía, pp. 160–161]. Los dos dan el mismo plan; lo que no se puede es mezclarlos. En este libro, siempre instantes.
 
-El portal escribe las cuatro fechas en la **caja** de cada actividad. Por defecto usa una caja de 7 campos: ES, d y EF arriba; el nombre de la actividad en medio; LS, un séptimo campo y LF abajo (primer panel de la figura -@fig-tiempos-cajas, en la sección -@sec-tiempos-leer). El campo del centro de abajo es la holgura total, que se calcula en el capítulo 6.
+El portal escribe las cuatro fechas en la **caja** de cada actividad. Por defecto usa una caja de 7 campos: ES, d y EF arriba; el nombre de la actividad en medio; LS, un séptimo campo y LF abajo (primer panel de la figura -@fig-tiempos-cajas, en la sección -@sec-tiempos-leer). El campo del centro de abajo es la holgura total, que se calcula en el capítulo [](#sec-holguras){.capitulo}.
 
 :::: {.callout-note .ejercicio #ejercicio-tiempos-fechas title="Ejercicio · De instantes a días"}
 En Mecánicas del Sureste, la actividad F dura 3 días y tiene ES = 3 y LS = 4.
@@ -62,13 +62,13 @@ $$
 \mathrm{ES} = \mathop{\text{máx}}\,\{\mathrm{EF}\ \text{de las predecesoras}\} \qquad \mathrm{EF} = \mathrm{ES} + d
 $$
 
-Las actividades iniciales, cuya única predecesora es Inicio, tienen ES = 0. La predecesora que da el máximo es la que **manda**: si se retrasa, retrasa a la sucesora. Si varias empatan, mandan todas; para la cifra da igual, pero en el capítulo 6 veremos que el empate importa.
+Las actividades iniciales, cuya única predecesora es Inicio, tienen ES = 0. La predecesora que da el máximo es la que **manda**: si se retrasa, retrasa a la sucesora. Si varias empatan, mandan todas; para la cifra da igual, pero en el capítulo [](#sec-holguras){.capitulo} veremos que el empate importa.
 
-Para aplicar la fórmula a una actividad hay que conocer antes el EF de todas sus predecesoras. Por eso las actividades se recorren en **orden topológico**, el del capítulo 3: cada una aparece después de todas sus predecesoras. En la red ROY dibujada por columnas, basta con ir de izquierda a derecha.
+Para aplicar la fórmula a una actividad hay que conocer antes el EF de todas sus predecesoras. Por eso las actividades se recorren en **orden topológico**, el del capítulo [](#sec-roy){.capitulo}: cada una aparece después de todas sus predecesoras. En la red ROY dibujada por columnas, basta con ir de izquierda a derecha.
 
 En Mecánicas del Sureste, A, B, C y D empiezan en 0 y terminan en 2, 3, 2 y 8. E espera a A y a B: ES = máx {2, 3} = 3, manda B, y EF = 3 + 4 = 7. F solo espera a B: empieza en 3 y termina en 6. G espera a B y a C: empieza en 3 y termina en 5. Y así hasta el final. Fin, que dura 0, «empieza» cuando termina la última actividad: su ES es la **duración del proyecto**.
 
-Fíjate en lo que hace el máximo. El ES de cada actividad es la duración del camino más largo desde Inicio hasta ella: el máximo se queda, en cada nodo, con el camino más largo que llega, y descarta los demás para siempre. Por eso la pasada hacia delante encuentra la duración del proyecto **sin probar todos los caminos**, como prometía el capítulo 1. Mecánicas tiene 9 caminos de Inicio a Fin, y la pasada visita cada actividad una sola vez.
+Fíjate en lo que hace el máximo. El ES de cada actividad es la duración del camino más largo desde Inicio hasta ella: el máximo se queda, en cada nodo, con el camino más largo que llega, y descarta los demás para siempre. Por eso la pasada hacia delante encuentra la duración del proyecto **sin probar todos los caminos**, como prometía el capítulo [](#sec-redes){.capitulo}. Mecánicas tiene 9 caminos de Inicio a Fin, y la pasada visita cada actividad una sola vez.
 
 ::: {.callout-tip .ejemplo #ejemplo-tiempos-delante title="Ejemplo reproducible · La pasada hacia delante de Mecánicas del Sureste"}
 **Datos.** La red ROY de Mecánicas del Sureste, sin fechas.
@@ -82,12 +82,12 @@ En modo predicción, el portal te pide el ES y el EF de cada actividad antes de 
 <details>
 <summary>**Ver el resultado**</summary>
 
-ES y EF: A 0 y 2; B 0 y 3; C 0 y 2; D 0 y 8; E 3 y 7; F 3 y 6; G 3 y 5; H 7 y 8; I 7 y 9; J 9 y 12; K 12 y 13. En I, máx {7, 6, 5} = 7: manda E. En K, que espera a D, H y J, máx {8, 8, 12} = 12: manda J. La duración del proyecto es 13 días, la del camino B → E → I → J → K del capítulo 1. En el último paso de la ruta, el portal lista los 9 caminos con su duración: ninguno pasa de 13.
+ES y EF: A 0 y 2; B 0 y 3; C 0 y 2; D 0 y 8; E 3 y 7; F 3 y 6; G 3 y 5; H 7 y 8; I 7 y 9; J 9 y 12; K 12 y 13. En I, máx {7, 6, 5} = 7: manda E. En K, que espera a D, H y J, máx {8, 8, 12} = 12: manda J. La duración del proyecto es 13 días, la del camino B → E → I → J → K del capítulo [](#sec-redes){.capitulo}. En el último paso de la ruta, el portal lista los 9 caminos con su duración: ninguno pasa de 13.
 </details>
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-tiempos-delante title="Ejercicio · La pasada hacia delante de la mudanza"}
-La tabla depurada de la mudanza (capítulo 2) es: A 3 días, sin predecesoras; B 2 (A); C 2 (A); D 5, sin predecesoras; E 1 (B, C, D); F 3 (E, H); G 1 (E); H 1 (D). Su red ROY es la de la figura -@fig-roy-mudanza.
+La tabla depurada de la mudanza (capítulo [](#sec-enunciado){.capitulo}) es: A 3 días, sin predecesoras; B 2 (A); C 2 (A); D 5, sin predecesoras; E 1 (B, C, D); F 3 (E, H); G 1 (E); H 1 (D). Su red ROY es la de la figura -@fig-roy-mudanza.
 
 1. Calcula el ES y el EF de cada actividad, en orden topológico.
 2. ¿Qué predecesora manda en E? ¿Y en F?
@@ -116,7 +116,7 @@ En Mecánicas, K es la única actividad final: LF = 13 y LS = 13 − 1 = 12. J p
 
 Cuando termina la pasada hacia atrás, se puede comprobar el cálculo. Si se ha partido de la duración, el menor de los LS de las actividades iniciales tiene que ser 0: si fuera mayor, el proyecto podría empezar más tarde y seguir terminando a tiempo, y eso contradice que su duración sea la mínima. Taha lo dice así para la red de flechas: los cálculos correctos siempre terminan con un tiempo tardío 0 en el suceso inicial [@taha2012, p. 255]. Y en cada actividad, ES ≤ LS.
 
-**Un plazo impuesto.** A veces el proyecto tiene que terminar en una fecha fijada, que no tiene por qué coincidir con su duración. Entonces la pasada hacia atrás parte de ese plazo en lugar de la duración, y todas las fechas tardías se desplazan con él. Kelley y Walker ya planteaban así el cálculo, con una fecha de fin del proyecto fijada, igual o posterior a la más temprana [@kelley1959, p. 163]. Qué pasa cuando el plazo es más corto que la duración se ve en el capítulo 6.
+**Un plazo impuesto.** A veces el proyecto tiene que terminar en una fecha fijada, que no tiene por qué coincidir con su duración. Entonces la pasada hacia atrás parte de ese plazo en lugar de la duración, y todas las fechas tardías se desplazan con él. Kelley y Walker ya planteaban así el cálculo, con una fecha de fin del proyecto fijada, igual o posterior a la más temprana [@kelley1959, p. 163]. Qué pasa cuando el plazo es más corto que la duración se ve en el capítulo [](#sec-holguras){.capitulo}.
 
 **Errores frecuentes.** Estos son los que más se repiten al hacer las dos pasadas a mano:
 
@@ -156,7 +156,7 @@ Con los resultados del ejercicio [](#ejercicio-tiempos-delante):
 
 1. F y G son finales: LF = 9 las dos, y LS = 6 y 8. E tiene como sucesoras a F y G: LF = mín {6, 8} = 6 y LS = 5. H solo precede a F: LF = 6 y LS = 5. B y C preceden a E: LF = 5 y LS = 3. D precede a E y a H: LF = mín {5, 5} = 5 y LS = 0. A precede a B y a C: LF = mín {3, 3} = 3 y LS = 0.
 2. El menor LS es 0, el de A y el de D, y en ninguna actividad ES > LS. El cálculo cuadra.
-3. En todas menos en G, que puede empezar en 6 y también en 8. Qué significa esa diferencia, y por qué en las demás no hay ninguna, es la pregunta del capítulo 6.
+3. En todas menos en G, que puede empezar en 6 y también en 8. Qué significa esa diferencia, y por qué en las demás no hay ninguna, es la pregunta del capítulo [](#sec-holguras){.capitulo}.
 </details>
 ::::
 
@@ -181,7 +181,7 @@ En la red PERT los nodos son sucesos, y el cálculo se hace sobre ellos. Cada su
 - **Tiempo temprano (TE):** lo antes que puede ocurrir. Un suceso ocurre cuando han terminado todas las flechas que llegan a él, así que TE es el **máximo**, sobre esas flechas, del tiempo temprano del suceso de origen más la duración de la flecha. El suceso inicial tiene TE = 0.
 - **Tiempo tardío (TL):** lo más tarde que puede ocurrir sin retrasar el proyecto. Se parte del suceso final, con TL igual a su TE, y TL es el **mínimo**, sobre las flechas que salen del suceso, del tiempo tardío del suceso de destino menos la duración de la flecha.
 
-Las ficticias cuentan como flechas de duración 0. Los sucesos se recorren por su número, de menor a mayor hacia delante y de mayor a menor hacia atrás. Eso funciona porque, como vimos en el capítulo 4, cada flecha va de un número menor a uno mayor: la numeración es un orden topológico de los sucesos. Taha llama a estos recorridos **paso adelantado** y **paso retrasado**, y observa que el tiempo temprano de un suceso es la duración de la ruta más larga hasta él [@taha2012, p. 253].
+Las ficticias cuentan como flechas de duración 0. Los sucesos se recorren por su número, de menor a mayor hacia delante y de mayor a menor hacia atrás. Eso funciona porque, como vimos en el capítulo [](#sec-pert){.capitulo}, cada flecha va de un número menor a uno mayor: la numeración es un orden topológico de los sucesos. Taha llama a estos recorridos **paso adelantado** y **paso retrasado**, y observa que el tiempo temprano de un suceso es la duración de la ruta más larga hasta él [@taha2012, p. 253].
 
 En la notación española, el tiempo temprano y el tardío de un suceso se escriben tᵢ y tᵢ*. Los nombres TE y TL ya aparecen en el artículo de 1959 que presentó PERT, que llamaba así al tiempo esperado más temprano de cada suceso y al más tardío, este último calculado hacia atrás desde la fecha fijada para el suceso final [@malcolm1959, pp. 655–656].
 
@@ -216,7 +216,7 @@ Sin f1, al suceso 3 solo llega A: TE(3) = 2. E empieza en 2 y termina en 6, así
 ![La red PERT de Mecánicas del Sureste con el tiempo temprano (a la izquierda, en negro) y el tardío (a la derecha, en rojo) de cada suceso. Solo el suceso 4 tiene holgura: TE = 3 y TL = 5. Captura del portal, generada con `figuras/05-capturas.cjs`.](figuras/05-pert.png){#fig-tiempos-pert fig-alt="Red PERT con nueve sucesos numerados y, sobre cada uno, dos casillas: TE y TL. 1: 0 y 0. 2: 3 y 3. 3: 3 y 3. 4: 3 y 5. 5: 7 y 7. 6: 7 y 7. 7: 9 y 9. 8: 12 y 12. 9: 13 y 13. Flechas: A = 2 del 1 al 3, B = 3 del 1 al 2, C = 2 del 1 al 4, D = 8 del 1 al 8, E = 4 del 3 al 5, F = 3 del 2 al 5, G = 2 del 4 al 6, H = 1 del 5 al 8, I = 2 del 6 al 7, J = 3 del 7 al 8, K = 1 del 8 al 9, y las ficticias f1 del 2 al 3, f2 del 2 al 4 y f3 del 5 al 6, de trazos."}
 
 :::: {.callout-note .ejercicio #ejercicio-tiempos-sucesos title="Ejercicio · La mudanza, con D más corta"}
-Supón que preparar el laboratorio nuevo, D, dura 3 días en lugar de 5. La red PERT de la mudanza es la del capítulo 4: A (1, 2), D (1, 3), C (2, 4), B (2, 5), E (5, 6), H (3, 7), G (6, 8) y F (7, 8), con las ficticias f1 del 4 al 5, f2 del 3 al 5 y f3 del 6 al 7.
+Supón que preparar el laboratorio nuevo, D, dura 3 días en lugar de 5. La red PERT de la mudanza es la del capítulo [](#sec-pert){.capitulo}: A (1, 2), D (1, 3), C (2, 4), B (2, 5), E (5, 6), H (3, 7), G (6, 8) y F (7, 8), con las ficticias f1 del 4 al 5, f2 del 3 al 5 y f3 del 6 al 7.
 
 1. Calcula el TE y el TL de cada suceso. ¿Cuánto dura el proyecto?
 2. Deduce de los sucesos las cuatro fechas de D y de H.
@@ -254,7 +254,7 @@ Las mismas fechas se escriben de varias maneras, según el manual o el programa.
 
 ![La caja de la actividad F de Mecánicas del Sureste en los tres formatos del portal. Figura propia, generada con `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-tiempos-cajas fig-alt="Tres paneles. 7 campos: una caja con tres filas; arriba 3, 3 y 6 (ES, d y EF), en medio F, abajo 4, 1 y 7 (LS, TF y LF). 4 campos: una caja con F arriba, 3 a la izquierda (ES), 4 a la derecha (LS) y 3 abajo (d). Compacta: un nodo redondeado con F y, encima, 3/3/4 (ES / d / LS)."}
 
-**El diagrama de Gantt.** El Gantt del capítulo 1 (figura -@fig-redes-gantt) ya tenía fechas: cada barra empezaba en el ES de su actividad y terminaba en su EF. Es el Gantt **con fechas tempranas**. Con las fechas tardías se puede dibujar otro, el Gantt **con fechas tardías**, en el que cada barra empieza en su LS y termina en su LF. Las barras de las actividades con ES = LS están en el mismo sitio en los dos; las demás se desplazan hacia la derecha.
+**El diagrama de Gantt.** El Gantt del capítulo [](#sec-redes){.capitulo} (figura -@fig-redes-gantt) ya tenía fechas: cada barra empezaba en el ES de su actividad y terminaba en su EF. Es el Gantt **con fechas tempranas**. Con las fechas tardías se puede dibujar otro, el Gantt **con fechas tardías**, en el que cada barra empieza en su LS y termina en su LF. Las barras de las actividades con ES = LS están en el mismo sitio en los dos; las demás se desplazan hacia la derecha.
 
 ::: {.callout-tip .ejemplo #ejemplo-tiempos-leer title="Ejemplo reproducible · La caja de 4 campos"}
 **Datos.** Mecánicas del Sureste, con las dos pasadas terminadas, en notación española y con la caja de 4 campos.
@@ -292,7 +292,7 @@ Con las fechas de los ejercicios [](#ejercicio-tiempos-delante) y [](#ejercicio-
 [Explorar el Gantt de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=36&rl=1&nota=en){.explorar target="_blank"}
 
 - El último paso de la ruta enseña la tabla con todas las fechas, la lista de los 9 caminos y el Gantt con fechas tempranas. Pulsa **Fechas tardías** y mira qué barras se mueven.
-- La línea discontinua de cada barra es la holgura total, que se calcula en el capítulo 6. ¿Coincide su longitud con LS − ES?
+- La línea discontinua de cada barra es la holgura total, que se calcula en el capítulo [](#sec-holguras){.capitulo}. ¿Coincide su longitud con LS − ES?
 - En **Ajustes**, cambia la notación y la caja: la red, la tabla y las fórmulas del panel cambian a la vez.
 :::
 
@@ -311,12 +311,12 @@ Para seguir el recorrido básico, continúa por el [capítulo «Holguras y camin
 
 ## La matriz de encadenamiento [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tiempos-matriz}
 
-Las dos pasadas se pueden hacer **sin dibujar la red**, sobre una tabla cuadrada que este libro, como el portal, llama **matriz de encadenamiento**. El nombre no es el de todos los manuales. Domínguez Machuca et al. llaman matriz de encadenamientos a la que solo recoge las prelaciones, como la del capítulo 2, y calculan los tiempos sobre los sucesos de la red PERT con otra matriz, que atribuyen a Zaderenko [@machuca1995, pp. 333, 338 y 340]. La de este libro trabaja sobre las actividades de la red ROY: cada actividad, Inicio y Fin incluidos, tiene una fila y una columna:
+Las dos pasadas se pueden hacer **sin dibujar la red**, sobre una tabla cuadrada que este libro, como el portal, llama **matriz de encadenamiento**. El nombre no es el de todos los manuales. Domínguez Machuca et al. llaman matriz de encadenamientos a la que solo recoge las prelaciones, como la del capítulo [](#sec-enunciado){.capitulo}, y calculan los tiempos sobre los sucesos de la red PERT con otra matriz, que atribuyen a Zaderenko [@machuca1995, pp. 333, 338 y 340]. La de este libro trabaja sobre las actividades de la red ROY: cada actividad, Inicio y Fin incluidos, tiene una fila y una columna:
 
 - la celda de la fila X y la columna Y tiene un número si Y es predecesora de X, y ese número es la **duración de Y**;
 - a la derecha se añade una columna con el ES de cada fila, y abajo, una fila con el LS de cada columna.
 
-La matriz es la misma que la del capítulo 2, pero con duraciones en lugar de marcas. Si las filas y las columnas están en orden topológico, todas las celdas quedan debajo de la diagonal: la matriz es triangular (sección -@sec-roy-topologico).
+La matriz es la misma que la del capítulo [](#sec-enunciado){.capitulo}, pero con duraciones en lugar de marcas. Si las filas y las columnas están en orden topológico, todas las celdas quedan debajo de la diagonal: la matriz es triangular (sección -@sec-roy-topologico).
 
 **Hacia delante.** El ES de Inicio es 0. Para cada fila, de arriba abajo: se suma a cada celda de la fila el ES de su columna, que ya está calculado, porque la columna es una predecesora y su fila está más arriba; el **máximo** de esas sumas es el ES de la fila. Cada suma es ES(Y) + d(Y), es decir, el EF de la predecesora Y.
 
@@ -381,7 +381,7 @@ En particular, ES(Fin) es la longitud del camino más largo de toda la red: la d
 
 **En el lenguaje de los grafos.** La red ROY pesa los **nodos**: cada actividad tiene su duración. Para hablar de caminos más largos es más cómodo pesar las **flechas**: a la flecha de Y a X se le da como peso la duración de Y, que es lo que X tiene que esperar al recorrerla. Son los números de la matriz de encadenamiento. Con esos pesos, la duración del proyecto es el camino más largo de Inicio a Fin, y el ES de cada actividad, el camino más largo de Inicio hasta ella.
 
-La red es un DAG (sección -@sec-roy-topologico), y eso lo cambia todo. En un DAG, el camino más largo se calcula con un solo recorrido en orden topológico, que visita cada nodo y cada flecha una vez: el tiempo es proporcional al número de actividades más el de flechas. En un grafo con ciclos, en cambio, encontrar el camino simple más largo es un problema NP-difícil, porque contiene como caso particular el de saber si hay un camino que pase una vez por cada nodo, el camino hamiltoniano. No es un problema práctico para los proyectos, porque un proyecto con un ciclo no se puede realizar: el capítulo 2 los descarta antes de llegar aquí. Pero explica por qué el orden topológico es imprescindible: es lo que convierte un problema difícil en uno fácil.
+La red es un DAG (sección -@sec-roy-topologico), y eso lo cambia todo. En un DAG, el camino más largo se calcula con un solo recorrido en orden topológico, que visita cada nodo y cada flecha una vez: el tiempo es proporcional al número de actividades más el de flechas. En un grafo con ciclos, en cambio, encontrar el camino simple más largo es un problema NP-difícil, porque contiene como caso particular el de saber si hay un camino que pase una vez por cada nodo, el camino hamiltoniano. No es un problema práctico para los proyectos, porque un proyecto con un ciclo no se puede realizar: el capítulo [](#sec-enunciado){.capitulo} los descarta antes de llegar aquí. Pero explica por qué el orden topológico es imprescindible: es lo que convierte un problema difícil en uno fácil.
 
 El mismo razonamiento sirve para la red PERT, donde los nodos son sucesos y las flechas ya tienen peso, la duración de cada actividad o 0 en las ficticias. Es lo que dice Taha: el tiempo temprano de un suceso es la ruta más larga hasta él [@taha2012, p. 253].
 
@@ -459,7 +459,7 @@ Para los tardíos no basta con cambiar el signo y maximizar la suma: nada impide
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Cálculo**, en la pestaña Ejercicios: el portal genera un proyecto nuevo a partir de una semilla y te pide las fechas, la duración y, más adelante, las holguras y los caminos críticos. Corrige con error consecuente: si una fecha está mal, las que dependen de ella se juzgan con tus datos, y un solo error se penaliza una sola vez.
-- **Detective**, con la red ROY o la PERT y los errores de cálculo: además de fechas mal calculadas, siembra holguras y actividades críticas equivocadas, que se ven en el capítulo 6.
+- **Detective**, con la red ROY o la PERT y los errores de cálculo: además de fechas mal calculadas, siembra holguras y actividades críticas equivocadas, que se ven en el capítulo [](#sec-holguras){.capitulo}.
 - **Taller:** escribe o pega tu propia tabla y recórrela paso a paso, con el modo predicción, en la red ROY, en la red PERT o en la matriz.
 :::
 

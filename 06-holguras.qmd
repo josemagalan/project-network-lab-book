@@ -15,7 +15,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 En Mecánicas, ¿por qué G puede empezar en 3 o en 5, y E solo en 3?
 
-En el capítulo 5 vimos que en algunas actividades el comienzo temprano y el tardío coinciden, y en otras no. La diferencia es la **holgura total** (TF, *total float*):
+En el capítulo [](#sec-tiempos){.capitulo} vimos que en algunas actividades el comienzo temprano y el tardío coinciden, y en otras no. La diferencia es la **holgura total** (TF, *total float*):
 
 $$
 \mathrm{TF} = \mathrm{LS} - \mathrm{ES} = \mathrm{LF} - \mathrm{EF}
@@ -51,7 +51,7 @@ G está en dos caminos, con holguras 2 y 3: su holgura total es 2. C solo está 
 
 Esta manera de verlo evita un error frecuente: **sumar las holguras** de actividades de un mismo camino. C y G están las dos en C → G → I → J → K, que tiene 3 días de holgura. C tiene 3 y G tiene 2, pero entre las dos no tienen 5: si C gasta sus 3 días, G empieza 2 días tarde y se queda sin nada. La holgura de un camino es una sola, y la comparten todas sus actividades.
 
-Así se cierra, a medias, el ejercicio del capítulo 1: C puede retrasarse 3 días sin retrasar el proyecto, pero a costa de G. Lo que le cuesta a G se mide con la holgura libre, en la sección -@sec-holguras-libre.
+Así se cierra, a medias, el ejercicio del capítulo [](#sec-redes){.capitulo}: C puede retrasarse 3 días sin retrasar el proyecto, pero a costa de G. Lo que le cuesta a G se mide con la holgura libre, en la sección -@sec-holguras-libre.
 
 ::: {.callout-tip .ejemplo #ejemplo-holguras-total title="Ejemplo reproducible · La holgura total de Mecánicas del Sureste"}
 **Datos.** Mecánicas del Sureste, con las dos pasadas terminadas.
@@ -70,7 +70,7 @@ A 1, B 0, C 3, D 4, E 0, F 1, G 2, H 4, I 0, J 0, K 0. Con los caminos: A está 
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-holguras-total title="Ejercicio · La holgura total de la mudanza"}
-Con las fechas de la mudanza del capítulo 5:
+Con las fechas de la mudanza del capítulo [](#sec-tiempos){.capitulo}:
 
 1. Calcula la holgura total de cada actividad. ¿Coincide con lo que respondiste en el ejercicio [](#ejercicio-tiempos-atras)?
 2. Repite el cálculo con D de 3 días (ejercicio [](#ejercicio-tiempos-sucesos)).
@@ -81,7 +81,7 @@ Con las fechas de la mudanza del capítulo 5:
 <details>
 <summary>**Ver la solución**</summary>
 
-1. Solo G tiene holgura total: LS − ES = 8 − 6 = 2. Las demás, 0. Es la G del capítulo 5, la única actividad con ES distinto de LS.
+1. Solo G tiene holgura total: LS − ES = 8 − 6 = 2. Las demás, 0. Es la G del capítulo [](#sec-tiempos){.capitulo}, la única actividad con ES distinto de LS.
 2. D, H y G tienen 2; las demás, 0.
 3. A → B → E → F y A → C → E → F duran 9 (holgura 0); D → E → F, D → H → F, A → B → E → G y A → C → E → G, 7 (holgura 2); D → E → G, 5 (holgura 4). D está en D → E → F, D → H → F y D → E → G: holgura total 2. H, solo en D → H → F: 2. G, en tres caminos, con 2, 2 y 4: 2.
 </details>
@@ -97,7 +97,7 @@ En Mecánicas, las críticas son B, E, I, J y K, y forman un solo camino crític
 
 **La segunda condición importa.** No basta con que todas las actividades de una cadena sean críticas. En una red de cuatro actividades, A de 5 días y B de 3, sin predecesoras; C de 2, que espera a A y a B; y D de 4, que espera a B, el proyecto dura 7 días y las cuatro actividades son críticas: A → C dura 7, y B → D, también. Pero B → C solo dura 5. B termina en 3 y C no empieza hasta 5: entre las dos hay un hueco, y B → C no es un camino crítico. Es un error frecuente pensar que cualquier cadena de actividades críticas lo es.
 
-**Varios caminos críticos.** Un proyecto puede tener más de uno: todos los que duran lo mismo que el proyecto [@machuca1995, p. 339]. Aparecen con los empates del capítulo 5: cuando varias predecesoras mandan a la vez, cada una abre un camino crítico distinto. En la mudanza, B, C y D terminan en 5 y E espera a las tres; E y H terminan en 6, y F espera a las dos. El resultado son cuatro caminos críticos: A → B → E → F, A → C → E → F, D → E → F y D → H → F. Siete de sus ocho actividades son críticas; solo G no lo es.
+**Varios caminos críticos.** Un proyecto puede tener más de uno: todos los que duran lo mismo que el proyecto [@machuca1995, p. 339]. Aparecen con los empates del capítulo [](#sec-tiempos){.capitulo}: cuando varias predecesoras mandan a la vez, cada una abre un camino crítico distinto. En la mudanza, B, C y D terminan en 5 y E espera a las tres; E y H terminan en 6, y F espera a las dos. El resultado son cuatro caminos críticos: A → B → E → F, A → C → E → F, D → E → F y D → H → F. Siete de sus ocho actividades son críticas; solo G no lo es.
 
 **Con un plazo.** Si la pasada hacia atrás parte de un plazo en lugar de la duración, todas las holguras totales se desplazan lo que el plazo se separa de la duración. Con un plazo más largo, ninguna actividad tiene holgura 0. Kelley y Walker solo llamaban críticos a los trabajos de un proyecto cuyo fin fijado coincide con el más temprano [@kelley1959, p. 163]; Domínguez Machuca et al. llaman críticas, en ese caso, a las de **menor** holgura [@machuca1995, p. 339]. Con un plazo más corto, la holgura total sale **negativa**: el plan no cabe en el plazo, y las actividades con holgura negativa son las que habría que acelerar [@pmi2025, guía, p. 161]. Con un plazo de 12 días, Mecánicas tiene B, E, I, J y K con holgura −1. A y F tienen holgura 0, pero no son críticas: las críticas son las de holgura mínima, −1.
 
@@ -216,7 +216,7 @@ Si el aumento pasa de la holgura total, el proyecto se alarga, y sin un plazo fi
 - **Menos**, si otro camino que no pasa por ella toma el relevo. Si B pasa de 3 días a 1, B → E → I → J → K se queda en 11, pero A → E → I → J → K sigue durando 12, y el proyecto solo baja a 12.
 - **Nada**, si hay otro camino crítico que no pasa por ella. En la mudanza, acortar cualquier crítica que no sea F (A, B, C, D, E o H) no gana ni un día: siempre queda otro de sus cuatro caminos críticos con 9 días.
 
-La nueva duración no se ve a simple vista, pero se calcula: es la mayor entre la del camino más largo que pasa por la actividad, ya acortado, y la del camino más largo que no pasa por ella. Y acortar una actividad **no crítica** no sirve para nada: no está en ningún camino que dure lo que el proyecto, y la duración no cambia. En Mecánicas, aunque H durase 0 días, el proyecto seguiría durando 13. Cuánto cuesta acortar y qué actividades conviene elegir es el tema del capítulo 12.
+La nueva duración no se ve a simple vista, pero se calcula: es la mayor entre la del camino más largo que pasa por la actividad, ya acortado, y la del camino más largo que no pasa por ella. Y acortar una actividad **no crítica** no sirve para nada: no está en ningún camino que dure lo que el proyecto, y la duración no cambia. En Mecánicas, aunque H durase 0 días, el proyecto seguiría durando 13. Cuánto cuesta acortar y qué actividades conviene elegir es el tema del capítulo [](#sec-coste){.capitulo}.
 
 ::: {.callout-tip .ejemplo #ejemplo-holguras-retrasos title="Ejemplo reproducible · ¿Y si C tarda más?"}
 **Datos.** Mecánicas del Sureste. C dura 2 días y tiene holgura total 3 y libre 1.
@@ -347,18 +347,18 @@ Los manuales que trabajan con la red PERT calculan las holguras de las actividad
 - holgura de seguridad: TL(j) − TL(i) − d;
 - holgura independiente: máx (0, TE(j) − TL(i) − d).
 
-La total es siempre exacta, porque, como vimos en el capítulo 5, ES = TE(i) y LF = TL(j). Las otras tres suponen algo más: que TE(j) es el comienzo temprano de las sucesoras, y que TL(i) es el fin tardío de las predecesoras. Eso es cierto si del suceso j sale alguna actividad y si al suceso i llega alguna. Pero si de j **solo salen ficticias**, las sucesoras empiezan al final de esas ficticias, y TE(j) puede ser menor que su comienzo; y si a i **solo llegan ficticias**, TL(i) puede ser mayor que el fin tardío de las predecesoras.
+La total es siempre exacta, porque, como vimos en el capítulo [](#sec-tiempos){.capitulo}, ES = TE(i) y LF = TL(j). Las otras tres suponen algo más: que TE(j) es el comienzo temprano de las sucesoras, y que TL(i) es el fin tardío de las predecesoras. Eso es cierto si del suceso j sale alguna actividad y si al suceso i llega alguna. Pero si de j **solo salen ficticias**, las sucesoras empiezan al final de esas ficticias, y TE(j) puede ser menor que su comienzo; y si a i **solo llegan ficticias**, TL(i) puede ser mayor que el fin tardío de las predecesoras.
 
 Lo hemos comprobado con el núcleo del portal en más de 28 000 actividades de redes al azar: las fórmulas sobre los sucesos nunca dan más holgura de la que hay. A veces dan menos, y solo en esos casos: la libre, cuando del suceso j solo salen ficticias; la de seguridad, cuando al suceso i solo llegan ficticias; la independiente, en cualquiera de los dos. El error es prudente, porque nunca promete un margen que no existe, pero puede esconder parte del que hay.
 
-En Mecánicas no ocurre: de todos sus sucesos sale alguna actividad, y a todos llega alguna. En el ejercicio 7 del portal, sí. I va del suceso 5 al 8, empieza en 12, dura 9 y termina en 21. Del suceso 8 solo sale una ficticia de unicidad, que separa I de G y llega al suceso final, en 27. Sobre los sucesos, la holgura libre de I es TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0. Pero la sucesora de I es Fin, que empieza en 27, y su holgura libre es 6. El suceso 8 solo existe para que I y G no compartan sus dos sucesos, y su tiempo temprano es el propio fin de I. El «Aprende más» de la red PERT del portal advierte de este caso.
+En Mecánicas no ocurre: de todos sus sucesos sale alguna actividad, y a todos llega alguna. En «Nueve actividades con duraciones», un ejemplo del portal, sí. I va del suceso 5 al 8, empieza en 12, dura 9 y termina en 21. Del suceso 8 solo sale una ficticia de unicidad, que separa I de G y llega al suceso final, en 27. Sobre los sucesos, la holgura libre de I es TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0. Pero la sucesora de I es Fin, que empieza en 27, y su holgura libre es 6. El suceso 8 solo existe para que I y G no compartan sus dos sucesos, y su tiempo temprano es el propio fin de I. El «Aprende más» de la red PERT del portal advierte de este caso.
 
-::: {.callout-tip .ejemplo #ejemplo-holguras-sucesos title="Ejemplo reproducible · Las holguras del ejercicio 7"}
-**Datos.** El ejercicio 7 del portal: A 10 días, sin predecesoras; B 8, sin predecesoras; C 5 (B); D 4 (A, B); E 12, sin predecesoras; G 6 (E); H 7 (A, E); I 9 (E); J 8 (C, D, H). Su red PERT tiene 9 sucesos y 5 ficticias.
+::: {.callout-tip .ejemplo #ejemplo-holguras-sucesos title="Ejemplo reproducible · Las holguras de «Nueve actividades con duraciones»"}
+**Datos.** El ejemplo del portal «Nueve actividades con duraciones»: A 10 días, sin predecesoras; B 8, sin predecesoras; C 5 (B); D 4 (A, B); E 12, sin predecesoras; G 6 (E); H 7 (A, E); I 9 (E); J 8 (C, D, H). Su red PERT tiene 9 sucesos y 5 ficticias.
 
 **Predice.** Calcula sobre los sucesos las holguras libre, de seguridad e independiente de D, que va del suceso 4 al 7. Al suceso 4 solo llegan dos ficticias, una desde el final de A y otra desde el final de B.
 
-[Abrir: las holguras del ejercicio 7 en la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=26&rl=2&nota=en){.abrir target="_blank"}
+[Abrir: las holguras de «Nueve actividades con duraciones» en la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=26&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -368,7 +368,7 @@ Los tiempos son TE(4) = 10, TL(4) = 15, TE(7) = 19 y TL(7) = 19. Sobre los suces
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-holguras-sucesos title="Ejercicio · ¿Cuándo fallan las fórmulas?"}
-1. En el ejercicio 7, calcula sobre los sucesos la holgura libre de I y la de A, que va del suceso 1 al 2. Del suceso 2 solo salen dos ficticias. ¿Falla la fórmula en las dos?
+1. En «Nueve actividades con duraciones», calcula sobre los sucesos la holgura libre de I y la de A, que va del suceso 1 al 2. Del suceso 2 solo salen dos ficticias. ¿Falla la fórmula en las dos?
 2. ¿Por qué no basta con que de j solo salgan ficticias para que la holgura libre salga mal?
 
 <details>
@@ -385,7 +385,7 @@ Los tiempos son TE(4) = 10, TL(4) = 15, TE(7) = 19 y TL(7) = 19. Sobre los suces
 
 **¿Cuántas actividades críticas tiene un proyecto?** Domínguez Machuca et al., citando a Meredith y Mantel, afirman que en los proyectos reales las actividades críticas no suelen pasar del 10 % del total, y advierten que en los ejemplos de clase el porcentaje es mayor para simplificar [@machuca1995, p. 341]. En Mecánicas son 5 de 11, un 45 %; en la mudanza, 7 de 8.
 
-**Lo crítico, cuando las duraciones son inciertas.** Todo este capítulo supone que las duraciones son conocidas. Si no lo son, un camino con holgura pero con mucha incertidumbre puede acabar marcando el fin del proyecto. Es el tema de los capítulos 7 a 9, donde «crítica» deja de ser un sí o un no y pasa a ser una probabilidad.
+**Lo crítico, cuando las duraciones son inciertas.** Todo este capítulo supone que las duraciones son conocidas. Si no lo son, un camino con holgura pero con mucha incertidumbre puede acabar marcando el fin del proyecto. Es el tema de los capítulos [](#sec-tres){.capitulo} a [](#sec-montecarlo){.capitulo}, donde «crítica» deja de ser un sí o un no y pasa a ser una probabilidad.
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **La lista de todos los caminos**, en el último paso de la ruta guiada o del taller, con su duración; y el **Gantt**, con la holgura total de cada actividad como línea discontinua.

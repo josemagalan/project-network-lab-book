@@ -55,7 +55,7 @@ En la notación anglosajona, **FF** es a la vez la relación fin–fin y la holg
 | tₑ | Media de una duración: (a + 4m + b)/6 | 7 |
 | σ², σ | Varianza, ((b − a)/6)², y desviación típica de una duración o de un camino | 7 |
 | μ | Media de la duración de un camino o del proyecto | 7 |
-| T | Duración del proyecto (en el capítulo 12, la que se pide) | 9 |
+| T | Duración del proyecto (en el capítulo [](#sec-coste){.capitulo}, la que se pide) | 9 |
 | z, Φ | Valor tipificado, z = (plazo − μ)/σ, y función de distribución de la normal | 8 |
 | ρ | Coeficiente de correlación | 8 |
 | φ | Función de densidad de la normal | 8 |

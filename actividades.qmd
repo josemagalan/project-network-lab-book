@@ -54,7 +54,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [Ejemplo 6.3](06-holguras.qmd#ejemplo-holguras-libre) | La holgura libre de Mecánicas del Sureste | [6.3](06-holguras.qmd#sec-holguras-libre) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 6.4](06-holguras.qmd#ejemplo-holguras-retrasos) | ¿Y si C tarda más? | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [En el portal](06-holguras.qmd#sec-holguras-retrasos) | «Holguras» | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Ejemplo 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | Las holguras del ejercicio 7 | [6.6](06-holguras.qmd#sec-holguras-sucesos) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejemplo 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | Las holguras de «Nueve actividades con duraciones» | [6.6](06-holguras.qmd#sec-holguras-sucesos) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [En el portal](15-portal.qmd#sec-portal-ajustes) | «Las dos notaciones» | [15.3](15-portal.qmd#sec-portal-ajustes) |  |
 | [En el portal](15-portal.qmd#sec-portal-reproductor) | «Un error a propósito» | [15.4](15-portal.qmd#sec-portal-reproductor) |  |
 
@@ -288,7 +288,7 @@ Aquí están todas las cajas de trabajo del libro. Los **ejemplos reproducibles*
 | [En el portal](06-holguras.qmd#sec-holguras-retrasos) | «Holguras» | [6.4](06-holguras.qmd#sec-holguras-retrasos) | Ruta guiada | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Ejemplo 6.5](06-holguras.qmd#ejemplo-holguras-cuatro) | Una independiente más pequeña | [6.5](06-holguras.qmd#sec-holguras-cuatro) | Taller | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 6.5](06-holguras.qmd#ejercicio-holguras-cuatro) | Las conjeturas de Klastorin | [6.5](06-holguras.qmd#sec-holguras-cuatro) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Ejemplo 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | Las holguras del ejercicio 7 | [6.6](06-holguras.qmd#sec-holguras-sucesos) | Ruta guiada | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Ejemplo 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | Las holguras de «Nueve actividades con duraciones» | [6.6](06-holguras.qmd#sec-holguras-sucesos) | Ruta guiada | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Ejercicio 6.6](06-holguras.qmd#ejercicio-holguras-sucesos) | ¿Cuándo fallan las fórmulas? | [6.6](06-holguras.qmd#sec-holguras-sucesos) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 
 ### 7. Duraciones inciertas: tres tiempos {.unnumbered #a-cap-7}

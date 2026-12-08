@@ -15,7 +15,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 El cliente de Mecánicas del Sureste quiere el coche en 16 días. ¿Con qué probabilidad se lo entregan a tiempo?
 
-En el capítulo 7 calculamos la media y la varianza del camino crítico de las medias, B → E → I → J → K: μ = 85/6 ≈ 14,17 días y σ² = 69/36 ≈ 1,92 días². Con esos dos números, el PERT da la probabilidad de cumplir cualquier plazo. Antes de hacer la cuenta, hay que ver de dónde sale la curva que se usa: una **normal**.
+En el capítulo [](#sec-tres){.capitulo} calculamos la media y la varianza del camino crítico de las medias, B → E → I → J → K: μ = 85/6 ≈ 14,17 días y σ² = 69/36 ≈ 1,92 días². Con esos dos números, el PERT da la probabilidad de cumplir cualquier plazo. Antes de hacer la cuenta, hay que ver de dónde sale la curva que se usa: una **normal**.
 
 ### Por qué una normal
 
@@ -49,7 +49,7 @@ En Mecánicas, con el plazo de 16 días:
 - z = (16 − 14,17)/1,384 = 1,32;
 - en la tabla, Φ(1,32) = 0,9066. Sin redondear z, 0,9073.
 
-Según el cálculo del PERT, el taller cumple el plazo de 16 días algo más de 9 veces de cada 10. Con 15 días, z = 0,60 y la probabilidad baja a 0,7257. Con el plazo igual a la media, z = 0 y la probabilidad es exactamente 0,5: la normal es simétrica. No es una contradicción con el capítulo 7, donde la media de una actividad asimétrica no era el 50 %: aquí se supone que la suma ya es normal.
+Según el cálculo del PERT, el taller cumple el plazo de 16 días algo más de 9 veces de cada 10. Con 15 días, z = 0,60 y la probabilidad baja a 0,7257. Con el plazo igual a la media, z = 0 y la probabilidad es exactamente 0,5: la normal es simétrica. No es una contradicción con el capítulo [](#sec-tres){.capitulo}, donde la media de una actividad asimétrica no era el 50 %: aquí se supone que la suma ya es normal.
 
 **Al revés: el plazo para una probabilidad.** Si el taller quiere prometer una fecha que cumpla el 90 % de las veces, busca en la tabla la z que deja 0,90 a su izquierda, z = 1,28, y despeja el plazo:
 
@@ -72,14 +72,14 @@ La idea es tan antigua como el PERT. Malcolm et al. ya calculaban la probabilida
 
 **Errores frecuentes.** El paso a paso del portal reconoce tres, y te avisa si escribes uno de estos valores:
 
-- sumar las desviaciones típicas de las actividades en lugar de sus varianzas (capítulo 7);
+- sumar las desviaciones típicas de las actividades en lugar de sus varianzas (capítulo [](#sec-tres){.capitulo});
 - dividir entre la varianza, σ², en lugar de entre la desviación típica, σ;
 - dar 1 − P, la probabilidad de **no** cumplir el plazo.
 
 Y otros tres que conviene vigilar: en el plazo para una probabilidad, multiplicar z por σ² en lugar de por σ; usar la varianza de un camino que no es el crítico de las medias; y leer mal la tabla con una z negativa (Φ(−z) = 1 − Φ(z)). Sobre los redondeos: el portal da la probabilidad «de tabla», con z redondeada a dos decimales, y la exacta, y acepta las dos.
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-plazo title="Ejemplo reproducible · El plazo de Mecánicas"}
-**Datos.** Mecánicas del Sureste con las tres estimaciones del capítulo 7, el ejemplo «Mecánicas con tres tiempos (Ejercicio 6)» del apartado «El TCL y sus trampas». El portal propone un plazo de 16 días: la media más una desviación típica, redondeada hacia arriba.
+**Datos.** Mecánicas del Sureste con las tres estimaciones del capítulo [](#sec-tres){.capitulo}, el ejemplo «Mecánicas con tres tiempos» del apartado «El TCL y sus trampas». El portal propone un plazo de 16 días: la media más una desviación típica, redondeada hacia arriba.
 
 **Predice.** El paso a paso con predicción tiene cinco pasos: muestra el camino crítico de las medias y te pide μ, σ², z y la probabilidad. Escribe cada valor, pulsa **Comprobar** y después **Siguiente**. Después, cambia **Qué se calcula** a **Plazo para una probabilidad** y escribe 0,9 en **Probabilidad**: ¿qué plazo sale?
 
@@ -88,14 +88,14 @@ Y otros tres que conviene vigilar: en el plazo para una probabilidad, multiplica
 <details>
 <summary>**Ver el resultado**</summary>
 
-El camino crítico de las medias es B → E → I → J → K, con μ = 14,17 y σ² = 1,92. Con el plazo de 16 días, z = 1,32 y P = 0,9066 con la tabla (0,9073 sin redondear z). Para el 90 %, z = 1,28 y el plazo es de 15,94 días. En el primer paso, el portal añade una nota: «Casi crítico: B–F–I–J–K (14)». Es el camino del capítulo 6 y del 7, y en la sección -@sec-tcl-fusion veremos por qué importa.
+El camino crítico de las medias es B → E → I → J → K, con μ = 14,17 y σ² = 1,92. Con el plazo de 16 días, z = 1,32 y P = 0,9066 con la tabla (0,9073 sin redondear z). Para el 90 %, z = 1,28 y el plazo es de 15,94 días. En el primer paso, el portal añade una nota: «Casi crítico: B–F–I–J–K (14)». Es el camino del capítulo [](#sec-holguras){.capitulo} y del 7, y en la sección -@sec-tcl-fusion veremos por qué importa.
 </details>
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-tcl-plazo title="Ejercicio · De los dados al plazo"}
 1. Cuenta de cuántas maneras sale cada suma con dos dados y dibuja el resultado. ¿Qué forma tiene?
 2. Dos actividades en serie duran 6 o 10 semanas cada una, al 50 % e independientes. ¿Qué valores puede tomar la suma, y con qué probabilidad?
-3. Vuelve al ejercicio [](#ejercicio-tres-camino) del capítulo 7 (Probabilidad (TCL), nivel fácil, semilla 7). Calcula la probabilidad de terminar en el plazo de 24 semanas y el plazo que se cumple con un 90 % de probabilidad.
+3. Vuelve al ejercicio [](#ejercicio-tres-camino) del capítulo [](#sec-tres){.capitulo} (Probabilidad (TCL), nivel fácil, semilla 7). Calcula la probabilidad de terminar en el plazo de 24 semanas y el plazo que se cumple con un 90 % de probabilidad.
 
 [Abrir: Probabilidad (TCL), nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=tcl&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
 
@@ -170,7 +170,7 @@ Para cada situación, di cuál de las tres aproximaciones deja de valer:
 
 ¿Y si el camino que se retrasa no es el crítico?
 
-El proyecto termina cuando termina su **último** camino. Su duración es el máximo de las duraciones de los caminos, y para cumplir el plazo tienen que llegar a tiempo **todos**. Por eso la probabilidad de que el proyecto cumpla el plazo nunca es mayor que la del camino con menos probabilidad. Cada camino que llega al final con alguna posibilidad de retrasarse la baja un poco más. Es el **sesgo de la fusión** (en inglés, *merge bias*): donde se juntan varios caminos, se juntan también sus riesgos [@nicholas2012, p. 246]. Es la convergencia de caminos del capítulo 3, ahora con duraciones inciertas.
+El proyecto termina cuando termina su **último** camino. Su duración es el máximo de las duraciones de los caminos, y para cumplir el plazo tienen que llegar a tiempo **todos**. Por eso la probabilidad de que el proyecto cumpla el plazo nunca es mayor que la del camino con menos probabilidad. Cada camino que llega al final con alguna posibilidad de retrasarse la baja un poco más. Es el **sesgo de la fusión** (en inglés, *merge bias*): donde se juntan varios caminos, se juntan también sus riesgos [@nicholas2012, p. 246]. Es la convergencia de caminos del capítulo [](#sec-roy){.capitulo}, ahora con duraciones inciertas.
 
 El cálculo del PERT mira un solo camino, así que no ve la fusión, y por eso su probabilidad tiende a salir demasiado alta. (La normal de ese camino también puede equivocarse por su cuenta, en los dos sentidos, si el camino no se parece a una normal.) Klastorin lo llama el mayor problema del PERT clásico: siempre que hay caminos en paralelo, da estimaciones optimistas [@klastorin2004, p. 140].
 
@@ -188,7 +188,7 @@ La figura -@fig-tcl-fusion pone las dos ideas a la vista. Arriba, las dos rutas 
 
 **Mecánicas.** El primer paso del cálculo del PERT ya avisaba: «Casi crítico: B–F–I–J–K (14)». Por su cuenta, ese camino cumple el plazo de 16 días con P = 0,87, **menos** que el crítico de las medias (0,91), porque tiene bastante más varianza (3,17 frente a 1,92). La regla de tomar el crítico de las medias ni siquiera ha elegido el camino más arriesgado. ¿Se multiplican entonces 0,91 y 0,87? Tampoco: los dos caminos comparten B, I, J y K, y si B se retrasa, se retrasan los dos. No son independientes, y multiplicar como si lo fueran da una **cota por abajo**, 0,79, no la probabilidad. La probabilidad de que lleguen los dos a tiempo está entre esa cota y la del camino con menos probabilidad, 0,87 (sección -@sec-tcl-maximo).
 
-**Cómo se mide: la simulación.** Para saber la probabilidad del proyecto entero se puede **simular**: sortear una duración para cada actividad según su curva, calcular el fin del proyecto con las fechas de siempre, repetirlo muchas veces y contar en cuántas se cumple el plazo. El portal hace 10 000 réplicas con la beta-PERT de cada actividad; con la misma semilla sale siempre lo mismo, y **Otra simulación** cambia la semilla. El capítulo 9 lo explica a fondo; aquí basta con la idea. En Mecánicas, el plazo de 16 días se cumple en el 81 % de las réplicas, frente al 91 % de la normal, y la duración media es de 14,66 días, medio día más que los 14,17 del camino crítico de las medias (figura -@fig-tcl-proyecto).
+**Cómo se mide: la simulación.** Para saber la probabilidad del proyecto entero se puede **simular**: sortear una duración para cada actividad según su curva, calcular el fin del proyecto con las fechas de siempre, repetirlo muchas veces y contar en cuántas se cumple el plazo. El portal hace 10 000 réplicas con la beta-PERT de cada actividad; con la misma semilla sale siempre lo mismo, y **Otra simulación** cambia la semilla. El capítulo [](#sec-montecarlo){.capitulo} lo explica a fondo; aquí basta con la idea. En Mecánicas, el plazo de 16 días se cumple en el 81 % de las réplicas, frente al 91 % de la normal, y la duración media es de 14,66 días, medio día más que los 14,17 del camino crítico de las medias (figura -@fig-tcl-proyecto).
 
 ![Mecánicas del Sureste con tres tiempos en el caso «El proyecto entero» del portal: el histograma de 10 000 réplicas simuladas con la beta-PERT (semilla 2026) y la normal del camino crítico de las medias, con el plazo de 16 días. Captura del portal, generada con `figuras/08-capturas.cjs`.](figuras/08-proyecto-entero.png){#fig-tcl-proyecto fig-alt="Histograma de barras azul claro entre 11 y 20 días, con el máximo hacia 14 y una cola más larga a la derecha. Encima, una curva normal roja centrada en 14,17, más alta y más estrecha que el histograma y desplazada a la izquierda. Una línea vertical marca el plazo de 16 días. Debajo: Distancia KS 0,116."}
 
@@ -230,10 +230,10 @@ Cálculo del PERT: B → D, z = 0,89 y P = 0,8133 (0,8145 sin redondear). En «E
 
 Los tres casos de esta sección son sintéticos: un solo camino de actividades iguales. En «Pocas actividades» y «Asimetría», el plazo es la media, donde la normal da exactamente 0,5; en «Correlación», la media más una desviación típica. El portal compara la normal con la simulación de ese camino. Dos avisos para leerlos:
 
-- La normal de estos casos usa la media y la varianza de la **beta-PERT**, la curva que se sortea, y no las fórmulas del PERT. Así la diferencia mide solo la forma o la correlación. Como anunciaba el capítulo 7, la varianza de la beta-PERT es unas veces mayor que la del PERT (en las actividades del camino crítico de Mecánicas) y otras menor: en (0, 0, 12) es 2,86, no 4.
+- La normal de estos casos usa la media y la varianza de la **beta-PERT**, la curva que se sortea, y no las fórmulas del PERT. Así la diferencia mide solo la forma o la correlación. Como anunciaba el capítulo [](#sec-tres){.capitulo}, la varianza de la beta-PERT es unas veces mayor que la del PERT (en las actividades del camino crítico de Mecánicas) y otras menor: en (0, 0, 12) es 2,86, no 4.
 - La **distancia KS** (de Kolmogórov y Smirnov) es la mayor separación vertical entre la curva acumulada de la simulación y la de la normal. Cero es un ajuste perfecto; cuanto mayor, peor se parece la normal.
 
-**Pocas actividades.** El TCL necesita muchos sumandos. En el caso «Pocas actividades», cada actividad es una beta-PERT (0, 0, 12), muy asimétrica. Con 1 actividad, la probabilidad de terminar en la media o antes es 0,60, no 0,50, porque la mediana de una curva con la cola a la derecha queda por debajo de la media (capítulo 7); con 3 actividades, 0,55; con 10, 0,53; con 30, 0,51. La KS baja de 0,12 con 1 actividad a 0,05 con 3 y a 0,016 con 30. Las colas también se separan: con una actividad, la probabilidad de terminar en μ + 2σ o antes es 0,95, no 0,98 (cifra calculada con el núcleo del portal). Aquí la normal no siempre es optimista: en la media se queda corta. La forma puede equivocarse hacia los dos lados; la fusión, solo hacia abajo.
+**Pocas actividades.** El TCL necesita muchos sumandos. En el caso «Pocas actividades», cada actividad es una beta-PERT (0, 0, 12), muy asimétrica. Con 1 actividad, la probabilidad de terminar en la media o antes es 0,60, no 0,50, porque la mediana de una curva con la cola a la derecha queda por debajo de la media (capítulo [](#sec-tres){.capitulo}); con 3 actividades, 0,55; con 10, 0,53; con 30, 0,51. La KS baja de 0,12 con 1 actividad a 0,05 con 3 y a 0,016 con 30. Las colas también se separan: con una actividad, la probabilidad de terminar en μ + 2σ o antes es 0,95, no 0,98 (cifra calculada con el núcleo del portal). Aquí la normal no siempre es optimista: en la media se queda corta. La forma puede equivocarse hacia los dos lados; la fusión, solo hacia abajo.
 
 **Asimetría.** El caso «Asimetría» suma 3 actividades y mueve la más probable desde el centro (0, 6, 12) hasta el extremo (0, 0, 12). En la media, la simulación pasa de 0,50 a 0,55, y la KS, de 0,01 a 0,05: cuanto más asimétricas son las actividades, más tarda la suma en parecerse a una normal. Con m en el extremo, es el mismo caso que «Pocas actividades» con 3.
 
@@ -290,7 +290,7 @@ Tres lecturas:
 - **Casi todo es fusión.** La mayor parte de la caída aparece ya simulando con normales, sin cambiar la forma de las curvas.
 - **Compartir actividades amortigua la fusión.** Los caminos de Hillier y Lieberman comparten A, B y C, y se mueven juntos: el proyecto pierde poco. Las dos rutas de Klastorin no comparten nada, y pierde mucho.
 
-La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, las medias de las actividades son mayores (capítulo 7): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo 9 permite elegir la curva de cada actividad.
+La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, las medias de las actividades son mayores (capítulo [](#sec-tres){.capitulo}): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo [](#sec-montecarlo){.capitulo} permite elegir la curva de cada actividad.
 
 **Qué hacer con la normal.** Leerla como lo que es, la probabilidad de un solo camino. En un mismo modelo, la del proyecto nunca es mayor que la de ese camino, y por eso la normal suele quedar por encima de la real en cuanto hay caminos en paralelo. Pero no es una cota: la normal puede equivocarse por su cuenta en los dos sentidos (en «Pocas actividades», 0,500 frente a 0,596). Además, mirar los caminos casi críticos y su varianza, no solo el crítico, sobre todo donde se juntan muchos [@schonberger1981, pp. 69–70]; reservar un margen en el plazo; y, si la decisión importa, simular.
 
@@ -314,7 +314,7 @@ En el ejemplo [](#ejemplo-tcl-plazo), la normal decía que un plazo de 15,94 dí
 <details>
 <summary>**Ver la solución**</summary>
 
-Con 15,94 días, la simulación da 0,80: el plazo «del 90 %» solo se cumple 8 veces de cada 10. Con 15 días, la normal da 0,726 y la simulación, 0,612. Para cumplir de verdad el 90 % de las veces, harían falta unos 16,7 días (el percentil 90 de la simulación, capítulo 9).
+Con 15,94 días, la simulación da 0,80: el plazo «del 90 %» solo se cumple 8 veces de cada 10. Con 15 días, la normal da 0,726 y la simulación, 0,612. Para cumplir de verdad el 90 % de las veces, harían falta unos 16,7 días (el percentil 90 de la simulación, capítulo [](#sec-montecarlo){.capitulo}).
 </details>
 ::::
 
@@ -384,7 +384,7 @@ Con cov = 0, a = √8 ≈ 2,83 y α = 0: E[máx] = 20 + 2,83 · 0,399 ≈ 21,13.
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-tcl-maximo title="Ejercicio · Covarianza y Schonberger"}
-1. Comprueba la covarianza y la correlación de B → E → I → J → K y B → F → I → J → K con la tabla de Mecánicas del capítulo 7. ¿Qué correlación tendrían dos caminos sin actividades comunes?
+1. Comprueba la covarianza y la correlación de B → E → I → J → K y B → F → I → J → K con la tabla de Mecánicas del capítulo [](#sec-tres){.capitulo}. ¿Qué correlación tendrían dos caminos sin actividades comunes?
 2. Rehaz a mano las dos cuentas del ejemplo de Klastorin: enumera las seis combinaciones de A y B, con su probabilidad y la duración del proyecto, y calcula la duración esperada antes y después de hacer A más variable.
 3. Rehaz la tabla de Schonberger: dos actividades a la vez que duran 4, 5 o 6 días, con la misma probabilidad. ¿Cuánto dura el proyecto en media? ¿Y si cada una puede durar 3, 4, 5, 6 o 7 días?
 
@@ -405,7 +405,7 @@ Con cov = 0, a = √8 ≈ 2,83 y α = 0: E[máx] = 20 + 2,83 · 0,399 ≈ 21,13.
 
 **La agregación de riesgos.** Al sumar n duraciones independientes, la varianza crece como n, pero la desviación típica solo como √n. Un margen para todo el camino puede ser mucho menor que la suma de los márgenes de cada actividad. Es la base de los colchones (o amortiguadores) de la cadena crítica [@nicholas2012, p. 272], que se ven con los recursos en el capítulo -@sec-recursos (sección -@sec-recursos-colchones).
 
-**Comprimir con duraciones inciertas.** Cuando hay que acortar un proyecto con duraciones inciertas, Johnson y Schou (1990) proponen tres reglas: acortar la actividad del camino crítico de las medias con menor coste por periodo, la de mayor índice de criticidad o la de menor coste esperado por periodo [citados por @klastorin2004, p. 157]. La compresión se ve en el capítulo 12, y la criticidad, en el 9.
+**Comprimir con duraciones inciertas.** Cuando hay que acortar un proyecto con duraciones inciertas, Johnson y Schou (1990) proponen tres reglas: acortar la actividad del camino crítico de las medias con menor coste por periodo, la de mayor índice de criticidad o la de menor coste esperado por periodo [citados por @klastorin2004, p. 157]. La compresión se ve en el capítulo [](#sec-coste){.capitulo}, y la criticidad, en el 9.
 
 **El primer análisis de los supuestos.** MacCrimmon y Ryavec (1964) estudiaron con detalle matemático los supuestos del PERT, actividad a actividad y en la red, y midieron sus errores. El «Aprende más» del apartado «El TCL y sus trampas» del portal los cita junto a Schonberger.
 
@@ -414,7 +414,7 @@ Con cov = 0, a = √8 ≈ 2,83 y α = 0: E[máx] = 20 + 2,83 · 0,399 ≈ 21,13.
 - **Los ejemplos:** Mecánicas con tres tiempos, el de Klastorin, el de Hillier y Lieberman, las dos rutas, las dos tareas en paralelo y cualquier tabla propia.
 - **Aprende más**, en el apartado «El TCL y sus trampas»: por qué una normal, las tres aproximaciones, la fusión de caminos, los otros límites y la simulación.
 - **Probabilidad (TCL)**, en la pestaña Ejercicios: z, probabilidad y plazo, con error consecuente, y **La otra ruta**, con la probabilidad de que lleguen dos rutas a tiempo. **Ver la solución en M6** abre el mismo proyecto en este apartado.
-- Las ediciones de Klastorin y de Hillier y Lieberman que citan el portal y el libro: ver el capítulo 7.
+- Las ediciones de Klastorin y de Hillier y Lieberman que citan el portal y el libro: ver el capítulo [](#sec-tres){.capitulo}.
 :::
 
 ## Referencias del capítulo {.unnumbered #referencias}

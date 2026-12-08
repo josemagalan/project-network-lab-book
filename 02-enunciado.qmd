@@ -23,7 +23,7 @@ Un enunciado contiene tres tipos de información, y conviene buscarlos por separ
 - **Duraciones:** cuánto tarda cada actividad, con su unidad (días, semanas…).
 - **Frases de dependencia:** las que dicen que una actividad tiene que esperar a otra. Cada una da una o varias precedencias. Hay frases que parecen de dependencia y no lo son, como veremos en la sección siguiente.
 
-Escribiremos una precedencia como **A → B**: A tiene que terminar antes de que empiece B. Es la relación de fin a comienzo del capítulo 1, la única que usaremos hasta el capítulo 11.
+Escribiremos una precedencia como **A → B**: A tiene que terminar antes de que empiece B. Es la relación de fin a comienzo del capítulo [](#sec-redes){.capitulo}, la única que usaremos hasta el capítulo [](#sec-desfases){.capitulo}.
 
 Este es el enunciado de la mudanza de un laboratorio, uno de los que trae el portal:
 
@@ -130,12 +130,12 @@ Escribe las precedencias que da cada frase, o «ninguna». Las cuatro primeras s
 
 ¿Hay una sola forma de escribir la tabla?
 
-No: hay tres, y las tres dicen lo mismo. En el capítulo 1 escribimos la tabla de Mecánicas del Sureste **por sucesoras**: para cada actividad, las que van inmediatamente después. La forma más habitual, y la que usa el portal por defecto, es **por predecesoras**: para cada actividad, las que tienen que terminar antes de que empiece.
+No: hay tres, y las tres dicen lo mismo. En el capítulo [](#sec-redes){.capitulo} escribimos la tabla de Mecánicas del Sureste **por sucesoras**: para cada actividad, las que van inmediatamente después. La forma más habitual, y la que usa el portal por defecto, es **por predecesoras**: para cada actividad, las que tienen que terminar antes de que empiece.
 
 Los nombres varían según el texto. Las **predecesoras** también se llaman *precedentes*, y las **sucesoras**, *posteriores*, que es como las llama el portal. Muchos manuales en español hablan de **prelaciones**, y escriben las precedencias con el signo <: «A, B < E» quiere decir que A y B preceden a E.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-predecesoras title="Ejercicio · De sucesoras a predecesoras"}
-Escribe la tabla de Mecánicas del Sureste (tabla -@tbl-redes-mecanicas, en el capítulo 1) por predecesoras. Truco: recorre la tabla de sucesoras y, cada vez que veas que X tiene como sucesora a Y, apunta X en la fila de Y.
+Escribe la tabla de Mecánicas del Sureste (tabla -@tbl-redes-mecanicas, en el capítulo [](#sec-redes){.capitulo}) por predecesoras. Truco: recorre la tabla de sucesoras y, cada vez que veas que X tiene como sucesora a Y, apunta X en la fila de Y.
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -191,9 +191,9 @@ Una tabla puede estar bien escrita y, aun así, tener dos problemas: decir más 
 
 **Precedencias transitivas y redundantes.** Si A → B y B → E, entonces A también va antes que E, aunque ninguna frase lo diga: es una precedencia **transitiva**, que sale de encadenar otras. En la mudanza, «el transporte no puede empezar antes del inventario» da A → E, que ya estaba implicada por A → B → E (y por A → C → E). Una precedencia así se llama **redundante**: escribirla no cambia el proyecto, porque las demás ya la exigen.
 
-Una redundancia **no es un error**. La tabla con A → E describe el mismo proyecto que la tabla sin ella, y los tiempos y las holguras que se calculen serán los mismos. Pero conviene quitarla antes de dibujar. Cada precedencia redundante es una flecha de más en la red ROY, y en la red PERT puede obligar a dibujar ficticias que no hacen falta (capítulo 4). La tabla sin ninguna precedencia redundante es la **tabla depurada**: dice lo mismo que la original y no le sobra nada.
+Una redundancia **no es un error**. La tabla con A → E describe el mismo proyecto que la tabla sin ella, y los tiempos y las holguras que se calculen serán los mismos. Pero conviene quitarla antes de dibujar. Cada precedencia redundante es una flecha de más en la red ROY, y en la red PERT puede obligar a dibujar ficticias que no hacen falta (capítulo [](#sec-pert){.capitulo}). La tabla sin ninguna precedencia redundante es la **tabla depurada**: dice lo mismo que la original y no le sobra nada.
 
-Todo esto vale para las relaciones de fin a comienzo sin desfase, las únicas que usamos de momento. Con desfases (capítulo 11), A → B → C ya no implica necesariamente lo mismo que A → C.
+Todo esto vale para las relaciones de fin a comienzo sin desfase, las únicas que usamos de momento. Con desfases (capítulo [](#sec-desfases){.capitulo}), A → B → C ya no implica necesariamente lo mismo que A → C.
 
 **Ciclos.** Un **ciclo** es una cadena de precedencias que vuelve a su punto de partida: A → C, C → B y B → A. Cada actividad del ciclo tendría que esperar a terminar ella misma, así que ninguna de ellas puede empezar, y el proyecto no se puede completar (las actividades que no dependen del ciclo sí podrían empezar). Un ciclo no es un aviso, sino un **error**: casi siempre viene de una frase leída al revés, y hay que corregirlo antes de seguir. Con un ciclo tampoco hay tabla depurada, porque no tiene sentido preguntarse qué precedencias sobran en un proyecto imposible.
 
@@ -267,7 +267,7 @@ para cada actividad K:
 
 Al terminar, M es el cierre transitivo. Con n actividades, el algoritmo hace n³ comprobaciones, y no necesita que la tabla esté ordenada. Si hay un ciclo, lo delata: alguna actividad acaba llegando a sí misma, y la casilla (X, X) de su diagonal vale 1.
 
-El portal usa otro método, más directo cuando no hay ciclos. Primero ordena las actividades de modo que cada una vaya después de sus predecesoras (un **orden topológico**, que veremos en el capítulo 3). Después recorre ese orden al revés: lo que alcanza una actividad es lo que alcanzan sus sucesoras, más las propias sucesoras. Y marca X → Y como redundante si desde X se llega a otra predecesora de Y.
+El portal usa otro método, más directo cuando no hay ciclos. Primero ordena las actividades de modo que cada una vaya después de sus predecesoras (un **orden topológico**, que veremos en el capítulo [](#sec-roy){.capitulo}). Después recorre ese orden al revés: lo que alcanza una actividad es lo que alcanzan sus sucesoras, más las propias sucesoras. Y marca X → Y como redundante si desde X se llega a otra predecesora de Y.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-warshall title="Ejercicio · Roy y Warshall a mano"}
 Un proyecto tiene cuatro actividades y estas precedencias: A → B, A → C, B → C y C → D.
@@ -291,7 +291,7 @@ Un proyecto tiene cuatro actividades y estas precedencias: A → B, A → C, B �
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-enunciado-ampliaciones}
 
-**Electrona: un enunciado sin frases de dependencia.** Al abrir la pestaña «Del enunciado a la tabla», el portal muestra su ejercicio 5, Electrona. Describe las once fases de fabricación de un producto XYZ, y ninguna frase dice qué espera a qué: todas las precedencias hay que deducirlas de lo que hace cada fase. Es el tipo de enunciado más parecido a un proyecto real, en el que nadie escribe las precedencias por nosotros.
+**Electrona: un enunciado sin frases de dependencia.** Al abrir la pestaña «Del enunciado a la tabla», el portal muestra Electrona. Describe las once fases de fabricación de un producto XYZ, y ninguna frase dice qué espera a qué: todas las precedencias hay que deducirlas de lo que hace cada fase. Es el tipo de enunciado más parecido a un proyecto real, en el que nadie escribe las precedencias por nosotros.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-electrona title="Ejercicio · Electrona"}
 Las fases de fabricación del producto XYZ, con su duración en días, son: A) aprovisionamiento de materiales para fabricar los componentes X e Y (3); B) puesta a punto de la maquinaria que elabora los componentes X, Y y Z (1); C) aprovisionamiento de materiales para fabricar el componente Z (2); D) fabricar el componente Y (7); E) fabricar el componente Z (5); F) fabricar el componente X (6); G) transportar el componente X a la segunda sección (1); H) ensamblar los componentes Y y Z (2); I) transportar el subproducto YZ, ya ensamblado, a la segunda sección (1); J) ensamblar el componente X con el subproducto YZ, para obtener el producto final XYZ (3); K) envasado del producto (1).
@@ -314,11 +314,11 @@ Es la tabla que el portal da por correcta. Pulsa **Comprobar** con tu tabla para
 </details>
 ::::
 
-**Matrices y grafos.** El algoritmo de Roy y Warshall no es una rareza: Roy publicó a finales de los años cincuenta varios resultados pioneros sobre conexión y transitividad en grafos, en los mismos años en que desarrollaba el método de los potenciales del capítulo 1 [@bouyssou2019, p. 5].
+**Matrices y grafos.** El algoritmo de Roy y Warshall no es una rareza: Roy publicó a finales de los años cincuenta varios resultados pioneros sobre conexión y transitividad en grafos, en los mismos años en que desarrollaba el método de los potenciales del capítulo [](#sec-redes){.capitulo} [@bouyssou2019, p. 5].
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Enunciado al azar.** En el selector **Enunciado**, la opción **Enunciado al azar** escribe uno nuevo en uno de cuatro contextos (reformar una vivienda, lanzar un producto, organizar un congreso o mudar un laboratorio) y en tres niveles. En el difícil, el texto va en prosa, sin letras, con un recurso compartido y una precedencia redundante escrita a propósito.
-- **Abrir la tabla depurada** directamente como red ROY, como red PERT o en el taller, con los botones de debajo de la validación. Es el paso a los capítulos 3 y 4.
+- **Abrir la tabla depurada** directamente como red ROY, como red PERT o en el taller, con los botones de debajo de la validación. Es el paso a los capítulos [](#sec-roy){.capitulo} y [](#sec-pert){.capitulo}.
 - **Preparar un enunciado.** El profesorado puede pegar su propio texto, subrayarlo y escribir la solución, y compartirlo con un enlace. Se explica en el capítulo [](#sec-taller-enunciado){.capitulo}.
 :::
 

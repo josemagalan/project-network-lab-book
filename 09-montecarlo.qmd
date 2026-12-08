@@ -54,14 +54,14 @@ Stanislaw Ulam, John von Neumann y Nicholas Metropolis. Fotografías del Los Ala
 
 La idea llegó a los proyectos pocos años después de nacer el PERT. Van Slyke la explicó así: «hacer Montecarlo» con una red PERT es aplicar el algoritmo del camino más largo a una serie larga de realizaciones, cada una con una duración sorteada para cada actividad según su distribución [@vanslyke1963, p. 843]. Ya entonces hacía 10 000 réplicas [@vanslyke1963, p. 849], las mismas que el portal, y señalaba la ventaja principal: la media del PERT clásico nunca sale larga y casi siempre sale corta, mientras que la de la simulación no tiene sesgo y no necesita el teorema central del límite [@vanslyke1963, p. 844].
 
-Un proyecto tiene más en común con la Primitiva de lo que parece. En el capítulo 8, el taller de Mecánicas del Sureste cumplía el plazo de 16 días con una probabilidad de 0,91 según la normal del camino crítico, y de 0,81 «simulando». La segunda cifra sale de sortear duraciones en lugar de números, y de mirar caminos en lugar de diagonales. Este capítulo lo cuenta despacio y saca de la simulación todo lo que da, que es bastante más que una probabilidad.
+Un proyecto tiene más en común con la Primitiva de lo que parece. En el capítulo [](#sec-tcl){.capitulo}, el taller de Mecánicas del Sureste cumplía el plazo de 16 días con una probabilidad de 0,91 según la normal del camino crítico, y de 0,81 «simulando». La segunda cifra sale de sortear duraciones en lugar de números, y de mirar caminos en lugar de diagonales. Este capítulo lo cuenta despacio y saca de la simulación todo lo que da, que es bastante más que una probabilidad.
 
 ### La receta
 
 Una simulación de Montecarlo de una red repite cuatro pasos [@klastorin2004, pp. 143–145; @nicholas2012, p. 252; @williams2002, p. 100; @hillier2001, pp. 1119–1121]:
 
 1. **Sortear** una duración para cada actividad, según su curva.
-2. **Calcular** con esas duraciones las fechas tempranas y tardías y las holguras, como en los capítulos 5 y 6.
+2. **Calcular** con esas duraciones las fechas tempranas y tardías y las holguras, como en los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}.
 3. **Anotar** la duración del proyecto y qué actividades tienen holgura total 0: las críticas de esa réplica.
 4. **Repetir** muchas veces y **contar**: en cuántas réplicas se cumple el plazo, cuánto dura el proyecto de media, cuántas veces es crítica cada actividad.
 
@@ -83,7 +83,7 @@ Mecánicas tiene once actividades, nueve de ellas inciertas (H y K duran siempre
 | 4 | 1,47 | 4,13 | 5,37 | 8,21 | 3,92 | 3,35 | 1,94 | 1,16 | 3,53 | 13,73 | B E I J K |
 | 5 | 2,25 | 3,77 | 2,07 | 8,11 | 4,51 | 4,93 | 2,38 | 1,46 | 2,49 | 13,64 | B F I J K |
 
-Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimales, y la del proyecto se calcula sin redondear: al sumar las celdas puede salir una centésima de diferencia). En la primera, el camino crítico es el de las medias, B → E → I → J → K: 2,97 + 4,49 + 1,69 + 3,55 + 1 = 13,70 días. En la segunda, C se alarga hasta 6,11 días y el crítico es C → G → I → J → K, un camino que en la red de las medias tiene 2,67 días de holgura (14,17 − 11,50). En la quinta, F dura 4,93 y manda B → F → I → J → K, el casi crítico de los capítulos 7 y 8 (en el 6, el camino con 1 día de holgura). En cada réplica hay al menos un camino crítico; cuál es, cambia de una a otra.
+Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimales, y la del proyecto se calcula sin redondear: al sumar las celdas puede salir una centésima de diferencia). En la primera, el camino crítico es el de las medias, B → E → I → J → K: 2,97 + 4,49 + 1,69 + 3,55 + 1 = 13,70 días. En la segunda, C se alarga hasta 6,11 días y el crítico es C → G → I → J → K, un camino que en la red de las medias tiene 2,67 días de holgura (14,17 − 11,50). En la quinta, F dura 4,93 y manda B → F → I → J → K, el casi crítico de los capítulos [](#sec-tres){.capitulo} y [](#sec-tcl){.capitulo} (en el 6, el camino con 1 día de holgura). En cada réplica hay al menos un camino crítico; cuál es, cambia de una a otra.
 
 **Los empates.** Si en una réplica dos caminos duran lo mismo y son los más largos, los dos son críticos, y todas sus actividades tienen holgura total 0. Con duraciones continuas casi no pasa; con duraciones enteras o discretas pasa a menudo. El portal cuenta como críticas, en cada réplica, todas las actividades con holgura total 0.
 
@@ -96,7 +96,7 @@ Con las medias, el camino crítico es B → D, de 19,3 semanas; el PERT clásico
 Con más actividades, las combinaciones se disparan. Si cada una de las nueve actividades inciertas de Mecánicas tuviera solo tres valores, ya serían 3⁹ = 19 683; con curvas continuas, infinitas. Entonces se simula [@klastorin2004, p. 145].
 
 ::: {.callout-tip .ejemplo #ejemplo-mc-simular title="Ejemplo reproducible · Réplica a réplica"}
-**Datos.** Mecánicas del Sureste con los tres tiempos del capítulo 7, el ejemplo «Mecánicas con tres tiempos (Ejercicio 6)» del apartado «Montecarlo e índices». La vista **Réplica a réplica** enseña las 20 primeras réplicas de la simulación: en cada caja, la duración sorteada de la actividad.
+**Datos.** Mecánicas del Sureste con los tres tiempos del capítulo [](#sec-tres){.capitulo}, el ejemplo «Mecánicas con tres tiempos» del apartado «Montecarlo e índices». La vista **Réplica a réplica** enseña las 20 primeras réplicas de la simulación: en cada caja, la duración sorteada de la actividad.
 
 **Predice.** Con **Predecir: la duración**, calcula a mano cuánto dura el proyecto en la réplica 1 y escríbelo; **Comprobar** pinta los tiempos y el camino crítico, y la réplica entra en el histograma de la derecha. Sigue con las demás. Después, cambia a **Predecir: el camino crítico**.
 
@@ -141,20 +141,20 @@ Una cifra sorprende: un plazo de 14,17 días, la duración media del camino crí
 
 ### Percentiles: el plazo para una probabilidad
 
-El **percentil** p es la menor duración t que se cumple en una proporción p de las réplicas o más; con 10 000 réplicas, dicho de forma sencilla, la duración que no se supera en el p % de ellas [@hillier2001, p. 1122]. Es la respuesta directa a la pregunta del capítulo 8 al revés: ¿qué plazo prometo si quiero cumplirlo el 90 % de las veces?
+El **percentil** p es la menor duración t que se cumple en una proporción p de las réplicas o más; con 10 000 réplicas, dicho de forma sencilla, la duración que no se supera en el p % de ellas [@hillier2001, p. 1122]. Es la respuesta directa a la pregunta del capítulo [](#sec-tcl){.capitulo} al revés: ¿qué plazo prometo si quiero cumplirlo el 90 % de las veces?
 
 | | P50 | P80 | P90 | P95 |
 |:-|:-:|:-:|:-:|:-:|
 | Simulación | 14,54 | 15,93 | 16,69 | 17,37 |
 | Normal del camino crítico | 14,17 | 15,33 | 15,94 | 16,44 |
 
-Para cumplir el 90 % de las veces, el taller tiene que prometer 16,7 días, o 17 si trabaja con días enteros, y no los 15,94 que daba la normal en el capítulo 8. El P50, la **mediana**, es 14,54: queda algo por debajo de la media, 14,66, porque la cola de la derecha es más larga que la de la izquierda.
+Para cumplir el 90 % de las veces, el taller tiene que prometer 16,7 días, o 17 si trabaja con días enteros, y no los 15,94 que daba la normal en el capítulo [](#sec-tcl){.capitulo}. El P50, la **mediana**, es 14,54: queda algo por debajo de la media, 14,66, porque la cola de la derecha es más larga que la de la izquierda.
 
 **La suma de los más probables.** Nicholas y Steyn simulan un camino de ocho actividades cuya suma de duraciones más probables es de 130 días, y encuentran que esa duración solo se cumple un 15 % de las veces: cada m es realista, pero su suma no lo es [@nicholas2012, p. 254]. En Mecánicas pasa lo mismo. La suma de las m del camino crítico es 3 + 4 + 2 + 3 + 1 = 13 días, y solo se cumple en el 14 % de las réplicas.
 
 ### Dónde se pierde el medio día
 
-El capítulo 3 anunció que la **convergencia** de caminos volvería con las duraciones inciertas. Aquí está. En la red de Mecánicas, I es convergente: empieza cuando terminan E, F y G. En la red de las medias empieza el día 7,67; en la simulación, su comienzo medio es el día 8,13. Cada réplica espera a la última de sus tres predecesoras, y la media de la última es mayor que la última de las medias. Lo mismo pasa en K, que espera a D, H y J: empieza de media el día 13,66, frente al 13,17 de la red de las medias. Casi todo el medio día de retraso esperado se pierde en la convergencia de I. Es la fusión de caminos del capítulo 8, ahora dentro de la red.
+El capítulo [](#sec-roy){.capitulo} anunció que la **convergencia** de caminos volvería con las duraciones inciertas. Aquí está. En la red de Mecánicas, I es convergente: empieza cuando terminan E, F y G. En la red de las medias empieza el día 7,67; en la simulación, su comienzo medio es el día 8,13. Cada réplica espera a la última de sus tres predecesoras, y la media de la última es mayor que la última de las medias. Lo mismo pasa en K, que espera a D, H y J: empieza de media el día 13,66, frente al 13,17 de la red de las medias. Casi todo el medio día de retraso esperado se pierde en la convergencia de I. Es la fusión de caminos del capítulo [](#sec-tcl){.capitulo}, ahora dentro de la red.
 
 **Con discretas, la curva va a saltos.** En el ejemplo de Klastorin, el 60 % de las veces el proyecto dura exactamente 25 semanas, la duración máxima. Por eso el P50, el P80 y el P90 valen los tres 25: la función de distribución salta de 0,4 a 1 justo ahí.
 
@@ -199,7 +199,7 @@ En los dos casos, el error baja como 1/√n: **con 100 veces más réplicas, el 
 
 **Cerca de 0 o de 1.** El intervalo de la proporción es una aproximación (la de Wald) que va bien cuando hay al menos unos 10 casos de cada clase: n·p y n·(1 − p). Con un suceso raro falla, y si el suceso no ha salido nunca da un intervalo de anchura cero: si ninguna de 1 000 réplicas pasa del plazo, p = 0 ± 0, como si el retraso fuera imposible. Para esos casos, el portal da el **intervalo de Wilson** [@wilson1927], que no se queda en anchura cero: con 0 retrasos en 1 000 réplicas va de 0 a 0,0038 (la fórmula, en la sección -@sec-mc-indices). Para hacerlo de cabeza está la **regla del tres**: si un suceso no ha salido en n réplicas, su probabilidad, con un 95 % de confianza, no pasa de 3/n, porque (1 − 3/n)ⁿ ≈ e⁻³ ≈ 0,05.
 
-**Lo que el intervalo no mide.** Todos estos intervalos miden el error de **muestreo**: cuánto cambiaría la cifra con otra semilla. No dicen nada de los **supuestos**. Con un millón de réplicas se conoce muy bien la probabilidad del modelo, pero si las curvas o la independencia no son las buenas, el modelo puede estar lejos del proyecto: en el capítulo 10, la probabilidad de cumplir 20 días es 0,91 con la beta-PERT y 0,605 con la triangular.
+**Lo que el intervalo no mide.** Todos estos intervalos miden el error de **muestreo**: cuánto cambiaría la cifra con otra semilla. No dicen nada de los **supuestos**. Con un millón de réplicas se conoce muy bien la probabilidad del modelo, pero si las curvas o la independencia no son las buenas, el modelo puede estar lejos del proyecto: en el capítulo [](#sec-caso){.capitulo}, la probabilidad de cumplir 20 días es 0,91 con la beta-PERT y 0,605 con la triangular.
 
 La figura -@fig-mc-loteria lo enseña con la Primitiva: la diagonal y, como contraste, los números consecutivos del ejercicio [](#ejercicio-mc-simular). Con 100 sorteos, la diagonal sale 3 veces: 0,03, poco más de la mitad del valor exacto. Con 10 000, 0,047, y con un millón, 0,0485. El error absoluto es menor para el suceso raro (con 10 000 sorteos, ± 0,004 frente a ± 0,010), pero en proporción es mucho mayor: un 9 % del valor frente a un 2 %. Para estimar bien algo que pasa poco hacen falta muchas más réplicas.
 
@@ -265,7 +265,7 @@ En Mecánicas (figura -@fig-mc-indices):
 
 Y por caminos: B → E → I → J → K es crítico en el 52,9 % de las réplicas; B → F → I → J → K, en el 37,6 %; C → G → I → J → K, en el 5,2 %; D → K, en el 2,6 %, y A → E → I → J → K, en el 1,7 %. Los demás, nunca.
 
-La lectura cambia la idea de «camino crítico». El de las medias solo lo es la mitad de las veces. B → F → I → J → K, con 1/6 de día de holgura en la red de las medias, lo es más de un tercio de las veces: es el camino casi crítico y muy incierto que los capítulos 7 y 8 pedían vigilar. Sin empates, la criticidad de una actividad es la suma de la de sus caminos: E está en B → E → I → J → K y en A → E → I → J → K, y 0,529 + 0,017 = 0,546.
+La lectura cambia la idea de «camino crítico». El de las medias solo lo es la mitad de las veces. B → F → I → J → K, con 1/6 de día de holgura en la red de las medias, lo es más de un tercio de las veces: es el camino casi crítico y muy incierto que los capítulos [](#sec-tres){.capitulo} y [](#sec-tcl){.capitulo} pedían vigilar. Sin empates, la criticidad de una actividad es la suma de la de sus caminos: E está en B → E → I → J → K y en A → E → I → J → K, y 0,529 + 0,017 = 0,546.
 
 **Los empates, otra vez.** En el ejemplo discreto de Klastorin, la cuenta exacta da a A, B, C y D criticidades de 0,068, 0,320, 0,660 y 0,388. El PERT señalaba B y D, pero la actividad con más probabilidad de ser crítica es C [@klastorin2004, p. 143]: el 60 % de las veces dura 25 semanas, más que cualquier otro camino. Como hay empates, la criticidad de los tres caminos suma 1,048 y no 1. La sección -@sec-mc-indices lo explica.
 
@@ -277,7 +277,7 @@ Si una actividad de criticidad c se acorta un poco, δ, la duración esperada de
 |:-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Baja la duración media | 0,100 | 0,097 | 0,090 | 0,053 | 0,037 | 0,005 | 0,003 |
 
-Son prácticamente las criticidades multiplicadas por 0,1. Acortar K rinde lo mismo que en un proyecto sin incertidumbre; acortar D casi no sirve, aunque sea la actividad más larga. La criticidad dice dónde compensa acortar, siempre que se pueda y al coste que sea. Van Slyke sugirió elegir la actividad de mayor criticidad para comprimir un proyecto incierto [citado por @klastorin2004, p. 157]; el coste entra en el capítulo 12.
+Son prácticamente las criticidades multiplicadas por 0,1. Acortar K rinde lo mismo que en un proyecto sin incertidumbre; acortar D casi no sirve, aunque sea la actividad más larga. La criticidad dice dónde compensa acortar, siempre que se pueda y al coste que sea. Van Slyke sugirió elegir la actividad de mayor criticidad para comprimir un proyecto incierto [citado por @klastorin2004, p. 157]; el coste entra en el capítulo [](#sec-coste){.capitulo}.
 
 ::: {.callout-tip .ejemplo #ejemplo-mc-criticidad title="Ejemplo reproducible · Los índices de Mecánicas"}
 **Datos.** Mecánicas en «Montecarlo e índices», vista **Índices**: la tabla de índices de cada actividad, el tornado en espejo, la tabla de caminos con su criticidad y la red ROY coloreada por criticidad.
@@ -337,7 +337,7 @@ Williams lo cuenta con un programa de defensa con tres líneas de trabajo: const
 
 Para verlos juntos, el portal usa un **diagrama de tornado**. Es un gráfico de barras horizontales, una por elemento (aquí, una por actividad), ordenadas de la más larga, arriba, a la más corta, abajo: la silueta se estrecha hacia abajo como un embudo, y de ahí el nombre. Se lee de un vistazo qué pocos elementos mueven el resultado y cuáles casi no importan. La guía del PMI lo recoge entre las herramientas del análisis cuantitativo de riesgos, con los elementos ordenados por su correlación con el resultado [@pmi2025, guía, pp. 197–198]: la mitad derecha del gráfico del portal, la de la crucialidad, es exactamente eso. El portal lo hace **en espejo**: dos tornados espalda con espalda, con la criticidad hacia la izquierda y la crucialidad hacia la derecha, y las actividades ordenadas por uno de los dos índices (figura -@fig-mc-indices). Las actividades con barras largas a los dos lados, como B, piden las dos clases de atención; las que solo la tienen a un lado, como K (crítica siempre, crucialidad 0), solo una.
 
-**Más incertidumbre, más retraso.** Schonberger sostuvo que, con caminos en paralelo, más variabilidad en las duraciones alarga la duración esperada del proyecto [@schonberger1981, pp. 66–67]; el capítulo 8 lo vio con un ejemplo de Klastorin. Acebes et al. [-@acebes2015, p. 26] lo comprueban por simulación y añaden que, al hacer más incierta una actividad, su criticidad apenas cambia y su crucialidad crece. En Mecánicas se ve haciendo F más incierta sin tocar su media, 3,83:
+**Más incertidumbre, más retraso.** Schonberger sostuvo que, con caminos en paralelo, más variabilidad en las duraciones alarga la duración esperada del proyecto [@schonberger1981, pp. 66–67]; el capítulo [](#sec-tcl){.capitulo} lo vio con un ejemplo de Klastorin. Acebes et al. [-@acebes2015, p. 26] lo comprueban por simulación y añaden que, al hacer más incierta una actividad, su criticidad apenas cambia y su crucialidad crece. En Mecánicas se ve haciendo F más incierta sin tocar su media, 3,83:
 
 | F (a, m, b) | Duración media | P(≤ 16) | Criticidad de F | Crucialidad de F |
 |:-:|:-:|:-:|:-:|:-:|
@@ -382,7 +382,7 @@ En (a), B (1,000 en la cuenta exacta); en (b), B todavía (0,862 frente a 0,504)
 <details>
 <summary>**Ver la solución**</summary>
 
-1. Para acortar, por criticidad: K (1), y después I y J (0,97) y B (0,90), si se pueden acortar. El coste se ve en el capítulo 12. Para reducir la incertidumbre, por crucialidad: B, y después I y F.
+1. Para acortar, por criticidad: K (1), y después I y J (0,97) y B (0,90), si se pueden acortar. El coste se ve en el capítulo [](#sec-coste){.capitulo}. Para reducir la incertidumbre, por crucialidad: B, y después I y F.
 2. Percentil 90, unas 32,8 semanas; P(T ≤ 33) ≈ 0,91 (la normal del camino crítico daría 0,94); criticidad de F ≈ 0,41. El portal acepta los tiempos con ± una clase del histograma y las probabilidades con ± 0,05. La actividad crítica en más réplicas y la más crucial es A, que está al principio de todos los caminos. Para prometer un plazo que, según el modelo, se cumpla con un 90 % de probabilidad, 32,8 semanas: el percentil 90, no la media (29,6). No es lo mismo que un 90 % de confianza, que mide lo bien estimado que está ese percentil (sección -@sec-mc-indices).
 </details>
 ::::
@@ -403,11 +403,11 @@ Hasta aquí, cada actividad se ha sorteado con la beta-PERT de sus tres tiempos.
 
 Las cuatro primeras dan casi lo mismo, y las tres últimas, proyectos muy distintos. Van Slyke hizo la misma prueba con uniformes y triangulares: las medias cambiaban, pero las actividades más críticas eran las mismas, y concluyó que, para planificar, el resultado era esencialmente el mismo [@vanslyke1963, pp. 849–850]. En Mecánicas no pasa: con la triangular y la uniforme cambia hasta el camino más crítico. La razón está en la media y la varianza de cada curva:
 
-- La **normal truncada** y la **lognormal** se construyen con la media y la varianza de las fórmulas del PERT, y la **beta clásica** es casi la beta-PERT (capítulo 7). Cambia la forma; el centro y la anchura apenas cambian (truncar en 0 solo los mueve si una actividad puede acercarse a 0).
+- La **normal truncada** y la **lognormal** se construyen con la media y la varianza de las fórmulas del PERT, y la **beta clásica** es casi la beta-PERT (capítulo [](#sec-tres){.capitulo}). Cambia la forma; el centro y la anchura apenas cambian (truncar en 0 solo los mueve si una actividad puede acercarse a 0).
 - La **triangular** tiene media (a + m + b)/3, y la **uniforme**, (a + b)/2: no usa m. Con actividades sesgadas a la derecha, como B (2, 3, 8) o F (2, 3, 9), las medias crecen. La de F pasa de 3,83 con la beta-PERT a 4,67 con la triangular y a 5,5 con la uniforme, y B → F → I → J → K se convierte en el camino más largo.
 - La **discreta** de tres puntos conserva la media de la beta-PERT, pero con el 1/6 de probabilidad en cada extremo tiene mucha más varianza: la de B es 3,89, frente a 1,03. Más varianza en caminos paralelos, más retraso esperado: la media del proyecto sube a 15,87 sin que haya cambiado ninguna media. Como todas sus actividades son discretas, el portal da la cuenta exacta de las 19 683 combinaciones.
 
-**El proyecto de Hillier y Lieberman.** Hillier y Lieberman simulan su proyecto con triangulares y 1 000 réplicas, y obtienen una probabilidad de cumplir el plazo de 47 semanas de 0,591, frente a 0,84 de la normal [@hillier2001, pp. 1120–1121]. El portal da 0,600 con triangulares y 0,814 con la beta-PERT (capítulo 8). La diferencia entre 0,59 y 0,81 no es un error de la simulación, que con 1 000 réplicas es de ± 0,03: es la curva.
+**El proyecto de Hillier y Lieberman.** Hillier y Lieberman simulan su proyecto con triangulares y 1 000 réplicas, y obtienen una probabilidad de cumplir el plazo de 47 semanas de 0,591, frente a 0,84 de la normal [@hillier2001, pp. 1120–1121]. El portal da 0,600 con triangulares y 0,814 con la beta-PERT (capítulo [](#sec-tcl){.capitulo}). La diferencia entre 0,59 y 0,81 no es un error de la simulación, que con 1 000 réplicas es de ± 0,03: es la curva.
 
 **¿Qué curva elegir?** Williams [-@williams2002, pp. 129–130] repasa las candidatas: la uniforme solo sirve en casos especiales; la normal puede dar duraciones negativas; quedan la beta, la triangular y la gamma. La beta cuesta de entender a quien planifica; la triangular se entiende bien, aunque tiene límites absolutos; la gamma sirve cuando no se quiere un límite superior. Nicholas y Steyn añaden las distribuciones sacadas de datos de proyectos anteriores [@nicholas2012, p. 252]. Lo importante es la coherencia: a, m y b no significan lo mismo para cualquier curva. Si quien estimó tenía en mente la beta-PERT, simular con la triangular de los mismos tres números es usar otra estimación, más pesimista. La pregunta útil no es qué curva es la verdadera, sino qué quería decir quien dio los tres números.
 
@@ -427,7 +427,7 @@ Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más cr
 
 :::: {.callout-note .ejercicio #ejercicio-mc-curva title="Ejercicio · Otras curvas"}
 1. Abre el proyecto de Hillier y Lieberman en «Montecarlo e índices», primero con la beta-PERT y después con la triangular. ¿Cuánto vale P(≤ 47) en cada caso? ¿Por qué sube la duración media de 44,36 a 46,17 semanas?
-2. En el capítulo 7, una actividad de 3, 5 y 13 días tenía media 6 y, con la beta-PERT, un 55 % de probabilidad de durar 6 días o menos. Compruébalo con una tabla propia de una sola actividad y el plazo en 6.
+2. En el capítulo [](#sec-tres){.capitulo}, una actividad de 3, 5 y 13 días tenía media 6 y, con la beta-PERT, un 55 % de probabilidad de durar 6 días o menos. Compruébalo con una tabla propia de una sola actividad y el plazo en 6.
 
 [Abrir: Hillier y Lieberman con triangulares](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m7&ue=hl&ug=tri&nota=en){.abrir target="_blank"}
 [Abrir: una actividad de 3, 5 y 13 días, plazo 6](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m7&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGcPGsPGMRgcPERdjUA&ud=6&nota=en){.abrir target="_blank"}
@@ -525,7 +525,7 @@ A, con 0,97, frente a 0,21 de B. Con Pearson, al revés: 0,01 y 1,00. El tornado
 - **Descargas:** el código en Python y el proyecto en JSON (`python3 pnl_montecarlo.py proyecto.json`, con `--reps`, `--seed` y `--json`).
 - **Aprende más**, en el apartado «Montecarlo e índices»: la criticidad y sus límites, los empates, la crucialidad, los dos índices a la vez, la significación, las curvas, el error de la simulación, la hipótesis de Schonberger y el código en Python.
 - **Montecarlo**, en la pestaña Ejercicios: **Leer una simulación**, **Discretas a mano** y **Réplicas a mano**, con error consecuente en las dos a mano. **Ver la solución en M7** abre el mismo proyecto en este apartado.
-- Las ediciones de Klastorin y de Hillier y Lieberman que citan el portal y el libro: ver el capítulo 7.
+- Las ediciones de Klastorin y de Hillier y Lieberman que citan el portal y el libro: ver el capítulo [](#sec-tres){.capitulo}.
 :::
 
 ## Referencias del capítulo {.unnumbered #referencias}

@@ -5,7 +5,7 @@
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
 
-- llevar un proyecto de principio a fin con todo lo visto en los capítulos 2 a 9;
+- llevar un proyecto de principio a fin con todo lo visto en los capítulos [](#sec-enunciado){.capitulo} a [](#sec-montecarlo){.capitulo};
 - deducir las precedencias de un enunciado que no las dice, y declarar los supuestos que haces;
 - pasar de la red determinista a los tres tiempos, y de la normal a la simulación, explicando por qué cambian las respuestas;
 - resumir el análisis en un informe que responda a la dirección: qué plazo comprometer, qué vigilar y dónde actuar.
@@ -13,7 +13,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 Electrona, S.A., fabrica productos electrónicos y se plantea fabricar uno nuevo, XYZ, con los equipos que ya tiene. El enunciado del portal describe las once fases del proceso y pregunta qué actividades determinan la duración mínima de la fabricación y cuál es. Este capítulo añade la pregunta que de verdad le llega a quien planifica: **un cliente quiere el primer lote en 19 días; ¿se puede firmar?**
 
-Responderla bien exige todo lo visto hasta aquí, en el mismo orden que la tabla de preguntas del capítulo 1 (sección -@sec-redes-preguntas). Cada sección de este capítulo es un capítulo anterior aplicado a Electrona; la última junta las respuestas en un informe. En el lenguaje de la guía del PMI, lo que sale de aquí es un **cronograma** y, cuando lo aprueba quien tiene que aprobarlo, su **línea base**: la versión aprobada del cronograma, que sirve de referencia para comparar con lo que de verdad pasa [@pmi2025, guía, p. 47].
+Responderla bien exige todo lo visto hasta aquí, en el mismo orden que la tabla de preguntas del capítulo [](#sec-redes){.capitulo} (sección -@sec-redes-preguntas). Cada sección de este capítulo es un capítulo anterior aplicado a Electrona; la última junta las respuestas en un informe. En el lenguaje de la guía del PMI, lo que sale de aquí es un **cronograma** y, cuando lo aprueba quien tiene que aprobarlo, su **línea base**: la versión aprobada del cronograma, que sirve de referencia para comparar con lo que de verdad pasa [@pmi2025, guía, p. 47].
 
 Los resultados no se dan sin más: antes de cada uno, el texto pide una predicción. Merece la pena hacerla de verdad, con papel y lápiz.
 
@@ -33,7 +33,7 @@ Las fases de fabricación del producto XYZ, con su duración en días, son:
 - **J** · ensamblar el componente X con el subproducto YZ, para obtener el producto final XYZ (3);
 - **K** · envasado del producto (1).
 
-Ninguna frase dice qué espera a qué. Cada precedencia hay que deducirla de lo que hace la fase: un componente se fabrica cuando están sus materiales y la maquinaria; se transporta cuando está fabricado; se ensambla cuando han llegado las piezas. Es el ejercicio de las ampliaciones del capítulo 2 (ejercicio [](#ejercicio-enunciado-electrona)), que allí quedó fuera del recorrido básico. Esta es la tabla:
+Ninguna frase dice qué espera a qué. Cada precedencia hay que deducirla de lo que hace la fase: un componente se fabrica cuando están sus materiales y la maquinaria; se transporta cuando está fabricado; se ensambla cuando han llegado las piezas. Es el ejercicio de las ampliaciones del capítulo [](#sec-enunciado){.capitulo} (ejercicio [](#ejercicio-enunciado-electrona)), que allí quedó fuera del recorrido básico. Esta es la tabla:
 
 | Actividad | Nombre | Duración | Predecesoras | Por qué |
 |:-:|:--|:-:|:-:|:--|
@@ -51,9 +51,9 @@ Ninguna frase dice qué espera a qué. Cada precedencia hay que deducirla de lo 
 
 : La tabla de precedencias de Electrona. {#tbl-caso-tabla}
 
-Las comprobaciones del capítulo 2 salen limpias: no hay ciclos ni precedencias redundantes; A, B y C son las iniciales, y K la final.
+Las comprobaciones del capítulo [](#sec-enunciado){.capitulo} salen limpias: no hay ciclos ni precedencias redundantes; A, B y C son las iniciales, y K la final.
 
-**Un supuesto que hay que escribir.** «La maquinaria que elabora los componentes X, Y y Z» es un recurso compartido, y compartir un recurso no es una precedencia (capítulo 2). Pero si fuera una sola máquina, D, E y F no podrían hacerse a la vez, y todo lo que sigue sería falso. **Este capítulo supone que hay una línea de fabricación para cada componente.** Un buen plan deja escritos sus supuestos; qué pasa cuando no se cumplen es el tema del capítulo -@sec-recursos, sobre recursos (ejercicio [](#ejercicio-recursos-electrona)).
+**Un supuesto que hay que escribir.** «La maquinaria que elabora los componentes X, Y y Z» es un recurso compartido, y compartir un recurso no es una precedencia (capítulo [](#sec-enunciado){.capitulo}). Pero si fuera una sola máquina, D, E y F no podrían hacerse a la vez, y todo lo que sigue sería falso. **Este capítulo supone que hay una línea de fabricación para cada componente.** Un buen plan deja escritos sus supuestos; qué pasa cuando no se cumplen es el tema del capítulo -@sec-recursos, sobre recursos (ejercicio [](#ejercicio-recursos-electrona)).
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-tabla title="Ejemplo reproducible · Electrona, frase a frase"}
 **Datos.** El enunciado de Electrona en «Del enunciado a la tabla», con la ruta paso a paso en modo predicción.
@@ -81,11 +81,11 @@ Nada. B → G ya está implicada por B → F y F → G: X no se puede transporta
 
 ## Las dos redes [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-caso-redes}
 
-**La red ROY** (figura -@fig-caso-roy) se ordena por niveles, como en el capítulo 3: A, B y C en el primero; D, E y F en el segundo; G y H en el tercero; I, J y K, uno por nivel. Hay cinco actividades convergentes, con varias predecesoras: D, E, F, H y J. Las dos que juntan caminos largos son H, donde se encuentran Y y Z, y J, donde se encuentran X e YZ. Las dos volverán cuando las duraciones sean inciertas.
+**La red ROY** (figura -@fig-caso-roy) se ordena por niveles, como en el capítulo [](#sec-roy){.capitulo}: A, B y C en el primero; D, E y F en el segundo; G y H en el tercero; I, J y K, uno por nivel. Hay cinco actividades convergentes, con varias predecesoras: D, E, F, H y J. Las dos que juntan caminos largos son H, donde se encuentran Y y Z, y J, donde se encuentran X e YZ. Las dos volverán cuando las duraciones sean inciertas.
 
 ![La red ROY de Electrona, con Inicio y Fin, tal como la dibuja el taller del portal (paso 8). Cada caja lleva la duración arriba; las demás casillas se llenan al calcular las fechas. Captura del portal, generada con `figuras/10-capturas.cjs`.](figuras/10-roy.png){#fig-caso-roy fig-alt="Red ROY de Electrona. Del nodo Inicio salen flechas a A, B y C. A va a F y a D; B va a F, D y E; C va a E. F va a G; D y E van a H; H va a I; G e I van a J; J va a K y K a Fin. Cada caja muestra su duración: A 3, B 1, C 2, D 7, E 5, F 6, G 1, H 2, I 1, J 3, K 1."}
 
-**La red PERT.** Antes de dibujarla, la pregunta del capítulo 4: ¿cuántas ficticias harán falta? Con las reglas de los conjuntos, se mira la tabla de posteriores. Las de A son {D, F}; las de B, {D, E, F}; las de C, {E}. Hay actividades con las mismas posteriores (D y E, {H}; G e I, {J}), pero en ninguno de esos pares coinciden también las predecesoras, así que no hay ficticias por la regla de los conjuntos iguales. Pero las posteriores de A y las de C están **contenidas** en las de B: B termina en un suceso propio, el 2, del que salen dos ficticias, una al suceso donde empiezan D y F (f1, del 2 al 3) y otra al suceso donde empieza E (f2, del 2 al 4). f1 dice que D y F esperan también a B; f2, que E espera a B. Las dos son ficticias de dependencia; no hay ninguna de unicidad.
+**La red PERT.** Antes de dibujarla, la pregunta del capítulo [](#sec-pert){.capitulo}: ¿cuántas ficticias harán falta? Con las reglas de los conjuntos, se mira la tabla de posteriores. Las de A son {D, F}; las de B, {D, E, F}; las de C, {E}. Hay actividades con las mismas posteriores (D y E, {H}; G e I, {J}), pero en ninguno de esos pares coinciden también las predecesoras, así que no hay ficticias por la regla de los conjuntos iguales. Pero las posteriores de A y las de C están **contenidas** en las de B: B termina en un suceso propio, el 2, del que salen dos ficticias, una al suceso donde empiezan D y F (f1, del 2 al 3) y otra al suceso donde empieza E (f2, del 2 al 4). f1 dice que D y F esperan también a B; f2, que E espera a B. Las dos son ficticias de dependencia; no hay ninguna de unicidad.
 
 El resultado son 2 ficticias y 10 sucesos (figura -@fig-caso-pert). No se puede hacer con menos: el comparador del portal lo confirma, y todos sus métodos, desde el dibujo progresivo hasta el mínimo exacto, dan la misma red. Electrona es fácil para todos; Mecánicas, con tres ficticias, lo era menos.
 
@@ -119,7 +119,7 @@ Si B termina en el suceso de comienzo de D y F, también A termina ahí, porque 
 
 Electrona tiene seis caminos de Inicio a Fin. Antes de calcular, una predicción: ¿cuál es el más largo, y cuánto dura?
 
-La pasada hacia delante y la pasada hacia atrás del capítulo 5 dan una duración de **17 días**, y el camino crítico es **A → D → H → I → J → K** (3 + 7 + 2 + 1 + 3 + 1). Es la respuesta a la pregunta del enunciado: las actividades que determinan la duración mínima son los materiales de X e Y, fabricar Y, los dos ensamblajes, el transporte de YZ y el envasado.
+La pasada hacia delante y la pasada hacia atrás del capítulo [](#sec-tiempos){.capitulo} dan una duración de **17 días**, y el camino crítico es **A → D → H → I → J → K** (3 + 7 + 2 + 1 + 3 + 1). Es la respuesta a la pregunta del enunciado: las actividades que determinan la duración mínima son los materiales de X e Y, fabricar Y, los dos ensamblajes, el transporte de YZ y el envasado.
 
 | | A | B | C | D | E | F | G | H | I | J | K |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -134,13 +134,13 @@ La pasada hacia delante y la pasada hacia atrás del capítulo 5 dan una duraci�
 
 En la red PERT, los tiempos de los sucesos (temprano y tardío) son: 1 (0, 0), 2 (1, 3), 3 (3, 3), 4 (2, 5), 5 (10, 10), 6 (9, 12), 7 (12, 12), 8 (13, 13), 9 (16, 16) y 10 (17, 17).
 
-**Cómo se leen las holguras.** La puesta a punto (B) tiene 2 días de holgura total y 1 de holgura libre. Si se retrasa 1 día, no retrasa a nadie. Si se retrasa 2, termina en 3: D y F empiezan igualmente en 3, porque esperan también a A, pero E empieza un día tarde; el proyecto, no. Con 3 días de retraso, se retrasa el proyecto. Las ramas C → E y F → G tienen 3 días de holgura cada una, y la holgura está «guardada» al final de cada rama, en E y en G (capítulo 6): C y F tienen holgura libre 0, porque consumirla retrasa a su sucesora, aunque no al proyecto.
+**Cómo se leen las holguras.** La puesta a punto (B) tiene 2 días de holgura total y 1 de holgura libre. Si se retrasa 1 día, no retrasa a nadie. Si se retrasa 2, termina en 3: D y F empiezan igualmente en 3, porque esperan también a A, pero E empieza un día tarde; el proyecto, no. Con 3 días de retraso, se retrasa el proyecto. Las ramas C → E y F → G tienen 3 días de holgura cada una, y la holgura está «guardada» al final de cada rama, en E y en G (capítulo [](#sec-holguras){.capitulo}): C y F tienen holgura libre 0, porque consumirla retrasa a su sucesora, aunque no al proyecto.
 
 Los seis caminos, de más largo a más corto, son A D H I J K (17 días), B D H I J K (15), A F G J K (14), C E H I J K (14), B E H I J K (13) y B F G J K (12). El segundo y el tercero quedan a 2 y 3 días del crítico. Con duraciones fijas, eso parece mucho margen. Con duraciones inciertas, no tanto.
 
 ![Diagrama de Gantt de Electrona a fechas tempranas. Las actividades críticas van en rojo, como en el portal; a la derecha de las demás, el rectángulo de trazos es su holgura total. Figura propia, generada con `figuras/10-gantt.py`.](figuras/10-gantt.svg){#fig-caso-gantt fig-alt="Diagrama de Gantt con once barras, de A a K, y un eje de días del 0 al 17. En rojo, las críticas: A de 0 a 3, D de 3 a 10, H de 10 a 12, I de 12 a 13, J de 13 a 16 y K de 16 a 17. En azul, con su holgura total en un rectángulo de trazos: B de 0 a 1 con holgura hasta 3; C de 0 a 2 con holgura hasta 5; E de 2 a 7 con holgura hasta 10; F de 3 a 9 con holgura hasta 12; G de 9 a 10 con holgura hasta 13."}
 
-**¿Y si…?** La herramienta del capítulo 6 da una primera pista de lo que vendrá. Si fabricar X (F) dura 9 días en lugar de 6, consume toda su holgura y hay dos caminos críticos, de 17 días. Si dura 10, el proyecto pasa a 18 días y el crítico es A → F → G → J → K. La puesta a punto, con 4 días, también haría 18, por B → D → H → I → J → K. El camino crítico no es una propiedad fija de la red: depende de las duraciones, y las duraciones nunca son tan fijas como parecen.
+**¿Y si…?** La herramienta del capítulo [](#sec-holguras){.capitulo} da una primera pista de lo que vendrá. Si fabricar X (F) dura 9 días en lugar de 6, consume toda su holgura y hay dos caminos críticos, de 17 días. Si dura 10, el proyecto pasa a 18 días y el crítico es A → F → G → J → K. La puesta a punto, con 4 días, también haría 18, por B → D → H → I → J → K. El camino crítico no es una propiedad fija de la red: depende de las duraciones, y las duraciones nunca son tan fijas como parecen.
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-fechas title="Ejemplo reproducible · ¿Y si fabricar X dura 10 días?"}
 **Datos.** Electrona en el taller, en el diagrama de Gantt, con la herramienta **¿Y si…?** aplicada a F.
@@ -185,9 +185,9 @@ Las duraciones del enunciado salieron de «varias pruebas de fabricación». Son
 | tₑ | 3,33 | 1,33 | 2,33 | 7,17 | 5,33 | 7,83 | 1 | 2,17 | 1 | 3,17 | 1 |
 | σ² | 0,444 | 0,111 | 0,444 | 0,25 | 0,444 | 4,694 | 0 | 0,028 | 0 | 0,25 | 0 |
 
-: Los tres tiempos de Electrona, en días, con la media tₑ = (a + 4m + b)/6 y la varianza σ² = ((b − a)/6)² del capítulo 7. {#tbl-caso-tres}
+: Los tres tiempos de Electrona, en días, con la media tₑ = (a + 4m + b)/6 y la varianza σ² = ((b − a)/6)² del capítulo [](#sec-tres){.capitulo}. {#tbl-caso-tres}
 
-Todas las medias de las actividades inciertas suben respecto a m, porque sus curvas están sesgadas a la derecha (capítulo 7). F es la que más: de 6 a 7,83 días, con una varianza diez veces mayor que la de cualquier otra.
+Todas las medias de las actividades inciertas suben respecto a m, porque sus curvas están sesgadas a la derecha (capítulo [](#sec-tres){.capitulo}). F es la que más: de 6 a 7,83 días, con una varianza diez veces mayor que la de cualquier otra.
 
 Con las medias, ¿sigue siendo crítico A → D → H → I → J → K? Sí: dura 3,33 + 7,17 + 2,17 + 1 + 3,17 + 1 = **17,83 días**, con una varianza de 0,444 + 0,25 + 0,028 + 0 + 0,25 + 0 = **0,972** (σ ≈ 0,99). Pero A → F → G → J → K ha subido de 14 a 16,33 días, y su varianza es 5,39, más de cinco veces la del crítico. Ese camino es el protagonista de las dos secciones siguientes.
 
@@ -217,7 +217,7 @@ tₑ = (5 + 4 · 6 + 18)/6 = 47/6 ≈ 7,83 días; σ² = ((18 − 5)/6)² = (13/
 
 ## ¿Se pueden prometer 19 días? La normal [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-caso-normal}
 
-El cálculo del PERT del capítulo 8 toma el camino crítico de las medias y supone que su duración es normal:
+El cálculo del PERT del capítulo [](#sec-tcl){.capitulo} toma el camino crítico de las medias y supone que su duración es normal:
 
 $$
 z = \frac{19 - 17{,}833}{0{,}986} = 1{,}18 \qquad P(T \le 19) = 0{,}881.
@@ -225,9 +225,9 @@ $$
 
 Es el valor de la tabla de la normal; el portal, que no redondea z, da 0,882. Según esta cuenta, firmar 19 días es aceptar un riesgo de algo más del 10 %. Y el plazo con un 90 % de probabilidad sería 17,833 + 1,28 · 0,986 = 19,10 días. (μ = 107/6 se escribe con tres decimales: con 17,83, z saldría 1,19.)
 
-**La trampa.** El camino A → F → G → J → K, por sí solo, cumple los 19 días con una probabilidad de 0,875: casi la misma que el crítico. La normal del camino crítico no lo ve, porque sus medias suman menos, aunque su varianza sea cinco veces mayor. Pero el proyecto necesita que se cumplan **los dos**: si cada uno se cumple unas 88 veces de cada 100, el proyecto no puede llegar a 88. Es la fusión de caminos del capítulo 8.
+**La trampa.** El camino A → F → G → J → K, por sí solo, cumple los 19 días con una probabilidad de 0,875: casi la misma que el crítico. La normal del camino crítico no lo ve, porque sus medias suman menos, aunque su varianza sea cinco veces mayor. Pero el proyecto necesita que se cumplan **los dos**: si cada uno se cumple unas 88 veces de cada 100, el proyecto no puede llegar a 88. Es la fusión de caminos del capítulo [](#sec-tcl){.capitulo}.
 
-¿Cuánto baja? El capítulo 8 da dos cotas. Por arriba, la menor de las probabilidades de los caminos: 0,875. Por abajo, el producto de las probabilidades de todos los caminos, 0,882 · 0,875 · 0,981 · … = 0,756, que sería la respuesta si los caminos fueran independientes; como comparten A, J y K, es una cota por abajo. Las dos cotas son de la **normal del PERT**: valen para un modelo en el que cada actividad es normal, con las medias y varianzas de la tabla -@tbl-caso-tres. Con ese modelo, la probabilidad está entre 0,756 y 0,875, y para saber dónde hay que simular.
+¿Cuánto baja? El capítulo [](#sec-tcl){.capitulo} da dos cotas. Por arriba, la menor de las probabilidades de los caminos: 0,875. Por abajo, el producto de las probabilidades de todos los caminos, 0,882 · 0,875 · 0,981 · … = 0,756, que sería la respuesta si los caminos fueran independientes; como comparten A, J y K, es una cota por abajo. Las dos cotas son de la **normal del PERT**: valen para un modelo en el que cada actividad es normal, con las medias y varianzas de la tabla -@tbl-caso-tres. Con ese modelo, la probabilidad está entre 0,756 y 0,875, y para saber dónde hay que simular.
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-normal title="Ejemplo reproducible · El plazo de Electrona"}
 **Datos.** Electrona con tres tiempos en el apartado «El TCL y sus trampas», con el plazo de 19 días, en el paso a paso con predicción. Es también el plazo que propone el portal: la media más una desviación típica, redondeada hacia arriba.
@@ -260,7 +260,7 @@ Es el valor de la tabla de la normal; el portal, que no redondea z, da 0,882. Se
 
 Antes de mirar: la probabilidad de cumplir 19 días que da la simulación con la beta-PERT, ¿tendría que caer entre las dos cotas de la sección anterior, 0,756 y 0,875? ¿Por qué?
 
-La simulación del capítulo 9, con la beta-PERT en todas las actividades, 10 000 réplicas y la semilla 2026, da una duración media de **18,18 días** (± 0,03), frente a los 17,83 de PERT, con una desviación típica de 1,35 y réplicas entre 14,80 y 26,58 días. Y **P(T ≤ 19) = 0,771** (± 0,008), frente a 0,882 de la normal: más cerca de la cota de abajo que de la de arriba (figura -@fig-caso-duracion).
+La simulación del capítulo [](#sec-montecarlo){.capitulo}, con la beta-PERT en todas las actividades, 10 000 réplicas y la semilla 2026, da una duración media de **18,18 días** (± 0,03), frente a los 17,83 de PERT, con una desviación típica de 1,35 y réplicas entre 14,80 y 26,58 días. Y **P(T ≤ 19) = 0,771** (± 0,008), frente a 0,882 de la normal: más cerca de la cota de abajo que de la de arriba (figura -@fig-caso-duracion).
 
 Pero 0,771 sale de otro modelo, y las cotas no valen para él. Para separar lo que se debe a la fusión de caminos de lo que se debe a la curva, conviene poner cada cifra con su modelo (plazo de 19 días; en las simulaciones, semilla 2026):
 
@@ -273,19 +273,19 @@ Pero 0,771 sale de otro modelo, y las cotas no valen para él. Para separar lo q
 
 : P(T ≤ 19) en Electrona según el modelo. {#tbl-caso-modelos}
 
-La simulación con normales da 0,782, dentro de las cotas: la caída desde 0,882 es la fusión (el truncamiento en 0 apenas cuenta aquí). De 0,782 a 0,771, la beta-PERT; pero ese escalón, 0,011, es del tamaño del error de muestreo de cada cifra, ± 0,008. Con 100 000 réplicas y la misma semilla, el error baja a ± 0,003 y el reparto se ve mejor: 0,787 con normales y 0,764 con la beta-PERT, así que la curva resta 0,023. Es el mismo reparto que hacía el capítulo 8 con Mecánicas.
+La simulación con normales da 0,782, dentro de las cotas: la caída desde 0,882 es la fusión (el truncamiento en 0 apenas cuenta aquí). De 0,782 a 0,771, la beta-PERT; pero ese escalón, 0,011, es del tamaño del error de muestreo de cada cifra, ± 0,008. Con 100 000 réplicas y la misma semilla, el error baja a ± 0,003 y el reparto se ve mejor: 0,787 con normales y 0,764 con la beta-PERT, así que la curva resta 0,023. Es el mismo reparto que hacía el capítulo [](#sec-tcl){.capitulo} con Mecánicas.
 
 ![Electrona con tres tiempos en el apartado «Montecarlo e índices» del portal: histograma de las 10 000 réplicas con la normal del camino crítico de las medias, función de distribución con los percentiles y tabla de resultados, con el plazo de 19 días y el percentil 90. Captura del portal, generada con `figuras/10-capturas.cjs`.](figuras/10-duracion.png){#fig-caso-duracion fig-alt="A la izquierda, histograma de la duración simulada, entre 14 y 27 días, con la curva normal de media 17,83 superpuesta: el histograma queda desplazado a la derecha y tiene una cola larga. Una línea vertical marca el plazo de 19 días. A la derecha, arriba, la función de distribución simulada y la normal, con P50, P80 y P90 marcados; abajo, la tabla: media 18,18 frente a 17,83; desviación 1,35 frente a 0,99; P(duración ≤ 19) 0,771 frente a 0,882; P50 18,04 frente a 17,83; P80 19,15 frente a 18,66; P90 19,87 frente a 19,10."}
 
 **Qué plazo se cumple con un 90 %.** Los percentiles de la simulación son P50 = 18,04, P80 = 19,15, **P90 = 19,87** y P95 = 20,62 días; la normal daba 17,83, 18,66, 19,10 y 19,46. Para prometer con un 90 % de probabilidad hacen falta **20 días**: P(T ≤ 20) = 0,911. La media de PERT, 17,83, solo se cumple un 43 % de las veces, y la duración determinista, 17 días, un 18 %.
 
-**Dónde se pierde el tiempo.** Por el mismo argumento del capítulo 9, el retraso aparece donde se juntan caminos. En J, que espera a X (por G) y a YZ (por I), el comienzo medio en la simulación es 14,02, frente a 13,67 en la red de las medias. En H, que espera a Y y a Z, no hay diferencia apreciable: los dos llegan casi siempre a la vez que en la red de las medias, porque a la rama de Z le sobra tiempo. Casi todo el retraso medio del proyecto (0,35 días) aparece en J, igual que en I con Mecánicas.
+**Dónde se pierde el tiempo.** Por el mismo argumento del capítulo [](#sec-montecarlo){.capitulo}, el retraso aparece donde se juntan caminos. En J, que espera a X (por G) y a YZ (por I), el comienzo medio en la simulación es 14,02, frente a 13,67 en la red de las medias. En H, que espera a Y y a Z, no hay diferencia apreciable: los dos llegan casi siempre a la vez que en la red de las medias, porque a la rama de Z le sobra tiempo. Casi todo el retraso medio del proyecto (0,35 días) aparece en J, igual que en I con Mecánicas.
 
-**Criticidad y crucialidad** (figura -@fig-caso-indices). J y K son críticas siempre; A, un 98,5 % de las veces; H e I, un 78 %; D, un 76 %. **F y G, solo un 22 %**: el camino A → F → G → J → K es el crítico en una réplica de cada cinco, y casi nunca lo son los demás. La crucialidad cuenta otra historia. **F (0,53) y A (0,52) están casi empatadas** en cabeza, por delante de J (0,41) y D (0,31). F es crítica pocas veces, pero cuando lo es, alarga mucho el proyecto, por su cola larga: mueve la duración del proyecto tanto como A. K, crítica siempre, tiene crucialidad 0, porque dura siempre 1 día (capítulo 9).
+**Criticidad y crucialidad** (figura -@fig-caso-indices). J y K son críticas siempre; A, un 98,5 % de las veces; H e I, un 78 %; D, un 76 %. **F y G, solo un 22 %**: el camino A → F → G → J → K es el crítico en una réplica de cada cinco, y casi nunca lo son los demás. La crucialidad cuenta otra historia. **F (0,53) y A (0,52) están casi empatadas** en cabeza, por delante de J (0,41) y D (0,31). F es crítica pocas veces, pero cuando lo es, alarga mucho el proyecto, por su cola larga: mueve la duración del proyecto tanto como A. K, crítica siempre, tiene crucialidad 0, porque dura siempre 1 día (capítulo [](#sec-montecarlo){.capitulo}).
 
 ![Electrona en la vista «Índices» del portal: tornado en espejo, con la criticidad a la izquierda y la crucialidad de Pearson a la derecha, y red ROY coloreada por criticidad. Captura del portal, generada con `figuras/10-capturas.cjs`.](figuras/10-indices.png){#fig-caso-indices fig-alt="A la izquierda, tornado en espejo ordenado por criticidad: J 1,00 y crucialidad 0,41; K 1,00 y 0,00; A 0,98 y 0,52; H 0,78 y 0,08; I 0,78 y 0,00; D 0,76 y 0,31; F 0,22 y 0,53; G 0,22 y 0,00; C 0,01 y 0,02; E 0,01 y 0,01; B 0,00 y 0,00. A la derecha, la red ROY con cada caja coloreada según su criticidad, más oscura cuanto mayor: A, D, H, I, J y K oscuras; F y G claras; B, C y E casi blancas."}
 
-**La curva importa.** Si quien dio los tres tiempos estaba pensando en una triangular, y no en la beta-PERT, la media sube a 19,92 días y P(T ≤ 19) baja a 0,40 (capítulo 9). Merece la pena preguntarlo antes de firmar.
+**La curva importa.** Si quien dio los tres tiempos estaba pensando en una triangular, y no en la beta-PERT, la media sube a 19,92 días y P(T ≤ 19) baja a 0,40 (capítulo [](#sec-montecarlo){.capitulo}). Merece la pena preguntarlo antes de firmar.
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-simulacion title="Ejemplo reproducible · La simulación de Electrona"}
 **Datos.** Electrona con tres tiempos en «Montecarlo e índices», con el plazo de 19 días y el percentil 90; después, la vista **Índices**.
@@ -311,7 +311,7 @@ Con los índices de Electrona:
 <details>
 <summary>**Ver la solución**</summary>
 
-1. Las de más criticidad: J y K, siempre críticas, y A. Acortar 0,1 días cualquiera de las tres baja la media unos 0,1 días; D, 0,076; F, solo 0,022 (son aproximadamente la criticidad por 0,1, como en el capítulo 9). Otra cosa es si se pueden acortar y a qué coste: el capítulo 12.
+1. Las de más criticidad: J y K, siempre críticas, y A. Acortar 0,1 días cualquiera de las tres baja la media unos 0,1 días; D, 0,076; F, solo 0,022 (son aproximadamente la criticidad por 0,1, como en el capítulo [](#sec-montecarlo){.capitulo}). Otra cosa es si se pueden acortar y a qué coste: el capítulo [](#sec-coste){.capitulo}.
 2. F, aunque A tenga casi la misma crucialidad. La incertidumbre de F es la que se puede reducir: es un diseño nuevo, y una prueba piloto acorta su cola. Si con esa prueba F pasara a (5, 6, 12), P(T ≤ 19) subiría de 0,77 a 0,86; si A durase siempre su media, solo a 0,82.
 </details>
 ::::
@@ -331,12 +331,12 @@ Lo que se entrega a la dirección no es una red, ni un histograma: es una respue
 
 **Dónde acortar,** si se puede y compensa: los materiales de X e Y, el ensamblaje final y el envasado, que son críticos casi siempre. El coste de hacerlo se estudia aparte.
 
-**Supuestos.** Una línea de fabricación por componente; duraciones independientes entre sí; los tres tiempos del jefe de producción, leídos como una beta-PERT. Si dos fases en paralelo necesitan a la vez el mismo equipo o la misma máquina, no caben juntas: es una restricción de recursos (capítulo 13), el calendario cambia y el plazo se alarga. Si solo comparten una causa común de retraso (el mismo proveedor, una especificación mal cerrada), depende de dónde estén: en un mismo camino, ensancha su curva y baja la probabilidad de cumplir 20 días; en caminos paralelos, y con la misma curva para cada fase, hace que lleguen juntos y la sube hacia la del camino peor (sección -@sec-tcl-maximo). Si los tres tiempos se pensaron como una triangular, el riesgo es mucho mayor: con la triangular, 20 días se cumplen solo 6 veces de cada 10 (0,605).
+**Supuestos.** Una línea de fabricación por componente; duraciones independientes entre sí; los tres tiempos del jefe de producción, leídos como una beta-PERT. Si dos fases en paralelo necesitan a la vez el mismo equipo o la misma máquina, no caben juntas: es una restricción de recursos (capítulo [](#sec-recursos){.capitulo}), el calendario cambia y el plazo se alarga. Si solo comparten una causa común de retraso (el mismo proveedor, una especificación mal cerrada), depende de dónde estén: en un mismo camino, ensancha su curva y baja la probabilidad de cumplir 20 días; en caminos paralelos, y con la misma curva para cada fase, hace que lleguen juntos y la sube hacia la del camino peor (sección -@sec-tcl-maximo). Si los tres tiempos se pensaron como una triangular, el riesgo es mucho mayor: con la triangular, 20 días se cumplen solo 6 veces de cada 10 (0,605).
 
 **Seguimiento.** Volver a calcular con las duraciones reales a medida que terminen las fases, y comparar con la línea base.
 :::
 
-El informe responde, para Electrona, a todas las preguntas de la tabla del capítulo 1:
+El informe responde, para Electrona, a todas las preguntas de la tabla del capítulo [](#sec-redes){.capitulo}:
 
 | Pregunta | Respuesta para Electrona | Sección |
 |:--|:--|:-:|
@@ -344,9 +344,9 @@ El informe responde, para Electrona, a todas las preguntas de la tabla del capí
 | ¿Cuándo acaba el proyecto? | En 17 días con las duraciones más probables | -@sec-caso-fechas |
 | ¿Qué actividades no pueden retrasarse y cuánto margen tienen las demás? | A, D, H, I, J y K; B tiene 2 días, C, E, F y G, 3 | -@sec-caso-fechas |
 | ¿Y si las duraciones son inciertas? | 19 días se cumplen con 0,77, no con 0,88; con un 90 %, 20 días | -@sec-caso-tres a -@sec-caso-simulacion |
-| ¿Y si hay desfases, se puede pagar por acortar o hay recursos limitados? | Los capítulos 11 a 13 | — |
+| ¿Y si hay desfases, se puede pagar por acortar o hay recursos limitados? | Los capítulos [](#sec-desfases){.capitulo} a [](#sec-recursos){.capitulo} | — |
 
-: Las preguntas del capítulo 1, respondidas para Electrona. {#tbl-caso-preguntas}
+: Las preguntas del capítulo [](#sec-redes){.capitulo}, respondidas para Electrona. {#tbl-caso-preguntas}
 
 :::: {.callout-note .ejercicio #ejercicio-caso-informe title="Ejercicio · Otro plazo"}
 El cliente acepta 21 días. Reescribe el párrafo «Plazo» del informe. La simulación da P(T ≤ 21) = 0,965 y la normal, 0,9993. ¿Engaña menos la normal en este plazo?
@@ -377,7 +377,7 @@ Abre el examen, imprímelo o cópialo, y resuélvelo entero con papel y lápiz: 
 - **Con las medias** (el examen pide las fechas con las medias, porque lleva TCL): el proyecto dura 29,5 semanas y hay **dos caminos críticos**, C → D → I y C → E → H → J. El TCL toma el de más varianza, C → D → I: μ = 29,5 y σ² = 5,58.
 - **Plazo de 30 semanas:** z = 0,21 y P = 0,583 con la normal (el enunciado da 0,5838, con la normal exacta). La simulación da **0,421**: con dos caminos críticos empatados, la fusión de caminos se nota mucho. Para prometer con un 90 %, el percentil 90 de la simulación, 33,1 semanas.
 - **Índices:** la más crítica es C (está en los dos caminos); la más crucial, D, la de más varianza.
-- **Recomendación:** no 30 semanas, que se cumplen menos de la mitad de las veces, sino unas 34: el percentil 90 de la simulación es 33,1. Cambiaría la recomendación, por ejemplo, saber que la duración de D se puede acotar mejor (es la más crucial) o que los dos caminos críticos dependen del mismo equipo. En este caso hay que decir cómo. Si el equipo no puede trabajar en las dos ramas a la vez, es una restricción de recursos (capítulo 13): el calendario cambia y 34 semanas pueden no bastar. Si es solo una causa común que hace que D y una tarea de la otra rama se alarguen o se acorten a la vez, sin cambiar la curva de cada una, los dos caminos dejan de ser independientes y tienden a llegar juntos: la probabilidad de cumplir sube hacia la del peor de los dos (sección -@sec-tcl-maximo) y el riesgo sería **menor** que el simulado, no mayor. Si la causa común toca varias tareas de un mismo camino, ese camino se ensancha y el riesgo sube.
+- **Recomendación:** no 30 semanas, que se cumplen menos de la mitad de las veces, sino unas 34: el percentil 90 de la simulación es 33,1. Cambiaría la recomendación, por ejemplo, saber que la duración de D se puede acotar mejor (es la más crucial) o que los dos caminos críticos dependen del mismo equipo. En este caso hay que decir cómo. Si el equipo no puede trabajar en las dos ramas a la vez, es una restricción de recursos (capítulo [](#sec-recursos){.capitulo}): el calendario cambia y 34 semanas pueden no bastar. Si es solo una causa común que hace que D y una tarea de la otra rama se alarguen o se acorten a la vez, sin cambiar la curva de cada una, los dos caminos dejan de ser independientes y tienden a llegar juntos: la probabilidad de cumplir sube hacia la del peor de los dos (sección -@sec-tcl-maximo) y el riesgo sería **menor** que el simulado, no mayor. Si la causa común toca varias tareas de un mismo camino, ese camino se ensancha y el riesgo sube.
 
 Si un resultado no coincide, busca el primer error y sigue con tu dato: la rúbrica del examen corrige con error consecuente, de modo que un fallo en una fecha no se penaliza otra vez en las que dependen de ella.
 </details>
@@ -394,7 +394,7 @@ Si un resultado no coincide, busca el primer error y sigue con tu dato: la rúbr
 
 **Puedes seguir cuando** sepas recomendar, en un proyecto nuevo, qué plazo prometerías, con qué probabilidad y con qué supuestos, y decir qué dato te haría cambiar de opinión.
 
-Para seguir el recorrido básico, continúa por el [capítulo «Precedencias con desfases»](11-desfases.qmd). Los capítulos 11 a 13 amplían el modelo y empiezan, de nuevo, por Mecánicas del Sureste.
+Para seguir el recorrido básico, continúa por el [capítulo «Precedencias con desfases»](11-desfases.qmd). Los tres capítulos siguientes amplían el modelo y empiezan, de nuevo, por Mecánicas del Sureste.
 
 ## El caso a fondo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-caso-fondo}
 
@@ -402,15 +402,15 @@ Para seguir el recorrido básico, continúa por el [capítulo «Precedencias con
 
 **El mínimo de ficticias, demostrado.** Con una sola ficticia no se puede. B tiene que llegar a dos sucesos distintos: al de comienzo de D y F, al que llega también A, y al de comienzo de E, al que llega también C. Los dos no pueden ser el mismo suceso, porque entonces E esperaría a A, o D y F a C. B termina en un solo suceso, así que al menos a uno de los dos llega por una ficticia; y si termina en uno de ellos, por ejemplo en el de D y F, la actividad que acaba allí, A, quedaría unida al otro por la ficticia que necesita B, que es justo el error del ejercicio [](#ejercicio-caso-redes). Hacen falta, pues, dos ficticias, y la red de las reglas tiene dos: es mínima. El método exacto del portal (sección -@sec-pert-cuantas) llega a lo mismo.
 
-**La varianza de F.** Con a = 5, m = 6 y b = 18, la moda está muy cerca del extremo izquierdo: (m − a)/(b − a) ≈ 0,08. En ese caso, como avisa el capítulo 7, la varianza de la beta-PERT (unos 4,12) es menor que la de la fórmula del PERT (4,69). La normal del camino crítico no se entera, porque F no está en él; la simulación usa la beta-PERT de verdad.
+**La varianza de F.** Con a = 5, m = 6 y b = 18, la moda está muy cerca del extremo izquierdo: (m − a)/(b − a) ≈ 0,08. En ese caso, como avisa el capítulo [](#sec-tres){.capitulo}, la varianza de la beta-PERT (unos 4,12) es menor que la de la fórmula del PERT (4,69). La normal del camino crítico no se entera, porque F no está en él; la simulación usa la beta-PERT de verdad.
 
 **F y A, casi empatadas.** Con Pearson, F supera a A en crucialidad en las semillas 1 a 20, pero por poco: entre 0,002 y 0,034. Con Spearman, el orden se invierte: A 0,55, J 0,44, D 0,36 y F 0,34. La cola larga de F pesa mucho en Pearson, que mide la relación lineal: unas pocas réplicas con F muy larga y el proyecto muy largo dominan la correlación. En rangos, esas réplicas pesan como las demás.
 
-**La criticidad como derivada.** Acortar 0,1 días cada actividad, con 100 000 réplicas y la misma semilla (números aleatorios comunes, capítulo 9), baja la duración media: A 0,098, D 0,076, F 0,022, J y K 0,100. Son casi exactamente la criticidad por 0,1: 0,0985, 0,0762, 0,0223 y 0,1.
+**La criticidad como derivada.** Acortar 0,1 días cada actividad, con 100 000 réplicas y la misma semilla (números aleatorios comunes, capítulo [](#sec-montecarlo){.capitulo}), baja la duración media: A 0,098, D 0,076, F 0,022, J y K 0,100. Son casi exactamente la criticidad por 0,1: 0,0985, 0,0762, 0,0223 y 0,1.
 
 **Cuántas réplicas.** Con 100 réplicas, P(T ≤ 19) = 0,73 ± 0,09; con 1 000, 0,766 ± 0,026; con 100 000, 0,764 ± 0,003. Con 100 réplicas ya se ve la diferencia con la normal (0,882), aunque la probabilidad se estima todavía con poca precisión.
 
-**Con discretas de tres puntos.** Si cada actividad incierta toma a, m o b con probabilidades 1/6, 4/6 y 1/6, hay 2² · 3⁶ = 2 916 combinaciones (B y H, con a = m, solo tienen dos valores: m con 5/6 y b con 1/6), y el portal las cuenta todas: la media es 19,43 días, P(T ≤ 19) = 0,664 y P(T ≤ 20) = 0,759. La misma media por actividad que la beta-PERT y mucha más varianza, como en el capítulo 9.
+**Con discretas de tres puntos.** Si cada actividad incierta toma a, m o b con probabilidades 1/6, 4/6 y 1/6, hay 2² · 3⁶ = 2 916 combinaciones (B y H, con a = m, solo tienen dos valores: m con 5/6 y b con 1/6), y el portal las cuenta todas: la media es 19,43 días, P(T ≤ 19) = 0,664 y P(T ≤ 20) = 0,759. La misma media por actividad que la beta-PERT y mucha más varianza, como en el capítulo [](#sec-montecarlo){.capitulo}.
 
 ::: {.callout-tip .ejemplo #ejemplo-caso-fondo title="Ejemplo reproducible · Pearson y Spearman en Electrona"}
 **Datos.** Electrona en la vista **Índices**, con la **Crucialidad** de Spearman.
@@ -440,7 +440,7 @@ No: con Spearman, A (0,55) pasa por delante de J (0,44), D (0,36) y F (0,34).
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-caso-ampliaciones}
 
-**Electrona y las extensiones.** Los capítulos 11 a 13 empiezan con Mecánicas, pero las tres extensiones dirían algo de Electrona. Con **desfases**, el transporte de X podría empezar cuando sale la primera caja, sin esperar a que termine toda la serie: una precedencia comienzo–comienzo (el ejercicio [](#ejercicio-desfases-electrona) lo calcula). Con **coste–tiempo**, se podría pagar un transporte urgente de los materiales de X e Y para acortar A, que es crítica casi siempre (capítulo 12). Con **recursos**, si D, E y F usan la misma máquina, no pueden ir en paralelo, y el supuesto de la sección -@sec-caso-tabla se cae: con una sola máquina, el plan pasaría de 17 a 25 días (ejercicio [](#ejercicio-recursos-electrona)); con recursos limitados, además, la criticidad deja de estar bien definida (capítulo 9 y sección -@sec-recursos-limitados).
+**Electrona y las extensiones.** Los capítulos [](#sec-desfases){.capitulo} a [](#sec-recursos){.capitulo} empiezan con Mecánicas, pero las tres extensiones dirían algo de Electrona. Con **desfases**, el transporte de X podría empezar cuando sale la primera caja, sin esperar a que termine toda la serie: una precedencia comienzo–comienzo (el ejercicio [](#ejercicio-desfases-electrona) lo calcula). Con **coste–tiempo**, se podría pagar un transporte urgente de los materiales de X e Y para acortar A, que es crítica casi siempre (capítulo [](#sec-coste){.capitulo}). Con **recursos**, si D, E y F usan la misma máquina, no pueden ir en paralelo, y el supuesto de la sección -@sec-caso-tabla se cae: con una sola máquina, el plan pasaría de 17 a 25 días (ejercicio [](#ejercicio-recursos-electrona)); con recursos limitados, además, la criticidad deja de estar bien definida (capítulo [](#sec-montecarlo){.capitulo} y sección -@sec-recursos-limitados).
 
 **El seguimiento.** El cronograma no se calcula una vez. La línea base sirve para comparar con lo que pasa [@pmi2025, guía, p. 47]: cuando una fase termina, su duración deja de ser incierta, y se puede volver a simular lo que queda. Si los materiales de X e Y llegan a tiempo, la probabilidad de cumplir el plazo sube; si fabricar X empieza mal, baja, y conviene saberlo pronto.
 

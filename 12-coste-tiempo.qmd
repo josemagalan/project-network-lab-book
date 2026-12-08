@@ -13,7 +13,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 El cliente de Mecánicas del Sureste quiere la máquina antes de los 13 días del plan. Se puede acortar, pagando: horas extra, un segundo turno, un proveedor que sirve en el día. La pregunta ya no es cuánto dura el proyecto, sino **qué acortar, cuánto y hasta dónde compensa**.
 
-La guía del PMI llama a esto **compresión del cronograma** y distingue dos técnicas [@pmi2025, guía, pp. 196–197]. La **intensificación** (*crashing*) acorta añadiendo recursos al menor coste incremental: horas extra, más personas, entregas urgentes; solo sirve en las actividades críticas y no siempre da un resultado viable. La **ejecución rápida** (*fast tracking*) hace a la vez, al menos en parte, lo que iba en secuencia, como empezar los cimientos antes de terminar los planos, con riesgo de retrabajo. La ejecución rápida es solapar, el tema del capítulo 11; este capítulo trata la intensificación.
+La guía del PMI llama a esto **compresión del cronograma** y distingue dos técnicas [@pmi2025, guía, pp. 196–197]. La **intensificación** (*crashing*) acorta añadiendo recursos al menor coste incremental: horas extra, más personas, entregas urgentes; solo sirve en las actividades críticas y no siempre da un resultado viable. La **ejecución rápida** (*fast tracking*) hace a la vez, al menos en parte, lo que iba en secuencia, como empezar los cimientos antes de terminar los planos, con riesgo de retrabajo. La ejecución rápida es solapar, el tema del capítulo [](#sec-desfases){.capitulo}; este capítulo trata la intensificación.
 
 Es, además, el problema con el que nació el CPM. Kelley y Walker asociaban a cada trabajo una recta entre su coste y su duración y buscaban los calendarios de coste mínimo [@kelley1959]. Kelley lo planteó después como un programa lineal [@kelley1961, pp. 296–297], y Fulkerson lo resolvió con flujos en redes para todas las duraciones a la vez [@fulkerson1961, p. 167].
 
@@ -78,7 +78,7 @@ A, (8 − 4)/(2 − 1) = 4; C, (4 − 3)/(2 − 1) = 1; D, (12 − 10)/(8 − 6)
 
 ## Qué acortar [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-que}
 
-**Solo las críticas.** Acortar una actividad que no es crítica no acorta el proyecto: le sobra holgura (capítulo 6). D y C son las más baratas, y D tiene 4 días de holgura total; C, 3. Kelley lo advertía con datos: en los proyectos reales que había estudiado, menos del 10 % de las actividades eran críticas, incluso en los calendarios más cortos, y acelerarlo todo a la vez era un error [@kelley1961, p. 319].
+**Solo las críticas.** Acortar una actividad que no es crítica no acorta el proyecto: le sobra holgura (capítulo [](#sec-holguras){.capitulo}). D y C son las más baratas, y D tiene 4 días de holgura total; C, 3. Kelley lo advertía con datos: en los proyectos reales que había estudiado, menos del 10 % de las actividades eran críticas, incluso en los calendarios más cortos, y acelerarlo todo a la vez era un error [@kelley1961, p. 319].
 
 **El primer día.** De 13 a 12 días hay que acortar alguna de las críticas B, E, I, J o K. K no se puede acortar; la más barata es **B**, con 2. Al acortarla, aparece un segundo camino crítico: A → E → I → J → K, que antes tenía 1 día de holgura, dura ahora lo mismo que B → E → I → J → K.
 
@@ -95,7 +95,7 @@ A, (8 − 4)/(2 − 1) = 4; C, (4 − 3)/(2 − 1) = 1; D, (12 − 10)/(8 − 6)
 
 Se acorta **J**, por 3: una actividad que está en los dos caminos sale más barata que una en cada uno. Klastorin hace lo mismo en su ejemplo, donde acortar C, común a los dos caminos, cuesta 10 frente a los 13 de acortar A y B [@klastorin2004, pp. 116–117]. El conjunto más barato que corta todos los caminos críticos se llama un **corte mínimo** de la red de las actividades críticas, y así lo calcula la pestaña [@phillips1977, pp. 393–396].
 
-**Dos avisos de capítulos anteriores.** El capítulo 9 decía que, por criticidad, convenía acortar K, y después I y J. Con costes, K no se puede acortar, I es la más cara y la primera que se acorta es B: la criticidad dice dónde sirve acortar; el coste, dónde compensa. Y el capítulo 11 avisaba de que, con desfases, acortar una actividad crítica puede no servir de nada. Este capítulo trabaja, como la pestaña, con relaciones de fin a comienzo sin desfase; lo demás, en la sección -@sec-coste-mas.
+**Dos avisos de capítulos anteriores.** El capítulo [](#sec-montecarlo){.capitulo} decía que, por criticidad, convenía acortar K, y después I y J. Con costes, K no se puede acortar, I es la más cara y la primera que se acorta es B: la criticidad dice dónde sirve acortar; el coste, dónde compensa. Y el capítulo [](#sec-desfases){.capitulo} avisaba de que, con desfases, acortar una actividad crítica puede no servir de nada. Este capítulo trabaja, como la pestaña, con relaciones de fin a comienzo sin desfase; lo demás, en la sección -@sec-coste-mas.
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-paso title="Ejemplo reproducible · Elige el conjunto"}
 **Datos.** Mecánicas con costes, paso a paso en modo predicción, en el paso de 12 a 11 días. Se marcan las actividades que se acortarían, se escribe el coste del día y se comprueba.
@@ -142,7 +142,7 @@ A 8 días, A → E → I → J → K y B → E → I → J → K tienen todas su
 
 **En Mecánicas, cada día cuesta más que el anterior:** 2, 3, 4, 6 y 8. La curva del coste directo frente a la duración se va empinando a medida que se acorta: se dice que es **convexa**. En general, con el coste mínimo de cada duración, un día cuesta lo mismo que el anterior o más, nunca menos: Klastorin lo observa en su ejemplo (8, 10, 10 y 13), aunque la pendiente de cada actividad sea constante [@klastorin2004, p. 117]. D, la más barata, que al principio no servía de nada, entra en el último paso, cuando D → K se vuelve crítico.
 
-**Acortar gasta las holguras.** A 9 días, todas las actividades son críticas menos H, que conserva 3 días de holgura total, y hay cinco caminos críticos (figura -@fig-coste-gantt). El plan es más corto, pero también más frágil: si las duraciones son inciertas, cuantos más caminos críticos, más probable es que alguno se retrase (capítulos 8 y 9). Es la otra cara de la reserva del capítulo 10: acortar el plan o guardar margen.
+**Acortar gasta las holguras.** A 9 días, todas las actividades son críticas menos H, que conserva 3 días de holgura total, y hay cinco caminos críticos (figura -@fig-coste-gantt). El plan es más corto, pero también más frágil: si las duraciones son inciertas, cuantos más caminos críticos, más probable es que alguno se retrase (capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo}). Es la otra cara de la reserva del capítulo [](#sec-caso){.capitulo}: acortar el plan o guardar margen.
 
 ![Gantt de Mecánicas acortada a 9 días, tal como lo dibuja la pestaña: todas las barras son críticas (en rojo) salvo H, con 3 días de holgura en trazos. Captura del portal, generada con `figuras/12-capturas.cjs`.](figuras/12-gantt.png){#fig-coste-gantt fig-alt="Diagrama de Gantt con once barras y un eje de 0 a 9 días. En rojo: A y B de 0 a 1, C de 0 a 2, D de 0 a 8, E y F de 1 a 4, G de 2 a 4, I de 4 a 6, J de 6 a 8 y K de 8 a 9. En azul, H de 4 a 5, con una línea de trazos hasta el día 8."}
 
@@ -306,9 +306,9 @@ C solo está en el camino B → C → E. Al acortar B y E un periodo cada una, e
 
 **Costes que no son una recta.** Si cada día que se quita cuesta más que el anterior, la curva de la actividad se aproxima con varios tramos rectos, cada uno como una subtarea con su punto normal y su punto urgente [@klastorin2004, p. 121]; el modelo lineal sigue valiendo si los tramos son cada vez más caros [@kelley1961, p. 312]. Con opciones discretas (un turno más o dos, no medio), el problema deja de ser lineal (Klastorin, pp. 123–125). La pestaña trabaja con la recta y con días enteros.
 
-**Con desfases.** Con los desfases del capítulo 11, I es neutra en Mecánicas: pagar 7 por acortarla no ganaría nada. Y una actividad crítica al revés se acorta y el proyecto se alarga. La regla de este capítulo, y la pestaña, suponen relaciones de fin a comienzo sin desfase.
+**Con desfases.** Con los desfases del capítulo [](#sec-desfases){.capitulo}, I es neutra en Mecánicas: pagar 7 por acortarla no ganaría nada. Y una actividad crítica al revés se acorta y el proyecto se alarga. La regla de este capítulo, y la pestaña, suponen relaciones de fin a comienzo sin desfase.
 
-**Con duraciones inciertas.** Johnson y Schou (1990) proponen tres reglas para acortar un proyecto con duraciones inciertas: acortar la actividad del camino crítico esperado con menor pendiente, la de mayor índice de criticidad, o la de menor coste marginal esperado por periodo [citados por @klastorin2004, p. 157]. La segunda usa la criticidad del capítulo 9.
+**Con duraciones inciertas.** Johnson y Schou (1990) proponen tres reglas para acortar un proyecto con duraciones inciertas: acortar la actividad del camino crítico esperado con menor pendiente, la de mayor índice de criticidad, o la de menor coste marginal esperado por periodo [citados por @klastorin2004, p. 157]. La segunda usa la criticidad del capítulo [](#sec-montecarlo){.capitulo}.
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-atajo title="Ejemplo reproducible · El atajo en Mecánicas"}
 **Datos.** Mecánicas con costes y el **Atajo** de Nicholas en lugar de la compresión.
@@ -336,7 +336,7 @@ Todo urgente: 6 días y 20 + 19 + 5 + 14 + 2 = 60. El atajo alarga primero A, la
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-coste-ampliaciones}
 
-**Electrona con costes.** El capítulo 10 recomendaba a la dirección acortar, si se podía y compensaba, los materiales de X e Y (A), el ensamblaje final (J) y el envasado (K). El ejercicio [](#ejercicio-coste-electrona) le pone precio.
+**Electrona con costes.** El capítulo [](#sec-caso){.capitulo} recomendaba a la dirección acortar, si se podía y compensaba, los materiales de X e Y (A), el ensamblaje final (J) y el envasado (K). El ejercicio [](#ejercicio-coste-electrona) le pone precio.
 
 **Un problema que se sigue estudiando.** El coste–tiempo de este capítulo, con rectas y días enteros, es el punto de partida de una literatura muy amplia: opciones discretas para cada actividad, la calidad como tercer objetivo, duraciones y costes inciertos, y métodos exactos, heurísticos y metaheurísticos (algoritmos genéticos, colonias de hormigas). Dos revisiones sirven de entrada. @zhou2013 clasifican los métodos en matemáticos, heurísticos y metaheurísticos (p. 1091) y tratan el paso a un problema de tiempo, coste y calidad (p. 1092), con ejemplos de construcción. @hosseinpour2023 repasan los algoritmos de los últimos quince años y las formas de tratar la incertidumbre, borrosa, probabilística, por intervalos o robusta (p. 141), y la extensión con la calidad (p. 144).
 
@@ -345,16 +345,16 @@ Todo urgente: 6 días y 20 + 19 + 5 + 14 + 2 = 60. El atajo alarga primero A, la
 **Intensificar o solapar.** La guía del PMI compara las dos técnicas de compresión: la intensificación cuesta dinero y puede aumentar el riesgo; la ejecución rápida, solapar, puede obligar a rehacer trabajo y exige más coordinación [@pmi2025, guía, pp. 196–197]. Las dos acortan el camino crítico; ninguna sirve fuera de él.
 
 :::: {.callout-note .ejercicio #ejercicio-coste-electrona title="Ejercicio · Electrona con costes"}
-Electrona dura 17 días, con el camino crítico A → D → H → I → J → K (capítulo 10). Se pueden acortar tres actividades, en miles de euros: A, de 3 a 2 días (de 5 a 7), con un transporte urgente de los materiales; D, de 7 a 5 días (de 12 a 18), con un turno más; y J, de 3 a 2 días (de 6 a 10). Las demás no se pueden acortar; sus costes normales son B 2, C 3, E 9, F 10, G 2, H 4, I 2 y K 1. El envasado (K) no se acelera: la línea de envasado tiene su ritmo.
+Electrona dura 17 días, con el camino crítico A → D → H → I → J → K (capítulo [](#sec-caso){.capitulo}). Se pueden acortar tres actividades, en miles de euros: A, de 3 a 2 días (de 5 a 7), con un transporte urgente de los materiales; D, de 7 a 5 días (de 12 a 18), con un turno más; y J, de 3 a 2 días (de 6 a 10). Las demás no se pueden acortar; sus costes normales son B 2, C 3, E 9, F 10, G 2, H 4, I 2 y K 1. El envasado (K) no se acelera: la línea de envasado tiene su ritmo.
 
 1. Aplica la regla paso a paso hasta la duración mínima. ¿Cuánto cuesta cada día?
-2. El informe del capítulo 10 proponía prometer 20 días con una reserva de 3 sobre los 17 del plan. ¿Cuánto costaría, en coste directo, que el plan durara 15 días?
+2. El informe del capítulo [](#sec-caso){.capitulo} proponía prometer 20 días con una reserva de 3 sobre los 17 del plan. ¿Cuánto costaría, en coste directo, que el plan durara 15 días?
 
 <details>
 <summary>**Ver la solución**</summary>
 
 1. Coste directo normal, 56. De 17 a 16, A (2): 58. De 16 a 15, D (3): 61. De 15 a 14, D otra vez (3): 64; C → E → H → I → J → K se vuelve crítico. De 14 a 13, J (4), que está en los dos caminos: 68. A 13 días, A → D → H → I → J → K tiene todas sus actividades en su duración urgente: es la mínima.
-2. 5 000 euros más (61 frente a 56). Con el plan a 15 días y la misma reserva, 18 días sería un plazo candidato, no un compromiso con el mismo riesgo que el de 20; pero el plan corto tiene menos holgura, y la probabilidad de cumplir habría que volver a simularla (capítulo 9).
+2. 5 000 euros más (61 frente a 56). Con el plan a 15 días y la misma reserva, 18 días sería un plazo candidato, no un compromiso con el mismo riesgo que el de 20; pero el plan corto tiene menos holgura, y la probabilidad de cumplir habría que volver a simularla (capítulo [](#sec-montecarlo){.capitulo}).
 </details>
 ::::
 

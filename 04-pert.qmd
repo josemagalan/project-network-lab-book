@@ -15,7 +15,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 ¿Qué cambia cuando las actividades dejan de ser cajas y pasan a ser flechas?
 
-En el capítulo 1 vimos la red PERT de Mecánicas del Sureste ya dibujada (figura -@fig-redes-pert). Sus normas son distintas de las de la red ROY:
+En el capítulo [](#sec-redes){.capitulo} vimos la red PERT de Mecánicas del Sureste ya dibujada (figura -@fig-redes-pert). Sus normas son distintas de las de la red ROY:
 
 - Cada **actividad** es una **flecha**, y solo una [@taha2012, p. 247]. La longitud de la flecha no significa nada.
 - Los nodos son **sucesos**: instantes en los que terminan unas actividades y pueden empezar otras. Un suceso ocurre cuando han terminado todas las actividades que llegan a él, y solo entonces pueden empezar las que salen de él.
@@ -32,9 +32,9 @@ Lo más importante de una ficticia es que **une sucesos, no actividades**. Todo 
 
 **Cómo se llaman.** El portal numera las ficticias F1, F2…, salvo que el proyecto tenga una actividad llamada F (o F1, F2…): entonces, para no confundirlas con ella, f1, f2… El libro sigue la misma regla, así que en Mecánicas, que tiene una F, son f1, f2 y f3.
 
-Los tipos de prelación del capítulo 3 se dibujan en PERT sin ficticias: las flechas que convergen llegan a un suceso, y las que divergen salen de él (figura -@fig-pert-prelaciones). Incluso la convergente-divergente, con A y B delante de C y D, cabe en un solo suceso. Las ficticias aparecen cuando un grupo de actividades comparte solo una parte de sus sucesoras: A y B preceden a C, pero solo B precede a D. Llamaremos a este caso **convergente-divergente incompleta**. La red ROY lo dibuja con tres flechas; la red PERT necesita una ficticia.
+Los tipos de prelación del capítulo [](#sec-roy){.capitulo} se dibujan en PERT sin ficticias: las flechas que convergen llegan a un suceso, y las que divergen salen de él (figura -@fig-pert-prelaciones). Incluso la convergente-divergente, con A y B delante de C y D, cabe en un solo suceso. Las ficticias aparecen cuando un grupo de actividades comparte solo una parte de sus sucesoras: A y B preceden a C, pero solo B precede a D. Llamaremos a este caso **convergente-divergente incompleta**. La red ROY lo dibuja con tres flechas; la red PERT necesita una ficticia.
 
-![Los tipos de prelación del capítulo 3 en una red PERT. Son fragmentos de red: las flechas sin suceso en un extremo siguen hacia el resto del proyecto. Figura propia, generada con `figuras/04-prelaciones-pert.py`.](figuras/04-prelaciones-pert.svg){#fig-pert-prelaciones fig-alt="Cinco fragmentos de red con círculos y flechas. Lineal: A llega a un suceso del que sale B. Convergente: A y B llegan a un suceso del que sale C. Divergente: A llega a un suceso del que salen B y C. Convergente-divergente: A y B llegan a un suceso del que salen C y D; sin ficticias. Convergente-divergente incompleta: A llega a un suceso del que sale C, B llega a otro del que sale D, y una flecha de trazos, F1, va del suceso de B al de A; hace falta una ficticia."}
+![Los tipos de prelación del capítulo [](#sec-roy){.capitulo} en una red PERT. Son fragmentos de red: las flechas sin suceso en un extremo siguen hacia el resto del proyecto. Figura propia, generada con `figuras/04-prelaciones-pert.py`.](figuras/04-prelaciones-pert.svg){#fig-pert-prelaciones fig-alt="Cinco fragmentos de red con círculos y flechas. Lineal: A llega a un suceso del que sale B. Convergente: A y B llegan a un suceso del que sale C. Divergente: A llega a un suceso del que salen B y C. Convergente-divergente: A y B llegan a un suceso del que salen C y D; sin ficticias. Convergente-divergente incompleta: A llega a un suceso del que sale C, B llega a otro del que sale D, y una flecha de trazos, F1, va del suceso de B al de A; hace falta una ficticia."}
 
 Son fragmentos. En una tabla completa, las actividades iniciales salen todas del suceso inicial y las finales llegan todas al final, directamente o a través de una ficticia de unicidad (como I en el ejercicio [](#ejercicio-pert-ej7)), que puede hacer falta: si la tabla fuera solo «A y B preceden a C y a D», A y B irían las dos del suceso inicial al mismo suceso.
 
@@ -80,7 +80,7 @@ c. Una, de dependencia. C precede solo a E, y D precede a E y a F. Es una conver
 
 Es la manera de dibujar que se enseña en muchos cursos de secundaria y de primeros años de universidad, y el portal la llama **dibujo progresivo**. Las fuentes de aula suelen dar solo los dos motivos de ficticia de la sección anterior, no un procedimiento; el portal lo formaliza así:
 
-1. Se toman las actividades en un orden en que cada una vaya después de sus predecesoras, un orden topológico (capítulo 3); en caso de empate, el alfabético.
+1. Se toman las actividades en un orden en que cada una vaya después de sus predecesoras, un orden topológico (capítulo [](#sec-roy){.capitulo}); en caso de empate, el alfabético.
 2. Una actividad sin predecesoras sale del suceso inicial; con una sola, del final de esa predecesora; con varias, del suceso al que llegan exactamente sus predecesoras, si ya existe, o de uno nuevo.
 3. Cada predecesora termina directamente en ese suceso nuevo si su final sigue libre (ninguna actividad ya dibujada sale de él y no se ha fundido antes con otro suceso) y todas sus sucesoras dependen también de las demás predecesoras. Si no, se une al suceso con una ficticia de dependencia.
 4. Al final, las actividades sin sucesoras llegan al suceso final, y las que irían del mismo suceso al mismo suceso reciben una ficticia de unicidad.
@@ -105,7 +105,7 @@ E depende de A y B, y sale de un suceso nuevo. A termina directamente en él, po
 
 
 :::: {.callout-note .ejercicio #ejercicio-pert-progresivo title="Ejercicio · La nave almacén, flecha a flecha"}
-Dibuja con el dibujo progresivo la red PERT del ejercicio 1 del portal, la construcción de una nave almacén: A precede a D, a E y a G; B precede a D; C precede a H y a I; D precede a H; G y H preceden a J. E, I y J no tienen sucesoras.
+Dibuja con el dibujo progresivo la red PERT de Nave almacén, el ejemplo del portal sobre la construcción de una nave: A precede a D, a E y a G; B precede a D; C precede a H y a I; D precede a H; G y H preceden a J. E, I y J no tienen sucesoras.
 
 1. ¿Qué actividades salen de un suceso nuevo?
 2. ¿Qué predecesoras necesitan una ficticia, y por qué?
@@ -128,7 +128,7 @@ Dibuja con el dibujo progresivo la red PERT del ejercicio 1 del portal, la const
 
 El dibujo progresivo depende del orden en que se añaden las actividades. Las **reglas de los conjuntos** miran la tabla entera de una vez. Esta formulación en tres reglas, pensada para aplicarla a mano sobre la tabla, es de José Manuel Galán, coautor de este libro, que la utiliza en sus clases, y es la que sigue la ruta guiada del portal; si quieres citarla, cita este libro (véase [Cómo citar este libro](avisos.qmd#como-citar)). Las ideas que la sostienen se conocen desde los primeros programas que dibujaban la red por ordenador. Dimsdale, en 1963, ya agrupaba las actividades por su conjunto de sucesoras, sacaba cada una del suceso que corresponde a lo que comparten las sucesoras de sus predecesoras y quitaba después las ficticias redundantes [@dimsdale1963, pp. 31–33; @fisher1968, pp. 495–496], y dos actividades pueden terminar en el mismo suceso si y solo si tienen las mismas sucesoras [@syslo1981, p. 250]. Mouhoub, Benhocine y Belouadah proponen unas reglas, también en un orden fijo, que se parecen a estas: juntar el final de las actividades con las mismas sucesoras; si las sucesoras de una están contenidas en las de otra, unir sus finales con una ficticia, de la segunda a la primera, y quitar las ficticias transitivas; y cambiar un grupo de ficticias que se cruzan por un suceso común [@mouhoub2011, pp. 4579–4581]. Lo propio de las reglas de este libro es la forma: tres reglas con nombre que se aplican a mano sobre la tabla de posteriores. Usan el vocabulario del portal: las **posteriores** de una actividad son sus sucesoras inmediatas, y sus **precedentes**, sus predecesoras inmediatas. Escribiremos post(X) para el conjunto de posteriores de X, y pre(X) para el de sus precedentes.
 
-Se parte de la **tabla depurada** del capítulo 2. Una precedencia redundante, que en la red ROY era una flecha de más, aquí puede convertirse en una ficticia de más. En la mudanza sin depurar, la precedencia A → E añade una ficticia del final de A al suceso del que sale E, que no hace ninguna falta. El portal depura la tabla antes de aplicar las reglas.
+Se parte de la **tabla depurada** del capítulo [](#sec-enunciado){.capitulo}. Una precedencia redundante, que en la red ROY era una flecha de más, aquí puede convertirse en una ficticia de más. En la mudanza sin depurar, la precedencia A → E añade una ficticia del final de A al suceso del que sale E, que no hace ninguna falta. El portal depura la tabla antes de aplicar las reglas.
 
 Se escribe la **tabla de posteriores**: para cada actividad, el conjunto de las que pueden empezar cuando termina. La idea de partida es que **las actividades con el mismo conjunto de posteriores terminan en el mismo suceso**, porque todo lo que sale de ese suceso espera a todas ellas. Después se aplican tres reglas, en este orden (figura -@fig-pert-reglas):
 
@@ -167,14 +167,14 @@ Al colocar, E sale del suceso de A, el menor conjunto que la contiene; F, del de
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-pert-ej7 title="Ejercicio · Iguales y compartidos"}
-Aplica las reglas de los conjuntos al ejercicio 7 del portal: A precede a D y a H; B precede a C y a D; E precede a G, a H y a I; C, D y H preceden a J. G, I y J no tienen posteriores.
+Aplica las reglas de los conjuntos al ejemplo del portal «Nueve actividades con duraciones»: A precede a D y a H; B precede a C y a D; E precede a G, a H y a I; C, D y H preceden a J. G, I y J no tienen posteriores.
 
 1. Escribe la tabla de posteriores.
 2. ¿Hay actividades iguales?
 3. ¿Qué conjuntos se solapan sin que uno contenga al otro? ¿Qué sucesos nuevos aparecen?
 4. ¿Cuántos sucesos y cuántas ficticias tiene la red?
 
-[Abrir: el ejercicio 7 en la ruta guiada de la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
+[Abrir: «Nueve actividades con duraciones» en la ruta guiada de la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej7&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -194,7 +194,7 @@ Los sucesos se numeran para nombrar las actividades por su par de sucesos: en Me
 
 Para conseguirlo basta con una regla: el suceso inicial recibe el 1, y **un suceso recibe número cuando ya lo tienen todos los sucesos de los que le llegan flechas**. Muchos manuales la llaman regla de Fulkerson y la explican borrando flechas: se numera el suceso inicial, se borran las flechas que salen de él, los sucesos que se quedan sin flechas de entrada reciben los números siguientes, y así hasta el final [@murthy2007, p. 641].
 
-Es la misma idea que el orden topológico del capítulo 3, aplicada a los sucesos. No es casualidad: Kahn publicó su algoritmo pensando precisamente en numerar los sucesos de las redes PERT grandes (sección -@sec-roy-topologico). Y, como el orden topológico, la numeración no es única: cuando varios sucesos pueden recibir número a la vez, el orden entre ellos es libre. Algunos manuales recomiendan numerar de 10 en 10, para poder intercalar después sucesos olvidados sin renumerar la red [@murthy2007, p. 641].
+Es la misma idea que el orden topológico del capítulo [](#sec-roy){.capitulo}, aplicada a los sucesos. No es casualidad: Kahn publicó su algoritmo pensando precisamente en numerar los sucesos de las redes PERT grandes (sección -@sec-roy-topologico). Y, como el orden topológico, la numeración no es única: cuando varios sucesos pueden recibir número a la vez, el orden entre ellos es libre. Algunos manuales recomiendan numerar de 10 en 10, para poder intercalar después sucesos olvidados sin renumerar la red [@murthy2007, p. 641].
 
 ::: {.callout-tip .ejemplo #ejemplo-pert-numerar title="Ejemplo reproducible · Numerar Mecánicas del Sureste"}
 **Datos.** La red de Mecánicas del Sureste que acabamos de construir, aún sin números.
@@ -211,7 +211,7 @@ El suceso inicial es el 1. El final de B solo recibe B, que sale del 1: es el 2.
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-pert-mudanza title="Ejercicio · La red PERT de la mudanza"}
-Construye la red PERT de la mudanza (tabla depurada del capítulo 2) con las reglas de los conjuntos, y numera sus sucesos. La tabla es: A sin predecesoras; B (A); C (A); D sin predecesoras; E (B, C, D); F (E, H); G (E); H (D).
+Construye la red PERT de la mudanza (tabla depurada del capítulo [](#sec-enunciado){.capitulo}) con las reglas de los conjuntos, y numera sus sucesos. La tabla es: A sin predecesoras; B (A); C (A); D sin predecesoras; E (B, C, D); F (E, H); G (E); H (D).
 
 1. Escribe la tabla de posteriores. ¿Qué reglas se aplican?
 2. ¿Cuántos sucesos y cuántas ficticias tiene la red?
@@ -240,7 +240,7 @@ Una red PERT se comprueba, como la ROY, comparando lo que dice el dibujo con lo 
 
 Una red que cumple todo esto es **correcta**. Pero dos redes correctas pueden tener distinto número de ficticias, así que hay un segundo nivel: una red correcta puede tener ficticias que **sobran**. «La ficticia F4 sobra: si se borra, la red sigue representando las mismas precedencias»; otras veces sobra porque se pueden fundir sus dos sucesos en uno. Y hay un tercer nivel: la red **mínima**, la que tiene el menor número de ficticias posible.
 
-A diferencia de la flecha redundante del capítulo 3, que era solo un aviso, una ficticia de más tiene un precio. En el ejercicio **Construir el PERT** del portal, una red correcta con el mínimo de ficticias vale 100 %; con k ficticias por encima del mínimo, 100 − 5k %, sin bajar del 80 %; una red incorrecta, como mucho el 60 %.
+A diferencia de la flecha redundante del capítulo [](#sec-roy){.capitulo}, que era solo un aviso, una ficticia de más tiene un precio. En el ejercicio **Construir el PERT** del portal, una red correcta con el mínimo de ficticias vale 100 %; con k ficticias por encima del mínimo, 100 − 5k %, sin bajar del 80 %; una red incorrecta, como mucho el 60 %.
 
 Cuidado con la palabra «sobra», que el portal usa en dos sentidos. En el Reto de ficticias, «la ficticia sobra» quiere decir que la red es correcta, pero tiene una ficticia innecesaria. En el Detective, «Sobra: crea una precedencia falsa» es un error: la ficticia cambia el proyecto.
 
@@ -255,7 +255,7 @@ Estos son los errores más frecuentes al dibujar a mano:
 ::: {.callout-tip .ejemplo #ejemplo-pert-reto title="Ejemplo reproducible · El Reto de ficticias"}
 **Datos.** La tabla de Mecánicas del Sureste.
 
-**Predice.** Dibuja la red PERT con el menor número de ficticias, sin mirar la figura del capítulo 1. Después, reprodúcela en el portal.
+**Predice.** Dibuja la red PERT con el menor número de ficticias, sin mirar la figura del capítulo [](#sec-redes){.capitulo}. Después, reprodúcela en el portal.
 
 [Abrir: el Reto de ficticias de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&graph=aoa&view=reto&nota=en){.abrir target="_blank"}
 
@@ -368,13 +368,13 @@ Las dos ficticias que llegan a I salen de E y de F, que tienen las mismas suceso
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-pert-kim title="Ejercicio · Kim en el proyecto industrial"}
-Aplica el método de Kim al ejercicio 4 del portal: A precede a C, a D y a E; B precede a D y a E; C y D preceden a G y a H; E precede a F, a G y a H; F y G preceden a I; H precede a I, a J y a K; I y J preceden a L; K precede a M.
+Aplica el método de Kim al Proyecto industrial del portal: A precede a C, a D y a E; B precede a D y a E; C y D preceden a G y a H; E precede a F, a G y a H; F y G preceden a I; H precede a I, a J y a K; I y J preceden a L; K precede a M.
 
 1. ¿Qué ficticias de una a una hacen falta?
 2. ¿Cuáles se agrupan?
 3. ¿Cuántas quedan?
 
-[Abrir: el ejercicio 4, Kim frente al mínimo exacto](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej4&graph=aoa&view=cmp&pair=kim,min&nota=en){.abrir target="_blank"}
+[Abrir: el Proyecto industrial, Kim frente al mínimo exacto](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej4&graph=aoa&view=cmp&pair=kim,min&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -417,11 +417,11 @@ La tabla -@tbl-pert-metodos reúne el número de ficticias que da cada método e
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Mecánicas del Sureste (11) | 3 | 3 | 6 | 3 | 3 | 3 | 3 |
 | Mudanza (8) | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| Ejercicio 1 (9) | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
-| Ejercicio 2 (13) | 2 | 2 | 5 | 2 | 2 | 2 | 2 |
-| Ejercicio 3 (14) | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| Ejercicio 4 (13) | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| Ejercicio 7 (9) | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Nave almacén (9) | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Trece actividades sin duraciones (13) | 2 | 2 | 5 | 2 | 2 | 2 | 2 |
+| Catorce actividades sin duraciones (14) | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| Proyecto industrial (13) | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Nueve actividades con duraciones (9) | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | Caso tipo (5) | 2 | 3 | 3 | 3 | 2 | 2 | 2 |
 | Cohen y Sadeh, tabla 1 (15) | 4 | 5 | 5 | 5 | 4 | 4 | 3–4 |
 | Kim, tabla 1 (17) | 10 | 10 | 15 | 10 | 10 | 10 | 7–10 |
@@ -429,13 +429,13 @@ La tabla -@tbl-pert-metodos reúne el número de ficticias que da cada método e
 
 : Ficticias de cada método en las tablas del portal: dibujo progresivo (Prog.), reglas de los conjuntos, Cohen y Sadeh (C. y S.), Kim, Spinrad (red contraída), Corneil, Gotlieb y Lee (CGL) y mínimo (Mín.). Un intervalo en el mínimo indica que la búsqueda agotó su presupuesto: el mínimo está entre la cota inferior y la mejor red encontrada. En la tabla de Kim, sus 10 son las 8 ficticias lógicas del artículo más 2 de unicidad que añade el portal. Cifras del comparador del portal. {#tbl-pert-metodos}
 
-En las tablas de clase, todos los métodos llegan al mínimo salvo el de Cohen y Sadeh, que se queda por encima en Mecánicas y en el ejercicio 2 porque no funde los finales de las actividades con las mismas posteriores. En el caso tipo, el dibujo progresivo, Spinrad y Corneil, Gotlieb y Lee llegan a 2, y las reglas, Cohen y Sadeh y Kim se quedan en 3. En la tabla de Sysło, en cambio, las reglas son las únicas que bajan a 8. Ningún método gana siempre. En una prueba del portal con tablas al azar de 2 a 12 actividades (cada actividad precede a cada una de las seis siguientes con probabilidad 0,35), en las que el mínimo se conoce con exactitud, la red contraída de Spinrad llega al mínimo en el 95,8 % de los casos; el dibujo progresivo, en el 93,5 %; las reglas, en el 85,5 %, y Kim, en el 83,9 %. Son cifras de esa muestra: con otra manera de sortear las tablas cambian unos puntos.
+En las tablas de clase, todos los métodos llegan al mínimo salvo el de Cohen y Sadeh, que se queda por encima en Mecánicas y en «Trece actividades sin duraciones» porque no funde los finales de las actividades con las mismas posteriores. En el caso tipo, el dibujo progresivo, Spinrad y Corneil, Gotlieb y Lee llegan a 2, y las reglas, Cohen y Sadeh y Kim se quedan en 3. En la tabla de Sysło, en cambio, las reglas son las únicas que bajan a 8. Ningún método gana siempre. En una prueba del portal con tablas al azar de 2 a 12 actividades (cada actividad precede a cada una de las seis siguientes con probabilidad 0,35), en las que el mínimo se conoce con exactitud, la red contraída de Spinrad llega al mínimo en el 95,8 % de los casos; el dibujo progresivo, en el 93,5 %; las reglas, en el 85,5 %, y Kim, en el 83,9 %. Son cifras de esa muestra: con otra manera de sortear las tablas cambian unos puntos.
 
 **Cuándo no hace falta ninguna ficticia.** La red PERT también es un grafo dirigido acíclico, un DAG, pero con las actividades en los arcos y los sucesos en los vértices. Si una red PERT no tiene ficticias, la red ROY se obtiene de ella poniendo un vértice por cada flecha y uniendo a con b cuando la flecha de a termina en el suceso donde empieza la de b. Ese grafo se llama **grafo de líneas** (en inglés, *line digraph*) de la red PERT. Sysło recogió una caracterización clásica: un grafo dirigido es un grafo de líneas si y solo si dos vértices cualesquiera tienen los mismos sucesores o no comparten ninguno [@syslo1981, p. 244]. Y demostró que un proyecto tiene una red PERT sin ficticias si y solo si la reducción transitiva de su red ROY es un grafo de líneas [@syslo1981, p. 246].
 
 Es el criterio práctico de la sección -@sec-pert-flechas, con un matiz: Sysło trabaja con redes que admiten flechas paralelas, así que en su resultado no cuentan las ficticias de unicidad. Con las normas de este capítulo hay que añadir que no haya dos actividades con las mismas predecesoras y las mismas sucesoras. Y es también lo que hacen las reglas de los conjuntos: las ficticias de dependencia nacen justo donde dos conjuntos de posteriores se tocan sin coincidir.
 
-Kelley contaba la construcción inversa (capítulo 1): sustituir cada nodo por una flecha y quitar las flechas de unión que sobren; las que quedan son las ficticias. Sysło describe la misma idea: si cada actividad tiene sus dos sucesos propios y cada precedencia es una ficticia, la red es correcta, pero tiene tantas ficticias como precedencias; el problema es cuántas se pueden ahorrar [@syslo1981, pp. 252–253]. Es también el punto de partida del modelo de Spinrad.
+Kelley contaba la construcción inversa (capítulo [](#sec-redes){.capitulo}): sustituir cada nodo por una flecha y quitar las flechas de unión que sobren; las que quedan son las ficticias. Sysło describe la misma idea: si cada actividad tiene sus dos sucesos propios y cada precedencia es una ficticia, la red es correcta, pero tiene tantas ficticias como precedencias; el problema es cuántas se pueden ahorrar [@syslo1981, pp. 252–253]. Es también el punto de partida del modelo de Spinrad.
 
 **El mínimo es difícil.** Krishnamoorthy y Deo demostraron en 1979 que el problema de decisión asociado, ¿existe una red con k ficticias o menos?, es NP-completo [@krishnamoorthy1979, p. 189]. No se conoce ningún método rápido que encuentre siempre la red mínima, y por eso los métodos que se aplican a mano en este capítulo son heurísticos: dan una red correcta, pero no garantizan la mínima. El portal la busca con una búsqueda exacta entre dos cotas: la superior son las ficticias de las reglas, y la inferior sale de contar los sucesos que no se pueden fundir. La búsqueda tiene un presupuesto fijo de trabajo; si se agota, el portal da un intervalo, «entre L y V ficticias», y el mismo enlace da el mismo intervalo en cualquier ordenador.
 
@@ -463,12 +463,12 @@ Con la tabla del caso tipo (A precede a C y a D; B precede a C y a E; D precede 
 
 **Las ficticias, desde el principio.** Las ficticias nacieron con las redes de flechas. En la primera prueba real del método de Kelley y Walker en DuPont, la construcción de una planta química, el proyecto tenía 393 trabajos y necesitó 297 trabajos «ficticios» para ordenar bien el trabajo, marcar puntos de control temporales y ayudar a interpretar los resultados [@kelley1959, p. 168]. Fondahl, que defendía en 1962 un método sin ordenador, explicaba que a veces es imposible que un grupo de actividades termine en un punto común porque comparten solo una parte de sus sucesoras, y que eso obliga a introducir operaciones ficticias de tiempo y coste nulos; en su ejemplo hicieron falta nueve [@fondahl1962, p. 24]. Su notación de círculos, con las actividades en los nodos, las eliminaba [@fondahl1962, p. 70].
 
-**¿Por qué seguir enseñando la red PERT?** Sniedovich, desde su experiencia docente, afirma que muchos estudiantes tienen grandes dificultades con las ficticias, y que no está claro qué se gana con ellas si no son esenciales para entender el método del camino crítico [@sniedovich2005, p. 51]. Hay buenas razones para conocerla de todos modos: muchos manuales y exámenes la usan, sus sucesos son hitos naturales del proyecto, y entender por qué hacen falta las ficticias obliga a pensar con cuidado qué espera a qué. El capítulo 5 calcula los tiempos en las dos redes y muestra que los resultados de las actividades son los mismos.
+**¿Por qué seguir enseñando la red PERT?** Sniedovich, desde su experiencia docente, afirma que muchos estudiantes tienen grandes dificultades con las ficticias, y que no está claro qué se gana con ellas si no son esenciales para entender el método del camino crítico [@sniedovich2005, p. 51]. Hay buenas razones para conocerla de todos modos: muchos manuales y exámenes la usan, sus sucesos son hitos naturales del proyecto, y entender por qué hacen falta las ficticias obliga a pensar con cuidado qué espera a qué. El capítulo [](#sec-tiempos){.capitulo} calcula los tiempos en las dos redes y muestra que los resultados de las actividades son los mismos.
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Comparar métodos**, en la red PERT de la ruta guiada: la misma tabla con los siete métodos de este capítulo. Cada tarjeta tiene su «Aprende más», con lo que hace el método, qué garantiza y cómo lo aplica el portal; «Ver lado a lado» pone dos redes juntas, y el dibujo progresivo se puede seguir paso a paso.
 - **Construir el PERT**, en la pestaña Ejercicios: el portal genera una tabla nueva y corrige tu red, con la nota de la sección -@sec-pert-comprobar. En Practicar, «Ver una solución» enseña una red correcta con el método que elijas; al entregar en el modo Examen, «Ver la red mínima» y «Ver la red de las reglas» enseñan dos.
-- **Detective**, con la red PERT y los errores de la red, de cálculo o todos. Los de cálculo, en el capítulo 5.
+- **Detective**, con la red PERT y los errores de la red, de cálculo o todos. Los de cálculo, en el capítulo [](#sec-tiempos){.capitulo}.
 - **Taller:** escribe o pega tu tabla y pasa a la red PERT para ver la ruta guiada de las reglas, compararla con otros métodos o hacer el Reto de ficticias.
 :::
 
