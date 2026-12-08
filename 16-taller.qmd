@@ -16,7 +16,7 @@ Su tabla depurada tiene seis actividades: B, C y E siguen a A; D sigue a B y a C
 
 El taller es la pestaña para escribir una tabla cualquiera y resolverla con las mismas herramientas que la ruta guiada.
 
-1. Abre la pestaña **Taller**.
+1. Abre la pestaña **Taller**. Se abre con Mecánicas cargada; para empezar de cero, pulsa **Vaciar**.
 2. En «Escribe las precedencias como», elige **Predecesoras** (B va después de A) o **Posteriores** (A precede a D, E y G), según venga la tabla de tus apuntes. Con «Mostrar la columna calculada», el taller escribe al lado la otra forma.
 3. Escribe una fila por actividad, cada dato en su casilla: identificador, nombre, duración y precedencias. Las precedencias se separan con espacios o comas. «+ Añadir actividad» añade una fila.
 4. O pega la tabla desde una hoja de cálculo: despliega **Más opciones: pegar, MS Project y ProjectLibre**, pulsa **Pegar desde una hoja de cálculo**, pega las filas con sus cuatro columnas (actividad, nombre, duración y precedencias, separadas por tabuladores, como salen de la hoja de cálculo, o por «;») y pulsa **Añadir**. Las filas se añaden al final de la tabla: para empezar de cero, pulsa antes **Vaciar**.
@@ -29,6 +29,12 @@ El taller es la pestaña para escribir una tabla cualquiera y resolverla con las
 [Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C2%2C%2CDefinir%2520el%2520programa%3BB%2C1%2CA%2CReservar%2520el%2520sal%25C3%25B3n%3BC%2C3%2CA%2CDise%25C3%25B1ar%2520el%2520cartel%3BD%2C2%2CB%2520C%2CEnviar%2520las%2520invitaciones%3BE%2C4%2CA%2CPreparar%2520las%2520demostraciones%3BF%2C1%2CD%2520E%2CCelebrar%2520la%2520jornada&nota=en){.abrir target="_blank"}
 
 Pulsa **Paso a paso** y recorre la red ROY hasta el camino crítico A C D F. Después cambia a la red PERT: ¿cuántas ficticias pone? Prueba a escribir A también en las predecesoras de F y mira el aviso.
+
+<details>
+<summary>**Ver la respuesta**</summary>
+
+Una ficticia, de unicidad: B y C van los dos del final de A al comienzo de D.
+</details>
 :::
 
 Hay algunos límites, todos con su mensaje:
@@ -58,6 +64,12 @@ Coste–tiempo y Recursos solo admiten duraciones enteras: una tabla con decimal
 [Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C2%2C%2CDefinir%2520el%2520programa%3BB%2C1%2CA%2CReservar%2520el%2520sal%25C3%25B3n%3BC%2C3%2CA%2CDise%25C3%25B1ar%2520el%2520cartel%3BD%2C2%2CB%2520C%2CEnviar%2520las%2520invitaciones%3BE%2C4%2CA%2CPreparar%2520las%2520demostraciones%3BF%2C1%2CD%2520E%2CCelebrar%2520la%2520jornada&nota=en){.abrir target="_blank"}
 
 Con la jornada en el taller, ve a **Duraciones inciertas** y pulsa **Partir del taller**. La pestaña avisa: «Tabla propia con la estructura del taller y a = m = b = la duración. El taller no cambia». Da a E unas estimaciones de 3, 4 y 11 días: las medias de A C D F y de A E F empatan a 8 días. ¿Cuál toma M6 como camino crítico, y por qué? (capítulo [](#sec-tcl-plazo){.capitulo}).
+
+<details>
+<summary>**Ver la respuesta**</summary>
+
+A E F, el de mayor varianza: 64/36, frente a 0 de A C D F, cuyas duraciones son fijas.
+</details>
 :::
 
 ::: {.callout-caution .ojo title="Ojo"}

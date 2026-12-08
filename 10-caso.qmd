@@ -262,18 +262,18 @@ Antes de mirar: la probabilidad de cumplir 19 días que da la simulación con la
 
 La simulación del capítulo 9, con la beta-PERT en todas las actividades, 10 000 réplicas y la semilla 2026, da una duración media de **18,18 días** (± 0,03), frente a los 17,83 de PERT, con una desviación típica de 1,35 y réplicas entre 14,80 y 26,58 días. Y **P(T ≤ 19) = 0,771** (± 0,008), frente a 0,882 de la normal: más cerca de la cota de abajo que de la de arriba (figura -@fig-caso-duracion).
 
-Pero 0,771 sale de otro modelo, y las cotas no valen para él. Para separar lo que se debe a la fusión de caminos de lo que se debe a la curva, conviene poner cada cifra con su modelo (plazo de 19 días; en las simulaciones, 10 000 réplicas y semilla 2026):
+Pero 0,771 sale de otro modelo, y las cotas no valen para él. Para separar lo que se debe a la fusión de caminos de lo que se debe a la curva, conviene poner cada cifra con su modelo (plazo de 19 días; en las simulaciones, semilla 2026):
 
-| Modelo | P(T ≤ 19) |
-|:--|:-:|
-| Normal del PERT, solo el camino crítico | 0,882 |
-| Normal del PERT, cotas con todos los caminos | 0,756 a 0,875 |
-| Simulación de la red con normales truncadas en 0 | 0,782 |
-| Simulación de la red con la beta-PERT | 0,771 |
+| Modelo | P(T ≤ 19) | Con 100 000 réplicas |
+|:--|:-:|:-:|
+| Normal del PERT, solo el camino crítico | 0,882 | |
+| Normal del PERT, cotas con todos los caminos | 0,756 a 0,875 | |
+| Simulación de la red con normales truncadas en 0 (10 000 réplicas) | 0,782 | 0,787 |
+| Simulación de la red con la beta-PERT (10 000 réplicas) | 0,771 | 0,764 |
 
 : P(T ≤ 19) en Electrona según el modelo. {#tbl-caso-modelos}
 
-La simulación con normales da 0,782, dentro de las cotas: la caída desde 0,882 es la fusión (el truncamiento en 0 y el error de muestreo, de ± 0,008, apenas cuentan aquí). De 0,782 a 0,771, la beta-PERT. Es el mismo reparto que hacía el capítulo 8 con Mecánicas.
+La simulación con normales da 0,782, dentro de las cotas: la caída desde 0,882 es la fusión (el truncamiento en 0 apenas cuenta aquí). De 0,782 a 0,771, la beta-PERT; pero ese escalón, 0,011, es del tamaño del error de muestreo de cada cifra, ± 0,008. Con 100 000 réplicas y la misma semilla, el error baja a ± 0,003 y el reparto se ve mejor: 0,787 con normales y 0,764 con la beta-PERT, así que la curva resta 0,023. Es el mismo reparto que hacía el capítulo 8 con Mecánicas.
 
 ![Electrona con tres tiempos en el apartado «Montecarlo e índices» del portal: histograma de las 10 000 réplicas con la normal del camino crítico de las medias, función de distribución con los percentiles y tabla de resultados, con el plazo de 19 días y el percentil 90. Captura del portal, generada con `figuras/10-capturas.cjs`.](figuras/10-duracion.png){#fig-caso-duracion fig-alt="A la izquierda, histograma de la duración simulada, entre 14 y 27 días, con la curva normal de media 17,83 superpuesta: el histograma queda desplazado a la derecha y tiene una cola larga. Una línea vertical marca el plazo de 19 días. A la derecha, arriba, la función de distribución simulada y la normal, con P50, P80 y P90 marcados; abajo, la tabla: media 18,18 frente a 17,83; desviación 1,35 frente a 0,99; P(duración ≤ 19) 0,771 frente a 0,882; P50 18,04 frente a 17,83; P80 19,15 frente a 18,66; P90 19,87 frente a 19,10."}
 
@@ -377,7 +377,7 @@ Abre el examen, imprímelo o cópialo, y resuélvelo entero con papel y lápiz: 
 - **Con las medias** (el examen pide las fechas con las medias, porque lleva TCL): el proyecto dura 29,5 semanas y hay **dos caminos críticos**, C → D → I y C → E → H → J. El TCL toma el de más varianza, C → D → I: μ = 29,5 y σ² = 5,58.
 - **Plazo de 30 semanas:** z = 0,21 y P = 0,583 con la normal (el enunciado da 0,5838, con la normal exacta). La simulación da **0,421**: con dos caminos críticos empatados, la fusión de caminos se nota mucho. Para prometer con un 90 %, el percentil 90 de la simulación, 33,1 semanas.
 - **Índices:** la más crítica es C (está en los dos caminos); la más crucial, D, la de más varianza.
-- **Recomendación:** no 30 semanas, que se cumplen menos de la mitad de las veces, sino unas 34: el percentil 90 de la simulación es 33,1. Cambiaría la recomendación, por ejemplo, saber que la duración de D se puede acotar mejor (es la más crucial) o que los dos caminos críticos dependen del mismo equipo. En este caso hay que decir cómo. Si el equipo no puede trabajar en las dos ramas a la vez, es una restricción de recursos (capítulo 13): el calendario cambia y 34 semanas pueden no bastar. Si es solo una causa común que retrasa a la vez D y una tarea de la otra rama, los dos caminos dejan de ser independientes y tienden a llegar juntos: la probabilidad de cumplir sube hacia la del peor de los dos (sección -@sec-tcl-maximo) y el riesgo sería **menor** que el simulado, no mayor. Si la causa común toca varias tareas de un mismo camino, ese camino se ensancha y el riesgo sube.
+- **Recomendación:** no 30 semanas, que se cumplen menos de la mitad de las veces, sino unas 34: el percentil 90 de la simulación es 33,1. Cambiaría la recomendación, por ejemplo, saber que la duración de D se puede acotar mejor (es la más crucial) o que los dos caminos críticos dependen del mismo equipo. En este caso hay que decir cómo. Si el equipo no puede trabajar en las dos ramas a la vez, es una restricción de recursos (capítulo 13): el calendario cambia y 34 semanas pueden no bastar. Si es solo una causa común que hace que D y una tarea de la otra rama se alarguen o se acorten a la vez, sin cambiar la curva de cada una, los dos caminos dejan de ser independientes y tienden a llegar juntos: la probabilidad de cumplir sube hacia la del peor de los dos (sección -@sec-tcl-maximo) y el riesgo sería **menor** que el simulado, no mayor. Si la causa común toca varias tareas de un mismo camino, ese camino se ensancha y el riesgo sube.
 
 Si un resultado no coincide, busca el primer error y sigue con tu dato: la rúbrica del examen corrige con error consecuente, de modo que un fallo en una fecha no se penaliza otra vez en las que dependen de ella.
 </details>

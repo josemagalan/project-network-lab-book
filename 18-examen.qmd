@@ -153,7 +153,7 @@ La rúbrica de cada modelo empieza con dos reglas generales: cómo se reparten l
 
 1. G espera a E y a F: ES(G) = máx(16,33; 22,5) = 22,5, y EF(G) = 22,5 + 5,67 = 28,17.
 2. La duración no cambia: I y J siguen acabando en 29,5. Hacia atrás, nada cambia tampoco: LS(G) = 23,83.
-3. Las holguras de G: TF(G) = 23,83 − 22,5 = 1,33 y FF(G) = 29,5 − 28,17 = 1,33. La solución dice 2,33 en las dos.
+3. Las holguras de G: TF(G) = 23,83 − 22,5 = 1,33 y FF(G) = 29,5 − 28,17 = 1,33 (G es una actividad final). La solución dice 2,33 en las dos.
 
 Corregido contra la solución, el alumno tendría mal cinco casillas. Con la rúbrica, tiene mal **una**, EF(F), donde empezó el error; ES(G), EF(G), TF(G) y FF(G) cuentan como buenas, porque salen bien de sus números. Es lo mismo que hace «Ejercicios» (capítulo [](#sec-ejercicios-corregir){.capitulo}), pero hecho a mano: para cada casilla que no coincide con la solución, rehaz la cuenta con los datos que escribió el alumno en la misma hoja.
 

@@ -44,6 +44,12 @@ Las tablas generadas tienen algunas propiedades fijas: las actividades se llaman
 [Abrir: Construir el ROY con la misma semilla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=roy&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
 
 Seis actividades, de A a F, con un solo camino crítico. Abre los dos enlaces y compara las tablas: son la misma. Después pulsa **Construir el PERT**, que abre otra vez el mismo proyecto (si has dibujado algo, el portal pregunta antes, porque se perdería). ¿Hará falta alguna ficticia?
+
+<details>
+<summary>**Ver la respuesta**</summary>
+
+Sí, una: E depende solo de A, y C, de A y de B.
+</details>
 :::
 
 ## Los siete tipos {#sec-ejercicios-tipos}
@@ -112,6 +118,12 @@ El ejemplo enseña algo más. Con sus datos, el estudiante obtiene LS(B) = 5 −
 [Abrir: el ejemplo, con las respuestas escritas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&sd=7&lv=easy&ask=t&ans=LYxFh7ERBEQ6LYiGAiFgiGsMhUQh8NiEVihdhpCg8JhcNG8QFoyiUWEUkEUYERDjcOiA2kcNl0UmUli8NIkrmIiGMTEU5ncmmcnhpFlc8GMdnU5GQxoE0ksoI0rn8NpcQqYiqtBoJdPtUpkDrpbjFiLsA&nota=en&gv=1){.abrir target="_blank"}
 
 Pulsa **Comprobar** y recorre las casillas. Después cambia ES(C) a 7 y vuelve a comprobar: la nota sigue en el 96 %. ¿Qué casilla es ahora la incorrecta, y por qué las de detrás siguen sin penalizar? Corrige la cadena hasta el 100 %, con **Ver la solución paso a paso** si hace falta.
+
+<details>
+<summary>**Ver la respuesta**</summary>
+
+La incorrecta pasa a ser EF de C: con ES(C) = 7, tendría que ser 8, no 6. Las de detrás salen bien de ese 6, así que siguen como error consecuente.
+</details>
 :::
 
 Tres detalles de la corrección de Cálculo:
@@ -150,6 +162,12 @@ Lo que da «Ejercicios» a un curso es práctica sin límite y corregida al mome
 [Abrir: Cálculo, media, semilla 3, con el proyecto como enunciado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&lv=medium&sd=3&xt=1&sv=2&nota=en&gv=1){.abrir target="_blank"}
 
 Una pequeña empresa quiere lanzar un producto nuevo, y el ejercicio da sus diez tareas como un texto. Escribe la tabla en un papel antes de abrir **Ver la tabla** o **Mostrar la red**. Una de las frases dice que B y E pueden hacerse a la vez: ¿qué precedencia da?
+
+<details>
+<summary>**Ver la respuesta**</summary>
+
+Ninguna: dice que no hay precedencia entre B y E.
+</details>
 :::
 
 ::: {.callout-caution .ojo title="Ojo"}

@@ -16,7 +16,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 ### Un problema de examen
 
-Para quien no la conozca: la Primitiva es una lotería pública española, con sorteos varios días a la semana. En cada sorteo se sacan de un bombo, al azar, 6 bolas distintas de las 49 que hay, numeradas del 1 al 49; aparte se sortean un número complementario y el reintegro, que aquí no cuentan. Quien juega marca 6 números en un bloque del boleto y gana un premio si acierta al menos tres; acertar los seis es una posibilidad entre C(49, 6) = 13 983 816. En el bloque, los números están colocados en una cuadrícula de diez filas y cinco columnas (figura -@fig-mc-boleto).
+Para quien no la conozca: la Primitiva es una lotería pública española, con sorteos varios días a la semana. En cada sorteo se sacan de un bombo, al azar, 6 bolas distintas de las 49 que hay, numeradas del 1 al 49; aparte se sortean un número complementario y el reintegro, que aquí no cuentan. Quien juega marca 6 números en un bloque del boleto y gana un premio si acierta al menos tres; acertar los seis es una posibilidad entre C(49, 6) = 13 983 816. En el bloque, los números están colocados en una cuadrícula de diez filas y cinco columnas; en este capítulo, como en la figura -@fig-mc-boleto.
 
 Al primer autor de este libro le pusieron este problema, cuando era estudiante, en un examen de Estadística. ¿Con qué probabilidad tres de los seis números que salen forman una diagonal de tres casillas, en un sentido o en el otro, como 11, 22 y 33 o 27, 36 y 45?
 
@@ -37,7 +37,7 @@ Comprobar si hay una diagonal es fácil. El número n está en la fila de sus un
 
 ### El nombre: Montecarlo
 
-Es lo mismo que le pasó a Stanislaw Ulam en 1946. Mientras se recuperaba de una enfermedad jugando a los solitarios, se preguntó con qué probabilidad sale un solitario. Después de mucho tiempo intentando calcularla con combinatoria, pensó que sería más práctico jugarlo, por ejemplo, cien veces y contar cuántas salían. Enseguida vio que los nuevos ordenadores electrónicos podían hacer eso con problemas de física, y se lo contó a John von Neumann [@eckhardt1987, p. 131]. El grupo de Los Álamos lo aplicó a la difusión de neutrones y lo programó en el ENIAC, uno de los primeros ordenadores electrónicos [@metropolis1987, pp. 125–128]. El nombre se lo puso Nicholas Metropolis: Ulam tenía un tío que pedía dinero prestado a la familia porque «tenía que ir a Montecarlo» [@metropolis1987, p. 127]. El primer artículo con ese nombre lo explica con el mismo ejemplo: calcular la probabilidad de que salga un solitario es una tarea «completamente intratable», y lo práctico es producir muchos ejemplos y mirar la proporción de éxitos, sabiendo que la estimación nunca queda dentro de unos límites con seguridad, sino solo, si hay muchos intentos, con mucha probabilidad [@metropolis1949, p. 336]. Los tres aparecen en la figura -@fig-mc-pioneros.
+Es lo mismo que le pasó a Stanislaw Ulam en 1946. Mientras se recuperaba de una enfermedad jugando a los solitarios, se preguntó con qué probabilidad sale un solitario. Después de mucho tiempo intentando calcularla con combinatoria, pensó que sería más práctico jugarlo, por ejemplo, cien veces y contar cuántas salían. Enseguida vio que los nuevos ordenadores electrónicos podían hacer eso con problemas de física, y se lo contó a John von Neumann [@eckhardt1987, p. 131]. El grupo de Los Álamos lo aplicó a la difusión de neutrones y lo programó en el ENIAC, uno de los primeros ordenadores electrónicos [@metropolis1987, pp. 125–128]. El nombre se lo puso Nicholas Metropolis: Ulam tenía un tío que pedía dinero prestado a la familia porque «tenía que ir a Montecarlo» [@metropolis1987, p. 127] (figura -@fig-mc-casino). El primer artículo con ese nombre lo explica con el mismo ejemplo: calcular la probabilidad de que salga un solitario es una tarea «completamente intratable», y lo práctico es producir muchos ejemplos y mirar la proporción de éxitos, sabiendo que la estimación nunca queda dentro de unos límites con seguridad, sino solo, si hay muchos intentos, con mucha probabilidad [@metropolis1949, p. 336]. Los tres aparecen en la figura -@fig-mc-pioneros.
 
 :::: {#fig-mc-pioneros layout-ncol=3}
 
@@ -193,7 +193,7 @@ Por encima en los dos casos: media 14,66 ± 0,03 y percentil 90 de 16,69 días. 
 Una simulación no da valores exactos, sino **estimaciones**: con otra semilla, las cifras cambian un poco. Cuánto, se puede calcular.
 
 - **Una media.** El intervalo al 95 % es la media ± 1,96·s/√n, donde s es la desviación típica de las réplicas y n su número [@klastorin2004, p. 145].
-- **Una proporción**, como una probabilidad o una criticidad, p: el intervalo es p ± 1,96·√(p(1 − p)/n). Lo más ancho es con p = 0,5; con 10 000 réplicas, ± 0,0098 como mucho. Williams usa una regla más prudente y fácil de recordar, ± 2/√n: con 400 réplicas, ± 0,1 [@williams2002, p. 101].
+- **Una proporción**, como una probabilidad o una criticidad, p: el intervalo es p ± 1,96·√(p(1 − p)/n). Lo más ancho es con p = 0,5; con 10 000 réplicas, ± 0,0098 como mucho. Williams usa una regla más prudente y fácil de recordar, ± 2/√n, el doble de lo necesario: con 400 réplicas, ± 0,1 [@williams2002, p. 101].
 
 En los dos casos, el error baja como 1/√n: **con 100 veces más réplicas, el intervalo es 10 veces más estrecho**.
 
@@ -331,7 +331,7 @@ Williams lo cuenta con un programa de defensa con tres líneas de trabajo: const
 **Mecánicas** (figura -@fig-mc-indices). La crucialidad, con la correlación de Pearson, es de 0,62 para B, 0,54 para I, 0,41 para F, 0,24 para J y 0,13 para E; las demás, casi 0. Juntando los dos índices:
 
 - **B** es muy crítica (0,90) y la más crucial: hay que vigilar su duración y su incertidumbre.
-- **E** es crítica la mitad de las veces, pero poco crucial: su varianza es pequeña (0,14). Acortarla sirve; reducir su incertidumbre, poco.
+- **E** es crítica la mitad de las veces, pero poco crucial: su varianza es pequeña (0,14 con la beta-PERT; 0,11 con la fórmula del PERT). Acortarla sirve; reducir su incertidumbre, poco.
 - **F**, crítica solo el 38 % de las veces, es más crucial que J (crítica el 97 %) y que E. Su incertidumbre importa.
 - **K**, crítica siempre, tiene crucialidad 0: dura siempre 1 día. Es el ejemplo (d) dentro de Mecánicas.
 

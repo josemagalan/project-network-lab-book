@@ -49,13 +49,18 @@ En la notación anglosajona, **FF** es a la vez la relación fin–fin y la holg
 | A → B | A tiene que terminar antes de que empiece B (fin–comienzo sin desfase) | 2 |
 | f1, f2…; F1, F2… | Ficticias de la red PERT: en minúscula si el proyecto tiene una actividad F (o F1, F2…) | 4 |
 | post(X), pre(X) | Conjunto de las actividades posteriores y de las precedentes de X, en las reglas de los conjuntos | 4 |
+| l | Desfase de una relación: espera si es positivo, adelanto si es negativo | 11 |
 | a, m, b | Duración optimista, más probable y pesimista | 7 |
+| α, β, γ | Parámetros de la distribución beta | 7 |
 | tₑ | Media de una duración: (a + 4m + b)/6 | 7 |
 | σ², σ | Varianza, ((b − a)/6)², y desviación típica de una duración o de un camino | 7 |
 | μ | Media de la duración de un camino o del proyecto | 7 |
 | T | Duración del proyecto (en el capítulo 12, la que se pide) | 9 |
 | z, Φ | Valor tipificado, z = (plazo − μ)/σ, y función de distribución de la normal | 8 |
 | ρ | Coeficiente de correlación | 8 |
+| φ | Función de densidad de la normal | 8 |
+| c | Índice de criticidad de una actividad | 9 |
+| δ | Lo poco que se acorta una actividad (la criticidad como derivada) | 9 |
 | E[T] | Valor esperado de la duración del proyecto | 9 |
 | P50, P80, P90, P95 | Percentiles: el plazo que se cumple con esa probabilidad | 9 |
 | n | Número de réplicas de una simulación | 9 |

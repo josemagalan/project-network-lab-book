@@ -184,7 +184,7 @@ En Mecánicas, la planta tiene unos indirectos de **5 000 euros por día**:
 
 : Coste total de Mecánicas con indirectos de 5 por día, en miles de euros. {#tbl-coste-total}
 
-La duración de coste total mínimo es **10 días**, con 117. La regla para verlo sin sumar: **compensa acortar un día mientras cueste menos que lo que se ahorra**. Cada día menos ahorra 5 de indirectos. Los tres primeros días cuestan 2, 3 y 4: compensan. El cuarto cuesta 6: ya no. Funciona porque cada día cuesta más que el anterior: una vez que un día no compensa, los siguientes tampoco.
+La duración de coste total mínimo es **10 días**, con 117. La regla para verlo sin sumar: **compensa acortar un día mientras cueste menos que lo que se ahorra**. Cada día menos ahorra 5 de indirectos. Los tres primeros días cuestan 2, 3 y 4: compensan. El cuarto cuesta 6: ya no. Funciona porque cada día cuesta lo mismo o más que el anterior: una vez que un día no compensa, los siguientes tampoco.
 
 Si el contrato añade una **penalización** por cada día de retraso sobre un plazo, o una **prima** por cada día de adelanto, se suman de la misma manera [@nicholas2012, pp. 243–244; @klastorin2004, pp. 119–120]. Por ejemplo, si el cliente exige 9 días con una penalización de 3 por día de retraso, pasar de 10 a 9 ahorra 5 + 3 = 8 y cuesta 6: compensa, y el mínimo pasa a 9 días (118, frente a los 120 de 10 días).
 
@@ -238,7 +238,18 @@ Para seguir el recorrido básico, continúa por el capítulo -@sec-recursos, que
 
 ## Cuando la regla no da el mínimo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-optimo}
 
-**La regla puede fallar.** La regla paso a paso nunca vuelve a alargar lo que ya acortó. Casi siempre llega al mínimo, como en Mecánicas, pero no siempre: un procedimiento que acorta paso a paso no da necesariamente la solución óptima [@klastorin2004, p. 157]. El ejemplo «Cuando la regla no da el mínimo» de la pestaña lo enseña con cinco actividades: A (5 → 3 periodos, pendiente 4), B (4 → 2, pendiente 6), C, después de B (2 → 1, pendiente 2), D, después de B (8 → 5, pendiente 3), y E, después de A y C (5 → 3, pendiente 4). De 11 a 10 periodos, la regla acorta C y D por 5: C era lo más barato para el camino B → C → E. De 9 a 8 hay tres caminos críticos, A → E, B → C → E y B → D, y la regla acorta A y B (o B y E) por 10: a 8 periodos, 85. El mínimo es 83: acortar B y E, que ya acortan B → C → E dos veces, y **volver a alargar C** la unidad que se le quitó: 6 + 4 − 2 = 8. La unidad de C solo hacía falta mientras B no se acortaba.
+**La regla puede fallar.** La regla paso a paso nunca vuelve a alargar lo que ya acortó. Casi siempre llega al mínimo, como en Mecánicas, pero no siempre: un procedimiento que acorta paso a paso no da necesariamente la solución óptima [@klastorin2004, p. 157]. El ejemplo «Cuando la regla no da el mínimo» de la pestaña lo enseña con cinco actividades: A (5 → 3 periodos, pendiente 4), B (4 → 2, pendiente 6), C, después de B (2 → 1, pendiente 2), D, después de B (8 → 5, pendiente 3), y E, después de A y C (5 → 3, pendiente 4). De 11 a 10 periodos, la regla acorta C y D por 5: C era lo más barato para el camino B → C → E. De 9 a 8 hay tres caminos críticos, A → E, B → C → E y B → D, y la regla acorta A y B (o B y E) por 10: a 8 periodos, 85. El mínimo es 83: acortar B y E, que ya acortan B → C → E dos veces, y **volver a alargar C** la unidad que se le quitó: 6 + 4 − 2 = 8. La unidad de C solo hacía falta mientras B no se acortaba. La tabla -@tbl-coste-falla sigue la regla paso a paso.
+
+| Duración | La regla acorta | Coste del paso | Coste directo | A, B, C, D, E | Mínimo |
+|:-:|:--|:-:|:-:|:-:|:-:|
+| 12 | — | — | 60 | 5, 4, 2, 8, 5 | 60 |
+| 11 | D | 3 | 63 | 5, 4, 2, 7, 5 | 63 |
+| 10 | C y D | 5 | 68 | 5, 4, 1, 6, 5 | 68 |
+| 9 | D y E | 7 | 75 | 5, 4, 1, 5, 4 | 75 |
+| 8 | A y B | 10 | 85 | 4, 3, 1, 5, 4 | 83 (5, 3, 2, 5, 3) |
+| 7 | A y B | 10 | 95 | 3, 2, 1, 5, 4 | 93 (4, 2, 2, 5, 3) |
+
+: La regla paso a paso en el ejemplo «Cuando la regla no da el mínimo»: lo que acorta en cada paso, su coste, el coste directo y las duraciones de A a E, frente al mínimo de cada duración (entre paréntesis, sus duraciones cuando no son las de la regla). {#tbl-coste-falla}
 
 **El modelo lineal.** El mínimo para cada duración sale de un programa lineal [@kelley1961, pp. 296–297; @hillier2001, pp. 497–498]. Es el de la sección -@sec-tiempos-pl con las duraciones como variables. Para cada actividad X, s(X) es su comienzo y f(X) su fin; su duración, f(X) − s(X), tiene que estar entre la urgente, dᵤ(X), y la normal, dₙ(X); cada actividad empieza después de que acabe cada predecesora; todas empiezan en 0 o después (sin esa condición, el modelo podría adelantar todo el calendario y cumplir cualquier T sin acortar nada); y el proyecto acaba no más tarde que la duración T que se pide. Se minimiza el coste directo: la suma de los costes normales, Cₙ(X), más, por cada actividad, la pendiente p(X) por los días que se le quitan:
 

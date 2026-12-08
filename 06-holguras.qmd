@@ -152,7 +152,7 @@ Para las actividades finales, la sucesora es Fin, cuyo ES es la duración del pr
 
 En Mecánicas, C tiene holgura total 3, pero holgura libre 1: G empieza como pronto en 3, porque también espera a B, y C termina en 2. Si C se retrasa 1 día, G sigue empezando en 3; si se retrasa más, G empieza más tarde. G, en cambio, tiene holgura libre 2, igual que la total: I empieza en 7 porque espera a E, y G termina en 5.
 
-Una actividad tiene holgura libre cuando **sus sucesoras esperan además a otra predecesora que termina más tarde**. No depende de dónde esté en la cadena, sino de quién manda en sus sucesoras. Por eso la holgura de un camino suele estar «guardada» en su última actividad antes de juntarse con otro camino: en C → G → I, los 3 días de holgura del camino se reparten en 1 de holgura libre de C y 2 de G.
+Una actividad tiene holgura libre cuando **todas sus sucesoras esperan además a otra predecesora que termina más tarde**. No depende de dónde esté en la cadena, sino de quién manda en sus sucesoras. Por eso la holgura de un camino suele estar «guardada» en su última actividad antes de juntarse con otro camino: en C → G → I, los 3 días de holgura del camino se reparten en 1 de holgura libre de C y 2 de G.
 
 La holgura libre nunca es mayor que la total si la pasada hacia atrás parte de la duración, o de un plazo más largo. Con un plazo más corto, sí puede serlo: con el plazo de 12 días, B tiene holgura total −1 y holgura libre 0.
 
@@ -204,15 +204,17 @@ Con las dos holguras se puede prever el efecto de un retraso en una sola activid
 - **Entre la libre y la total**, se retrasan algunas sucesoras, pero el proyecto no.
 - **Más allá de la total**, el proyecto se retrasa lo que el retraso pase de la holgura total.
 
-Domínguez Machuca et al. advierten de lo que pasa entre medias: una actividad no crítica que se retrasa tanto como su holgura se convierte en crítica, gasta la holgura de su camino, y ese camino se vuelve crítico también [@machuca1995, p. 341]. Por eso las actividades con poca holgura merecen tanta atención como las críticas.
+Domínguez Machuca et al. advierten del caso límite: una actividad no crítica que se retrasa tanto como su holgura se convierte en crítica, gasta la holgura de su camino, y ese camino se vuelve crítico también [@machuca1995, p. 341]. Por eso las actividades con poca holgura merecen tanta atención como las críticas.
 
-Dos avisos. Los tramos valen para **un** retraso: si se retrasan dos actividades del mismo camino, gastan la misma holgura, y los retrasos se suman. Y no es lo mismo **empezar tarde** que **tardar más**. Las dos cosas mueven igual el fin de la actividad, pero si la actividad tarda más, todas las fechas se recalculan con la nueva duración: mientras el aumento no pase de la holgura total, esta baja lo que haya crecido la duración. La de las actividades que la siguen solo baja cuando el aumento pasa de la holgura libre y empieza a empujarlas (el ejemplo siguiente lo enseña con C y G). Si pasa, el proyecto se alarga, y sin un plazo fijado la holgura se queda en 0, no en negativo: en Mecánicas, con C de 6 días, el proyecto dura 14 y la holgura de C pasa de 3 a 0. Si se pregunta por la nueva holgura de la actividad, no vale la antigua.
+Dos avisos. Los tramos valen para **un** retraso: si se retrasan dos actividades del mismo camino, gastan la misma holgura, y los retrasos se suman. Y no es lo mismo **empezar tarde** que **tardar más**. Las dos cosas mueven igual el fin de la actividad, pero si la actividad tarda más, todas las fechas se recalculan con la nueva duración: mientras el aumento no pase de la holgura total, esta baja lo que haya crecido la duración. La de las actividades que la siguen solo baja cuando el aumento pasa de la holgura libre y empieza a empujarlas (el ejemplo siguiente lo enseña con C y G).
 
-**Al revés: acortar.** Retrasar y acortar no son simétricos. Una actividad crítica que se retrasa retrasa el proyecto lo mismo, porque está en un camino que dura lo que el proyecto. Pero una actividad crítica que se acorta puede acortar el proyecto lo mismo, menos o nada:
+Si el aumento pasa de la holgura total, el proyecto se alarga, y sin un plazo fijado la holgura se queda en 0, no en negativo: en Mecánicas, con C de 6 días, el proyecto dura 14 y la holgura de C pasa de 3 a 0. Si se pregunta por la nueva holgura de la actividad, no vale la antigua.
+
+**Al revés: acortar.** Retrasar y acortar no son simétricos. Si una actividad crítica se retrasa, el proyecto se retrasa lo mismo, porque está en un camino que dura lo que el proyecto. Pero una actividad crítica que se acorta puede acortar el proyecto lo mismo, menos o nada:
 
 - **Lo mismo**, si su camino sigue siendo el más largo. En Mecánicas, si J pasa de 3 días a 1, el proyecto pasa de 13 a 11.
 - **Menos**, si otro camino que no pasa por ella toma el relevo. Si B pasa de 3 días a 1, B → E → I → J → K se queda en 11, pero A → E → I → J → K sigue durando 12, y el proyecto solo baja a 12.
-- **Nada**, si hay otro camino crítico que no pasa por ella. En la mudanza, acortar A, B, D o E no gana ni un día: siempre queda otro de sus cuatro caminos críticos con 9 días.
+- **Nada**, si hay otro camino crítico que no pasa por ella. En la mudanza, acortar cualquier crítica que no sea F (A, B, C, D, E o H) no gana ni un día: siempre queda otro de sus cuatro caminos críticos con 9 días.
 
 La nueva duración no se ve a simple vista, pero se calcula: es la mayor entre la del camino más largo que pasa por la actividad, ya acortado, y la del camino más largo que no pasa por ella. Y acortar una actividad **no crítica** no sirve para nada: no está en ningún camino que dure lo que el proyecto, y la duración no cambia. En Mecánicas, aunque H durase 0 días, el proyecto seguiría durando 13. Cuánto cuesta acortar y qué actividades conviene elegir es el tema del capítulo 12.
 
