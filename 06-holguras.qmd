@@ -103,7 +103,7 @@ En Mecánicas, las críticas son B, E, I, J y K, y forman un solo camino crític
 
 **En la red PERT.** Cada suceso tiene su **holgura**, el tiempo tardío menos el temprano. El artículo de 1959 que presentó el PERT la llamaba *slack*, y unía los sucesos con holgura 0 para obtener el camino crítico [@malcolm1959, pp. 656–657]. En Mecánicas todos los sucesos tienen holgura 0 menos el 4, que tiene 2. El camino crítico en flechas es 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, y pasa por dos ficticias, f1 y f3, que también son críticas.
 
-Pero un suceso crítico no hace crítica a la actividad que sale de él. Para que una actividad sea crítica, además de que sus dos sucesos lo sean, el tiempo entre ellos tiene que ser igual a su duración [@taha2012, p. 255]. F va del suceso 2 al 5, los dos con holgura 0, y tiene holgura total 1: entre TE(2) = 3 y TL(5) = 7 hay 4 días, y F dura 3. En la mudanza, todos los sucesos tienen holgura 0, y G no es crítica.
+Pero un suceso crítico no hace crítica a la actividad que sale de él. Para que una actividad sea crítica, además de que sus dos sucesos lo sean, el tiempo entre ellos tiene que ser igual a su duración [@taha2012, p. 254]<!-- EN: @taha2007, p. 283 -->. F va del suceso 2 al 5, los dos con holgura 0, y tiene holgura total 1: entre TE(2) = 3 y TL(5) = 7 hay 4 días, y F dura 3. En la mudanza, todos los sucesos tienen holgura 0, y G no es crítica.
 
 ::: {.callout-tip .ejemplo #ejemplo-holguras-criticos title="Ejemplo reproducible · Los cuatro caminos críticos de la mudanza"}
 **Datos.** La mudanza en el taller, con las dos pasadas y las holguras calculadas.
@@ -156,7 +156,7 @@ Una actividad tiene holgura libre cuando **todas sus sucesoras esperan además a
 
 La holgura libre nunca es mayor que la total si la pasada hacia atrás parte de la duración, o de un plazo más largo. Con un plazo más corto, sí puede serlo: con el plazo de 12 días, B tiene holgura total −1 y holgura libre 0.
 
-Taha propone usar las dos holguras como una **señal roja** al programar las actividades no críticas: si la holgura libre de una actividad es menor que la total, retrasarla más allá de su holgura libre obliga a retrasar también las actividades que la siguen [@taha2012, pp. 257–258]. La línea discontinua del Gantt del portal es la holgura total: para mover una barra sin mover ninguna otra, solo vale la libre.
+Taha propone usar las dos holguras como una **señal roja** al programar las actividades no críticas: si la holgura libre de una actividad es menor que la total, retrasarla más allá de su holgura libre obliga a retrasar también las actividades que la siguen [@taha2012, pp. 257–258]<!-- EN: @taha2007, pp. 286–287; en inglés, «red flag» -->. La línea discontinua del Gantt del portal es la holgura total: para mover una barra sin mover ninguna otra, solo vale la libre.
 
 ::: {.callout-tip .ejemplo #ejemplo-holguras-libre title="Ejemplo reproducible · La holgura libre de Mecánicas del Sureste"}
 **Datos.** Mecánicas del Sureste, con la holgura total ya calculada.
@@ -340,7 +340,7 @@ b. La holgura total más la libre es igual a la de seguridad más la independien
 
 ## Holguras calculadas sobre los sucesos [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-holguras-sucesos}
 
-Los manuales que trabajan con la red PERT calculan las holguras de las actividades con los tiempos de los sucesos. Para la actividad que va del suceso i al j, con duración d [@taha2012, p. 257; @klastorin2004, p. 99]:
+Los manuales que trabajan con la red PERT calculan las holguras de las actividades con los tiempos de los sucesos. Para la actividad que va del suceso i al j, con duración d [@taha2012, p. 257; @klastorin2004, p. 99]<!-- EN: @taha2007, p. 287 -->:
 
 - holgura total: TL(j) − TE(i) − d;
 - holgura libre: TE(j) − TE(i) − d;

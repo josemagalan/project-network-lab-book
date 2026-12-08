@@ -21,9 +21,9 @@ Domínguez Machuca et al. abren así el tema, y suponen que la respuesta será �
 
 Las tres estimaciones son:
 
-- la **optimista**, *a*: lo que dura si todo va extremadamente bien [@taha2012, p. 262];
+- la **optimista**, *a*: lo que dura si todo va extremadamente bien [@taha2012, p. 262]<!-- EN: @taha2007, p. 293 -->;
 - la **más probable**, *m*: la duración que más se repetiría si la actividad se hiciera muchas veces [@nicholas2012, p. 248], el punto más alto de la curva [@hillier2001, p. 486]. En estadística, la **moda**;
-- la **pesimista**, *b*: lo que dura si todo va extremadamente mal [@taha2012, p. 262].
+- la **pesimista**, *b*: lo que dura si todo va extremadamente mal [@taha2012, p. 262]<!-- EN: @taha2007, p. 293 -->.
 
 La más probable puede estar en cualquier punto entre las otras dos [@malcolm1959, p. 651]. Sobre los extremos, los manuales no dicen exactamente lo mismo. Para Hillier y Lieberman, a y b están en los extremos de lo posible [@hillier2001, p. 486]. Para Domínguez Machuca et al., la probabilidad de terminar antes de a, o de pasar de b, es como mucho del 1 % [@machuca1995, p. 337]. Y para Nicholas y Steyn, la pesimista cuenta con los problemas que es razonable esperar, pero no con catástrofes como un desastre natural [@nicholas2012, p. 248]. Lo que tienen en común es que a y b son poco probables, y m es lo normal.
 
@@ -65,7 +65,7 @@ Tres actividades tienen estas estimaciones (a, m, b): (1, 2, 3), (2, 3, 9) y (6,
 
 Si una actividad dura entre a y b, ¿qué duración se pone en la red?
 
-**Las fórmulas.** El PERT resume las tres estimaciones en dos números, la **media** o duración esperada, tₑ, y la **varianza**, σ² [@malcolm1959, p. 652; @taha2012, p. 262; @klastorin2004, p. 136]:
+**Las fórmulas.** El PERT resume las tres estimaciones en dos números, la **media** o duración esperada, tₑ, y la **varianza**, σ² [@malcolm1959, p. 652; @taha2012, p. 262; @klastorin2004, p. 136]<!-- EN: @taha2007, p. 293 -->:
 
 $$
 t_e = \frac{a + 4m + b}{6} \qquad \sigma^2 = \left(\frac{b - a}{6}\right)^2
@@ -148,7 +148,7 @@ A (2, 6, 14): media (2 + 24 + 14)/6 = 6,67 y varianza ((14 − 2)/6)² = 4. Si e
 
 Y con once actividades inciertas, ¿cuánto dura el proyecto?
 
-El PERT clásico pone en la red la media de cada actividad, como si fuera su duración fija, y calcula fechas, holguras y camino crítico como en los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo} [@klastorin2004, p. 136; @taha2012, p. 262]. Al camino crítico que sale se le llama **camino crítico de las medias**.
+El PERT clásico pone en la red la media de cada actividad, como si fuera su duración fija, y calcula fechas, holguras y camino crítico como en los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo} [@klastorin2004, p. 136; @taha2012, p. 262]<!-- EN: @taha2007, p. 293 -->. Al camino crítico que sale se le llama **camino crítico de las medias**.
 
 En Mecánicas, con las duraciones más probables, el proyecto dura 13 días, y el camino crítico es B → E → I → J → K, como en el capítulo [](#sec-tiempos){.capitulo}. Con las medias dura **14,17 días**, y el camino crítico de las medias sigue siendo el mismo (figura -@fig-tres-red). El proyecto se alarga algo más de un día porque B e I, que tienen la cola a la derecha, tienen una media mayor que su duración más probable.
 
@@ -200,7 +200,7 @@ Con las optimistas, el crítico es otro: D, la formación de los usuarios, es po
 
 ¿Cuánto puede variar la duración de un camino?
 
-La duración de un camino es la suma de las duraciones de sus actividades. Su **media** es la suma de las medias, siempre. Su **varianza** es la suma de las varianzas si las duraciones de las actividades son **independientes**, es decir, si lo que tarda una no dice nada de lo que tarda otra [@taha2012, p. 263]. Se suman las varianzas, no las desviaciones típicas [@klastorin2004, p. 137].
+La duración de un camino es la suma de las duraciones de sus actividades. Su **media** es la suma de las medias, siempre. Su **varianza** es la suma de las varianzas si las duraciones de las actividades son **independientes**, es decir, si lo que tarda una no dice nada de lo que tarda otra [@taha2012, p. 263]<!-- EN: @taha2007, p. 294 -->. Se suman las varianzas, no las desviaciones típicas [@klastorin2004, p. 137].
 
 En Mecánicas, con los valores exactos:
 
@@ -213,7 +213,7 @@ El camino crítico de las medias es el menos incierto de los dos. El otro está 
 
 - **Sumar desviaciones.** En B → E → I → J → K, las desviaciones son 1, 1/3, 5/6, 1/3 y 0; su suma es 2,5, y al cuadrado da 6,25, más del triple de la varianza del camino, 1,92.
 - **Redondear antes de sumar.** Con las varianzas redondeadas a dos decimales, 1 + 0,11 + 0,69 + 0,11 da 1,91, y no 1,92. Hay que sumar fracciones, o arrastrar más decimales y redondear al final.
-- **Sumar las varianzas de otro camino.** La varianza que se usa es la del camino crítico de las medias. Si dos caminos empatan en media, se toma el de mayor varianza, que es el más prudente cuando el plazo pasa de la media [@klastorin2004, p. 137; @taha2012, p. 263; @machuca1995, p. 341]; se verá en el capítulo [](#sec-tcl){.capitulo}.
+- **Sumar las varianzas de otro camino.** La varianza que se usa es la del camino crítico de las medias. Si dos caminos empatan en media, se toma el de mayor varianza, que es el más prudente cuando el plazo pasa de la media [@klastorin2004, p. 137; @taha2012, p. 263; @machuca1995, p. 341]<!-- EN: @taha2007, p. 294 -->; se verá en el capítulo [](#sec-tcl){.capitulo}.
 
 **Un aviso para lo que viene.** La duración del proyecto es la del camino más largo, y con duraciones inciertas cualquiera de los caminos puede acabar siendo el más largo. Tomar solo el camino crítico de las medias es una simplificación. Malcolm et al. ya advirtieron en 1959 que da tiempos esperados demasiado pequeños [@malcolm1959, p. 654]. Nunca demasiado grandes: en el mejor caso, cuando un mismo camino es siempre el más largo, acierta. Los capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo} miden cuánto.
 

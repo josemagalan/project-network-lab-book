@@ -19,7 +19,7 @@ En el capítulo [](#sec-tres){.capitulo} calculamos la media y la varianza del c
 
 ### Por qué una normal
 
-La duración de un camino es una **suma** de duraciones. El **teorema central del límite** (TCL) dice que la suma de muchas variables aleatorias independientes, sin que ninguna domine a las demás, se parece a una normal, sea cual sea la forma de cada una. Su media es la suma de las medias, y su varianza, la suma de las varianzas [@nicholas2012, pp. 270–271; @taha2012, p. 263; @klastorin2004, p. 138; @machuca1995, p. 341]. Dicho así parece magia. Se entiende mejor viéndolo.
+La duración de un camino es una **suma** de duraciones. El **teorema central del límite** (TCL) dice que la suma de muchas variables aleatorias independientes, sin que ninguna domine a las demás, se parece a una normal, sea cual sea la forma de cada una. Su media es la suma de las medias, y su varianza, la suma de las varianzas [@nicholas2012, pp. 270–271; @taha2012, p. 263; @klastorin2004, p. 138; @machuca1995, p. 341]<!-- EN: @taha2007, p. 294 -->. Dicho así parece magia. Se entiende mejor viéndolo.
 
 **Los dados.** Un dado es plano: cada cara sale una de cada seis veces. Con dos dados, la suma ya no es plana. El 7 sale de 6 maneras de las 36 posibles (1 + 6, 2 + 5, …, 6 + 1), y el 2 o el 12, de una sola: la suma tiene forma de triángulo. Con tres dados hay 216 combinaciones; el 10 y el 11 salen de 27 maneras cada uno, y el 3, de una. Ya es una campana. La razón es sencilla: para llegar a un extremo tienen que salir todos los dados altos, o todos bajos; para quedarse en el centro hay muchísimas combinaciones en las que unos compensan a otros.
 
@@ -66,7 +66,7 @@ Para el 95 %, la tabla da 1,64 o 1,65 (o 1,645, entre las dos), y el plazo sale 
 - terminar entre el día 90 y el 95: P(duración ≤ 95) − P(duración ≤ 90) = 0,9996 − 0,9875 = 0,0121 (un 1,21 %);
 - el plazo con un 80 % de probabilidad: z = 0,84, y 80 + 0,84 · √20 ≈ 84 días.
 
-**Empates de medias.** Si dos caminos empatan en media, el cálculo toma el de **mayor varianza** [@taha2012, p. 263; @klastorin2004, p. 137; @machuca1995, p. 341]. Es el más prudente cuando el plazo pasa de la media, que es el caso habitual: entonces da la probabilidad más baja. Con un plazo por debajo de la media es al revés: con media 10 y plazo 9, una desviación típica de 1 da 0,159, y una de 2, 0,309. En el ejemplo de Domínguez Machuca et al. hay dos caminos críticos de 80 días, con varianzas 16 y 20, y se usa 20 [-@machuca1995, p. 342]. El portal hace lo mismo y nombra los demás caminos empatados.
+**Empates de medias.** Si dos caminos empatan en media, el cálculo toma el de **mayor varianza** [@taha2012, p. 263; @klastorin2004, p. 137; @machuca1995, p. 341]<!-- EN: @taha2007, p. 294 -->. Es el más prudente cuando el plazo pasa de la media, que es el caso habitual: entonces da la probabilidad más baja. Con un plazo por debajo de la media es al revés: con media 10 y plazo 9, una desviación típica de 1 da 0,159, y una de 2, 0,309. En el ejemplo de Domínguez Machuca et al. hay dos caminos críticos de 80 días, con varianzas 16 y 20, y se usa 20 [-@machuca1995, p. 342]. El portal hace lo mismo y nombra los demás caminos empatados.
 
 La idea es tan antigua como el PERT. Malcolm et al. ya calculaban la probabilidad de llegar a tiempo a cada suceso. En su ejemplo, el suceso 50 estaba programado para la semana 82 y se esperaba en la 92, con varianza 38: la probabilidad salía de 0,05, y con valores tan bajos, concluían, el calendario está en peligro [@malcolm1959, p. 658].
 
@@ -112,7 +112,7 @@ El camino crítico de las medias es B → E → I → J → K, con μ = 14,17 y 
 
 ¿Qué hay que creerse para que 0,9066 sea la probabilidad de cumplir el plazo?
 
-La duración del proyecto es la del camino más largo, y con duraciones inciertas cualquier camino puede acabar siendo el más largo. Para saber su distribución habría que calcular la del **máximo** de varios caminos, «un problema un tanto difícil», en palabras de Taha. La simplificación clásica es quedarse con el camino de mayor media [@taha2012, p. 263]. Los creadores del PERT ya sabían que esos caminos están correlacionados, porque comparten actividades, y que el cálculo exacto exigía un esfuerzo desorbitado [@malcolm1959, p. 654].
+La duración del proyecto es la del camino más largo, y con duraciones inciertas cualquier camino puede acabar siendo el más largo. Para saber su distribución habría que calcular la del **máximo** de varios caminos, «un problema un tanto difícil», en palabras de Taha. La simplificación clásica es quedarse con el camino de mayor media [@taha2012, p. 263]<!-- EN: @taha2007, p. 294 -->. Los creadores del PERT ya sabían que esos caminos están correlacionados, porque comparten actividades, y que el cálculo exacto exigía un esfuerzo desorbitado [@malcolm1959, p. 654].
 
 Hillier y Lieberman resumen el método en **tres aproximaciones** [@hillier2001, pp. 489–490]:
 
@@ -399,7 +399,7 @@ Con cov = 0, a = √8 ≈ 2,83 y α = 0: E[máx] = 20 + 2,83 · 0,399 ≈ 21,13.
 
 ## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-tcl-ampliaciones}
 
-**La probabilidad de cada suceso.** El PERT original no calculaba solo la probabilidad del fin del proyecto, sino la de cada suceso de la red de flechas [@malcolm1959, p. 658]. Taha hace lo mismo: para cada suceso, toma el camino más largo hasta él con las medias y calcula la probabilidad de llegar a una fecha programada [@taha2012, pp. 263–264]. Es una forma de vigilar los hitos intermedios, con las mismas aproximaciones y los mismos sesgos que el cálculo del final.
+**La probabilidad de cada suceso.** El PERT original no calculaba solo la probabilidad del fin del proyecto, sino la de cada suceso de la red de flechas [@malcolm1959, p. 658]. Taha hace lo mismo: para cada suceso, toma el camino más largo hasta él con las medias y calcula la probabilidad de llegar a una fecha programada [@taha2012, pp. 263–264]<!-- EN: @taha2007, pp. 294–295 -->. Es una forma de vigilar los hitos intermedios, con las mismas aproximaciones y los mismos sesgos que el cálculo del final.
 
 **La ley de Parkinson.** El trabajo se estira hasta llenar el tiempo disponible. Klastorin muestra que poner un plazo, aunque sea razonable, puede retrasar el proyecto: si lo que podría terminar antes se estira hasta el plazo, en su ejemplo la duración esperada pasa de 24 a 25 días; y si quien va bien lo deja para el último momento, a 24,3 [@klastorin2004, pp. 153–154]. Schonberger lleva la idea más lejos: si se alargaran las estimaciones para recoger lo que enseña la simulación, la gente trabajaría con los nuevos plazos y el proyecto volvería a retrasarse. Por eso, más que simular, proponía seguir con el camino crítico de siempre y corregir sus fechas con criterio, sabiendo que se quedan cortas [@schonberger1981, p. 68]. Al mismo tiempo, pedía que la simulación de redes se enseñara en los cursos de PERT y CPM, quizá en lugar del PERT de tres tiempos, porque a mano se entiende enseguida [@schonberger1981, p. 70]. La incertidumbre no solo está en las curvas: también en cómo trabaja la gente.
 
