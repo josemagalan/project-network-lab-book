@@ -121,7 +121,7 @@ Hay otras dos salidas, cada una en su capítulo: el intercambio con Microsoft Pr
 
 ## Resumen {.unnumbered #resumen}
 
-- El portal tiene cinco páginas: la portada, el laboratorio, el examen imprimible, los bancos de Moodle y la página del profesorado. Se usa en el navegador, sin cuenta, y también sin conexión.
+- El portal tiene cinco páginas: la portada, el laboratorio, el examen imprimible, los bancos de Moodle y la página del profesorado. Se usa en el navegador, sin cuenta, y todo se calcula en él; descargado del repositorio, funciona también sin conexión.
 - El laboratorio tiene seis pestañas: «Del enunciado a la tabla», la ruta guiada, el taller, las extensiones, «Duraciones inciertas» y «Ejercicios».
 - **Ajustes** elige el idioma, la notación y la caja; viajan en el enlace, y sin notación se abre la del idioma.
 - Las pestañas que enseñan un cálculo lo recorren paso a paso, con el modo predicción y «Aprende más». La ruta y el taller tienen además el reproductor completo, el segundo intento con diagnóstico, «Ver como tabla» y «¿Y si…?»; la ruta guiada y la de M0, también «Proyectar».

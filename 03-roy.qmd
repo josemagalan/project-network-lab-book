@@ -138,7 +138,7 @@ La comparación se hace, como en el capítulo 2, por lo que **implican** el dibu
 
 - **Arco al revés:** «la tabla pide A antes que B, y tu arco va de B a A».
 - **Precedencia falsa:** «el arco A → B hace esperar a B por A, y la tabla no lo pide». Es una flecha que sobra.
-- **Falta una precedencia:** «A va antes que B y ningún camino los une».
+- **Falta una precedencia:** «A va antes que B y ningún camino las une».
 - **Ciclo:** «C, D y E acaban esperándose a sí mismas».
 - **Uniones con Inicio y Fin:** «A no tiene predecesoras: sale de Inicio», «A tiene predecesoras: no sale de Inicio», y lo mismo con Fin.
 - **Aviso de redundancia:** «El arco A → C ya lo implica A → B → C: sobra, pero no resta».

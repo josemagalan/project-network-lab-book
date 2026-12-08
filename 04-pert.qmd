@@ -266,7 +266,7 @@ Con la red bien, provoca errores a propósito, con la numeración de la figura -
 <details>
 <summary>**Ver el resultado**</summary>
 
-Con la red bien, «Red correcta», con 3 ficticias, en el mínimo. Sin f2, falta una precedencia: B tiene que ir antes de G, y ningún camino de la red los une. Con f1 al revés, todo lo que llega al 3 pasa a preceder a lo que sale del 2: aparecen dos precedencias falsas, A → F y A → G; falta B → E, y f1 no cumple i < j. Un solo error, cuatro mensajes. Con la ficticia de más, la red sigue siendo correcta, con 4 ficticias, una por encima del mínimo, y el corrector avisa de que la nueva ficticia sobra: I, que sale del 6, ya esperaba a B a través de f2 y G. **Ver una solución** enseña una red correcta, con el método que elijas, entre ellos el mínimo exacto, sin borrar la tuya.
+Con la red bien, «Red correcta», con 3 ficticias, en el mínimo. Sin f2, falta una precedencia: B tiene que ir antes de G, y ningún camino de la red las une. Con f1 al revés, todo lo que llega al 3 pasa a preceder a lo que sale del 2: aparecen dos precedencias falsas, A → F y A → G; falta B → E, y f1 no cumple i < j. Un solo error, cuatro mensajes. Con la ficticia de más, la red sigue siendo correcta, con 4 ficticias, una por encima del mínimo, y el corrector avisa de que la nueva ficticia sobra: I, que sale del 6, ya esperaba a B a través de f2 y G. **Ver una solución** enseña una red correcta, con el método que elijas, entre ellos el mínimo exacto, sin borrar la tuya.
 </details>
 :::
 
