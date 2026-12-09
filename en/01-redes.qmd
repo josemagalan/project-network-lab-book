@@ -1,217 +1,217 @@
-# Proyectos, actividades y redes {#sec-redes}
+# Projects, activities, and networks {#sec-redes}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestaña [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=0&rl=1&nota=en){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [Guided tour](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=0&rl=1&nota=en){target="_blank"} tab.
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- describir un proyecto con sus actividades, sus duraciones y sus precedencias;
-- situar la gestión del plazo dentro de la dirección de proyectos;
-- explicar qué información le falta a un diagrama de Gantt de barras para saber cuánto puede retrasarse una actividad;
-- localizar una actividad y sus predecesoras en la red ROY y en la red PERT;
-- distinguir qué designan en este libro *red ROY*, *red PERT*, *PERT* y *CPM*;
-- enumerar las preguntas que responde una red de proyecto.
+- describe a project by its activities, their durations, and their precedences;
+- place schedule management within project management;
+- explain what information a Gantt bar chart lacks for telling how long an activity can be delayed;
+- find an activity and its predecessors in the activity-on-node network and in the activity-on-arrow network;
+- tell apart what this book means by *activity-on-node network*, *activity-on-arrow network*, *PERT*, and *CPM*;
+- list the questions that a project network answers.
 :::
 
-## Proyecto, actividades y precedencias [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-proyecto}
+## Project, activities, and precedences [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-proyecto}
 
-¿Qué tienen en común montar una máquina por encargo, reformar una cocina, organizar la fase final de un mundial de fútbol y preparar unos Juegos Olímpicos?
+What do building a custom machine, refitting a kitchen, organizing the final stage of a soccer World Cup, and preparing an Olympic Games have in common?
 
-Los cuatro son **proyectos**. La guía del Project Management Institute (PMI), una de las referencias de la profesión, define un proyecto como una iniciativa temporal, en un contexto único, que se emprende para crear valor [@pmi2025, estándar, p. 5]. *Temporal* quiere decir que tiene un comienzo y un fin. *Único* quiere decir que no se repite igual: cada máquina por encargo, cada reforma, cada mundial y cada edición de los Juegos Olímpicos tienen sus propias condiciones.
+All four are **projects**. The guide of the Project Management Institute (PMI), one of the profession's main references, defines a project as a temporary endeavor, in a unique context, undertaken to create value [@pmi2025, standard, p. 5]. *Temporary* means that it has a beginning and an end. *Unique* means that it is not repeated in the same way: each custom machine, each refit, each World Cup, and each Olympic Games has its own conditions.
 
-Dirigir un proyecto obliga a atender muchos frentes a la vez. La guía del PMI los agrupa en siete **dominios de desempeño**: gobernanza, alcance (con la calidad), cronograma, finanzas, interesados, recursos y riesgo [@pmi2025, estándar, p. 37]. Este libro trata de uno de ellos, el del **cronograma**, lo que tradicionalmente se llama en español **gestión del plazo**. El cronograma es el plan que dice cómo y cuándo entregará el proyecto lo que se ha comprometido a entregar [@pmi2025, guía, p. 47]. Las redes, las fechas, las holguras y la probabilidad de cumplir un plazo, todo lo que veremos, son herramientas de ese dominio.
+Managing a project means attending to many fronts at once. The PMI guide groups them into seven **performance domains**: governance, scope (including quality), schedule, finance, stakeholders, resources, and risk [@pmi2025, standard, p. 37]. This book deals with one of them, the **schedule** domain, what has traditionally been called **time management**. The schedule is the plan that says how and when the project will deliver what it has committed to deliver [@pmi2025, guide, p. 47]. Networks, dates, floats, and the probability of meeting a deadline, everything we will see, are tools of that domain.
 
-La gestión del plazo es esencial, pero es solo una parte del trabajo de quien dirige un proyecto. También tiene que decidir qué se entrega y con qué calidad, cuánto cuesta y cómo se financia, quién hace el trabajo y con qué medios, qué esperan las personas y organizaciones afectadas, qué riesgos amenazan al proyecto y cómo se toman las decisiones. Y esos frentes no son independientes: el alcance, el cronograma y las finanzas están tan ligados que un cambio en uno suele afectar a los otros [@pmi2025, guía, p. 57]. Detrás de cada fecha que calculemos hay, por tanto, decisiones de alcance, de coste y de recursos. Algunos capítulos rozan esa frontera: el [](#sec-coste){.capitulo} relaciona el plazo con el coste, y el [](#sec-recursos){.capitulo}, con los recursos.
+Time management is essential, but it is only one part of a project manager's work. The manager also has to decide what is delivered and to what quality, how much it costs and how it is financed, who does the work and with what means, what the people and organizations affected expect, what risks threaten the project, and how decisions are made. And those fronts are not independent: scope, schedule, and finance are so closely linked that a change in one usually affects the others [@pmi2025, guide, p. 57]. Behind every date we calculate there are, therefore, decisions about scope, cost, and resources. Some chapters touch on that boundary: Chapter [](#sec-coste){.capitulo} relates the schedule to cost, and Chapter [](#sec-recursos){.capitulo}, to resources.
 
-Para planificar un proyecto se descompone en **actividades**: trabajos con un comienzo y un fin que se pueden asignar y medir. Cada actividad tiene una **duración**, el tiempo que se estima que tardará. Y entre las actividades hay **precedencias**: relaciones de dependencia, lógicas o temporales, que condicionan el orden en que pueden empezar o terminar. La más sencilla es que una actividad no pueda empezar hasta que termine otra: no se pueden poner azulejos en una pared antes de levantarla. Levantar la pared es la actividad **predecesora**; poner los azulejos, la **sucesora**; y la relación entre ellas es **de fin a comienzo**.
+To plan a project, you break it down into **activities**: pieces of work with a beginning and an end that can be assigned and measured. Each activity has a **duration**, the time it is estimated to take. And between activities there are **precedences**: dependencies, logical or temporal, that constrain the order in which they can start or finish. The simplest is that one activity cannot start until another finishes: you cannot tile a wall before it is built. Building the wall is the **predecessor** activity; tiling it, the **successor**; and the relationship between them is **finish-to-start**.
 
-Las relaciones de fin a comienzo son las más habituales, y por ellas empezaremos [@pmi2025, guía, p. 186]. Hay otras tres: **de comienzo a comienzo** (la sucesora no puede empezar hasta que empiece la predecesora), **de fin a fin** (no puede terminar hasta que termine la predecesora) y **de comienzo a fin**, que se usa muy poco [@pmi2025, guía, pp. 185–186]. Además, una relación puede llevar un **desfase**: una espera añadida, si es positivo, o un adelanto, si es negativo [@pmi2025, guía, p. 180]. Todo esto se trata en el capítulo [](#sec-desfases){.capitulo}; hasta entonces, todas las relaciones serán de fin a comienzo y sin desfase.
+Finish-to-start relationships are the most common, and we will start with them [@pmi2025, guide, p. 186]. There are three others: **start-to-start** (the successor cannot start until the predecessor starts), **finish-to-finish** (it cannot finish until the predecessor finishes), and **start-to-finish**, which is rarely used [@pmi2025, guide, pp. 185–186]. A relationship can also carry a **lag**: an added wait, if it is positive, or a lead, if it is negative [@pmi2025, guide, p. 180]. All this is covered in Chapter [](#sec-desfases){.capitulo}; until then, every relationship will be finish-to-start, with no lag.
 
-Con las actividades, sus duraciones y sus precedencias se escribe la **tabla de precedencias**. En este libro nos acompañará siempre la misma, la de la ruta guiada del portal. Es un pedido de la empresa Mecánicas del Sureste: once actividades, de la A a la K, con sus duraciones en días. En forma de lista, la tabla se puede escribir de dos maneras. Aquí, para cada actividad, se indican las que van inmediatamente detrás, sus **sucesoras**; la otra manera, con las **predecesoras**, la veremos en el capítulo siguiente, junto con una tercera forma de escribirla: la matriz.
+The activities, their durations, and their precedences make up the **precedence table**. Throughout this book we will use the same one, the one in the portal's guided tour. It is an order for the company Mecánicas del Sureste: eleven activities, A to K, with their durations in days. As a list, the table can be written in two ways. Here, each activity lists the ones that come immediately after it, its **successors**; the other way, with the **predecessors**, we will see in the next chapter, along with a third way of writing it: the matrix.
 
-| Actividad | A | B | C | D | E | F | G | H | I | J | K |
+| Activity | A | B | C | D | E | F | G | H | I | J | K |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Duración (días) | 2 | 3 | 2 | 8 | 4 | 3 | 2 | 1 | 2 | 3 | 1 |
-| Sucesoras | E | E, F, G | G | K | H, I | H, I | I | K | J | K | — |
+| Duration (days) | 2 | 3 | 2 | 8 | 4 | 3 | 2 | 1 | 2 | 3 | 1 |
+| Successors | E | E, F, G | G | K | H, I | H, I | I | K | J | K | — |
 
-: Tabla de precedencias de Mecánicas del Sureste. {#tbl-redes-mecanicas}
+: Precedence table of Mecánicas del Sureste. {#tbl-redes-mecanicas}
 
-La fila de sucesoras se lee así: cuando termina B pueden empezar E, F y G, si ya han terminado también sus demás predecesoras. E, por ejemplo, tiene que esperar a A y a B.
+The successors row reads like this: when B finishes, E, F, and G can start, provided their other predecessors have finished too. E, for example, has to wait for A and B.
 
-::: {.callout-tip .ejemplo #ejemplo-redes-tabla title="Ejemplo reproducible · Quién empieza y quién termina"}
-**Datos.** La tabla de Mecánicas del Sureste.
+::: {.callout-tip .ejemplo #ejemplo-redes-tabla title="Reproducible example · Who starts and who finishes"}
+**Data.** The Mecánicas del Sureste table.
 
-**Predice.** ¿Qué actividades pueden empezar el primer día, sin esperar a ninguna otra? ¿Cuál es la última del proyecto?
+**Predict.** Which activities can start on the first day, without waiting for any other? Which is the last one in the project?
 
-[Abrir: la tabla en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=0&rl=1&nota=en){.abrir target="_blank"}
+[Open: the table in the guided tour](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=0&rl=1&nota=en){.abrir target="_blank"}
 
-Pulsa **→**: el paso 2 coloca el primer nivel de la red ROY, las actividades que no esperan a ninguna otra, y comprueba tu predicción. Sigue con **→** hasta el paso 7, la red completa.
+Press **→**: step 2 places the first level of the activity-on-node network, the activities that wait for no other, and checks your prediction. Keep pressing **→** up to step 7, the complete network.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Pueden empezar el primer día A, B, C y D: ninguna aparece como sucesora de otra. La última es K: no tiene sucesoras. En el paso 2, el nodo **Inicio** se une a A, B, C y D, el primer nivel de la red; en la red completa del paso 7, K es la única unida al nodo **Fin**.
+A, B, C, and D can start on the first day: none of them appears as a successor of another. The last one is K: it has no successors. In step 2, the **Start** node is joined to A, B, C, and D, the first level of the network; in the complete network of step 7, K is the only one joined to the **End** node.
 </details>
 :::
 
-## Por qué un Gantt no basta [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-gantt}
+## Why a Gantt chart is not enough [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-gantt}
 
-La forma más habitual de mostrar un plan es el **diagrama de Gantt**: una barra por actividad sobre un eje de tiempo. Cada barra empieza el día en que empieza la actividad y es tan larga como su duración. La figura -@fig-redes-gantt es el Gantt de Mecánicas del Sureste, con cada actividad empezando lo antes posible.
+The most common way to show a plan is the **Gantt chart**: one bar per activity on a time axis. Each bar starts on the day the activity starts and is as long as its duration. Figure -@fig-redes-gantt is the Gantt chart of Mecánicas del Sureste, with every activity starting as early as possible.
 
-![Diagrama de Gantt de barras de Mecánicas del Sureste. Cada actividad empieza lo antes posible; el proyecto termina a los 13 días. Figura propia, generada con `figuras/01-gantt.py`.](figuras/01-gantt.svg){#fig-redes-gantt fig-alt="Diagrama de Gantt con once barras horizontales, de A a K, sobre un eje de días de 0 a 13. A, B, C y D empiezan en 0 y duran 2, 3, 2 y 8 días. E, F y G empiezan en 3 y duran 4, 3 y 2. H e I empiezan en 7 y duran 1 y 2. J empieza en 9 y dura 3. K empieza en 12 y dura 1, hasta 13."}
+![Gantt bar chart of Mecánicas del Sureste. Every activity starts as early as possible; the project finishes at 13 days. Original figure, generated with `figuras/01-gantt.py`.](figuras/01-gantt.svg){#fig-redes-gantt fig-alt="Gantt chart with eleven horizontal bars, A to K, on an axis of days from 0 to 13. A, B, C, and D start at 0 and last 2, 3, 2, and 8 days. E, F, and G start at 3 and last 4, 3, and 2. H and I start at 7 and last 1 and 2. J starts at 9 and lasts 3. K starts at 12 and lasts 1, up to 13."}
 
-El Gantt responde bien a la pregunta *¿cuándo?*: qué se hace cada día y cuándo termina todo. Pero un Gantt de barras, sin flechas entre ellas, no dice *quién espera a quién*. Y para saber si una actividad puede retrasarse hace falta saberlo.
+The Gantt chart answers the question *when?* well: what is done each day and when everything finishes. But a bar chart, with no arrows between the bars, does not say *who waits for whom*. And to know whether an activity can be delayed, you need to know that.
 
-:::: {.callout-note .ejercicio #ejercicio-redes-gantt title="Ejercicio · ¿Cuánto puede retrasarse C?"}
-En el Gantt, C ocupa los dos primeros días, de 0 a 2, y después no empieza nada hasta 3.
+:::: {.callout-note .ejercicio #ejercicio-redes-gantt title="Exercise · How long can C be delayed?"}
+In the Gantt chart, C takes up the first two days, from 0 to 2, and then nothing starts until 3.
 
-1. Mirando solo el Gantt, ¿cuántos días puede retrasarse C sin que termine más tarde el proyecto?
-2. Ahora sabes, por la tabla, que la única sucesora de C es G, y que la única sucesora de G es I, que empieza a los 7 días. ¿Cuántos días puede retrasarse C?
-3. Imagina que C precediera a E en lugar de a G. ¿Cambia la respuesta? Fíjate en que todo lo que viene detrás de E (H, I, J y K) empieza justo cuando termina lo anterior.
+1. Looking only at the Gantt chart, how many days can C be delayed without the project finishing later?
+2. Now you know, from the table, that C's only successor is G, and that G's only successor is I, which starts at 7 days. How many days can C be delayed?
+3. Imagine that C preceded E instead of G. Does the answer change? Notice that everything after E (H, I, J, and K) starts just when the previous activity finishes.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. No se puede saber. El Gantt dice cuándo está programada C, pero no qué actividades la esperan.
-2. Tres días. Si C termina a los 5 días, G puede ir de 5 a 7, e I sigue empezando a los 7. Con un día más, I empezaría a los 8 y todo lo que la sigue se retrasaría.
-3. Sí: solo un día. E empieza a los 3 días porque espera a B; si C acabara a los 3, E seguiría empezando a tiempo. Pero un día más retrasaría E y, con ella, H, I, J y K. Y, sin embargo, el Gantt sería el mismo: G seguiría empezando a los 3 días, porque también espera a B, y ninguna barra temprana se movería. Con las mismas barras, C tiene 3 días de margen en una red y 1 en la otra.
+1. You cannot tell. The Gantt chart says when C is scheduled, but not which activities are waiting for it.
+2. Three days. If C finishes at 5 days, G can run from 5 to 7, and I still starts at 7. With one more day, I would start at 8 and everything after it would be delayed.
+3. Yes: only one day. E starts at 3 days because it waits for B; if C finished at 3, E would still start on time. But one more day would delay E and, with it, H, I, J, and K. And yet the Gantt chart would be the same: G would still start at 3 days, because it also waits for B, and no early bar would move. With the same bars, C has 3 days of margin in one network and 1 in the other.
 
-El margen de una actividad no depende de su barra, sino de quién la espera. Ese margen se llama **holgura**, y se calcula en el capítulo [](#sec-holguras){.capitulo}. Para calcularla, primero hay que dibujar las esperas: eso es una red.
+An activity's margin does not depend on its bar, but on who is waiting for it. That margin is called **float**, and it is calculated in Chapter [](#sec-holguras){.capitulo}. To calculate it, you first have to draw the waits: that is a network.
 </details>
 ::::
 
-## Una red, dos lenguajes [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-dos-lenguajes}
+## One network, two languages [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-dos-lenguajes}
 
-Una **red de proyecto** dibuja las precedencias: quién espera a quién. Hay dos maneras de dibujarla, y este libro usa las dos a la vez.
+A **project network** draws the precedences: who waits for whom. There are two ways of drawing it, and this book uses both at once.
 
-En la **red ROY**, cada actividad es un **nodo**, una caja, y cada flecha es una precedencia: la flecha de B a E dice que E espera a B. Se añaden dos nodos más, **Inicio** y **Fin**, de duración cero, para que la red tenga un solo comienzo y un solo final (figura -@fig-redes-roy). La de Mecánicas del Sureste tiene, por tanto, 13 nodos.
+In the **activity-on-node network**, each activity is a **node**, a box, and each arrow is a precedence: the arrow from B to E says that E waits for B. Two more nodes are added, **Start** and **End**, with zero duration, so that the network has a single beginning and a single end (Figure -@fig-redes-roy). The one for Mecánicas del Sureste therefore has 13 nodes.
 
-![Red ROY de Mecánicas del Sureste en el portal (ruta guiada, paso 7). Cada caja es una actividad, con su duración arriba; los demás campos, aún con puntos, se rellenan en el capítulo [](#sec-tiempos){.capitulo}. E y las flechas que llegan a ella van en naranja porque el portal resalta su fila en la tabla de precedencias, que se ve a la izquierda de la red. Captura del portal, generada con `figuras/01-capturas.cjs`.](figuras/01-roy.png){#fig-redes-roy fig-alt="Red de nodos dibujada de izquierda a derecha. Un óvalo Inicio con flechas a las cajas D, A, B y C. A va a E; B va a E, F y G; C va a G. E y F van a H y a I; G va a I. I va a J. D, H y J van a K, y K va a un óvalo Fin. La caja E y las flechas de A y de B a E están resaltadas en naranja."}
+![Activity-on-node network of Mecánicas del Sureste in the portal (guided tour, step 7). Each box is an activity, with its duration at the top; the other fields, still dotted, are filled in in Chapter [](#sec-tiempos){.capitulo}. E and the arrows into it are in orange because the portal highlights its row in the precedence table, which is shown to the left of the network. Portal screenshot, generated with `figuras/01-capturas.cjs`.](figuras/01-roy.png){#fig-redes-roy fig-alt="Network of nodes drawn from left to right. A Start oval with arrows to boxes D, A, B, and C. A goes to E; B goes to E, F, and G; C goes to G. E and F go to H and to I; G goes to I. I goes to J. D, H, and J go to K, and K goes to an End oval. Box E and the arrows from A and from B to E are highlighted in orange."}
 
-En la **red PERT**, al revés, cada actividad es una **flecha**, y los nodos, los círculos numerados, son **sucesos** (también llamados *eventos*): instantes en los que terminan unas actividades y pueden empezar otras (figura -@fig-redes-pert). La de Mecánicas del Sureste tiene 11 flechas de actividad entre 9 sucesos, y además 3 flechas de trazos, f1, f2 y f3, que no son actividades. Se llaman **ficticias**: no consumen tiempo y solo están para que la red diga exactamente lo mismo que la tabla. Por qué hacen falta, y cómo saber cuántas, es el tema del capítulo [](#sec-pert){.capitulo}.
+In the **activity-on-arrow network**, the other way around, each activity is an **arrow**, and the nodes, the numbered circles, are **events**: instants at which some activities finish and others can start (Figure -@fig-redes-pert). The one for Mecánicas del Sureste has 11 activity arrows between 9 events, plus 3 dashed arrows, f1, f2, and f3, which are not activities. They are called **dummies**: they take no time and are there only so that the network says exactly the same as the table. Why they are needed, and how to tell how many, is the subject of Chapter [](#sec-pert){.capitulo}.
 
-![Red PERT de Mecánicas del Sureste en el portal (ruta guiada de la red PERT, paso 7). Cada flecha continua es una actividad con su duración; los círculos son sucesos, y las flechas de trazos, ficticias. Captura del portal, generada con `figuras/01-capturas.cjs`.](figuras/01-pert.png){#fig-redes-pert fig-alt="Red de círculos numerados del 1 al 9. Del suceso 1 salen A hacia el 3, B hacia el 2, C hacia el 4 y D, por abajo, hacia el 8. Del 2 salen F hacia el 5 y dos flechas de trazos, f1 hacia el 3 y f2 hacia el 4. Del 3 sale E hacia el 5; del 4, G hacia el 6. Del 5 salen H hacia el 8 y una flecha de trazos, f3, hacia el 6. Del 6 sale I hacia el 7; del 7, J hacia el 8; del 8, K hacia el 9."}
+![Activity-on-arrow network of Mecánicas del Sureste in the portal (guided tour of the activity-on-arrow network, step 7). Each solid arrow is an activity with its duration; the circles are events, and the dashed arrows, dummies. Portal screenshot, generated with `figuras/01-capturas.cjs`.](figuras/01-pert.png){#fig-redes-pert fig-alt="Network of circles numbered 1 to 9. From event 1, A goes to 3, B to 2, C to 4, and D, along the bottom, to 8. From 2, F goes to 5, and two dashed arrows, f1 to 3 and f2 to 4. From 3, E goes to 5; from 4, G to 6. From 5, H goes to 8, and a dashed arrow, f3, to 6. From 6, I goes to 7; from 7, J to 8; from 8, K to 9."}
 
-Las dos redes representan la misma tabla. Lo que cambia es el lenguaje: en la red ROY se ve cada actividad como una pieza; en la red PERT se ve cada momento en que el proyecto cambia de fase.
+Both networks represent the same table. What changes is the language: in the activity-on-node network you see each activity as a piece; in the activity-on-arrow network you see each moment at which the project changes phase.
 
-**Los nombres.** Este libro llama *red ROY* a la red con las actividades en los nodos, por Bernard Roy, que propuso uno de los primeros métodos con esa representación (sección -@sec-redes-ampliaciones); en inglés se llama *activity-on-node* (AON). Llama *red PERT* a la red con las actividades en las flechas; en inglés, *activity-on-arrow* (AOA). *PERT* a secas es otra cosa: el método que estima la duración de cada actividad con tres valores, que se verá en el capítulo [](#sec-tres){.capitulo}. Y *CPM*, el método del camino crítico, es el cálculo de fechas y márgenes que se hace sobre cualquiera de las dos redes [@pmi2025, guía, p. 160], el de los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}.
+**The names.** This book calls the network with the activities on the nodes the *activity-on-node network* (AON), and the network with the activities on the arrows the *activity-on-arrow network* (AOA); Section -@sec-redes-ampliaciones tells where each comes from and what other names they have had. *PERT* on its own is something else: the method that estimates the duration of each activity with three values, which we will see in Chapter [](#sec-tres){.capitulo}. And *CPM*, the critical path method, is the calculation of dates and margins done on either network [@pmi2025, guide, p. 160], the one in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}.
 
-Las dos maneras de dibujar nacieron casi a la vez, a finales de los años cincuenta. Los dos métodos que más se difundieron, CPM en la industria química estadounidense y PERT en la Marina de los Estados Unidos, usaban flechas [@kelley1959; @malcolm1959]. Las representaciones con las actividades en los nodos, de Roy en Francia y de Fondahl en Estados Unidos, son de las mismas fechas [@bouyssou2019, p. 5; @weaver2007, p. 3], pero tardaron más en extenderse; desde los años noventa son las más usadas [@weaver2007, p. 3].
+The two ways of drawing were born almost at the same time, in the late 1950s. The two methods that spread most widely, CPM in the U.S. chemical industry and PERT in the U.S. Navy, used arrows [@kelley1959; @malcolm1959]. The representations with the activities on the nodes, by Roy in France and by Fondahl in the United States, date from the same years [@bouyssou2019, p. 5; @weaver2007, p. 3], but took longer to catch on; since the 1990s they have been the most widely used [@weaver2007, p. 3].
 
-::: {.callout-tip .ejemplo #ejemplo-redes-dos-lenguajes title="Ejemplo reproducible · La misma actividad en las dos redes"}
-**Datos.** Mecánicas del Sureste, con la red ROY y la red PERT lado a lado.
+::: {.callout-tip .ejemplo #ejemplo-redes-dos-lenguajes title="Reproducible example · The same activity in both networks"}
+**Data.** Mecánicas del Sureste, with the activity-on-node network and the activity-on-arrow network side by side.
 
-**Predice.** La actividad E espera a A y a B. En la red ROY eso son dos flechas que llegan a E. ¿Cómo lo dirá la red PERT, si E es una flecha?
+**Predict.** Activity E waits for A and B. In the activity-on-node network, that is two arrows coming into E. How will the activity-on-arrow network say it, if E is an arrow?
 
-[Abrir: las dos redes lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=side&step=6&rl=2&nota=en){.abrir target="_blank"}
+[Open: the two networks side by side](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=side&step=6&rl=2&nota=en){.abrir target="_blank"}
 
-Pulsa E en cualquiera de las dos redes: se resalta en ambas. En esta vista, las cajas de la red ROY ya llevan sus fechas calculadas y las actividades críticas en rojo; de momento, fíjate solo en las letras y en las flechas.
+Click E in either network: it is highlighted in both. In this view, the boxes of the activity-on-node network already show their calculated dates and the critical activities in red; for now, look only at the letters and the arrows.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-E sale del suceso 3. A ese suceso llegan A y la ficticia f1, que viene del suceso 2, donde termina B. Así, E no puede empezar hasta que terminen A y B: la ficticia f1 lleva la espera de B hasta el comienzo de E.
+E leaves event 3. Into that event come A and dummy f1, which comes from event 2, where B finishes. So E cannot start until A and B have finished: dummy f1 carries B's wait to the start of E.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-redes-dos-lenguajes title="Ejercicio · Buscar las esperas"}
-Con las figuras -@fig-redes-roy y -@fig-redes-pert:
+:::: {.callout-note .ejercicio #ejercicio-redes-dos-lenguajes title="Exercise · Finding the waits"}
+Using Figures -@fig-redes-roy and -@fig-redes-pert:
 
-1. ¿Qué actividades preceden directamente a H? Encuéntralas en las dos redes.
-2. ¿Y a K?
-3. En la red PERT, I sale del suceso 6, al que llega G. ¿Qué otra flecha llega a ese suceso, y qué espera representa?
+1. Which activities directly precede H? Find them in both networks.
+2. And K?
+3. In the activity-on-arrow network, I leaves event 6, which G comes into. What other arrow comes into that event, and what wait does it represent?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. E y F. En la red ROY, son las dos flechas que llegan a H. En la red PERT, H sale del suceso 5, al que llegan E y F.
-2. D, H y J. En la red ROY llegan tres flechas a K; en la red PERT, las tres actividades terminan en el suceso 8, del que sale K.
-3. La ficticia f3, que va del suceso 5 al 6: es la espera de I a E y a F. Lo que llega al 5 (E y F) también tiene que haber terminado para que ocurra el 6. En la red ROY no hace falta nada: hay una flecha de E a I y otra de F a I.
+1. E and F. In the activity-on-node network, they are the two arrows coming into H. In the activity-on-arrow network, H leaves event 5, which E and F come into.
+2. D, H, and J. In the activity-on-node network, three arrows come into K; in the activity-on-arrow network, the three activities end at event 8, which K leaves.
+3. Dummy f3, which goes from event 5 to 6: it is I's wait for E and F. Whatever comes into 5 (E and F) also has to have finished for 6 to occur. In the activity-on-node network nothing extra is needed: there is one arrow from E to I and another from F to I.
 </details>
 ::::
 
-## Las preguntas que responde una red [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-preguntas}
+## The questions a network answers [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-preguntas}
 
-Una red no es solo un dibujo. Sobre ella se responden las preguntas que importan a quien dirige un proyecto. Este libro las recorre en orden:
+A network is not just a drawing. It is where the questions that matter to a project manager are answered. This book goes through them in order:
 
-| Pregunta | Qué se calcula | Capítulos |
+| Question | What is calculated | Chapters |
 |---|---|:-:|
-| ¿Cómo se pasa de un encargo a una red? | La tabla de precedencias, la red ROY y la red PERT | 2–4 |
-| ¿Cuándo acaba el proyecto? | Las fechas más tempranas y más tardías de cada actividad | 5 |
-| ¿Qué actividades no pueden retrasarse y cuánto margen tienen las demás? | El camino crítico y las holguras | 6 |
-| ¿Y si las duraciones son inciertas? | La probabilidad de cumplir un plazo | 7–9 |
-| ¿Y si las precedencias tienen desfases, se puede pagar por acortar o hay recursos limitados? | Las extensiones del modelo | 11–13 |
+| How do you get from an assignment to a network? | The precedence table, the activity-on-node network, and the activity-on-arrow network | 2–4 |
+| When does the project finish? | The earliest and latest dates of each activity | 5 |
+| Which activities cannot be delayed, and how much margin do the others have? | The critical path and the floats | 6 |
+| What if durations are uncertain? | The probability of meeting a deadline | 7–9 |
+| What if precedences have lags, shortening can be paid for, or resources are limited? | The extensions of the model | 11–13 |
 
-: Las preguntas del libro y dónde se responden. El capítulo [](#sec-caso){.capitulo} las reúne todas en un caso. {#tbl-redes-preguntas}
+: The book's questions and where they are answered. Chapter [](#sec-caso){.capitulo} brings them all together in one case. {#tbl-redes-preguntas}
 
-La primera respuesta ya está a nuestro alcance. Si E espera a A y a B, y H espera a E, entonces B, E y H van en fila: forman un **camino** de la red, una cadena de actividades en la que cada una espera a la anterior. Un proyecto no puede terminar antes de que termine su camino más largo.
+The first answer is already within reach. If E waits for A and B, and H waits for E, then B, E, and H go in a row: they form a **path** through the network, a chain of activities in which each one waits for the one before. A project cannot finish before its longest path finishes.
 
-:::: {.callout-note .ejercicio #ejercicio-redes-preguntas title="Ejercicio · Predice · El camino más largo"}
-Suma las duraciones de estos dos caminos de Mecánicas del Sureste:
+:::: {.callout-note .ejercicio #ejercicio-redes-preguntas title="Exercise · Predict · The longest path"}
+Add up the durations of these two paths of Mecánicas del Sureste:
 
 - B → E → I → J → K
 - D → K
 
-¿Cuál de los dos marca la duración del proyecto? ¿Encaja con el final del Gantt de la figura -@fig-redes-gantt?
+Which of the two sets the duration of the project? Does it fit the end of the Gantt chart in Figure -@fig-redes-gantt?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-B → E → I → J → K dura 3 + 4 + 2 + 3 + 1 = 13 días, y D → K, 8 + 1 = 9 días. El proyecto no puede durar menos de 13 días, que es justo cuando termina K en el Gantt. Ningún otro camino de la red dura más, así que B → E → I → J → K es el **camino crítico** (*ruta crítica* en muchos manuales de América Latina): si cualquiera de sus actividades se retrasa, se retrasa el proyecto. Comprobar que no hay un camino más largo, sin probarlos todos, es lo que enseña el capítulo [](#sec-tiempos){.capitulo}.
+B → E → I → J → K takes 3 + 4 + 2 + 3 + 1 = 13 days, and D → K, 8 + 1 = 9 days. The project cannot take less than 13 days, which is exactly when K finishes in the Gantt chart. No other path in the network is longer, so B → E → I → J → K is the **critical path** (*ruta crítica* in many Latin American textbooks): if any of its activities is delayed, the project is delayed. Checking that there is no longer path, without trying them all, is what Chapter [](#sec-tiempos){.capitulo} teaches.
 </details>
 ::::
 
-::: {.callout-note .en-app title="En el portal · Ruta guiada, «Camino crítico»"}
-[Explorar en la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=35&rl=1&nota=en){.explorar target="_blank"}
+::: {.callout-note .en-app title="In the portal · Guided tour, “Critical path”"}
+[Explore in the guided tour](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=35&rl=1&nota=en){.explorar target="_blank"}
 
-- El enlace abre el paso 36 de la ruta guiada, «Camino crítico». Comprueba que las actividades en rojo son las del camino B → E → I → J → K.
-- Pulsa **→** para ver el paso 37, el diagrama de Gantt del portal, y compáralo con el de la figura -@fig-redes-gantt.
-- Vuelve al principio con **⏮** (o la tecla Inicio) y recorre la ruta paso a paso. Aún no hace falta entender cada cálculo: fíjate en el orden en que se recorren las actividades, primero hacia delante y después hacia atrás.
+- The link opens step 36 of the guided tour, “Critical path”. Check that the activities in red are those of the path B → E → I → J → K.
+- Press **→** to see step 37, the portal's Gantt chart, and compare it with the one in Figure -@fig-redes-gantt.
+- Go back to the beginning with **⏮** (or the Home key) and go through the tour step by step. You do not need to understand every calculation yet: notice the order in which the activities are visited, first forward and then backward.
 :::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- Un proyecto es una iniciativa temporal y única. Para planificarlo se describe con actividades, duraciones y precedencias, que se recogen en una tabla.
-- Este libro trata del cronograma (la gestión del plazo), uno de los siete dominios de desempeño de la guía del PMI. Quien dirige un proyecto gestiona también la gobernanza, el alcance, las finanzas, los interesados, los recursos y el riesgo.
-- El diagrama de Gantt dice cuándo se hace cada actividad, pero no quién espera a quién. Sin eso no se puede saber cuánto puede retrasarse una actividad.
-- La misma tabla se dibuja de dos maneras: en la red ROY, las actividades son nodos; en la red PERT, son flechas entre sucesos, a veces con ficticias.
-- *Red ROY* y *red PERT* son dibujos; *PERT* es también un método de estimación con tres tiempos, y *CPM*, el cálculo del camino crítico.
-- La duración del proyecto la marca su camino más largo, el camino crítico: en Mecánicas del Sureste, B → E → I → J → K, de 13 días.
+- A project is a temporary and unique endeavor. To plan it, you describe it by activities, durations, and precedences, which are collected in a table.
+- This book is about the schedule (time management), one of the seven performance domains of the PMI guide. A project manager also manages governance, scope, finance, stakeholders, resources, and risk.
+- The Gantt chart says when each activity is done, but not who waits for whom. Without that, you cannot tell how long an activity can be delayed.
+- The same table is drawn in two ways: in the activity-on-node network, the activities are nodes; in the activity-on-arrow network, they are arrows between events, sometimes with dummies.
+- The *activity-on-node network* and the *activity-on-arrow network* are drawings; *PERT* is also an estimation method with three times, and *CPM*, the critical path calculation.
+- The project's duration is set by its longest path, the critical path: in Mecánicas del Sureste, B → E → I → J → K, 13 days long.
 
-**Puedes seguir cuando** sepas leer en la tabla quién espera a quién y explicar por qué un Gantt de barras no basta para saber cuánto puede retrasarse una actividad.
+**You can move on when** you can read from the table who waits for whom and explain why a Gantt bar chart is not enough to tell how long an activity can be delayed.
 
-Para seguir el recorrido básico, continúa por el [capítulo «Del enunciado a la tabla»](02-enunciado.qmd). En este capítulo la tabla venía dada; allí aprenderás a sacarla de un enunciado.
+To follow the basic track, continue with [Chapter “From statement to table”](02-enunciado.qmd). In this chapter the table was given; there you will learn to get it from a statement.
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-redes-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-redes-ampliaciones}
 
-La figura -@fig-redes-historia ordena las fechas de esta sección, de las primeras barras a las redes de hoy.
+Figure -@fig-redes-historia puts the dates in this section in order, from the first bars to today's networks.
 
-![De las barras a las redes. Las fechas y sus fuentes están en el texto de esta sección; la línea no está a escala. Figura propia, generada con `figuras/01-historia.py`.](figuras/01-historia.svg){#fig-redes-historia fig-alt="Línea de tiempo vertical con diez fechas. En ocre, los diagramas de barras: 1765, la Chart of Biography de Joseph Priestley; 1786, William Playfair; 1922, The Gantt Chart de Wallace Clark. En rojo, las redes de flechas: 1956, DuPont y Remington Rand UNIVAC empiezan el trabajo que será el CPM; 1957, las ficticias en una pizarra; 1958, la Marina estadounidense implanta el PERT para el programa Polaris; 1959, se publican el CPM y el PERT. En azul, las redes de nodos: 1958, Bernard Roy y el método de los potenciales; 1961, los círculos de John W. Fondahl, de los que sale el método de precedencias; años 90, las redes de nodos ya son las más usadas. Un corte en la línea entre 1786 y 1922."}
+![From bars to networks. The dates and their sources are in the text of this section; the line is not to scale. Original figure, generated with `figuras/01-historia.py`.](figuras/01-historia.svg){#fig-redes-historia fig-alt="Vertical timeline with ten dates. In ochre, bar charts: 1765, Joseph Priestley's Chart of Biography; 1786, William Playfair; 1922, Wallace Clark's The Gantt Chart. In red, arrow networks: 1956, DuPont and Remington Rand UNIVAC start the work that will become CPM; 1957, dummies on a blackboard; 1958, the U.S. Navy introduces PERT for the Polaris program; 1959, CPM and PERT are published. In blue, node networks: 1958, Bernard Roy and the potentials method; 1961, John W. Fondahl's circles, from which the precedence diagramming method comes; the 1990s, node networks are now the most widely used. A break in the line between 1786 and 1922."}
 
-**CPM: de la «cadena principal» al camino crítico.** A finales de 1956, un grupo de ingeniería de DuPont empezó a estudiar si un ordenador podía preparar el programa de sus proyectos de ingeniería y revisarlo cuando cambiaran las condiciones [@kelley1959, p. 160]. Morgan R. Walker, de DuPont, y James E. Kelley, de Remington Rand UNIVAC, trabajaron en ello entre diciembre de 1956 y febrero de 1959 [@kelley1989]. Representaron cada trabajo con una flecha, y llamaron sucesos a los puntos donde se encuentran las flechas [@kelley1959, p. 161]. Las ficticias aparecieron al dibujar su primera red de prueba: Kelley recuerda que las descubrieron en una pizarra el 3 de julio de 1957 [@kelley1989]. A la cadena de actividades más larga la llamaban «cadena principal»; el nombre de *camino crítico* lo pusieron los creadores del PERT [@kelley1989].
+**CPM: from the *main chain* to the critical path.** In late 1956, an engineering group at DuPont began to study whether a computer could prepare the schedule of its engineering projects and revise it when conditions changed [@kelley1959, p. 160]. Morgan R. Walker, of DuPont, and James E. Kelley, of Remington Rand UNIVAC, worked on it between December 1956 and February 1959 [@kelley1989]. They represented each job with an arrow, and called the points where the arrows meet events [@kelley1959, p. 161]. Dummies appeared when they drew their first test network: Kelley recalls that they discovered them on a blackboard on July 3, 1957 [@kelley1989]. They called the longest chain of activities the *main chain*; the name *critical path* came from the creators of PERT [@kelley1989].
 
-**PERT y el programa Polaris.** El PERT nació en la Oficina de Proyectos Especiales de la Marina de los Estados Unidos, con la consultora Booz, Allen and Hamilton, para seguir el desarrollo del misil balístico Polaris, lanzado desde submarinos. Al principio, sus siglas significaban *Program Evaluation Research Task*; después pasaron a ser *Program Evaluation and Review Technique*. Representaba el programa como una red de sucesos y expresaba los plazos en términos de probabilidad, y la Marina lo implantó en 1958 [@malcolm1959, pp. 646–647]. Su fama de herramienta milagrosa se ha discutido: el estudio de @sapolsky1972 sobre Polaris, citado por Söderlund y Geraldi, concluye que el PERT tuvo un papel mucho menor en el éxito del programa de lo que suele contarse [@soderlund2012, p. 570].
+**PERT and the Polaris program.** PERT was born in the U.S. Navy's Special Projects Office, with the consulting firm Booz, Allen and Hamilton, to monitor the development of the Polaris submarine-launched ballistic missile. At first, the acronym stood for *Program Evaluation Research Task*; later it became *Program Evaluation and Review Technique*. It represented the program as a network of events and expressed deadlines in terms of probability, and the Navy introduced it in 1958 [@malcolm1959, pp. 646–647]. Its reputation as a miracle tool has been questioned: the study by @sapolsky1972 of Polaris, cited by Söderlund and Geraldi, concludes that PERT played a much smaller part in the program's success than is usually told [@soderlund2012, p. 570].
 
-![Lanzamiento de prueba de un misil Polaris A1 desde la rampa LC-25A de Cabo Cañaveral, el 9 de marzo de 1960. Fotografía de la Marina de los Estados Unidos, del National Museum of the U.S. Navy, de dominio público, en Wikimedia Commons.](figuras/01-polaris.jpg){#fig-redes-polaris fig-alt="Fotografía en blanco y negro de un misil blanco y estrecho que despega de una rampa, entre grandes nubes de humo blanco, delante de una torre de servicio metálica y un cielo oscuro." width=45%}
+![Test launch of a Polaris A1 missile from pad LC-25A at Cape Canaveral, March 9, 1960. U.S. Navy photograph, from the National Museum of the U.S. Navy, in the public domain, on Wikimedia Commons.](figuras/01-polaris.jpg){#fig-redes-polaris fig-alt="Black-and-white photograph of a narrow white missile lifting off from a pad, amid great clouds of white smoke, in front of a metal service tower and a dark sky." width=45%}
 
-**Las redes de nodos: Roy y Fondahl.** En Francia, Bernard Roy desarrolló en 1958, en la consultora SEMA de París, el método de los potenciales (MPM, por *Méthode des Potentiels Metra*), basado en lo que hoy llamamos red de actividades en los nodos [@roy1959; @roy1962; citado en @bouyssou2019, p. 5]. Lo aplicó a la construcción de la sede de una gran empresa en París, con cientos de tareas y más de mil restricciones, y a la fabricación de cigüeñales en la empresa Mavilor; poco después, a la construcción del trasatlántico *France* [@bouyssou2019, p. 5; @carlier2019, p. 12]. En Estados Unidos, John W. Fondahl, de la Universidad de Stanford, propuso en 1961 un método para aplicar el camino crítico sin ordenador, con una notación de círculos unidos por líneas: cada operación es un círculo [@fondahl1962, p. 20]. De su trabajo deriva el método de diagramación por precedencias [@weaver2007, p. 3], que es como la guía del PMI describe hoy las redes de proyecto: actividades en los nodos, unidas por relaciones lógicas [@pmi2025, guía, p. 185].
+**Node networks: Roy and Fondahl.** In France, Bernard Roy developed in 1958, at the consulting firm SEMA in Paris, the potentials method (MPM, for *Méthode des Potentiels Metra*), based on what we now call the activity-on-node network [@roy1959; @roy1962; cited in @bouyssou2019, p. 5]. This is why many Spanish textbooks call the activity-on-node network the *ROY network* (*red ROY*), and the activity-on-arrow network the *PERT network* (*red PERT*); in English, *PERT network* has been used for any project network. Roy applied his method to the construction of a large company's headquarters in Paris, with hundreds of tasks and more than a thousand constraints, and to the manufacture of crankshafts at the Mavilor company; shortly afterward, to the construction of the ocean liner *France* [@bouyssou2019, p. 5; @carlier2019, p. 12]. In the United States, John W. Fondahl, of Stanford University, proposed in 1961 a method for applying the critical path without a computer, with a notation of circles joined by lines: each operation is a circle [@fondahl1962, p. 20]. From his work derives the precedence diagramming method [@weaver2007, p. 3], which is how the PMI guide describes project networks today: activities on the nodes, joined by logical relationships [@pmi2025, guide, p. 185].
 
-**Dos redes equivalentes.** Kelley explicaba que las dos representaciones son matemáticamente equivalentes: basta sustituir cada nodo por una flecha y quitar las flechas de unión que sobren; las que quedan son las ficticias [@kelley1989]. Según Weaver, a finales de los años sesenta CPM y PERT se habían fundido en un enfoque general de redes de flechas; desde mediados de los setenta, las redes de nodos fueron ganando terreno, y en los noventa ya eran las más usadas [@weaver2007, p. 3].
+**Two equivalent networks.** Kelley explained that the two representations are mathematically equivalent: you just replace each node with an arrow and remove the connecting arrows that are not needed; the ones left are the dummies [@kelley1989]. According to Weaver, by the late 1960s CPM and PERT had merged into a general arrow-network approach; from the mid-1970s, node networks gained ground, and by the 1990s they were the most widely used [@weaver2007, p. 3].
 
-**Antes de las redes, las barras.** Los diagramas de barras son anteriores a Henry Gantt, que les dio nombre: Weaver los remonta a la *Chart of Biography* de Joseph Priestley (1765) y a William Playfair (1786) [@weaver2007, p. 2]. En la muestra que Priestley publicó con su gráfico, cada vida es una barra entre el nacimiento y la muerte, sobre una escala de años (figura -@fig-redes-priestley).
+**Before networks, bars.** Bar charts predate Henry Gantt, who gave them his name: Weaver traces them back to Joseph Priestley's *Chart of Biography* (1765) and to William Playfair (1786) [@weaver2007, p. 2]. In the specimen that Priestley published with his chart, each life is a bar between birth and death, on a scale of years (Figure -@fig-redes-priestley).
 
-![*A Specimen of a Chart of Biography*, la muestra del gráfico de Joseph Priestley (1765): sabios arriba y hombres de Estado abajo, sobre una escala de años antes de Cristo, de 600 a 0. Grabado de dominio público, en Wikimedia Commons (*PriestleyChart.gif*).](figuras/01-priestley.png){#fig-redes-priestley fig-alt="Grabado antiguo con el título A Specimen of a Chart of Biography en letra caligráfica. Debajo, una escala de años de 600 a 0, arriba y abajo, con líneas verticales cada cien años. Encima de una raya horizontal por persona, su nombre en cursiva: arriba, Men of Learning, como Tales, Pitágoras, Sócrates, Platón, Aristóteles, Euclides, Virgilio u Horacio; abajo, Statesmen, como Solón, Pericles, Alejandro, Aníbal, Cicerón, Julio César o Augusto. Algunas rayas empiezan o acaban en puntos."}
+![*A Specimen of a Chart of Biography*, the specimen of Joseph Priestley's chart (1765): men of learning above and statesmen below, on a scale of years before Christ, from 600 to 0. Public-domain engraving, on Wikimedia Commons (*PriestleyChart.gif*).](figuras/01-priestley.png){#fig-redes-priestley fig-alt="Old engraving with the title A Specimen of a Chart of Biography in calligraphic lettering. Below, a scale of years from 600 to 0, at the top and bottom, with vertical lines every hundred years. Above one horizontal line per person, the name in italics: at the top, Men of Learning, such as Thales, Pythagoras, Socrates, Plato, Aristotle, Euclid, Virgil, or Horace; at the bottom, Statesmen, such as Solon, Pericles, Alexander, Hannibal, Cicero, Julius Caesar, or Augustus. Some lines begin or end in dots."}
 
-El libro de Wallace Clark de 1922, *The Gantt Chart*, explica los diagramas que Gantt había usado en fábricas y que, desde 1917, llevó al Departamento de Artillería (*Ordnance*) del Ejército estadounidense [@clark1922, pp. iii–iv]. Lo que los distingue, según Clark, es que enseñan en el mismo espacio el trabajo previsto y el hecho, relacionados entre sí y con el tiempo [@clark1922, p. v]. La figura -@fig-redes-clark es uno de sus diagramas de progreso. Cada fila es un pedido de manivelas: el ángulo abierto a la derecha marca el día en que sale el material del almacén; los números, el día en que debe empezar cada operación; el ángulo abierto a la izquierda, la fecha de envío; y la barra gruesa, lo que ya está hecho [@clark1922, p. 87]. La V marca el día en que se reprodujo el diagrama, el 3 de marzo: si todo hubiera ido según lo previsto, las barras de los pedidos sin terminar acabarían justo debajo. El tercer pedido va una semana por detrás, el sexto dos semanas por delante, y en el quinto la R dice que el retraso viene de una reparación [@clark1922, pp. 87 y 90]. Es un Gantt de seguimiento: dice qué va tarde, pero no a quién retrasa.
+Wallace Clark's 1922 book, *The Gantt Chart*, explains the charts that Gantt had used in factories and that, from 1917, he took to the U.S. Army's Ordnance Department [@clark1922, pp. iii–iv]. What sets them apart, according to Clark, is that they show in the same space the work planned and the work done, related to each other and to time [@clark1922, p. v]. Figure -@fig-redes-clark is one of his progress charts. Each row is an order for cranks: the angle open to the right marks the day the material leaves the storeroom; the numbers, the day each operation should start; the angle open to the left, the shipping date; and the heavy bar, what is already done [@clark1922, p. 87]. The V marks the day the chart was reproduced, March 3: if everything had gone as planned, the bars of the unfinished orders would end just below it. The third order is a week behind, the sixth two weeks ahead, and in the fifth the R says that the delay comes from a repair [@clark1922, pp. 87 and 90]. It is a tracking Gantt chart: it says what is late, but not whom it delays.
 
-![Un diagrama de progreso de Gantt para una fábrica que trabaja por pedidos: siete pedidos de manivelas, de enero a marzo, revisados el 3 de marzo (la V). Figura 24 de Clark (1922, p. 86), girada y recortada. Libro de dominio público, digitalizado por la Biblioteca de la Universidad Cornell en Internet Archive.](figuras/01-clark.png){#fig-redes-clark fig-alt="Diagrama dibujado a mano en una cuadrícula. A la izquierda, siete filas con el tipo de manivela, la cantidad y el número de pedido, como No. 14-F-Spec., 90, 59031. Arriba, los días de enero, febrero y marzo, y una V grande sobre el 3 de marzo. En cada fila, un ángulo marca el comienzo, una serie de números las operaciones (1, 2, 3…), una S con un ángulo el envío, y una barra gruesa lo hecho. Unas barras acaban antes de la V, con una letra debajo (T, R, H), y otra pasa de largo."}
+![A Gantt progress chart for a factory working on orders: seven orders for cranks, from January to March, reviewed on March 3 (the V). Figure 24 from Clark (1922, p. 86), rotated and cropped. Public-domain book, digitized by Cornell University Library on the Internet Archive.](figuras/01-clark.png){#fig-redes-clark fig-alt="Hand-drawn chart on a grid. On the left, seven rows with the type of crank, the quantity, and the order number, such as No. 14-F-Spec., 90, 59031. At the top, the days of January, February, and March, and a large V over March 3. In each row, an angle marks the start, a series of numbers the operations (1, 2, 3…), an S with an angle the shipment, and a heavy bar what has been done. Some bars end before the V, with a letter below (T, R, H), and another runs past it."}
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- En la pestaña **Taller**, el selector **Cargar un ejemplo** carga otras redes, y también puedes escribir o pegar una tabla tuya. El portal la dibuja como red ROY y como red PERT y la recorre paso a paso, como la ruta guiada. La usaremos a partir del capítulo [](#sec-roy){.capitulo}.
-- El portal está en español y en inglés: el idioma se cambia en **Ajustes**.
+::: {.callout-note .mas-portal title="More in the portal"}
+- In the **Workshop** tab, the **Load an example** selector loads other networks, and you can also type or paste a table of your own. The portal draws it as an activity-on-node network and as an activity-on-arrow network and goes through it step by step, like the guided tour. We will use it from Chapter [](#sec-roy){.capitulo} on.
+- The portal is in Spanish and in English: the language is changed in **Settings**.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

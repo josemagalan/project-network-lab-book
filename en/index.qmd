@@ -1,75 +1,73 @@
-# Cómo leer este libro {.unnumbered}
+# How to read this book {.unnumbered}
 
 ::: {.version-beta}
-**Borrador, versión {{< meta libro-version >}}**, revisado el {{< meta libro-revision >}}. Están ya los veinte capítulos y los apéndices, en revisión. Si encuentras una errata o un resultado que no coincide, [cuéntanoslo](avisos.qmd#contacto).
+**Draft, version {{< meta libro-version >}}**, revised on {{< meta libro-revision >}}. All twenty chapters and the appendices are here, under review. If you find a typo or a result that does not match, [let us know](avisos.qmd#contacto).
 :::
 
-Este libro enseña a planificar proyectos con redes: a pasar de un enunciado a una tabla de precedencias, a dibujar la red de dos maneras, la red ROY (actividad en nodo) y la red PERT (actividad en arco), a calcular fechas y holguras, y a estimar el riesgo de no cumplir un plazo cuando las duraciones son inciertas. Está pensado para estudiantes de grado en ingeniería que cursan organización o dirección de proyectos, y sus secciones avanzadas sirven también para el máster.
+This book teaches you to plan projects with networks: to go from a statement to a precedence table, to draw the network in two ways, the activity-on-node network (AON) and the activity-on-arrow network (AOA), to calculate dates and floats, and to estimate the risk of missing a deadline when durations are uncertain. It is written for undergraduate engineering students taking a course in industrial management or project management, and its advanced sections also serve for a master's course.
 
-**Empieza por el [capítulo «Proyectos, actividades y redes»](01-redes.qmd).** Sigue las secciones con la etiqueta «Básico» («B» en el índice lateral): al final de cada recorrido básico encontrarás su resumen y el enlace al capítulo siguiente.
+**Start with [Chapter “Projects, activities, and networks”](01-redes.qmd).** Follow the sections labeled “Basic” (“B” in the sidebar contents): at the end of each basic track you will find its summary and the link to the next chapter.
 
-**Qué hace falta saber.** Para los capítulos [](#sec-redes){.capitulo} a [](#sec-holguras){.capitulo} basta con sumar, restar y tomar máximos y mínimos. Los capítulos [](#sec-tres){.capitulo} a [](#sec-caso){.capitulo} usan probabilidad básica: media, varianza, la distribución normal y su tabla. Algunas secciones avanzadas (capítulos [](#sec-tiempos){.capitulo} y [](#sec-coste){.capitulo}) usan programación lineal.
+**What you need to know.** For Chapters [](#sec-redes){.capitulo} to [](#sec-holguras){.capitulo}, adding, subtracting, and taking maxima and minima are enough. Chapters [](#sec-tres){.capitulo} to [](#sec-caso){.capitulo} use basic probability: mean, variance, the normal distribution, and its table. Some advanced sections (Chapters [](#sec-tiempos){.capitulo} and [](#sec-coste){.capitulo}) use linear programming.
 
-**Qué queda fuera.** El libro trata del cronograma: no de cómo se descompone el proyecto en actividades (la estructura de desglose del trabajo), ni del seguimiento con el valor ganado, ni de los calendarios laborables, ni de la gestión ágil. El capítulo [](#sec-recap-fuera){.capitulo} los presenta y dice dónde leer más.
+**What is left out.** The book is about the schedule: not about how the project is broken down into activities (the work breakdown structure), nor about tracking with earned value, working calendars, or agile management. Chapter [](#sec-recap-fuera){.capitulo} introduces them and says where to read more.
 
-El texto es libre, con licencia CC BY 4.0, y el código, MIT: se puede copiar, adaptar y traducir citando la fuente ([cómo citar este libro](avisos.qmd#como-citar)).
+The text is free, under a CC BY 4.0 license, and the code is under MIT: you may copy, adapt, and translate them, citing the source ([how to cite this book](avisos.qmd#como-citar)).
 
-## El portal {.unnumbered #portal}
+## The portal {.unnumbered #portal}
 
-Las actividades del libro se hacen con [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), un portal gratuito que se usa en el navegador, sin instalar nada ni crear una cuenta, en español y en inglés.
+The book's activities are done with [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), a free portal that runs in the browser, with nothing to install and no account to create, in Spanish and in English.
 
-- **El laboratorio** (`cpm.html`) reúne las pestañas de trabajo: del enunciado a la tabla, la ruta guiada por las redes ROY y PERT, el taller para trabajar con una red propia, las extensiones, las duraciones inciertas y los ejercicios autocorregidos.
-- **El examen imprimible** (`examen.html`) y **los bancos de preguntas para Moodle** (`moodle.html`) son para el profesorado, y también **la página del profesorado** (`profesorado.html`): diez cosas que se pueden hacer con el portal, un guion de dos clases con el laboratorio y los errores frecuentes de los módulos M0 a M4.
+- **The lab** (`cpm.html`) brings together the working tabs: from statement to table, the guided tour of the activity-on-node and activity-on-arrow networks, the workshop for working with your own network, the extensions, uncertain durations, and the auto-graded exercises.
+- **The printable exam** (`examen.html`) and **the Moodle question banks** (`moodle.html`) are for teachers, and so is **the teachers' page** (`profesorado.html`): ten things you can do with the portal, a plan for two classes with the lab, and the common mistakes in modules M0 to M4.
 
-El laboratorio se organiza en ocho módulos, de M0 (del enunciado a la tabla) a M7 (Montecarlo e índices); el capítulo [](#sec-portal){.capitulo} dice en qué pestaña se trabaja cada uno. Todas las pestañas guardan su estado en la dirección. Por eso cada ejemplo del libro abre el portal exactamente en la red y el paso que se están explicando.
+The lab is organized in eight modules, from M0 (from statement to table) to M7 (Monte Carlo and indices); Chapter [](#sec-portal){.capitulo} says which tab each one is worked in. Every tab keeps its state in the address. That is why each example in the book opens the portal on exactly the network and the step being explained.
 
-## Una red, dos lenguajes {.unnumbered #notacion}
+## One network, two languages {.unnumbered #notacion}
 
-<!-- EN: reescribir: los dos párrafos: la notación por defecto ya es la del inglés; la española se presenta como alternativa del portal, y el glosario es inglés–español -->
+The book always works with both networks at once, as the portal does. Its notation is the usual one in English, that of the PMI guide and of almost all scheduling software: early start and early finish (ES and EF), late start and late finish (LS and LF), total float (TF), and free float (FF). The portal also offers the notation of many Spanish textbooks (tᵢ, fᵢ, tᵢ*, fᵢ*), the Spanish notation, which you can choose in **Settings**.
 
-El libro trabaja siempre con las dos redes a la vez, como el portal. La notación por defecto es la anglosajona: comienzo y fin tempranos (ES y EF), comienzo y fin tardíos (LS y LF), holgura total (TF) y holgura libre (FF). En el portal se puede cambiar a la notación española en **Ajustes**.
+The [notation appendix](a-notaciones.qmd) sets the two notations side by side, for readers of Spanish textbooks and users of the Spanish notation, and the [English–Spanish glossary](b-glosario.qmd) gives the Spanish term for each concept, with the other forms found in Spanish textbooks.
 
-El [apéndice de notaciones](a-notaciones.qmd) pone las dos notaciones frente a frente, y el [glosario español–inglés](b-glosario.qmd) da el término inglés de cada concepto, con las otras formas que usan los manuales en español.
+## Explanations and activities {.unnumbered #explicaciones-actividades}
 
-## Explicaciones y actividades {.unnumbered #explicaciones-actividades}
+The book makes it easy to tell at a glance what you read from what you do. The theory is plain text; everything that asks you to work goes inside a box.
 
-El libro distingue a simple vista lo que se lee de lo que se hace. La teoría va como texto normal; todo lo que te pide trabajar va dentro de una caja.
+**Explanations.** These are the text and figures that present the concepts. You read them like any book, and they do not need the portal.
 
-**Explicaciones.** Son el texto y las figuras que presentan los conceptos. Se leen como cualquier libro y no necesitan el portal.
-
-::: {.callout-tip .ejemplo title="Ejemplo reproducible"}
-Plantea una situación concreta, con la red y, si hace falta, la semilla fijadas. Intenta predecir el resultado antes de abrirlo; después abre el portal y explica qué coincide con tu predicción y qué te ha hecho cambiar de idea. El botón **Abrir** lleva al portal exactamente en el estado del ejemplo, de modo que el resultado coincide con el del libro.
+::: {.callout-tip .ejemplo title="Reproducible example"}
+Sets out a concrete situation, with the network and, if needed, the seed fixed. Try to predict the result before opening it; then open the portal and explain what matches your prediction and what made you change your mind. The **Open** button takes you to the portal in exactly the state of the example, so the result matches the book's.
 :::
 
-::: {.callout-note .en-app title="En el portal"}
-Da instrucciones para seguir explorando por cuenta propia: qué control mover, qué botón pulsar y qué observar. Aquí los resultados ya no están fijados de antemano. El botón **Explorar** abre la pestaña correspondiente.
+::: {.callout-note .en-app title="In the portal"}
+Gives directions for exploring further on your own: which control to move, which button to press, and what to look for. Here the results are no longer fixed in advance. The **Explore** button opens the corresponding tab.
 :::
 
-::: {.callout-note .ejercicio title="Ejercicio"}
-Se resuelve con papel y lápiz: predecir, calcular o argumentar. Cuando tiene solución, está plegada al final de la caja; intenta resolverlo antes de abrirla.
+::: {.callout-note .ejercicio title="Exercise"}
+Solved with pencil and paper: predict, calculate, or argue. When it has a solution, it is folded away at the end of the box; try to solve the exercise before opening it.
 :::
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-Cierra el recorrido de cada capítulo con lo que ofrece su pestaña además de lo que se ha visto: otros ejemplos, modos de práctica, comparaciones. No es una actividad: es un mapa para seguir explorando.
+::: {.callout-note .mas-portal title="More in the portal"}
+Closes each chapter's track with what its tab offers beyond what has been covered: other examples, practice modes, comparisons. It is not an activity: it is a map for exploring further.
 :::
 
-Cada capítulo empieza con sus **objetivos**, en una caja como esta:
+Each chapter begins with its **objectives**, in a box like this one:
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Lo que podrás hacer al terminar el recorrido básico del capítulo.
+::: {.callout-warning .objetivos title="Chapter objectives"}
+What you will be able to do once you finish the chapter's basic track.
 :::
 
-## Niveles e itinerarios {.unnumbered #niveles}
+## Levels and tracks {.unnumbered #niveles}
 
-Las secciones llevan una etiqueta de nivel: [[Básico]{.largo}[B]{.corto}]{.nivel .basico}, [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} y [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas}. En el índice lateral «En esta página» aparecen abreviadas como [[B]{.corto}]{.nivel .basico .solo-corto}, [[A]{.corto}]{.nivel .avanzado .solo-corto} y [[+]{.corto}]{.nivel .saber-mas .solo-corto}. El recorrido básico puede leerse de forma continua sin las ampliaciones: incluye los objetivos y el resumen de cada capítulo.
+Sections carry a level label: [[Basic]{.largo}[B]{.corto}]{.nivel .basico}, [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado}, and [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas}. In the “On this page” sidebar they appear abbreviated as [[B]{.corto}]{.nivel .basico .solo-corto}, [[A]{.corto}]{.nivel .avanzado .solo-corto}, and [[+]{.corto}]{.nivel .saber-mas .solo-corto}. The basic track can be read straight through without the extensions: it includes each chapter's objectives and summary.
 
-- **El recorrido básico, en dos bloques.** El **núcleo**, capítulos [](#sec-redes){.capitulo} a [](#sec-caso){.capitulo}, es el recorrido básico que propone este libro: la tabla de precedencias, las redes ROY y PERT, el cálculo de tiempos y holguras, los caminos críticos, las tres estimaciones del PERT, la probabilidad de cumplir un plazo y la simulación de Montecarlo, con los índices de criticidad y crucialidad, y un caso completo. Las **extensiones**, capítulos [](#sec-desfases){.capitulo} a [](#sec-recursos){.capitulo} (desfases, coste–tiempo y recursos), son independientes entre sí: muchas asignaturas no las dan, y cada una puede elegir las que necesite. Lo que se enseña cambia mucho de una disciplina a otra, y el capítulo [](#sec-asignatura){.capitulo} propone qué elegir según el tipo de asignatura.
-- **El capítulo [](#sec-recapitulacion){.capitulo}**, «Recapitulación», cierra la Parte I: repasa el núcleo y las extensiones y propone una receta para planificar un proyecto de principio a fin. Se lee al terminar el recorrido que hayas elegido.
-- **Avanzado.** Añade al recorrido básico los algoritmos que hay detrás (ordenación topológica, construcción de la red PERT con el mínimo de ficticias), las holguras independiente y de suceso, las otras distribuciones y más sobre los índices de criticidad y crucialidad (la criticidad como derivada, otros índices). Sirve para una asignatura más completa o para el máster.
-- **Para saber más.** Historia, resultados teóricos y lecturas para seguir por cuenta propia.
+- **The basic track, in two blocks.** The **core**, Chapters [](#sec-redes){.capitulo} to [](#sec-caso){.capitulo}, is the basic track this book proposes: the precedence table, the activity-on-node and activity-on-arrow networks, calculating times and floats, critical paths, the three PERT estimates, the probability of meeting a deadline, and Monte Carlo simulation, with the criticality and cruciality indices, and a complete case. The **extensions**, Chapters [](#sec-desfases){.capitulo} to [](#sec-recursos){.capitulo} (lags, time–cost, and resources), are independent of each other: many courses leave them out, and each course can choose the ones it needs. What is taught varies widely from one discipline to another, and Chapter [](#sec-asignatura){.capitulo} suggests what to choose for each type of course.
+- **Chapter [](#sec-recapitulacion){.capitulo}**, “Recap,” closes Part I: it reviews the core and the extensions and offers a recipe for planning a project from start to finish. Read it when you finish the track you have chosen.
+- **Advanced.** Adds to the basic track the algorithms behind it (topological sorting, building the activity-on-arrow network with the fewest dummies), independent float and event slack, the other distributions, and more on the criticality and cruciality indices (criticality as a derivative, other indices). It suits a fuller course or a master's course.
+- **Further reading.** History, theoretical results, and reading to pursue on your own.
 
-El [índice general](indice.qmd) muestra todas las secciones con su nivel, y el [índice de actividades](actividades.qmd) reúne los ejemplos, las cajas «En el portal» y los ejercicios, por capítulo y por pestaña del portal.
+The [table of contents](indice.qmd) shows all the sections with their level, and the [index of activities](actividades.qmd) gathers the examples, the “In the portal” boxes, and the exercises, by chapter and by portal tab.
 
-## Para el profesorado {.unnumbered #profesorado}
+## For teachers {.unnumbered #profesorado}
 
-El portal ofrece, además de las actividades del texto, recursos para la clase y para la evaluación: animaciones paso a paso con predicción, con un modo **Proyectar** que agranda la red para el aula, ejercicios autocorregidos con corrección por error consecuente, exámenes imprimibles con su solución y bancos de preguntas para Moodle. La [segunda parte del libro](15-portal.qmd) explica cómo usarlos en una asignatura, en seis capítulos: [el recorrido por el portal](15-portal.qmd), [cómo trabajar con una red propia](16-taller.qmd), [los ejercicios autocorregidos](17-ejercicios.qmd), [los exámenes imprimibles](18-examen.qmd), [los bancos de preguntas para Moodle](19-moodle.qmd) y [cómo preparar una asignatura](20-asignatura.qmd), con itinerarios según la disciplina y una sesión tipo con el portal.
+Besides the activities in the text, the portal offers resources for class and for assessment: step-by-step animations with prediction, with a **Present** mode that enlarges the network for the classroom, auto-graded exercises marked with errors carried forward, printable exams with their solutions, and Moodle question banks. The [second part of the book](15-portal.qmd) explains how to use them in a course, in six chapters: [the tour of the portal](15-portal.qmd), [how to work with your own network](16-taller.qmd), [the auto-graded exercises](17-ejercicios.qmd), [the printable exams](18-examen.qmd), [the Moodle question banks](19-moodle.qmd), and [how to plan a course](20-asignatura.qmd), with tracks by discipline and a model session with the portal.

@@ -12,11 +12,11 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 
 | Activity | Title | Section | Level |
 |---|---|:-:|:-:|
-| [Example 2.1](02-enunciado.qmd#ejemplo-enunciado-mudanza) | La mudanza, frase a frase | [2.1](02-enunciado.qmd#sec-enunciado-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](02-enunciado.qmd#sec-enunciado-leer) | «Practicar» | [2.1](02-enunciado.qmd#sec-enunciado-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](02-enunciado.qmd#sec-enunciado-frases) | «Ruta paso a paso» | [2.2](02-enunciado.qmd#sec-enunciado-frases) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 2.3](02-enunciado.qmd#ejemplo-enunciado-matriz) | La matriz en el portal | [2.3](02-enunciado.qmd#sec-enunciado-formas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 2.4](02-enunciado.qmd#ejemplo-enunciado-mudanza-depurar) | La redundancia de la mudanza | [2.4](02-enunciado.qmd#sec-enunciado-validar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 2.1](02-enunciado.qmd#ejemplo-enunciado-mudanza) | The lab move, phrase by phrase | [2.1](02-enunciado.qmd#sec-enunciado-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](02-enunciado.qmd#sec-enunciado-leer) | “Practice” | [2.1](02-enunciado.qmd#sec-enunciado-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](02-enunciado.qmd#sec-enunciado-frases) | “Step by step” | [2.2](02-enunciado.qmd#sec-enunciado-frases) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 2.3](02-enunciado.qmd#ejemplo-enunciado-matriz) | The matrix in the portal | [2.3](02-enunciado.qmd#sec-enunciado-formas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 2.4](02-enunciado.qmd#ejemplo-enunciado-mudanza-depurar) | The lab move's redundancy | [2.4](02-enunciado.qmd#sec-enunciado-validar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 2.6](02-enunciado.qmd#ejercicio-enunciado-electrona) | Electrona | [2.6](02-enunciado.qmd#sec-enunciado-ampliaciones) | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 | [Example 10.1](10-caso.qmd#ejemplo-caso-tabla) | Electrona, frase a frase | [10.1](10-caso.qmd#sec-caso-tabla) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [In the portal](16-taller.qmd#sec-taller-enunciado) | «La jornada como enunciado propio» | [16.3](16-taller.qmd#sec-taller-enunciado) |  |
@@ -27,34 +27,34 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 
 | Activity | Title | Section | Level |
 |---|---|:-:|:-:|
-| [Example 1.1](01-redes.qmd#ejemplo-redes-tabla) | Quién empieza y quién termina | [1.1](01-redes.qmd#sec-redes-proyecto) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 1.3](01-redes.qmd#ejemplo-redes-dos-lenguajes) | La misma actividad en las dos redes | [1.3](01-redes.qmd#sec-redes-dos-lenguajes) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](01-redes.qmd#sec-redes-preguntas) | «Camino crítico» | [1.4](01-redes.qmd#sec-redes-preguntas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](03-roy.qmd#sec-roy-niveles) | «La red por niveles» | [3.3](03-roy.qmd#sec-roy-niveles) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 3.4](03-roy.qmd#ejemplo-roy-reto) | El Reto ROY | [3.4](03-roy.qmd#sec-roy-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.1](04-pert.qmd#ejemplo-pert-lado) | ROY y PERT lado a lado | [4.1](04-pert.qmd#sec-pert-flechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.2](04-pert.qmd#ejemplo-pert-progresivo) | Mecánicas del Sureste, flecha a flecha | [4.2](04-pert.qmd#sec-pert-progresivo) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.2](04-pert.qmd#ejercicio-pert-progresivo) | La nave almacén, flecha a flecha | [4.2](04-pert.qmd#sec-pert-progresivo) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.3](04-pert.qmd#ejemplo-pert-reglas) | Las reglas en Mecánicas del Sureste | [4.3](04-pert.qmd#sec-pert-reglas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.3](04-pert.qmd#ejercicio-pert-ej7) | Iguales y compartidos | [4.3](04-pert.qmd#sec-pert-reglas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.4](04-pert.qmd#ejemplo-pert-numerar) | Numerar Mecánicas del Sureste | [4.4](04-pert.qmd#sec-pert-numerar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.5](04-pert.qmd#ejemplo-pert-reto) | El Reto de ficticias | [4.5](04-pert.qmd#sec-pert-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.6](04-pert.qmd#ejemplo-pert-cs) | Mecánicas del Sureste, por precedentes | [4.6](04-pert.qmd#sec-pert-cs) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 4.7](04-pert.qmd#ejemplo-pert-kim) | Mecánicas del Sureste, con Kim | [4.7](04-pert.qmd#sec-pert-kim) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 4.7](04-pert.qmd#ejercicio-pert-kim) | Kim en el proyecto industrial | [4.7](04-pert.qmd#sec-pert-kim) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 4.8](04-pert.qmd#ejercicio-pert-syslo) | El contraejemplo de Sysło | [4.8](04-pert.qmd#sec-pert-spinrad) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 4.9](04-pert.qmd#ejercicio-pert-tipo) | Una ficticia menos | [4.9](04-pert.qmd#sec-pert-cuantas) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 5.2](05-tiempos.qmd#ejemplo-tiempos-delante) | La pasada hacia delante de Mecánicas del Sureste | [5.2](05-tiempos.qmd#sec-tiempos-delante) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](05-tiempos.qmd#sec-tiempos-atras) | «Pasada hacia atrás» | [5.3](05-tiempos.qmd#sec-tiempos-atras) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.4](05-tiempos.qmd#ejemplo-tiempos-sucesos) | Sin la ficticia f1 | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.5](05-tiempos.qmd#ejemplo-tiempos-leer) | La caja de 4 campos | [5.5](05-tiempos.qmd#sec-tiempos-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](05-tiempos.qmd#sec-tiempos-leer) | «Diagrama de Gantt» | [5.5](05-tiempos.qmd#sec-tiempos-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.6](05-tiempos.qmd#ejemplo-tiempos-matriz) | La pasada en la matriz | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 6.1](06-holguras.qmd#ejemplo-holguras-total) | La holgura total de Mecánicas del Sureste | [6.1](06-holguras.qmd#sec-holguras-total) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.3](06-holguras.qmd#ejemplo-holguras-libre) | La holgura libre de Mecánicas del Sureste | [6.3](06-holguras.qmd#sec-holguras-libre) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.4](06-holguras.qmd#ejemplo-holguras-retrasos) | ¿Y si C tarda más? | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](06-holguras.qmd#sec-holguras-retrasos) | «Holguras» | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | Las holguras de «Nueve actividades con duraciones» | [6.6](06-holguras.qmd#sec-holguras-sucesos) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 1.1](01-redes.qmd#ejemplo-redes-tabla) | Who starts and who finishes | [1.1](01-redes.qmd#sec-redes-proyecto) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 1.3](01-redes.qmd#ejemplo-redes-dos-lenguajes) | The same activity in both networks | [1.3](01-redes.qmd#sec-redes-dos-lenguajes) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](01-redes.qmd#sec-redes-preguntas) | “Critical path” | [1.4](01-redes.qmd#sec-redes-preguntas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](03-roy.qmd#sec-roy-niveles) | “Building by levels” | [3.3](03-roy.qmd#sec-roy-niveles) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 3.4](03-roy.qmd#ejemplo-roy-reto) | The AON challenge | [3.4](03-roy.qmd#sec-roy-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.1](04-pert.qmd#ejemplo-pert-lado) | AON and AOA side by side | [4.1](04-pert.qmd#sec-pert-flechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.2](04-pert.qmd#ejemplo-pert-progresivo) | Mecánicas del Sureste, arrow by arrow | [4.2](04-pert.qmd#sec-pert-progresivo) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.2](04-pert.qmd#ejercicio-pert-progresivo) | The warehouse, arrow by arrow | [4.2](04-pert.qmd#sec-pert-progresivo) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.3](04-pert.qmd#ejemplo-pert-reglas) | The rules in Mecánicas del Sureste | [4.3](04-pert.qmd#sec-pert-reglas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.3](04-pert.qmd#ejercicio-pert-ej7) | Equal and shared | [4.3](04-pert.qmd#sec-pert-reglas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.4](04-pert.qmd#ejemplo-pert-numerar) | Numbering Mecánicas del Sureste | [4.4](04-pert.qmd#sec-pert-numerar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.5](04-pert.qmd#ejemplo-pert-reto) | The Dummy challenge | [4.5](04-pert.qmd#sec-pert-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.6](04-pert.qmd#ejemplo-pert-cs) | Mecánicas del Sureste, by predecessors | [4.6](04-pert.qmd#sec-pert-cs) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 4.7](04-pert.qmd#ejemplo-pert-kim) | Mecánicas del Sureste, with Kim | [4.7](04-pert.qmd#sec-pert-kim) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 4.7](04-pert.qmd#ejercicio-pert-kim) | Kim on the industrial project | [4.7](04-pert.qmd#sec-pert-kim) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 4.8](04-pert.qmd#ejercicio-pert-syslo) | Sysło's counterexample | [4.8](04-pert.qmd#sec-pert-spinrad) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 4.9](04-pert.qmd#ejercicio-pert-tipo) | One dummy fewer | [4.9](04-pert.qmd#sec-pert-cuantas) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 5.2](05-tiempos.qmd#ejemplo-tiempos-delante) | The forward pass of Mecánicas del Sureste | [5.2](05-tiempos.qmd#sec-tiempos-delante) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](05-tiempos.qmd#sec-tiempos-atras) | “Backward pass” | [5.3](05-tiempos.qmd#sec-tiempos-atras) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.4](05-tiempos.qmd#ejemplo-tiempos-sucesos) | Without dummy f1 | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.5](05-tiempos.qmd#ejemplo-tiempos-leer) | The 4-field box | [5.5](05-tiempos.qmd#sec-tiempos-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](05-tiempos.qmd#sec-tiempos-leer) | “Gantt chart” | [5.5](05-tiempos.qmd#sec-tiempos-leer) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.6](05-tiempos.qmd#ejemplo-tiempos-matriz) | The pass on the matrix | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 6.1](06-holguras.qmd#ejemplo-holguras-total) | The total float of Mecánicas del Sureste | [6.1](06-holguras.qmd#sec-holguras-total) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.3](06-holguras.qmd#ejemplo-holguras-libre) | The free float of Mecánicas del Sureste | [6.3](06-holguras.qmd#sec-holguras-libre) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.4](06-holguras.qmd#ejemplo-holguras-retrasos) | What if C takes longer? | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](06-holguras.qmd#sec-holguras-retrasos) | “Floats” | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | The floats of “Nine activities with durations” | [6.6](06-holguras.qmd#sec-holguras-sucesos) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [In the portal](15-portal.qmd#sec-portal-ajustes) | «Las dos notaciones» | [15.3](15-portal.qmd#sec-portal-ajustes) |  |
 | [In the portal](15-portal.qmd#sec-portal-reproductor) | «Un error a propósito» | [15.4](15-portal.qmd#sec-portal-reproductor) |  |
 
@@ -64,13 +64,13 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 
 | Activity | Title | Section | Level |
 |---|---|:-:|:-:|
-| [Example 3.1](03-roy.qmd#ejemplo-roy-mudanza) | La red ROY de la mudanza | [3.1](03-roy.qmd#sec-roy-dibujar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.4](04-pert.qmd#ejercicio-pert-mudanza) | La red PERT de la mudanza | [4.4](04-pert.qmd#sec-pert-numerar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 5.4](05-tiempos.qmd#ejercicio-tiempos-sucesos) | La mudanza, con D más corta | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 6.1](06-holguras.qmd#ejercicio-holguras-total) | La holgura total de la mudanza | [6.1](06-holguras.qmd#sec-holguras-total) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.2](06-holguras.qmd#ejemplo-holguras-criticos) | Los cuatro caminos críticos de la mudanza | [6.2](06-holguras.qmd#sec-holguras-criticos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 6.2](06-holguras.qmd#ejercicio-holguras-criticos) | Cadenas y sucesos críticos | [6.2](06-holguras.qmd#sec-holguras-criticos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.5](06-holguras.qmd#ejemplo-holguras-cuatro) | Una independiente más pequeña | [6.5](06-holguras.qmd#sec-holguras-cuatro) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 3.1](03-roy.qmd#ejemplo-roy-mudanza) | The lab move's activity-on-node network | [3.1](03-roy.qmd#sec-roy-dibujar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.4](04-pert.qmd#ejercicio-pert-mudanza) | The activity-on-arrow network of the lab move | [4.4](04-pert.qmd#sec-pert-numerar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 5.4](05-tiempos.qmd#ejercicio-tiempos-sucesos) | The lab move, with a shorter D | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 6.1](06-holguras.qmd#ejercicio-holguras-total) | The total float of the lab move | [6.1](06-holguras.qmd#sec-holguras-total) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.2](06-holguras.qmd#ejemplo-holguras-criticos) | The four critical paths of the lab move | [6.2](06-holguras.qmd#sec-holguras-criticos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 6.2](06-holguras.qmd#ejercicio-holguras-criticos) | Critical chains and events | [6.2](06-holguras.qmd#sec-holguras-criticos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.5](06-holguras.qmd#ejemplo-holguras-cuatro) | A smaller independent float | [6.5](06-holguras.qmd#sec-holguras-cuatro) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Example 10.2](10-caso.qmd#ejemplo-caso-redes) | Las reglas en Electrona | [10.2](10-caso.qmd#sec-caso-redes) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Example 10.3](10-caso.qmd#ejemplo-caso-fechas) | ¿Y si fabricar X dura 10 días? | [10.3](10-caso.qmd#sec-caso-fechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [In the portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) |  |
@@ -153,9 +153,9 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 
 | Activity | Title | Section | Level |
 |---|---|:-:|:-:|
-| [Exercise 3.4](03-roy.qmd#ejercicio-roy-detective) | El detective | [3.4](03-roy.qmd#sec-roy-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.5](04-pert.qmd#ejercicio-pert-detective) | El detective PERT | [4.5](04-pert.qmd#sec-pert-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.3](05-tiempos.qmd#ejemplo-tiempos-atras) | El detective de los cálculos | [5.3](05-tiempos.qmd#sec-tiempos-atras) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 3.4](03-roy.qmd#ejercicio-roy-detective) | The detective | [3.4](03-roy.qmd#sec-roy-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.5](04-pert.qmd#ejercicio-pert-detective) | The AOA detective | [4.5](04-pert.qmd#sec-pert-comprobar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.3](05-tiempos.qmd#ejemplo-tiempos-atras) | The calculation detective | [5.3](05-tiempos.qmd#sec-tiempos-atras) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 7.4](07-tres-tiempos.qmd#ejercicio-tres-camino) | Un proyecto del portal | [7.4](07-tres-tiempos.qmd#sec-tres-camino) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 8.1](08-tcl.qmd#ejercicio-tcl-plazo) | De los dados al plazo | [8.1](08-tcl.qmd#sec-tcl-plazo) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 8.3](08-tcl.qmd#ejercicio-tcl-fusion) | Caminos en paralelo | [8.3](08-tcl.qmd#sec-tcl-fusion) | [[B]{.corto}]{.nivel .basico .solo-corto} |
@@ -194,102 +194,102 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 
 ## By chapter {.unnumbered #por-capitulo}
 
-### 1. Proyectos, actividades y redes {.unnumbered #a-cap-1}
+### 1. Projects, activities, and networks {.unnumbered #a-cap-1}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [Example 1.1](01-redes.qmd#ejemplo-redes-tabla) | Quién empieza y quién termina | [1.1](01-redes.qmd#sec-redes-proyecto) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 1.2](01-redes.qmd#ejercicio-redes-gantt) | ¿Cuánto puede retrasarse C? | [1.2](01-redes.qmd#sec-redes-gantt) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 1.3](01-redes.qmd#ejemplo-redes-dos-lenguajes) | La misma actividad en las dos redes | [1.3](01-redes.qmd#sec-redes-dos-lenguajes) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 1.3](01-redes.qmd#ejercicio-redes-dos-lenguajes) | Buscar las esperas | [1.3](01-redes.qmd#sec-redes-dos-lenguajes) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 1.4](01-redes.qmd#ejercicio-redes-preguntas) | Predice · El camino más largo | [1.4](01-redes.qmd#sec-redes-preguntas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](01-redes.qmd#sec-redes-preguntas) | «Camino crítico» | [1.4](01-redes.qmd#sec-redes-preguntas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 1.1](01-redes.qmd#ejemplo-redes-tabla) | Who starts and who finishes | [1.1](01-redes.qmd#sec-redes-proyecto) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 1.2](01-redes.qmd#ejercicio-redes-gantt) | How long can C be delayed? | [1.2](01-redes.qmd#sec-redes-gantt) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 1.3](01-redes.qmd#ejemplo-redes-dos-lenguajes) | The same activity in both networks | [1.3](01-redes.qmd#sec-redes-dos-lenguajes) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 1.3](01-redes.qmd#ejercicio-redes-dos-lenguajes) | Finding the waits | [1.3](01-redes.qmd#sec-redes-dos-lenguajes) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 1.4](01-redes.qmd#ejercicio-redes-preguntas) | Predict · The longest path | [1.4](01-redes.qmd#sec-redes-preguntas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](01-redes.qmd#sec-redes-preguntas) | “Critical path” | [1.4](01-redes.qmd#sec-redes-preguntas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
 
-### 2. Del enunciado a la tabla {.unnumbered #a-cap-2}
+### 2. From statement to table {.unnumbered #a-cap-2}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [Example 2.1](02-enunciado.qmd#ejemplo-enunciado-mudanza) | La mudanza, frase a frase | [2.1](02-enunciado.qmd#sec-enunciado-leer) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](02-enunciado.qmd#sec-enunciado-leer) | «Practicar» | [2.1](02-enunciado.qmd#sec-enunciado-leer) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 2.2](02-enunciado.qmd#ejercicio-enunciado-frases) | Traducir frases | [2.2](02-enunciado.qmd#sec-enunciado-frases) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](02-enunciado.qmd#sec-enunciado-frases) | «Ruta paso a paso» | [2.2](02-enunciado.qmd#sec-enunciado-frases) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 2.3](02-enunciado.qmd#ejercicio-enunciado-predecesoras) | De sucesoras a predecesoras | [2.3](02-enunciado.qmd#sec-enunciado-formas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 2.3](02-enunciado.qmd#ejemplo-enunciado-matriz) | La matriz en el portal | [2.3](02-enunciado.qmd#sec-enunciado-formas) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 2.4](02-enunciado.qmd#ejemplo-enunciado-mudanza-depurar) | La redundancia de la mudanza | [2.4](02-enunciado.qmd#sec-enunciado-validar) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 2.4](02-enunciado.qmd#ejercicio-enunciado-congreso) | El congreso | [2.4](02-enunciado.qmd#sec-enunciado-validar) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 2.5](02-enunciado.qmd#ejercicio-enunciado-warshall) | Roy y Warshall a mano | [2.5](02-enunciado.qmd#sec-enunciado-transitiva) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 2.1](02-enunciado.qmd#ejemplo-enunciado-mudanza) | The lab move, phrase by phrase | [2.1](02-enunciado.qmd#sec-enunciado-leer) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](02-enunciado.qmd#sec-enunciado-leer) | “Practice” | [2.1](02-enunciado.qmd#sec-enunciado-leer) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 2.2](02-enunciado.qmd#ejercicio-enunciado-frases) | Translating phrases | [2.2](02-enunciado.qmd#sec-enunciado-frases) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](02-enunciado.qmd#sec-enunciado-frases) | “Step by step” | [2.2](02-enunciado.qmd#sec-enunciado-frases) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 2.3](02-enunciado.qmd#ejercicio-enunciado-predecesoras) | From successors to predecessors | [2.3](02-enunciado.qmd#sec-enunciado-formas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 2.3](02-enunciado.qmd#ejemplo-enunciado-matriz) | The matrix in the portal | [2.3](02-enunciado.qmd#sec-enunciado-formas) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 2.4](02-enunciado.qmd#ejemplo-enunciado-mudanza-depurar) | The lab move's redundancy | [2.4](02-enunciado.qmd#sec-enunciado-validar) | From statement to table | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 2.4](02-enunciado.qmd#ejercicio-enunciado-congreso) | The conference | [2.4](02-enunciado.qmd#sec-enunciado-validar) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 2.5](02-enunciado.qmd#ejercicio-enunciado-warshall) | Roy–Warshall by hand | [2.5](02-enunciado.qmd#sec-enunciado-transitiva) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Exercise 2.6](02-enunciado.qmd#ejercicio-enunciado-electrona) | Electrona | [2.6](02-enunciado.qmd#sec-enunciado-ampliaciones) | From statement to table | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 
-### 3. La red ROY {.unnumbered #a-cap-3}
+### 3. The activity-on-node network {.unnumbered #a-cap-3}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [Example 3.1](03-roy.qmd#ejemplo-roy-mudanza) | La red ROY de la mudanza | [3.1](03-roy.qmd#sec-roy-dibujar) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 3.2](03-roy.qmd#ejercicio-roy-prelaciones) | Las piezas de Mecánicas del Sureste | [3.2](03-roy.qmd#sec-roy-prelaciones) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 3.3](03-roy.qmd#ejercicio-roy-niveles) | Los niveles de Mecánicas del Sureste | [3.3](03-roy.qmd#sec-roy-niveles) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](03-roy.qmd#sec-roy-niveles) | «La red por niveles» | [3.3](03-roy.qmd#sec-roy-niveles) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 3.4](03-roy.qmd#ejemplo-roy-reto) | El Reto ROY | [3.4](03-roy.qmd#sec-roy-comprobar) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 3.4](03-roy.qmd#ejercicio-roy-detective) | El detective | [3.4](03-roy.qmd#sec-roy-comprobar) | Exercises | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 3.5](03-roy.qmd#ejercicio-roy-kahn) | Kahn a mano | [3.5](03-roy.qmd#sec-roy-topologico) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 3.1](03-roy.qmd#ejemplo-roy-mudanza) | The lab move's activity-on-node network | [3.1](03-roy.qmd#sec-roy-dibujar) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 3.2](03-roy.qmd#ejercicio-roy-prelaciones) | The building blocks of Mecánicas del Sureste | [3.2](03-roy.qmd#sec-roy-prelaciones) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 3.3](03-roy.qmd#ejercicio-roy-niveles) | The levels of Mecánicas del Sureste | [3.3](03-roy.qmd#sec-roy-niveles) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](03-roy.qmd#sec-roy-niveles) | “Building by levels” | [3.3](03-roy.qmd#sec-roy-niveles) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 3.4](03-roy.qmd#ejemplo-roy-reto) | The AON challenge | [3.4](03-roy.qmd#sec-roy-comprobar) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 3.4](03-roy.qmd#ejercicio-roy-detective) | The detective | [3.4](03-roy.qmd#sec-roy-comprobar) | Exercises | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 3.5](03-roy.qmd#ejercicio-roy-kahn) | Kahn by hand | [3.5](03-roy.qmd#sec-roy-topologico) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 
-### 4. La red PERT y las ficticias {.unnumbered #a-cap-4}
-
-| Activity | Title | Section | Tab | Level |
-|---|---|:-:|---|:-:|
-| [Example 4.1](04-pert.qmd#ejemplo-pert-lado) | ROY y PERT lado a lado | [4.1](04-pert.qmd#sec-pert-flechas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.1](04-pert.qmd#ejercicio-pert-hace-falta) | ¿Hace falta una ficticia? | [4.1](04-pert.qmd#sec-pert-flechas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.2](04-pert.qmd#ejemplo-pert-progresivo) | Mecánicas del Sureste, flecha a flecha | [4.2](04-pert.qmd#sec-pert-progresivo) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.2](04-pert.qmd#ejercicio-pert-progresivo) | La nave almacén, flecha a flecha | [4.2](04-pert.qmd#sec-pert-progresivo) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.3](04-pert.qmd#ejemplo-pert-reglas) | Las reglas en Mecánicas del Sureste | [4.3](04-pert.qmd#sec-pert-reglas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.3](04-pert.qmd#ejercicio-pert-ej7) | Iguales y compartidos | [4.3](04-pert.qmd#sec-pert-reglas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.4](04-pert.qmd#ejemplo-pert-numerar) | Numerar Mecánicas del Sureste | [4.4](04-pert.qmd#sec-pert-numerar) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.4](04-pert.qmd#ejercicio-pert-mudanza) | La red PERT de la mudanza | [4.4](04-pert.qmd#sec-pert-numerar) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.5](04-pert.qmd#ejemplo-pert-reto) | El Reto de ficticias | [4.5](04-pert.qmd#sec-pert-comprobar) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 4.5](04-pert.qmd#ejercicio-pert-detective) | El detective PERT | [4.5](04-pert.qmd#sec-pert-comprobar) | Exercises | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 4.6](04-pert.qmd#ejemplo-pert-cs) | Mecánicas del Sureste, por precedentes | [4.6](04-pert.qmd#sec-pert-cs) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 4.6](04-pert.qmd#ejercicio-pert-cs) | La mudanza, por precedentes | [4.6](04-pert.qmd#sec-pert-cs) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 4.7](04-pert.qmd#ejemplo-pert-kim) | Mecánicas del Sureste, con Kim | [4.7](04-pert.qmd#sec-pert-kim) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 4.7](04-pert.qmd#ejercicio-pert-kim) | Kim en el proyecto industrial | [4.7](04-pert.qmd#sec-pert-kim) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 4.8](04-pert.qmd#ejercicio-pert-syslo) | El contraejemplo de Sysło | [4.8](04-pert.qmd#sec-pert-spinrad) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 4.9](04-pert.qmd#ejercicio-pert-tipo) | Una ficticia menos | [4.9](04-pert.qmd#sec-pert-cuantas) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-
-### 5. Calcular los tiempos {.unnumbered #a-cap-5}
+### 4. The activity-on-arrow network and dummies {.unnumbered #a-cap-4}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [Exercise 5.1](05-tiempos.qmd#ejercicio-tiempos-fechas) | De instantes a días | [5.1](05-tiempos.qmd#sec-tiempos-fechas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.2](05-tiempos.qmd#ejemplo-tiempos-delante) | La pasada hacia delante de Mecánicas del Sureste | [5.2](05-tiempos.qmd#sec-tiempos-delante) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 5.2](05-tiempos.qmd#ejercicio-tiempos-delante) | La pasada hacia delante de la mudanza | [5.2](05-tiempos.qmd#sec-tiempos-delante) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.3](05-tiempos.qmd#ejemplo-tiempos-atras) | El detective de los cálculos | [5.3](05-tiempos.qmd#sec-tiempos-atras) | Exercises | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 5.3](05-tiempos.qmd#ejercicio-tiempos-atras) | La pasada hacia atrás de la mudanza | [5.3](05-tiempos.qmd#sec-tiempos-atras) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](05-tiempos.qmd#sec-tiempos-atras) | «Pasada hacia atrás» | [5.3](05-tiempos.qmd#sec-tiempos-atras) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.4](05-tiempos.qmd#ejemplo-tiempos-sucesos) | Sin la ficticia f1 | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 5.4](05-tiempos.qmd#ejercicio-tiempos-sucesos) | La mudanza, con D más corta | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.5](05-tiempos.qmd#ejemplo-tiempos-leer) | La caja de 4 campos | [5.5](05-tiempos.qmd#sec-tiempos-leer) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 5.5](05-tiempos.qmd#ejercicio-tiempos-leer) | Dos Gantt de la mudanza | [5.5](05-tiempos.qmd#sec-tiempos-leer) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](05-tiempos.qmd#sec-tiempos-leer) | «Diagrama de Gantt» | [5.5](05-tiempos.qmd#sec-tiempos-leer) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 5.6](05-tiempos.qmd#ejemplo-tiempos-matriz) | La pasada en la matriz | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 5.6](05-tiempos.qmd#ejercicio-tiempos-matriz) | La matriz de la mudanza | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 5.7](05-tiempos.qmd#ejercicio-tiempos-dag) | La escalera | [5.7](05-tiempos.qmd#sec-tiempos-dag) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 5.8](05-tiempos.qmd#ejercicio-tiempos-pl) | La mudanza como programa lineal | [5.8](05-tiempos.qmd#sec-tiempos-pl) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 4.1](04-pert.qmd#ejemplo-pert-lado) | AON and AOA side by side | [4.1](04-pert.qmd#sec-pert-flechas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.1](04-pert.qmd#ejercicio-pert-hace-falta) | Is a dummy needed? | [4.1](04-pert.qmd#sec-pert-flechas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.2](04-pert.qmd#ejemplo-pert-progresivo) | Mecánicas del Sureste, arrow by arrow | [4.2](04-pert.qmd#sec-pert-progresivo) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.2](04-pert.qmd#ejercicio-pert-progresivo) | The warehouse, arrow by arrow | [4.2](04-pert.qmd#sec-pert-progresivo) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.3](04-pert.qmd#ejemplo-pert-reglas) | The rules in Mecánicas del Sureste | [4.3](04-pert.qmd#sec-pert-reglas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.3](04-pert.qmd#ejercicio-pert-ej7) | Equal and shared | [4.3](04-pert.qmd#sec-pert-reglas) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.4](04-pert.qmd#ejemplo-pert-numerar) | Numbering Mecánicas del Sureste | [4.4](04-pert.qmd#sec-pert-numerar) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.4](04-pert.qmd#ejercicio-pert-mudanza) | The activity-on-arrow network of the lab move | [4.4](04-pert.qmd#sec-pert-numerar) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.5](04-pert.qmd#ejemplo-pert-reto) | The Dummy challenge | [4.5](04-pert.qmd#sec-pert-comprobar) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 4.5](04-pert.qmd#ejercicio-pert-detective) | The AOA detective | [4.5](04-pert.qmd#sec-pert-comprobar) | Exercises | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 4.6](04-pert.qmd#ejemplo-pert-cs) | Mecánicas del Sureste, by predecessors | [4.6](04-pert.qmd#sec-pert-cs) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 4.6](04-pert.qmd#ejercicio-pert-cs) | The lab move, by predecessors | [4.6](04-pert.qmd#sec-pert-cs) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 4.7](04-pert.qmd#ejemplo-pert-kim) | Mecánicas del Sureste, with Kim | [4.7](04-pert.qmd#sec-pert-kim) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 4.7](04-pert.qmd#ejercicio-pert-kim) | Kim on the industrial project | [4.7](04-pert.qmd#sec-pert-kim) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 4.8](04-pert.qmd#ejercicio-pert-syslo) | Sysło's counterexample | [4.8](04-pert.qmd#sec-pert-spinrad) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 4.9](04-pert.qmd#ejercicio-pert-tipo) | One dummy fewer | [4.9](04-pert.qmd#sec-pert-cuantas) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 
-### 6. Holguras y caminos críticos {.unnumbered #a-cap-6}
+### 5. Calculating the times {.unnumbered #a-cap-5}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [Example 6.1](06-holguras.qmd#ejemplo-holguras-total) | La holgura total de Mecánicas del Sureste | [6.1](06-holguras.qmd#sec-holguras-total) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 6.1](06-holguras.qmd#ejercicio-holguras-total) | La holgura total de la mudanza | [6.1](06-holguras.qmd#sec-holguras-total) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.2](06-holguras.qmd#ejemplo-holguras-criticos) | Los cuatro caminos críticos de la mudanza | [6.2](06-holguras.qmd#sec-holguras-criticos) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 6.2](06-holguras.qmd#ejercicio-holguras-criticos) | Cadenas y sucesos críticos | [6.2](06-holguras.qmd#sec-holguras-criticos) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.3](06-holguras.qmd#ejemplo-holguras-libre) | La holgura libre de Mecánicas del Sureste | [6.3](06-holguras.qmd#sec-holguras-libre) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 6.3](06-holguras.qmd#ejercicio-holguras-libre) | Dónde está guardada la holgura | [6.3](06-holguras.qmd#sec-holguras-libre) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.4](06-holguras.qmd#ejemplo-holguras-retrasos) | ¿Y si C tarda más? | [6.4](06-holguras.qmd#sec-holguras-retrasos) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 6.4](06-holguras.qmd#ejercicio-holguras-retrasos) | Retrasos en la mudanza y en Mecánicas | [6.4](06-holguras.qmd#sec-holguras-retrasos) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](06-holguras.qmd#sec-holguras-retrasos) | «Holguras» | [6.4](06-holguras.qmd#sec-holguras-retrasos) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 6.5](06-holguras.qmd#ejemplo-holguras-cuatro) | Una independiente más pequeña | [6.5](06-holguras.qmd#sec-holguras-cuatro) | Workshop | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 6.5](06-holguras.qmd#ejercicio-holguras-cuatro) | Las conjeturas de Klastorin | [6.5](06-holguras.qmd#sec-holguras-cuatro) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | Las holguras de «Nueve actividades con duraciones» | [6.6](06-holguras.qmd#sec-holguras-sucesos) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 6.6](06-holguras.qmd#ejercicio-holguras-sucesos) | ¿Cuándo fallan las fórmulas? | [6.6](06-holguras.qmd#sec-holguras-sucesos) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 5.1](05-tiempos.qmd#ejercicio-tiempos-fechas) | From points in time to days | [5.1](05-tiempos.qmd#sec-tiempos-fechas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.2](05-tiempos.qmd#ejemplo-tiempos-delante) | The forward pass of Mecánicas del Sureste | [5.2](05-tiempos.qmd#sec-tiempos-delante) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 5.2](05-tiempos.qmd#ejercicio-tiempos-delante) | The forward pass of the lab move | [5.2](05-tiempos.qmd#sec-tiempos-delante) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.3](05-tiempos.qmd#ejemplo-tiempos-atras) | The calculation detective | [5.3](05-tiempos.qmd#sec-tiempos-atras) | Exercises | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 5.3](05-tiempos.qmd#ejercicio-tiempos-atras) | The backward pass of the lab move | [5.3](05-tiempos.qmd#sec-tiempos-atras) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](05-tiempos.qmd#sec-tiempos-atras) | “Backward pass” | [5.3](05-tiempos.qmd#sec-tiempos-atras) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.4](05-tiempos.qmd#ejemplo-tiempos-sucesos) | Without dummy f1 | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 5.4](05-tiempos.qmd#ejercicio-tiempos-sucesos) | The lab move, with a shorter D | [5.4](05-tiempos.qmd#sec-tiempos-sucesos) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.5](05-tiempos.qmd#ejemplo-tiempos-leer) | The 4-field box | [5.5](05-tiempos.qmd#sec-tiempos-leer) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 5.5](05-tiempos.qmd#ejercicio-tiempos-leer) | Two Gantt charts of the lab move | [5.5](05-tiempos.qmd#sec-tiempos-leer) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](05-tiempos.qmd#sec-tiempos-leer) | “Gantt chart” | [5.5](05-tiempos.qmd#sec-tiempos-leer) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 5.6](05-tiempos.qmd#ejemplo-tiempos-matriz) | The pass on the matrix | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 5.6](05-tiempos.qmd#ejercicio-tiempos-matriz) | The matrix of the lab move | [5.6](05-tiempos.qmd#sec-tiempos-matriz) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 5.7](05-tiempos.qmd#ejercicio-tiempos-dag) | The ladder | [5.7](05-tiempos.qmd#sec-tiempos-dag) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 5.8](05-tiempos.qmd#ejercicio-tiempos-pl) | The lab move as a linear program | [5.8](05-tiempos.qmd#sec-tiempos-pl) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+
+### 6. Float and critical paths {.unnumbered #a-cap-6}
+
+| Activity | Title | Section | Tab | Level |
+|---|---|:-:|---|:-:|
+| [Example 6.1](06-holguras.qmd#ejemplo-holguras-total) | The total float of Mecánicas del Sureste | [6.1](06-holguras.qmd#sec-holguras-total) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 6.1](06-holguras.qmd#ejercicio-holguras-total) | The total float of the lab move | [6.1](06-holguras.qmd#sec-holguras-total) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.2](06-holguras.qmd#ejemplo-holguras-criticos) | The four critical paths of the lab move | [6.2](06-holguras.qmd#sec-holguras-criticos) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 6.2](06-holguras.qmd#ejercicio-holguras-criticos) | Critical chains and events | [6.2](06-holguras.qmd#sec-holguras-criticos) | Workshop | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.3](06-holguras.qmd#ejemplo-holguras-libre) | The free float of Mecánicas del Sureste | [6.3](06-holguras.qmd#sec-holguras-libre) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 6.3](06-holguras.qmd#ejercicio-holguras-libre) | Where the float is stored | [6.3](06-holguras.qmd#sec-holguras-libre) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.4](06-holguras.qmd#ejemplo-holguras-retrasos) | What if C takes longer? | [6.4](06-holguras.qmd#sec-holguras-retrasos) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 6.4](06-holguras.qmd#ejercicio-holguras-retrasos) | Delays in the lab move and in Mecánicas | [6.4](06-holguras.qmd#sec-holguras-retrasos) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](06-holguras.qmd#sec-holguras-retrasos) | “Floats” | [6.4](06-holguras.qmd#sec-holguras-retrasos) | Guided tour | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 6.5](06-holguras.qmd#ejemplo-holguras-cuatro) | A smaller independent float | [6.5](06-holguras.qmd#sec-holguras-cuatro) | Workshop | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 6.5](06-holguras.qmd#ejercicio-holguras-cuatro) | Klastorin's conjectures | [6.5](06-holguras.qmd#sec-holguras-cuatro) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | The floats of “Nine activities with durations” | [6.6](06-holguras.qmd#sec-holguras-sucesos) | Guided tour | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 6.6](06-holguras.qmd#ejercicio-holguras-sucesos) | When do the formulas fail? | [6.6](06-holguras.qmd#sec-holguras-sucesos) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 
 ### 7. Duraciones inciertas: tres tiempos {.unnumbered #a-cap-7}
 

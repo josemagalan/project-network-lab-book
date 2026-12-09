@@ -1,478 +1,478 @@
-# La red PERT y las ficticias {#sec-pert}
+# The activity-on-arrow network and dummies {#sec-pert}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&nota=en) (Red PERT, Lado a lado, Comparar métodos y Reto de ficticias), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=pert&nota=en) (Construir el PERT, Detective).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), tabs [Guided tour](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&nota=en) (AOA (PERT), Side by side, Compare methods, and Dummy challenge), [Workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en), and [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=pert&nota=en) (Build the AOA, Detective).
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- explicar qué representan las flechas y los sucesos de una red PERT, y por qué a veces hacen falta actividades ficticias;
-- construir una red PERT correcta con el dibujo progresivo y con las reglas de los conjuntos;
-- numerar los sucesos de modo que cada flecha vaya de un número menor a uno mayor;
-- comprobar una red PERT frente a su tabla, y distinguir una red correcta de una red con el mínimo de ficticias.
+- explain what the arrows and events of an activity-on-arrow network represent, and why dummy activities are sometimes needed;
+- build a correct activity-on-arrow network with progressive drawing and with the set rules;
+- number the events so that every arrow goes from a lower number to a higher one;
+- check an activity-on-arrow network against its table, and tell a correct network from a network with the fewest dummies.
 :::
 
-## Actividades en flechas [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-flechas}
+## Activities on arrows [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-flechas}
 
-¿Qué cambia cuando las actividades dejan de ser cajas y pasan a ser flechas?
+What changes when activities stop being boxes and become arrows?
 
-En el capítulo [](#sec-redes){.capitulo} vimos la red PERT de Mecánicas del Sureste ya dibujada (figura -@fig-redes-pert). Sus normas son distintas de las de la red ROY:
+In Chapter [](#sec-redes){.capitulo} we saw the activity-on-arrow network of Mecánicas del Sureste already drawn (Figure -@fig-redes-pert). Its rules are different from those of the activity-on-node network:
 
-- Cada **actividad** es una **flecha**, y solo una [@taha2012, p. 247]<!-- EN: @taha2007, p. 277 -->. La longitud de la flecha no significa nada.
-- Los nodos son **sucesos**: instantes en los que terminan unas actividades y pueden empezar otras. Un suceso ocurre cuando han terminado todas las actividades que llegan a él, y solo entonces pueden empezar las que salen de él.
-- Hay un solo **suceso inicial**, al que no llega ninguna flecha, y un solo **suceso final**, del que no sale ninguna.
-- Cada actividad queda identificada por su par de sucesos, el de origen y el de destino: dos actividades no pueden ir del mismo suceso al mismo suceso [@taha2012, p. 247]<!-- EN: @taha2007, p. 277 -->.
-- La red tiene que decir exactamente lo mismo que la tabla: ninguna precedencia de menos y ninguna de más.
+- Each **activity** is an **arrow**, and only one [@taha2007, p. 277]. The length of the arrow means nothing.
+- The nodes are **events**: instants at which some activities finish and others can start. An event occurs when all the activities that reach it have finished, and only then can the activities that leave it start.
+- There is a single **start event**, which no arrow reaches, and a single **end event**, which no arrow leaves.
+- Each activity is identified by its pair of events, the one it leaves and the one it reaches: two activities cannot go from the same event to the same event [@taha2007, p. 277].
+- The network has to say exactly the same as the table: not one precedence less and not one more.
 
-Con solo las flechas de las actividades, a veces no hay manera de cumplir las dos últimas normas a la vez. Entonces se añaden **actividades ficticias**: flechas de trazos que no duran nada ni consumen recursos [@taha2012, p. 247]<!-- EN: @taha2007, p. 277 -->. Hay dos motivos para dibujar una:
+With only the arrows of the activities, sometimes there is no way to meet the last two rules at once. Then **dummy activities** are added: dashed arrows that take no time and use no resources [@taha2007, p. 277]. There are two reasons to draw one:
 
-- **Dependencia.** Una actividad depende solo de una parte de las que llegarían a su suceso. Taha lo explica con este caso: C empieza cuando terminan A y B, y E, en cuanto termina B [@taha2012, p. 248]<!-- EN: @taha2007, p. 278 -->. Si A y B terminaran en el mismo suceso, E tendría que esperar también a A, y la tabla no lo pide. La solución es que B termine en un suceso propio, del que sale E, y que una ficticia lleve ese suceso hasta el de A, del que sale C.
-- **Unicidad.** Dos actividades con las mismas predecesoras y las mismas sucesoras irían del mismo suceso al mismo suceso. Una de las dos termina en un suceso propio, unido al común por una ficticia, o sale de un suceso propio al que llega una ficticia desde el común. El portal llama a estas ficticias, indistintamente, de unicidad o de identidad.
+- **Dependency.** An activity depends on only some of the activities that would reach its event. Taha explains it with this case: C starts when A and B finish, and E as soon as B finishes [@taha2007, p. 278]. If A and B ended at the same event, E would also have to wait for A, and the table does not ask for that. The solution is for B to end at an event of its own, which E leaves, and for a dummy to take that event to A's, which C leaves.
+- **Uniqueness.** Two activities with the same predecessors and the same successors would go from the same event to the same event. One of the two ends at an event of its own, joined to the shared one by a dummy, or leaves an event of its own that a dummy reaches from the shared one. The portal calls these dummies uniqueness dummies.
 
-Lo más importante de una ficticia es que **une sucesos, no actividades**. Todo lo que llega a su suceso de origen pasa a preceder a todo lo que sale de su suceso de destino, directamente o a través de otras ficticias. Por eso una sola ficticia puede representar varias precedencias, y una sola ficticia mal puesta puede crear varias precedencias falsas.
+The most important thing about a dummy is that **it joins events, not activities**. Everything that reaches its start event comes to precede everything that leaves its end event, directly or through other dummies. That is why a single dummy can represent several precedences, and a single misplaced dummy can create several false precedences.
 
-**Cómo se llaman.** El portal numera las ficticias F1, F2…, salvo que el proyecto tenga una actividad llamada F (o F1, F2…): entonces, para no confundirlas con ella, f1, f2… El libro sigue la misma regla, así que en Mecánicas, que tiene una F, son f1, f2 y f3.
+**What they are called.** The portal numbers the dummies F1, F2…, unless the project has an activity called F (or F1, F2…): then, so as not to confuse them with it, f1, f2… The book follows the same rule, so in Mecánicas, which has an F, they are f1, f2, and f3.
 
-Los tipos de prelación del capítulo [](#sec-roy){.capitulo} se dibujan en PERT sin ficticias: las flechas que convergen llegan a un suceso, y las que divergen salen de él (figura -@fig-pert-prelaciones). Incluso la convergente-divergente, con A y B delante de C y D, cabe en un solo suceso. Las ficticias aparecen cuando un grupo de actividades comparte solo una parte de sus sucesoras: A y B preceden a C, pero solo B precede a D. Llamaremos a este caso **convergente-divergente incompleta**. La red ROY lo dibuja con tres flechas; la red PERT necesita una ficticia.
+The building blocks of Chapter [](#sec-roy){.capitulo} are drawn in an activity-on-arrow network without dummies: converging arrows reach an event, and diverging ones leave it (Figure -@fig-pert-prelaciones). Even the convergent-divergent one, with A and B ahead of C and D, fits in a single event. Dummies appear when a group of activities shares only part of its successors: A and B precede C, but only B precedes D. We will call this case **incomplete convergent-divergent**. The activity-on-node network draws it with three arrows; the activity-on-arrow network needs a dummy.
 
-![Los tipos de prelación del capítulo [](#sec-roy){.capitulo} en una red PERT. Son fragmentos de red: las flechas sin suceso en un extremo siguen hacia el resto del proyecto. Figura propia, generada con `figuras/04-prelaciones-pert.py`.](figuras/04-prelaciones-pert.svg){#fig-pert-prelaciones fig-alt="Cinco fragmentos de red con círculos y flechas. Lineal: A llega a un suceso del que sale B. Convergente: A y B llegan a un suceso del que sale C. Divergente: A llega a un suceso del que salen B y C. Convergente-divergente: A y B llegan a un suceso del que salen C y D; sin ficticias. Convergente-divergente incompleta: A llega a un suceso del que sale C, B llega a otro del que sale D, y una flecha de trazos, F1, va del suceso de B al de A; hace falta una ficticia."}
+![The building blocks of Chapter [](#sec-roy){.capitulo} in an activity-on-arrow network. They are network fragments: arrows with no event at one end continue toward the rest of the project. Own figure, generated with `figuras/04-prelaciones-pert.py`.](figuras/04-prelaciones-pert.svg){#fig-pert-prelaciones fig-alt="Five network fragments with circles and arrows. Linear: A reaches an event that B leaves. Convergent: A and B reach an event that C leaves. Divergent: A reaches an event that B and C leave. Convergent-divergent: A and B reach an event that C and D leave; no dummies. Incomplete convergent-divergent: A reaches an event that C leaves, B reaches another one that D leaves, and a dashed arrow, F1, goes from B's event to A's; a dummy is needed."}
 
-Son fragmentos. En una tabla completa, las actividades iniciales salen todas del suceso inicial y las finales llegan todas al final, directamente o a través de una ficticia de unicidad (como I en el ejercicio [](#ejercicio-pert-ej7)), que puede hacer falta: si la tabla fuera solo «A y B preceden a C y a D», A y B irían las dos del suceso inicial al mismo suceso.
+They are fragments. In a complete table, the start activities all leave the start event and the end activities all reach the end event, directly or through a uniqueness dummy (like I in Exercise [](#ejercicio-pert-ej7)), which may be needed: if the table were only “A and B precede C and D”, A and B would both go from the start event to the same event.
 
-De aquí sale un criterio práctico. En una tabla depurada no hace falta ninguna ficticia si, y solo si, se cumplen dos condiciones: dos actividades cualesquiera tienen las mismas sucesoras o no comparten ninguna, y no hay dos actividades con las mismas predecesoras y las mismas sucesoras. La sección -@sec-pert-cuantas explica de dónde sale.
+This gives a practical criterion. A cleaned table needs no dummies if, and only if, two conditions hold: any two activities either have the same successors or share none, and no two activities have the same predecessors and the same successors. Section -@sec-pert-cuantas explains where it comes from.
 
-::: {.callout-tip .ejemplo #ejemplo-pert-lado title="Ejemplo reproducible · ROY y PERT lado a lado"}
-**Datos.** Las redes ROY y PERT de Mecánicas del Sureste (figuras -@fig-redes-roy y -@fig-redes-pert).
+::: {.callout-tip .ejemplo #ejemplo-pert-lado title="Reproducible example · AON and AOA side by side"}
+**Data.** The activity-on-node and activity-on-arrow networks of Mecánicas del Sureste (Figures -@fig-redes-roy and -@fig-redes-pert).
 
-**Predice.** ¿Qué precedencias de la tabla representa cada ficticia, f1, f2 y f3? ¿Alguna representa más de una?
+**Predict.** Which precedences of the table does each dummy, f1, f2, and f3, represent? Does any of them represent more than one?
 
-[Abrir: Mecánicas del Sureste, ROY y PERT lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=side&step=6&rl=2&nota=en){.abrir target="_blank"}
+[Open: Mecánicas del Sureste, AON and AOA side by side](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=side&step=6&rl=2&nota=en){.abrir target="_blank"}
 
-La vista pone la red PERT y la red ROY una junto a otra. Pulsa una actividad o una ficticia de la red PERT para verla también en la red ROY.
-
-<details>
-<summary>**Ver el resultado**</summary>
-
-f1 representa B → E, y f2, B → G: cada una, una sola precedencia. Al pulsar f3 se marcan en la red ROY dos flechas, E → I y F → I: una sola ficticia representa dos precedencias, porque une el suceso al que llegan E y F con el suceso del que sale I.
-
-Son las ficticias que el ejercicio de la sección -@sec-roy-prelaciones situaba alrededor de B, E y F: B comparte E con A y G con C, y E y F comparten I con G. Las dos secciones siguientes enseñan dos maneras de colocarlas sin tantear.
-</details>
-:::
-
-:::: {.callout-note .ejercicio #ejercicio-pert-hace-falta title="Ejercicio · ¿Hace falta una ficticia?"}
-Para cada tabla, decide cuántas ficticias necesita su red PERT y de qué tipo. Después, dibuja la red.
-
-a. A precede a B y a C; B y C preceden a D.
-b. A precede a C; B precede a D; C y D preceden a E y a F; E precede a G; F precede a H.
-c. A precede a C; B precede a D; C precede a E; D precede a E y a F; E y F preceden a G.
+The view puts the activity-on-arrow and activity-on-node networks next to each other. Click an activity or a dummy in the activity-on-arrow network to see it in the activity-on-node network as well.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the result**</summary>
 
-a. Una, de unicidad: B y C tienen la misma predecesora, A, y la misma sucesora, D. Sin la ficticia, irían las dos del final de A al suceso del que sale D. La red tiene 5 sucesos.
-b. Ninguna. C y D tienen las mismas sucesoras, E y F, y terminan en el mismo suceso, del que salen E y F: es una convergente-divergente completa. Los demás conjuntos de sucesoras no se tocan. La red tiene 7 sucesos.
-c. Una, de dependencia. C precede solo a E, y D precede a E y a F. Es una convergente-divergente incompleta: C y D terminan en sucesos distintos, F sale del de D, E sale del de C, y una ficticia va del suceso de D al de C. La red tiene 7 sucesos.
-</details>
-::::
+f1 represents B → E, and f2, B → G: one precedence each. Clicking f3 highlights two arrows in the activity-on-node network, E → I and F → I: a single dummy represents two precedences, because it joins the event that E and F reach with the event that I leaves.
 
-## El dibujo progresivo [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-progresivo}
-
-¿Cómo se dibuja una red PERT actividad a actividad?
-
-Es la manera de dibujar que se enseña en muchos cursos de secundaria y de primeros años de universidad, y el portal la llama **dibujo progresivo**. Las fuentes de aula suelen dar solo los dos motivos de ficticia de la sección anterior, no un procedimiento; el portal lo formaliza así:
-
-1. Se toman las actividades en un orden en que cada una vaya después de sus predecesoras, un orden topológico (capítulo [](#sec-roy){.capitulo}); en caso de empate, el alfabético.
-2. Una actividad sin predecesoras sale del suceso inicial; con una sola, del final de esa predecesora; con varias, del suceso al que llegan exactamente sus predecesoras, si ya existe, o de uno nuevo.
-3. Cada predecesora termina directamente en ese suceso nuevo si su final sigue libre (ninguna actividad ya dibujada sale de él y no se ha fundido antes con otro suceso) y todas sus sucesoras dependen también de las demás predecesoras. Si no, se une al suceso con una ficticia de dependencia.
-4. Al final, las actividades sin sucesoras llegan al suceso final, y las que irían del mismo suceso al mismo suceso reciben una ficticia de unicidad.
-
-El dibujo progresivo siempre da una red correcta. No garantiza la mínima, y el resultado puede depender del orden en que se dibujan las actividades.
-
-::: {.callout-tip .ejemplo #ejemplo-pert-progresivo title="Ejemplo reproducible · Mecánicas del Sureste, flecha a flecha"}
-**Datos.** La tabla de Mecánicas del Sureste: A, B, C y D sin predecesoras; E (A, B); F (B); G (B, C); H (E, F); I (E, F, G); J (I); K (D, H, J).
-
-**Predice.** Dibuja la red PERT añadiendo las actividades una a una, en orden alfabético. Cuando una actividad dependa de varias, ¿pueden terminar todas ellas directamente en el suceso del que sale, o alguna necesita una ficticia?
-
-[Abrir: Mecánicas del Sureste con el dibujo progresivo](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&m=prog&nota=en){.abrir target="_blank"}
-
-Avanza con **→**: cada paso dibuja una actividad, y el panel explica de qué suceso sale y si sus predecesoras necesitan ficticia. Con **Modo predicción**, el portal te lo pregunta antes.
-
-<details>
-<summary>**Ver el resultado**</summary>
-
-E depende de A y B, y sale de un suceso nuevo. A termina directamente en él, porque E es su única sucesora; B no, porque F y G no dependen de A: hace falta la ficticia f1, del final de B al suceso de E. F sale del final de B. G depende de B y C: C termina directamente en su suceso, y B llega con la ficticia f2. H depende de E y F, que terminan directamente en el suceso de H. I depende de E, F y G: G termina directamente en el suceso de I, y E y F, que ya terminan en el de H, llegan con la ficticia f3. Al final, la red tiene 9 sucesos y 3 ficticias, las de la figura -@fig-redes-pert.
+These are the dummies that the exercise in Section -@sec-roy-prelaciones placed around B, E, and F: B shares E with A and G with C, and E and F share I with G. The next two sections teach two ways of placing them without trial and error.
 </details>
 :::
 
+:::: {.callout-note .ejercicio #ejercicio-pert-hace-falta title="Exercise · Is a dummy needed?"}
+For each table, decide how many dummies its activity-on-arrow network needs and of what kind. Then draw the network.
 
-:::: {.callout-note .ejercicio #ejercicio-pert-progresivo title="Ejercicio · La nave almacén, flecha a flecha"}
-Dibuja con el dibujo progresivo la red PERT de Nave almacén, el ejemplo del portal sobre la construcción de una nave: A precede a D, a E y a G; B precede a D; C precede a H y a I; D precede a H; G y H preceden a J. E, I y J no tienen sucesoras.
-
-1. ¿Qué actividades salen de un suceso nuevo?
-2. ¿Qué predecesoras necesitan una ficticia, y por qué?
-3. ¿Cuántos sucesos y ficticias tiene la red?
-
-[Abrir: la nave almacén con el dibujo progresivo](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej1&graph=aoa&m=prog&nota=en){.abrir target="_blank"}
+a. A precedes B and C; B and C precede D.
+b. A precedes C; B precedes D; C and D precede E and F; E precedes G; F precedes H.
+c. A precedes C; B precedes D; C precedes E; D precedes E and F; E and F precede G.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. D, H y J, que tienen varias predecesoras. E y G salen del final de A, su única predecesora, e I, del final de C.
-2. D depende de A y B: B termina directamente en el suceso de D, pero A no, porque E y G no dependen de B, así que A llega con una ficticia. H depende de C y D: D termina directamente, y C llega con una ficticia, porque I no depende de D. J depende de G y H, que terminan directamente en su suceso: todo lo que sigue a G sigue también a H, y al revés.
-3. Siete sucesos y dos ficticias, las dos de dependencia. E, I y J llegan al suceso final.
+a. One, a uniqueness dummy: B and C have the same predecessor, A, and the same successor, D. Without the dummy, both would go from the end of A to the event that D leaves. The network has 5 events.
+b. None. C and D have the same successors, E and F, and end at the same event, which E and F leave: it is a complete convergent-divergent. The other successor sets do not overlap. The network has 7 events.
+c. One, a dependency dummy. C precedes only E, and D precedes E and F. It is an incomplete convergent-divergent: C and D end at different events, F leaves D's, E leaves C's, and a dummy goes from D's event to C's. The network has 7 events.
 </details>
 ::::
 
-## Las reglas de los conjuntos [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-reglas}
+## Progressive drawing [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-progresivo}
 
-¿Se pueden colocar las ficticias sin tantear?
+How do you draw an activity-on-arrow network one activity at a time?
 
-El dibujo progresivo depende del orden en que se añaden las actividades. Las **reglas de los conjuntos** miran la tabla entera de una vez. Esta formulación en tres reglas, pensada para aplicarla a mano sobre la tabla, es de José Manuel Galán, coautor de este libro, que la utiliza en sus clases, y es la que sigue la ruta guiada del portal; si quieres citarla, cita este libro (véase [Cómo citar este libro](avisos.qmd#como-citar)). Las ideas que la sostienen se conocen desde los primeros programas que dibujaban la red por ordenador. Dimsdale, en 1963, ya agrupaba las actividades por su conjunto de sucesoras, sacaba cada una del suceso que corresponde a lo que comparten las sucesoras de sus predecesoras y quitaba después las ficticias redundantes [@dimsdale1963, pp. 31–33; @fisher1968, pp. 495–496], y dos actividades pueden terminar en el mismo suceso si y solo si tienen las mismas sucesoras [@syslo1981, p. 250]. Mouhoub, Benhocine y Belouadah proponen unas reglas, también en un orden fijo, que se parecen a estas: juntar el final de las actividades con las mismas sucesoras; si las sucesoras de una están contenidas en las de otra, unir sus finales con una ficticia, de la segunda a la primera, y quitar las ficticias transitivas; y cambiar un grupo de ficticias que se cruzan por un suceso común [@mouhoub2011, pp. 4579–4581]. Lo propio de las reglas de este libro es la forma: tres reglas con nombre que se aplican a mano sobre la tabla de posteriores. Usan el vocabulario del portal: las **posteriores** de una actividad son sus sucesoras inmediatas, y sus **precedentes**, sus predecesoras inmediatas. Escribiremos post(X) para el conjunto de posteriores de X, y pre(X) para el de sus precedentes.
+It is the way of drawing taught in many secondary school and first-year university courses, and the portal calls it **progressive drawing**. Classroom sources usually give only the two reasons for a dummy from the previous section, not a procedure; the portal formalizes it like this:
 
-Se parte de la **tabla depurada** del capítulo [](#sec-enunciado){.capitulo}. Una precedencia redundante, que en la red ROY era una flecha de más, aquí puede convertirse en una ficticia de más. En la mudanza sin depurar, la precedencia A → E añade una ficticia del final de A al suceso del que sale E, que no hace ninguna falta. El portal depura la tabla antes de aplicar las reglas.
+1. Take the activities in an order in which each one comes after its predecessors, a topological order (Chapter [](#sec-roy){.capitulo}); break ties alphabetically.
+2. An activity with no predecessors leaves the start event; with a single one, the end of that predecessor; with several, the event that exactly its predecessors reach, if it already exists, or a new one.
+3. Each predecessor ends directly at that new event if its end is still free (no activity already drawn leaves it and it has not been merged with another event before) and all its successors also depend on the other predecessors. If not, it is joined to the event with a dependency dummy.
+4. At the end, the activities with no successors reach the end event, and those that would go from the same event to the same event get a uniqueness dummy.
 
-Se escribe la **tabla de posteriores**: para cada actividad, el conjunto de las que pueden empezar cuando termina. La idea de partida es que **las actividades con el mismo conjunto de posteriores terminan en el mismo suceso**, porque todo lo que sale de ese suceso espera a todas ellas. Después se aplican tres reglas, en este orden (figura -@fig-pert-reglas):
+Progressive drawing always gives a correct network. It does not guarantee the minimum one, and the result can depend on the order in which the activities are drawn.
 
-1. **Iguales:** post(X) = post(Y) y pre(X) = pre(Y). Si dos actividades tienen las mismas posteriores y, además, las mismas precedentes, irían del mismo suceso al mismo suceso. La ficticia de unicidad se puede poner de **cuatro formas equivalentes**: al final de cualquiera de las dos actividades, que termina en un suceso propio unido al común por la ficticia, o al principio de cualquiera de las dos, que sale de un suceso propio al que llega la ficticia desde el común [@taha2012, pp. 247–248]<!-- EN: @taha2007, pp. 277–278 -->. Las cuatro mantienen las precedencias y dan a cada actividad su propio par de sucesos. El portal elige siempre la misma: la actividad que va después en orden alfabético termina en un suceso propio. Cuenta también el conjunto vacío: dos actividades finales con las mismas precedentes llegarían las dos al suceso final desde el mismo suceso.
-2. **Contenidos:** post(X) ⊂ post(Y). Si las posteriores de X están contenidas en las de Y, todo lo que sigue a X sigue también a Y, pero no al revés. X e Y terminan en sucesos distintos, y una ficticia va **del suceso de Y, el conjunto mayor, al de X, el menor**: así, lo que sale del suceso de X espera también a Y. En una cadena de conjuntos contenidos, solo se unen los vecinos: si post(X) ⊂ post(Y) ⊂ post(Z), se dibujan las ficticias de Z a Y y de Y a X, y se tacha la de Z a X, que ya está implícita. El conjunto vacío no entra en esta regla, aunque esté contenido en todos: las actividades sin posteriores van al suceso final, y no hace falta unir con él el suceso de cada conjunto. Solo cuenta en la regla de iguales.
-3. **Compartidos:** post(X) ∩ post(Y) ≠ ∅, sin que uno contenga al otro. Si dos conjuntos se solapan sin que uno contenga al otro, la parte común necesita su propio suceso: de él salen las actividades comunes, y a él llega una ficticia desde el suceso de cada conjunto. Si esa parte común ya tiene suceso, se usa ese. Las partes comunes entran a su vez en las reglas de contenidos y compartidos.
+::: {.callout-tip .ejemplo #ejemplo-pert-progresivo title="Reproducible example · Mecánicas del Sureste, arrow by arrow"}
+**Data.** The table of Mecánicas del Sureste: A, B, C, and D with no predecessors; E (A, B); F (B); G (B, C); H (E, F); I (E, F, G); J (I); K (D, H, J).
 
-En las reglas de contenidos y de compartidos, en cambio, la forma es única: la ficticia de contenidos va siempre del conjunto mayor al menor, y las de compartidos, desde cada conjunto hasta el suceso de la parte común.
+**Predict.** Draw the activity-on-arrow network by adding the activities one by one, in alphabetical order. When an activity depends on several others, can they all end directly at the event it leaves, or does one of them need a dummy?
 
-Por último, se colocan las actividades: cada una sale del suceso del **conjunto más pequeño que la contiene**, o del suceso inicial si no tiene precedentes, y llega al suceso de sus posteriores, o al final si no tiene.
+[Open: Mecánicas del Sureste with progressive drawing](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&m=prog&nota=en){.abrir target="_blank"}
 
-Las ficticias de contenidos y las de compartidos son de dependencia; las de iguales, de unicidad.
-
-![Las tres reglas de los conjuntos en miniatura. Iguales: E termina en su propio suceso, 4, y la ficticia F1 lo une al común; es una de las cuatro formas posibles. Contenidos: la ficticia va del suceso del conjunto mayor, el de E, al del menor, el de F. Compartidos: la parte común, B y C, tiene su propio suceso, 5. Debajo de cada red, el trozo de la tabla de precedencias en el que se ve la regla, con lo que comparten las columnas en rojo, y la condición en notación de conjuntos. Figura propia, generada con `figuras/04-reglas.py`.](figuras/04-reglas.svg){#fig-pert-reglas fig-alt="Tres fragmentos de red. Iguales: C llega al suceso 3; de él salen D hacia el 5 y E hacia el 4; una ficticia F1 va del 4 al 5, y del 5 sale H. Contenidos: E llega al suceso 3, del que sale A; F llega al 4, del que salen B y C; una ficticia f1 va del 3 al 4. Compartidos: E llega al 3, del que sale A; F llega al 4, del que sale D; dos ficticias, f1 desde el 3 y f2 desde el 4, llegan al suceso 5, del que salen B y C. Debajo de cada red, una tabla. Iguales: D y E tienen la misma precedente, C, y la misma posterior, H, ambas resaltadas. Contenidos: las posteriores de E son A, B y C, y las de F, B y C; B y C, resaltadas. Compartidos: las posteriores de E son A, B y C, y las de F, D, B y C; B y C, resaltadas. Al pie, las condiciones: pre(D) = pre(E) y post(D) = post(E); post(F) = {B, C} contenido en post(E) = {A, B, C}; post(E) intersección post(F) = {B, C}, sin inclusión."}
-
-Las reglas siempre dan una red correcta y, en casi todas las tablas de clase, con el menor número de ficticias posible. Casi: la sección -@sec-pert-cuantas muestra un caso en que sobra una.
-
-::: {.callout-tip .ejemplo #ejemplo-pert-reglas title="Ejemplo reproducible · Las reglas en Mecánicas del Sureste"}
-**Datos.** La tabla de posteriores de Mecánicas del Sureste: A {E}; B {E, F, G}; C {G}; D {K}; E {H, I}; F {H, I}; G {I}; H {K}; I {J}; J {K}; K, ninguna.
-
-**Predice.** ¿Hay actividades iguales? ¿Qué conjuntos están contenidos en otros? ¿Alguno se comparte sin estar contenido?
-
-[Abrir: la ruta guiada de la red PERT de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
-
-Avanza con **→**. El paso 1 es la tabla de posteriores; los pasos 2, 3 y 4 aplican las tres reglas, y la última columna de la tabla dice qué papel tiene cada actividad en la regla del paso; el paso 5 coloca los sucesos, cada uno con su conjunto de posteriores, y las ficticias de las reglas; el paso 6 coloca las actividades, y el 7 numera los sucesos. Si marcas **Modo predicción**, en cada regla el portal te pide antes qué actividades afecta y cuántas ficticias crea.
+Step forward with **→**: each step draws one activity, and the panel explains which event it leaves and whether its predecessors need a dummy. With **Prediction mode**, the portal asks you first.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-- **Iguales:** ninguna. E y F tienen las mismas posteriores, H e I, pero no las mismas precedentes (A y B, frente a B), así que terminan en el mismo suceso sin necesidad de ficticia. Lo mismo D, H y J, que acaban todas en el suceso del que sale K.
-- **Contenidos:** tres ficticias. {E}, de A, está contenido en {E, F, G}, de B: f1 va del suceso de B al de A. {G}, de C, también está en el de B: f2 va del suceso de B al de C. {I}, de G, está contenido en {H, I}, de E y F: f3 va de su suceso al de G.
-- **Compartidos:** ninguno.
-
-Al colocar, E sale del suceso de A, el menor conjunto que la contiene; F, del de B; G, del de C; I, del de G. Son las ficticias f1, f2 y f3 de la figura -@fig-redes-pert, las mismas que daba el dibujo progresivo.
+E depends on A and B, and leaves a new event. A ends directly at it, because E is its only successor; B does not, because F and G do not depend on A: dummy f1 is needed, from the end of B to E's event. F leaves the end of B. G depends on B and C: C ends directly at its event, and B arrives through dummy f2. H depends on E and F, which end directly at H's event. I depends on E, F, and G: G ends directly at I's event, and E and F, which already end at H's, arrive through dummy f3. In the end, the network has 9 events and 3 dummies, those of Figure -@fig-redes-pert.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-pert-ej7 title="Ejercicio · Iguales y compartidos"}
-Aplica las reglas de los conjuntos al ejemplo del portal «Nueve actividades con duraciones»: A precede a D y a H; B precede a C y a D; E precede a G, a H y a I; C, D y H preceden a J. G, I y J no tienen posteriores.
 
-1. Escribe la tabla de posteriores.
-2. ¿Hay actividades iguales?
-3. ¿Qué conjuntos se solapan sin que uno contenga al otro? ¿Qué sucesos nuevos aparecen?
-4. ¿Cuántos sucesos y cuántas ficticias tiene la red?
+:::: {.callout-note .ejercicio #ejercicio-pert-progresivo title="Exercise · The warehouse, arrow by arrow"}
+Use progressive drawing to draw the activity-on-arrow network of Warehouse, the portal's example about building a warehouse: A precedes D, E, and G; B precedes D; C precedes H and I; D precedes H; G and H precede J. E, I, and J have no successors.
 
-[Abrir: «Nueve actividades con duraciones» en la ruta guiada de la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej7&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
+1. Which activities leave a new event?
+2. Which predecessors need a dummy, and why?
+3. How many events and dummies does the network have?
+
+[Open: the warehouse with progressive drawing](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej1&graph=aoa&m=prog&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. A {D, H}; B {C, D}; C {J}; D {J}; E {G, H, I}; H {J}; G, I y J, ninguna.
-2. G e I: tienen la misma precedente, E, y ninguna posterior. Irían las dos del final de E al suceso final, así que I, que va después en orden alfabético, termina en un suceso propio y una ficticia de unicidad lo une al final. C, D y H tienen las mismas posteriores, pero distintas precedentes: terminan en el mismo suceso, sin ficticia.
-3. A y B comparten D: la parte común {D} tiene su propio suceso, del que sale D, con una ficticia desde el suceso de A y otra desde el de B. A y E comparten H: otro suceso, del que sale H, con una ficticia desde el de A y otra desde el de E.
-4. Nueve sucesos y cinco ficticias: una de unicidad y cuatro de compartidos. Es también el mínimo.
+1. D, H, and J, which have several predecessors. E and G leave the end of A, their only predecessor, and I, the end of C.
+2. D depends on A and B: B ends directly at D's event, but A does not, because E and G do not depend on B, so A arrives through a dummy. H depends on C and D: D ends directly, and C arrives through a dummy, because I does not depend on D. J depends on G and H, which end directly at its event: everything that follows G also follows H, and vice versa.
+3. Seven events and two dummies, both dependency dummies. E, I, and J reach the end event.
 </details>
 ::::
 
-## Numerar los sucesos [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-numerar}
+## The set rules [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-reglas}
 
-¿Qué número le toca a cada suceso?
+Can the dummies be placed without trial and error?
 
-Los sucesos se numeran para nombrar las actividades por su par de sucesos: en Mecánicas, B es la actividad (1, 2). La norma es que **cada flecha vaya de un número menor a uno mayor**, i < j. Las ficticias también cuentan.
+Progressive drawing depends on the order in which the activities are added. The **set rules** look at the whole table at once. This formulation in three rules, designed to be applied by hand to the table, is by José Manuel Galán, coauthor of this book, who uses it in his classes, and it is the one the portal's Guided tour follows; if you want to cite it, cite this book (see [How to cite this book](avisos.qmd#como-citar)). The ideas behind it have been known since the first programs that drew the network by computer. Dimsdale, in 1963, already grouped the activities by their set of successors, had each one leave the event corresponding to what the successors of its predecessors have in common, and then removed the redundant dummies [@dimsdale1963, pp. 31–33; @fisher1968, pp. 495–496], and two activities can end at the same event if and only if they have the same successors [@syslo1981, p. 250]. Mouhoub, Benhocine, and Belouadah propose rules, also in a fixed order, that resemble these: join the ends of the activities with the same successors; if the successors of one are contained in those of another, join their ends with a dummy, from the second to the first, and remove the transitive dummies; and replace a group of crossing dummies with a common event [@mouhoub2011, pp. 4579–4581]. What is specific to the rules of this book is their form: three named rules applied by hand to the successor table. Throughout, an activity's **successors** are its immediate successors, and its **predecessors**, its immediate predecessors. We will write post(X) for the set of successors of X, and pre(X) for the set of its predecessors.
 
-Para conseguirlo basta con una regla: el suceso inicial recibe el 1, y **un suceso recibe número cuando ya lo tienen todos los sucesos de los que le llegan flechas**. Muchos manuales la llaman regla de Fulkerson y la explican borrando flechas: se numera el suceso inicial, se borran las flechas que salen de él, los sucesos que se quedan sin flechas de entrada reciben los números siguientes, y así hasta el final [@murthy2007, p. 641].
+We start from the **cleaned table** of Chapter [](#sec-enunciado){.capitulo}. A redundant precedence, which in the activity-on-node network was an extra arrow, can become an extra dummy here. In the lab move without cleaning, the precedence A → E adds a dummy from the end of A to the event that E leaves, which is not needed at all. The portal cleans the table before applying the rules.
 
-Es la misma idea que el orden topológico del capítulo [](#sec-roy){.capitulo}, aplicada a los sucesos. No es casualidad: Kahn publicó su algoritmo pensando precisamente en numerar los sucesos de las redes PERT grandes (sección -@sec-roy-topologico). Y, como el orden topológico, la numeración no es única: cuando varios sucesos pueden recibir número a la vez, el orden entre ellos es libre. Algunos manuales recomiendan numerar de 10 en 10, para poder intercalar después sucesos olvidados sin renumerar la red [@murthy2007, p. 641].
+Write the **successor table**: for each activity, the set of activities that can start when it finishes. The starting idea is that **activities with the same set of successors end at the same event**, because everything that leaves that event waits for all of them. Then three rules are applied, in this order (Figure -@fig-pert-reglas):
 
-::: {.callout-tip .ejemplo #ejemplo-pert-numerar title="Ejemplo reproducible · Numerar Mecánicas del Sureste"}
-**Datos.** La red de Mecánicas del Sureste que acabamos de construir, aún sin números.
+1. **Equal:** post(X) = post(Y) and pre(X) = pre(Y). If two activities have the same successors and also the same predecessors, they would go from the same event to the same event. The uniqueness dummy can be placed in **four equivalent ways**: at the end of either of the two activities, which then ends at an event of its own joined to the shared one by the dummy, or at the start of either of the two, which then leaves an event of its own that the dummy reaches from the shared one [@taha2007, pp. 277–278]. All four keep the precedences and give each activity its own pair of events. The portal always chooses the same one: the activity that comes later in alphabetical order ends at an event of its own. The empty set counts too: two end activities with the same predecessors would both reach the end event from the same event.
+2. **Contained:** post(X) ⊂ post(Y). If the successors of X are contained in those of Y, everything that follows X also follows Y, but not the other way around. X and Y end at different events, and a dummy goes **from Y's event, the larger set, to X's, the smaller one**: that way, what leaves X's event also waits for Y. In a chain of contained sets, only neighbors are joined: if post(X) ⊂ post(Y) ⊂ post(Z), draw the dummies from Z to Y and from Y to X, and cross out the one from Z to X, which is already implied. The empty set does not enter this rule, even though it is contained in all of them: the activities with no successors go to the end event, and there is no need to join each set's event to it. It only counts in the equal rule.
+3. **Shared:** post(X) ∩ post(Y) ≠ ∅, with neither containing the other. If two sets overlap with neither containing the other, the common part needs its own event: the common activities leave it, and a dummy reaches it from each set's event. If that common part already has an event, use that one. The common parts in turn enter the contained and shared rules.
 
-**Predice.** ¿Qué suceso recibe el 2? ¿Y el 3?
+In the contained and shared rules, on the other hand, the form is unique: the contained dummy always goes from the larger set to the smaller one, and the shared ones, from each set to the event of the common part.
 
-[Abrir: el paso «Numerar los sucesos» de la ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&step=6&rl=2&nota=en){.abrir target="_blank"}
+Finally, place the activities: each one leaves the event of the **smallest set that contains it**, or the start event if it has no predecessors, and reaches the event of its successors, or the end event if it has none.
+
+The contained and shared dummies are dependency dummies; the equal ones, uniqueness dummies.
+
+![The three set rules in miniature. Equal: E ends at its own event, 4, and dummy F1 joins it to the shared one; this is one of the four possible forms. Contained: the dummy goes from the event of the larger set, E's, to that of the smaller one, F's. Shared: the common part, B and C, has its own event, 5. Below each network, the part of the precedence table in which the rule can be seen, with what the columns share in red, and the condition in set notation. Own figure, generated with `figuras/04-reglas.py`.](figuras/04-reglas.svg){#fig-pert-reglas fig-alt="Three network fragments. Equal: C reaches event 3; D leaves it toward 5 and E toward 4; a dummy F1 goes from 4 to 5, and H leaves 5. Contained: E reaches event 3, which A leaves; F reaches 4, which B and C leave; a dummy f1 goes from 3 to 4. Shared: E reaches 3, which A leaves; F reaches 4, which D leaves; two dummies, f1 from 3 and f2 from 4, reach event 5, which B and C leave. Below each network, a table. Equal: D and E have the same predecessor, C, and the same successor, H, both highlighted. Contained: the successors of E are A, B, and C, and those of F, B and C; B and C, highlighted. Shared: the successors of E are A, B, and C, and those of F, D, B, and C; B and C, highlighted. At the bottom, the conditions: pre(D) = pre(E) and post(D) = post(E); post(F) = {B, C} contained in post(E) = {A, B, C}; post(E) intersection post(F) = {B, C}, with no inclusion."}
+
+The rules always give a correct network and, for almost all classroom tables, one with the fewest possible dummies. Almost: Section -@sec-pert-cuantas shows a case with one dummy too many.
+
+::: {.callout-tip .ejemplo #ejemplo-pert-reglas title="Reproducible example · The rules in Mecánicas del Sureste"}
+**Data.** The successor table of Mecánicas del Sureste: A {E}; B {E, F, G}; C {G}; D {K}; E {H, I}; F {H, I}; G {I}; H {K}; I {J}; J {K}; K, none.
+
+**Predict.** Are there equal activities? Which sets are contained in others? Is any shared without being contained?
+
+[Open: the Guided tour of the activity-on-arrow network of Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
+
+Step forward with **→**. Step 1 is the successor table; steps 2, 3, and 4 apply the three rules, and the last column of the table says what role each activity plays in that step's rule; step 5 places the events, each with its set of successors, and the dummies from the rules; step 6 places the activities, and step 7 numbers the events. If you check **Prediction mode**, for each rule the portal first asks you which activities it affects and how many dummies it creates.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-El suceso inicial es el 1. El final de B solo recibe B, que sale del 1: es el 2. El final de A recibe A, desde el 1, y f1, desde el 2: es el 3. El final de C recibe C y f2: es el 4. El 3 y el 4 se podían haber numerado al revés, y la red sería igual de válida. El suceso en el que terminan E y F, del que sale H y del que parte f3 hacia el comienzo de I, recibe E, desde el 3, y F, desde el 2: es el 5. El de I recibe G, desde el 4, y f3, desde el 5: es el 6. Siguen el final de I, que es el 7; el suceso del que sale K, que recibe D, H y J, el 8; y el final, el 9.
+- **Equal:** none. E and F have the same successors, H and I, but not the same predecessors (A and B, versus B), so they end at the same event with no need for a dummy. The same goes for D, H, and J, which all end at the event that K leaves.
+- **Contained:** three dummies. {E}, of A, is contained in {E, F, G}, of B: f1 goes from B's event to A's. {G}, of C, is also in B's: f2 goes from B's event to C's. {I}, of G, is contained in {H, I}, of E and F: f3 goes from their event to G's.
+- **Shared:** none.
+
+When placing, E leaves A's event, the smallest set that contains it; F, B's; G, C's; I, G's. These are dummies f1, f2, and f3 of Figure -@fig-redes-pert, the same ones that progressive drawing gave.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-pert-mudanza title="Ejercicio · La red PERT de la mudanza"}
-Construye la red PERT de la mudanza (tabla depurada del capítulo [](#sec-enunciado){.capitulo}) con las reglas de los conjuntos, y numera sus sucesos. La tabla es: A sin predecesoras; B (A); C (A); D sin predecesoras; E (B, C, D); F (E, H); G (E); H (D).
+:::: {.callout-note .ejercicio #ejercicio-pert-ej7 title="Exercise · Equal and shared"}
+Apply the set rules to the portal's example “Nine activities with durations”: A precedes D and H; B precedes C and D; E precedes G, H, and I; C, D, and H precede J. G, I, and J have no successors.
 
-1. Escribe la tabla de posteriores. ¿Qué reglas se aplican?
-2. ¿Cuántos sucesos y cuántas ficticias tiene la red?
-3. Numera los sucesos.
+1. Write the successor table.
+2. Are there equal activities?
+3. Which sets overlap with neither containing the other? Which new events appear?
+4. How many events and how many dummies does the network have?
 
-[Abrir: la mudanza en el taller, como red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C5%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+[Open: “Nine activities with durations” in the Guided tour of the activity-on-arrow network](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej7&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. A {B, C}; B {E}; C {E}; D {E, H}; E {F, G}; H {F}; F y G, ninguna. Iguales: B y C tienen la misma precedente, A, y la misma posterior, E, así que C termina en un suceso propio con una ficticia de unicidad. Contenidos: {E}, de B y C, está contenido en {E, H}, de D, y {F}, de H, en {F, G}, de E. Compartidos: ninguno.
-2. Ocho sucesos y tres ficticias.
-3. Con la numeración del portal: A (1, 2), D (1, 3), C (2, 4), B (2, 5), E (5, 6), H (3, 7), G (6, 8) y F (7, 8). Ficticias: f1 de unicidad, del 4 al 5; f2, del 3 al 5, para que E espere a D; y f3, del 6 al 7, para que F espere a E. El 2 y el 3 se pueden intercambiar. F y G llegan las dos al suceso final, el 8: no hay dos sucesos finales.
+1. A {D, H}; B {C, D}; C {J}; D {J}; E {G, H, I}; H {J}; G, I, and J, none.
+2. G and I: they have the same predecessor, E, and no successors. Both would go from the end of E to the end event, so I, which comes later in alphabetical order, ends at an event of its own and a uniqueness dummy joins it to the end event. C, D, and H have the same successors, but different predecessors: they end at the same event, with no dummy.
+3. A and B share D: the common part {D} has its own event, which D leaves, with one dummy from A's event and another from B's. A and E share H: another event, which H leaves, with one dummy from A's and another from E's.
+4. Nine events and five dummies: one uniqueness dummy and four shared ones. It is also the minimum.
 </details>
 ::::
 
-## Comprobar una red PERT [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-comprobar}
+## Numbering the events [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-numerar}
 
-Una red PERT se comprueba, como la ROY, comparando lo que dice el dibujo con lo que dice la tabla. El corrector del portal mira lo siguiente, y estos son algunos de sus mensajes:
+Which number does each event get?
 
-- **Cada actividad, una flecha completa.** «Falta la actividad A: no está en la red», «La actividad A aparece en más de una flecha».
-- **Sin pares repetidos.** «A y B van del mismo suceso al mismo suceso: falta una ficticia de unicidad que las distinga».
-- **Un solo suceso inicial y uno final, sin sucesos sueltos ni ciclos.**
-- **Las precedencias, exactas.** A precede a B exactamente cuando hay un camino de flechas, de actividades o ficticias, desde el suceso donde termina A hasta el suceso donde empieza B. Si no, «Precedencia falsa: la red hace esperar a B a que termine A, y la tabla no lo pide» o «Falta una precedencia: A tiene que ir antes de B, y ningún camino de la red las une».
-- **La numeración, aparte.** Números distintos, y cada flecha, también las ficticias, de menor a mayor: «La flecha de A no cumple i < j…».
+Events are numbered so that activities can be named by their pair of events: in Mecánicas, B is activity (1, 2). The rule is that **every arrow goes from a lower number to a higher one**, i < j. Dummies count too.
 
-Una red que cumple todo esto es **correcta**. Pero dos redes correctas pueden tener distinto número de ficticias, así que hay un segundo nivel: una red correcta puede tener ficticias que **sobran**. «La ficticia F4 sobra: si se borra, la red sigue representando las mismas precedencias»; otras veces sobra porque se pueden fundir sus dos sucesos en uno. Y hay un tercer nivel: la red **mínima**, la que tiene el menor número de ficticias posible.
+A single rule is enough to achieve this: the start event gets 1, and **an event gets a number once all the events from which arrows reach it have one**. Many textbooks call it Fulkerson's rule and explain it by deleting arrows: number the start event, delete the arrows that leave it, give the next numbers to the events left with no incoming arrows, and so on to the end [@murthy2007, p. 641].
 
-A diferencia de la flecha redundante del capítulo [](#sec-roy){.capitulo}, que era solo un aviso, una ficticia de más tiene un precio. En el ejercicio **Construir el PERT** del portal, una red correcta con el mínimo de ficticias vale 100 %; con k ficticias por encima del mínimo, (100 − 5k) %, sin bajar del 80 %; una red incorrecta, como mucho el 60 %.
+It is the same idea as the topological order of Chapter [](#sec-roy){.capitulo}, applied to events. This is no coincidence: Kahn published his algorithm precisely with numbering the events of large PERT networks in mind (Section -@sec-roy-topologico). And, like the topological order, the numbering is not unique: when several events can get a number at the same time, the order among them is free. Some textbooks recommend numbering in steps of 10, so that forgotten events can be inserted later without renumbering the network [@murthy2007, p. 641].
 
-Cuidado con la palabra «sobra», que el portal usa en dos sentidos. En el Reto de ficticias, «la ficticia sobra» quiere decir que la red es correcta, pero tiene una ficticia innecesaria. En el Detective, «Sobra: crea una precedencia falsa» es un error: la ficticia cambia el proyecto.
+::: {.callout-tip .ejemplo #ejemplo-pert-numerar title="Reproducible example · Numbering Mecánicas del Sureste"}
+**Data.** The network of Mecánicas del Sureste that we have just built, still without numbers.
 
-Estos son los errores más frecuentes al dibujar a mano:
+**Predict.** Which event gets 2? And 3?
 
-- **La ficticia de contenidos al revés.** Va del conjunto mayor al menor: en Mecánicas, del final de B al de A, porque E espera a B, y no al revés.
-- **Una ficticia en cada convergencia.** Las flechas que llegan a un suceso no necesitan ficticias por llegar juntas.
-- **Fundir sucesos que no deben fundirse.** Si A y B terminan en el mismo suceso en Mecánicas, F y G pasan a esperar a A.
-- **Varios sucesos finales.** Todas las actividades sin posteriores llegan al mismo suceso.
-- **Ficticias por precedencias redundantes,** por no depurar la tabla antes.
-
-::: {.callout-tip .ejemplo #ejemplo-pert-reto title="Ejemplo reproducible · El Reto de ficticias"}
-**Datos.** La tabla de Mecánicas del Sureste.
-
-**Predice.** Dibuja la red PERT con el menor número de ficticias, sin mirar la figura del capítulo [](#sec-redes){.capitulo}. Después, reprodúcela en el portal.
-
-[Abrir: el Reto de ficticias de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=reto&nota=en){.abrir target="_blank"}
-
-Hay dos maneras de dibujar. En la **tabla de sucesos**, se escribe el número del suceso de origen y el de destino de cada actividad, y se añaden las ficticias; un número nuevo crea un suceso. En el **lienzo**, se crean sucesos y se unen con la herramienta Actividad o Ficticia. **Numerar los sucesos** los numera por ti. Cuando esté, pulsa **Comprobar**.
-
-Con la red bien, provoca errores a propósito, con la numeración de la figura -@fig-redes-pert: quita f2; después, deja f2 y pon f1 al revés, del 3 al 2; por último, deja la red bien y añade una ficticia del suceso 2 al 6.
+[Open: the “Numbering the events” step of the Guided tour](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&step=6&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Con la red bien, «Red correcta», con 3 ficticias, en el mínimo. Sin f2, falta una precedencia: B tiene que ir antes de G, y ningún camino de la red las une. Con f1 al revés, todo lo que llega al 3 pasa a preceder a lo que sale del 2: aparecen dos precedencias falsas, A → F y A → G; falta B → E, y f1 no cumple i < j. Un solo error, cuatro mensajes. Con la ficticia de más, la red sigue siendo correcta, con 4 ficticias, una por encima del mínimo, y el corrector avisa de que la nueva ficticia sobra: I, que sale del 6, ya esperaba a B a través de f2 y G. **Ver una solución** enseña una red correcta, con el método que elijas, entre ellos el mínimo exacto, sin borrar la tuya.
+The start event is 1. The end of B receives only B, which leaves 1: it is 2. The end of A receives A, from 1, and f1, from 2: it is 3. The end of C receives C and f2: it is 4. Events 3 and 4 could have been numbered the other way around, and the network would be just as valid. The event at which E and F end, which H leaves and from which f3 goes to the start of I, receives E, from 3, and F, from 2: it is 5. I's event receives G, from 4, and f3, from 5: it is 6. Next come the end of I, which is 7; the event that K leaves, which receives D, H, and J, 8; and the end event, 9.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-pert-detective title="Ejercicio · El detective PERT"}
-El Detective también tiene red PERT. Busca cuatro tipos de error: una ficticia que sobra porque crea una precedencia falsa, una ficticia que falta, una ficticia al revés y dos actividades con los mismos sucesos. En este ejercicio, la tabla es: A 15, B 11, C 15, E 1, I 1 y J 4, sin predecesoras; D 15 (A, C); F 11 (D); G 13 (D, E); H 15 (E, F); K 9 (I); L 2 (H, K).
+:::: {.callout-note .ejercicio #ejercicio-pert-mudanza title="Exercise · The activity-on-arrow network of the lab move"}
+Build the activity-on-arrow network of the lab move (cleaned table of Chapter [](#sec-enunciado){.capitulo}) with the set rules, and number its events. The table is: A with no predecessors; B (A); C (A); D with no predecessors; E (B, C, D); F (E, H); G (E); H (D).
 
-[Abrir: el detective, red PERT, semilla 23](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=det&dg=aoa&dk=net&lv=hard&sd=23&nota=en&gv=1){.abrir target="_blank"}
+1. Write the successor table. Which rules apply?
+2. How many events and how many dummies does the network have?
+3. Number the events.
 
-La red tiene tres errores. Encuéntralos: pulsa cada suceso, flecha o ficticia sospechosa y elige qué le pasa. Después, pulsa **Comprobar**.
+[Open: the lab move in the workshop, as an activity-on-arrow network](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C5%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&graph=aoa&step=0&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-- **B y J tienen los mismos sucesos:** van las dos del suceso 1 al 11. Falta un suceso para J y la ficticia f2, para que cada actividad tenga sus propios sucesos.
-- **f3 va al revés:** tiene que ir del suceso 4, donde termina E, al 9, del que sale H, para que H espere a E. Al revés, del 9 al 4, H deja de esperar a E, y G, que sale del 8 y recibe la ficticia f4 desde el 4, pasa a esperar a F.
-- **Sobra la ficticia f6, del suceso 2 al 5:** hace esperar a K, que sale del 5, a C, que acaba en el 2, y la tabla no lo pide.
-
-Si no los encuentras todos, **Ver los errores** los marca en la red.
+1. A {B, C}; B {E}; C {E}; D {E, H}; E {F, G}; H {F}; F and G, none. Equal: B and C have the same predecessor, A, and the same successor, E, so C ends at an event of its own with a uniqueness dummy. Contained: {E}, of B and C, is contained in {E, H}, of D, and {F}, of H, in {F, G}, of E. Shared: none.
+2. Eight events and three dummies.
+3. With the portal's numbering: A (1, 2), D (1, 3), C (2, 4), B (2, 5), E (5, 6), H (3, 7), G (6, 8), and F (7, 8). Dummies: f1, a uniqueness dummy, from 4 to 5; f2, from 3 to 5, so that E waits for D; and f3, from 6 to 7, so that F waits for E. Events 2 and 3 can be swapped. F and G both reach the end event, 8: there are not two end events.
 </details>
 ::::
 
-## Resumen {.unnumbered #resumen}
+## Checking an activity-on-arrow network [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-pert-comprobar}
 
-- En la red PERT, cada actividad es una flecha y los nodos son sucesos. Hay un solo suceso inicial y uno final, y cada actividad tiene su propio par de sucesos.
-- Las ficticias son flechas de duración cero que unen sucesos. Las de dependencia aparecen cuando unas actividades comparten solo una parte de sus sucesoras; las de unicidad, cuando dos actividades irían del mismo suceso al mismo suceso.
-- El dibujo progresivo añade las actividades una a una, en orden topológico, y pone una ficticia cuando una predecesora no puede terminar directamente en el suceso del que sale la actividad.
-- Las reglas de los conjuntos parten de la tabla depurada de posteriores: iguales, contenidos (ficticia del conjunto mayor al menor) y compartidos (un suceso para la parte común).
-- Los sucesos se numeran de modo que cada flecha, también las ficticias, vaya de un número menor a uno mayor. Es un orden topológico de los sucesos, y no es único.
-- Una red puede ser incorrecta, correcta con ficticias que sobran, o mínima. Una ficticia de más no cambia el proyecto, pero la red deja de ser la mejor.
+An activity-on-arrow network is checked, like an activity-on-node one, by comparing what the drawing says with what the table says. The portal's checker looks at the following, and these are some of its messages:
 
-**Puedes seguir cuando** sepas dibujar una red PERT válida con uno de los dos métodos, el dibujo progresivo o las reglas de los conjuntos, numerar sus sucesos y explicar qué espera representa cada ficticia. El otro método y las comparaciones pueden esperar a una segunda lectura.
+- **Each activity, one complete arrow.** “Activity A is missing: it is not in the network”, “Activity A appears on more than one arrow”.
+- **No repeated pairs.** “Activities A and B go from the same event to the same event: a uniqueness dummy is needed to tell them apart”.
+- **A single start event and a single end event, with no loose events or cycles.**
+- **The precedences, exact.** A precedes B exactly when there is a path of arrows, activities or dummies, from the event where A ends to the event where B starts. If not, “False precedence: the network makes B wait for A, which the table does not ask for” or “Missing precedence: activity A must come before B, and no path in the network joins them”.
+- **The numbering, separately.** Different numbers, and every arrow, dummies included, from lower to higher: “The arrow of A breaks i < j…”.
 
-Para seguir el recorrido básico, continúa por el [capítulo «Calcular los tiempos»](05-tiempos.qmd), donde las dos redes se llenan de fechas.
+A network that meets all of this is **correct**. But two correct networks can have different numbers of dummies, so there is a second level: a correct network can have dummies that are **not needed**. “Dummy F4 is not needed: deleting it leaves the network with the same precedences”; other times it is not needed because its two events can be merged into one. And there is a third level: the **minimum** network, the one with the fewest possible dummies.
 
-## Agrupar por precedentes [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-cs}
+Unlike the redundant arrow of Chapter [](#sec-roy){.capitulo}, which was only a warning, an extra dummy has a price. In the portal's **Build the AOA** exercise, a correct network with the minimum number of dummies scores 100%; with k dummies above the minimum, (100 − 5k)%, never below 80%; an incorrect network, at most 60%.
 
-Las reglas de los conjuntos agrupan las actividades por sus **posteriores**: las que tienen las mismas terminan en el mismo suceso. Cohen y Sadeh proponen lo simétrico: agrupar por **precedentes**. En su red, cada suceso corresponde a una fila distinta de la tabla de predecesoras inmediatas: le llegan las predecesoras de esa fila, y de él salen las actividades que la tienen. Así, la red es única para cada tabla, y se puede volver a leer la tabla en ella; los autores no buscan el mínimo de ficticias, aunque señalan que, de paso, su método da pocas [@cohen2007, resumen]. Sus siete pasos se resumen así [@cohen2007, sec. 5]:
+Be careful with the words “not needed”, which the portal uses in two senses. In the Dummy challenge, a dummy that is “not needed” means the network is correct, but has an unnecessary dummy. In the Detective, “Not needed: it creates a false precedence” is an error: the dummy changes the project.
 
-1. Se escribe la tabla de predecesoras inmediatas.
-2. Cada conjunto distinto de predecesoras es un suceso, también el vacío, que es el suceso inicial; de él salen todas las actividades que tienen ese conjunto. Se añade además un suceso final, al que llegan todas las actividades sin sucesoras.
-3. Una actividad que aparece en un solo conjunto termina en su suceso. Si aparece en varios, necesita ficticias. Cuando es la única predecesora de alguna actividad, esa actividad sale directamente de su final, y hacia los demás conjuntos va una ficticia desde ese final. Si no, termina en un suceso propio, con una ficticia hacia cada conjunto en que aparece.
-4. Los pasos 4 a 7 añaden las ficticias a la tabla, asignan a cada flecha sus dos sucesos y la nombran por ellos. El portal añade al final las ficticias de unicidad.
+These are the most common mistakes when drawing by hand:
 
-Es fácil de aplicar a mano, y su coste crece con el cuadrado del número de actividades. Su punto débil es que no funde los finales de las actividades que tienen las mismas posteriores: cada una lleva sus propias ficticias.
+- **The contained dummy the wrong way around.** It goes from the larger set to the smaller one: in Mecánicas, from the end of B to that of A, because E waits for B, and not the other way around.
+- **A dummy at every convergence.** Arrows that reach an event do not need dummies just because they arrive together.
+- **Merging events that should not be merged.** If A and B end at the same event in Mecánicas, F and G come to wait for A.
+- **Several end events.** All the activities with no successors reach the same event.
+- **Dummies for redundant precedences,** from not cleaning the table first.
 
-::: {.callout-tip .ejemplo #ejemplo-pert-cs title="Ejemplo reproducible · Mecánicas del Sureste, por precedentes"}
-**Datos.** La tabla de predecesoras de Mecánicas del Sureste.
+::: {.callout-tip .ejemplo #ejemplo-pert-reto title="Reproducible example · The Dummy challenge"}
+**Data.** The table of Mecánicas del Sureste.
 
-**Predice.** ¿Cuántos conjuntos distintos de predecesoras hay? ¿Qué actividades aparecen en más de uno? ¿Saldrán más o menos ficticias que con las reglas?
+**Predict.** Draw the activity-on-arrow network with the fewest dummies, without looking at the figure in Chapter [](#sec-redes){.capitulo}. Then reproduce it in the portal.
 
-[Abrir: Mecánicas del Sureste, agrupar por precedentes frente a las reglas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=cmp&pair=cs,rules&nota=en){.abrir target="_blank"}
+[Open: the Dummy challenge for Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=reto&nota=en){.abrir target="_blank"}
+
+There are two ways to draw. In the **Event table**, type the number of each activity's start event and end event, and add the dummies; a new number creates an event. On the **Canvas**, create events and join them with the Activity or Dummy tool. **Number the events** numbers them for you. When it is done, press **Check**.
+
+With the network right, make mistakes on purpose, using the numbering of Figure -@fig-redes-pert: remove f2; next, keep f2 and reverse f1, from 3 to 2; finally, put the network right again and add a dummy from event 2 to 6.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Hay ocho conjuntos distintos: el vacío (de A, B, C y D), {A, B} (de E), {B} (de F), {B, C} (de G), {E, F} (de H), {E, F, G} (de I), {I} (de J) y {D, H, J} (de K). B aparece en tres: F sale de su final, porque B es su única predecesora, y dos ficticias lo llevan a los sucesos de {A, B} y de {B, C}. E y F aparecen las dos en {E, F} y en {E, F, G}, y ninguna es la única predecesora de nada: cada una termina en un suceso propio, con dos ficticias. La red tiene 11 sucesos y 6 ficticias, el doble que con las reglas. Las reglas hacen terminar a E y a F en el mismo suceso, porque tienen las mismas posteriores, y una sola ficticia, f3, sirve para las dos.
+With the network right, “Correct network”, with 3 dummies, at the minimum. Without f2, a precedence is missing: B must come before G, and no path in the network joins them. With f1 reversed, everything that reaches 3 comes to precede what leaves 2: two false precedences appear, A → F and A → G; B → E is missing, and f1 breaks i < j. One single error, four messages. With the extra dummy, the network is still correct, with 4 dummies, one above the minimum, and the checker warns that the new dummy is not needed: I, which leaves 6, was already waiting for B through f2 and G. **See a solution** shows a correct network, with the method you choose, the exact minimum among them, without deleting yours.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-pert-cs title="Ejercicio · La mudanza, por precedentes"}
-Aplica el método de Cohen y Sadeh a la mudanza depurada: A sin predecesoras; B (A); C (A); D sin predecesoras; E (B, C, D); F (E, H); G (E); H (D). ¿Cuántos sucesos y ficticias salen? Compáralo con la red de las reglas del ejercicio de la sección -@sec-pert-numerar.
+:::: {.callout-note .ejercicio #ejercicio-pert-detective title="Exercise · The AOA detective"}
+The Detective also has an activity-on-arrow network. Look for four kinds of error: an extra dummy that creates a false precedence, a missing dummy, a reversed dummy, and two activities with the same events. In this exercise, the table is: A 15, B 11, C 15, E 1, I 1, and J 4, with no predecessors; D 15 (A, C); F 11 (D); G 13 (D, E); H 15 (E, F); K 9 (I); L 2 (H, K).
+
+[Open: the Detective, activity-on-arrow network, seed 23](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=det&dg=aoa&dk=net&lv=hard&sd=23&nota=en&gv=1){.abrir target="_blank"}
+
+The network has three errors. Find them: click each suspicious event, arrow, or dummy and choose what is wrong with it. Then press **Check**.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-Los conjuntos distintos son el vacío (de A y D), {A} (de B y C), {B, C, D} (de E), {D} (de H), {E, H} (de F) y {E} (de G). D aparece en {B, C, D} y en {D}: H sale de su final, porque D es su única predecesora, y una ficticia lleva ese final al suceso de {B, C, D}. Con E pasa lo mismo: G sale de su final, y una ficticia lo lleva al suceso de {E, H}. B y C aparecen solo en {B, C, D}, y las dos salen del final de A: irían del mismo suceso al mismo suceso, así que C termina en uno propio, con una ficticia de unicidad. Son 8 sucesos y 3 ficticias, la misma red que con las reglas.
+- **B and J have the same events:** both go from event 1 to 11. J needs an event of its own and dummy f2, so that each activity has its own events.
+- **f3 is reversed:** it has to go from event 4, where E ends, to 9, which H leaves, so that H waits for E. Reversed, from 9 to 4, H no longer waits for E, and G, which leaves 8 and receives dummy f4 from 4, comes to wait for F.
+- **Dummy f6, from event 2 to 5, is not needed:** it makes K, which leaves 5, wait for C, which ends at 2, and the table does not ask for that.
+
+If you do not find them all, **See the errors** marks them on the network.
 </details>
 ::::
 
-## El método de Kim [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-kim}
+## Summary {.unnumbered #resumen}
 
-Kim propuso un método heurístico para identificar de forma sistemática las ficticias de una red PERT: primero encuentra las ficticias de una a una, y después las agrupa paso a paso para quitar las redundantes [@kim2008, p. 739]. Se recorre la tabla actividad a actividad, y solo hay que mirar las que tienen dos o más predecesoras [@kim2008, p. 740]:
+- In the activity-on-arrow network, each activity is an arrow and the nodes are events. There is a single start event and a single end event, and each activity has its own pair of events.
+- Dummies are zero-duration arrows that join events. Dependency dummies appear when some activities share only part of their successors; uniqueness dummies, when two activities would go from the same event to the same event.
+- Progressive drawing adds the activities one by one, in topological order, and puts in a dummy when a predecessor cannot end directly at the event the activity leaves.
+- The set rules start from the cleaned successor table: equal, contained (a dummy from the larger set to the smaller one), and shared (an event for the common part).
+- The events are numbered so that every arrow, dummies included, goes from a lower number to a higher one. This is a topological order of the events, and it is not unique.
+- A network can be incorrect, correct with dummies that are not needed, or minimum. An extra dummy does not change the project, but the network is no longer the best one.
 
-- **De una a una.** Hace falta una ficticia de una predecesora a la actividad cuando las sucesoras de esa predecesora no están contenidas en las de las demás predecesoras. Si lo están, no hace falta: todo lo que sigue a esa predecesora sigue también a las demás [@kim2008, p. 741]. El portal lee «las demás» como «cada una de las demás», que es la lectura que reproduce el ejemplo del artículo.
-- **De varias a una.** Si a una actividad le llegan varias ficticias de una a una desde predecesoras con las mismas sucesoras, se sustituyen por una sola.
-- **De una a varias.** Si de una actividad salen varias ficticias de una a una hacia sucesoras con las mismas predecesoras, se sustituyen por una sola.
-- **De varias a varias.** Si se dan a la vez las dos situaciones anteriores, basta una ficticia para todas [@kim2008, p. 741].
+**You can move on when** you can draw a valid activity-on-arrow network with one of the two methods, progressive drawing or the set rules, number its events, and explain which wait each dummy represents. The other method and the comparisons can wait for a second reading.
 
-Kim admite a propósito varios sucesos iniciales y finales, para dejar fuera las ficticias de unicidad y centrarse en las de dependencia [@kim2008, p. 740]; el portal los funde en uno y añade las ficticias de unicidad, como en las demás redes.
+To follow the basic track, continue with [Chapter “Calculating the times”](05-tiempos.qmd), where both networks fill up with dates.
 
-::: {.callout-tip .ejemplo #ejemplo-pert-kim title="Ejemplo reproducible · Mecánicas del Sureste, con Kim"}
-**Datos.** La tabla de Mecánicas del Sureste, con las sucesoras de cada actividad: A {E}; B {E, F, G}; C {G}; D {K}; E {H, I}; F {H, I}; G {I}; H {K}; I {J}; J {K}.
+## Grouping by predecessors [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-cs}
 
-**Predice.** Mira E, G, H, I y K, las actividades con varias predecesoras. ¿Qué predecesoras necesitan una ficticia hacia ellas? ¿Se puede agrupar alguna?
+The set rules group the activities by their **successors**: those with the same successors end at the same event. Cohen and Sadeh propose the symmetric approach: grouping by **predecessors**. In their network, each event corresponds to a distinct row of the table of immediate predecessors: the predecessors in that row reach it, and the activities that have that row leave it. As a result, the network is unique for each table, and the table can be read back from it; the authors do not seek the minimum number of dummies, although they point out that their method happens to give few [@cohen2007, abstract]. Their seven steps can be summarized like this [@cohen2007, sec. 5]:
 
-[Abrir: Mecánicas del Sureste, Kim frente a las reglas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=cmp&pair=kim,rules&nota=en){.abrir target="_blank"}
+1. Write the table of immediate predecessors.
+2. Each distinct set of predecessors is an event, the empty set included, which is the start event; all the activities that have that set leave it. An end event is also added, which all the activities with no successors reach.
+3. An activity that appears in a single set ends at that set's event. If it appears in several, it needs dummies. When it is the only predecessor of some activity, that activity leaves directly from its end, and a dummy goes from that end to each of the other sets. If not, it ends at an event of its own, with a dummy to each set in which it appears.
+4. Steps 4 to 7 add the dummies to the table, assign each arrow its two events, and name it by them. The portal adds the uniqueness dummies at the end.
+
+It is easy to apply by hand, and its cost grows with the square of the number of activities. Its weak point is that it does not merge the ends of activities that have the same successors: each one carries its own dummies.
+
+::: {.callout-tip .ejemplo #ejemplo-pert-cs title="Reproducible example · Mecánicas del Sureste, by predecessors"}
+**Data.** The predecessor table of Mecánicas del Sureste.
+
+**Predict.** How many distinct sets of predecessors are there? Which activities appear in more than one? Will there be more or fewer dummies than with the rules?
+
+[Open: Mecánicas del Sureste, grouping by predecessors versus the rules](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=cmp&pair=cs,rules&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-- **E**, con A y B: las sucesoras de A, {E}, están en las de B; las de B no están en las de A. Una ficticia de B a E.
-- **G**, con B y C: igual, una ficticia de B a G.
-- **H**, con E y F: tienen las mismas sucesoras, así que ninguna.
-- **I**, con E, F y G: las de G, {I}, están en las de E y en las de F; las de E, {H, I}, no están en las de G, y las de F tampoco. Dos ficticias, de E a I y de F a I.
-- **K**, con D, H y J: las tres tienen solo K. Ninguna.
-
-Las dos ficticias que llegan a I salen de E y de F, que tienen las mismas sucesoras: se agrupan en una de varias a una. Las dos que salen de B van a E y a G, que no tienen las mismas predecesoras: no se agrupan. Son 3 ficticias, como con las reglas.
+There are eight distinct sets: the empty set (of A, B, C, and D), {A, B} (of E), {B} (of F), {B, C} (of G), {E, F} (of H), {E, F, G} (of I), {I} (of J), and {D, H, J} (of K). B appears in three: F leaves its end, because B is its only predecessor, and two dummies take it to the events of {A, B} and {B, C}. E and F both appear in {E, F} and in {E, F, G}, and neither is the only predecessor of anything: each ends at an event of its own, with two dummies. The network has 11 events and 6 dummies, twice as many as with the rules. The rules make E and F end at the same event, because they have the same successors, and a single dummy, f3, serves both.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-pert-kim title="Ejercicio · Kim en el proyecto industrial"}
-Aplica el método de Kim al Proyecto industrial del portal: A precede a C, a D y a E; B precede a D y a E; C y D preceden a G y a H; E precede a F, a G y a H; F y G preceden a I; H precede a I, a J y a K; I y J preceden a L; K precede a M.
-
-1. ¿Qué ficticias de una a una hacen falta?
-2. ¿Cuáles se agrupan?
-3. ¿Cuántas quedan?
-
-[Abrir: el Proyecto industrial, Kim frente al mínimo exacto](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej4&graph=aoa&view=cmp&pair=kim,min&nota=en){.abrir target="_blank"}
+:::: {.callout-note .ejercicio #ejercicio-pert-cs title="Exercise · The lab move, by predecessors"}
+Apply Cohen and Sadeh's method to the cleaned lab move: A with no predecessors; B (A); C (A); D with no predecessors; E (B, C, D); F (E, H); G (E); H (D). How many events and dummies do you get? Compare it with the network from the rules in the exercise of Section -@sec-pert-numerar.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. D y E tienen como predecesoras a A y B: las sucesoras de B, {D, E}, están en las de A, {C, D, E}, pero no al revés, así que hacen falta ficticias de A a D y de A a E. G y H tienen como predecesoras a C, D y E: las de C y D, {G, H}, están en las de E, {F, G, H}, pero no al revés, así que hacen falta ficticias de E a G y de E a H. I tiene como predecesoras a F, G y H: las de F y G, {I}, están en las de H, {I, J, K}, pero no al revés, así que hace falta una de H a I. L, con I y J, no necesita ninguna: las dos tienen solo L.
-2. Las dos que salen de A van a D y a E, que tienen las mismas predecesoras: se agrupan en una de una a varias. Lo mismo las dos que salen de E hacia G y H.
-3. Tres ficticias, que es el mínimo.
+The distinct sets are the empty set (of A and D), {A} (of B and C), {B, C, D} (of E), {D} (of H), {E, H} (of F), and {E} (of G). D appears in {B, C, D} and in {D}: H leaves its end, because D is its only predecessor, and a dummy takes that end to the event of {B, C, D}. The same happens with E: G leaves its end, and a dummy takes it to the event of {E, H}. B and C appear only in {B, C, D}, and both leave the end of A: they would go from the same event to the same event, so C ends at an event of its own, with a uniqueness dummy. That makes 8 events and 3 dummies, the same network as with the rules.
 </details>
 ::::
 
-## Spinrad y Corneil, Gotlieb y Lee [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-spinrad}
+## Kim's method [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-kim}
 
-Los dos métodos que quedan en el comparador del portal vienen de la investigación sobre el mínimo de ficticias, y no están pensados para aplicarlos a mano.
+Kim proposed a heuristic method for systematically identifying the dummies of an activity-on-arrow network: first it finds the one-to-one dummies, and then it groups them step by step to remove the redundant ones [@kim2008, p. 739]. You go through the table activity by activity, and only the activities with two or more predecessors need to be examined [@kim2008, p. 740]:
 
-**Spinrad (1986)** trabaja en un modelo propio: cada actividad tiene su suceso de inicio y su suceso de fin, y solo se funden los finales de las actividades con las mismas sucesoras y los inicios de las que tienen las mismas predecesoras. Sobre ese modelo da una heurística muy sencilla, en tres fases, que añade ficticias **legales**, que no crean precedencias falsas, y **útiles**, que cumplen alguna precedencia aún pendiente: primero entre finales, después entre inicios, y por último del final de una actividad al inicio de otra, para las precedencias que falten [@spinrad1986, p. 337]. Demostró que la heurística da el óptimo en su modelo para varias familias de proyectos, entre ellas los serie-paralelo [@spinrad1986, p. 331]. Como no funde sucesos que una red de clase sí fundiría, en su modelo cuenta más ficticias: en Mecánicas del Sureste, 10. El portal contrae después la red, quitando o fundiendo una a una las ficticias que sobran, y así llega a 3; ese paso no es del artículo.
+- **One to one.** A dummy from a predecessor to the activity is needed when the successors of that predecessor are not contained in those of the other predecessors. If they are, it is not needed: everything that follows that predecessor also follows the others [@kim2008, p. 741]. The portal reads this as contained in those of each of the other predecessors, which is the reading that reproduces the example in the paper.
+- **Many to one.** If several one-to-one dummies reach an activity from predecessors with the same successors, they are replaced by a single one.
+- **One to many.** If several one-to-one dummies leave an activity toward successors with the same predecessors, they are replaced by a single one.
+- **Many to many.** If both of the previous situations occur at once, one dummy is enough for all of them [@kim2008, p. 741].
 
-**Corneil, Gotlieb y Lee (1973)** presentaron un procedimiento para construir, en redes sin actividades paralelas, una red con el menor número de sucesos y de flechas a la vez. Primero reparten los sucesos para que haya los menos posibles, y después eligen las ficticias resolviendo un problema de recubrimiento de conjuntos, por lo que el tiempo puede crecer exponencialmente con el número de actividades [@corneil1973, p. 296]. Sysło mostró con un contraejemplo que, en general, el número de sucesos y el de ficticias no se pueden minimizar a la vez [@syslo1981, p. 252].
+Kim deliberately allows several start and end events, to leave out uniqueness dummies and focus on dependency dummies [@kim2008, p. 740]; the portal merges them into one and adds the uniqueness dummies, as in the other networks.
 
-:::: {.callout-note .ejercicio #ejercicio-pert-syslo title="Ejercicio · El contraejemplo de Sysło"}
-Abre en el comparador la tabla del contraejemplo de Sysło, con 14 actividades.
+::: {.callout-tip .ejemplo #ejemplo-pert-kim title="Reproducible example · Mecánicas del Sureste, with Kim"}
+**Data.** The table of Mecánicas del Sureste, with the successors of each activity: A {E}; B {E, F, G}; C {G}; D {K}; E {H, I}; F {H, I}; G {I}; H {K}; I {J}; J {K}.
 
-1. ¿Cuántas ficticias y sucesos da el método de Corneil, Gotlieb y Lee? ¿Y las reglas de los conjuntos?
-2. ¿Qué dice el portal del mínimo?
+**Predict.** Look at E, G, H, I, and K, the activities with several predecessors. Which predecessors need a dummy toward them? Can any be grouped?
 
-[Abrir: el contraejemplo de Sysło en el comparador](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=syslo1981&graph=aoa&view=cmp&ms=rules,cgl,min&nota=en){.abrir target="_blank"}
+[Open: Mecánicas del Sureste, Kim versus the rules](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=cmp&pair=kim,rules&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the result**</summary>
 
-1. Corneil, Gotlieb y Lee: 9 ficticias y 9 sucesos. Las reglas de los conjuntos: 8 ficticias y 11 sucesos. Las reglas ahorran una ficticia a cambio de dos sucesos más: es justo lo que mostraba Sysło, que no siempre se pueden tener a la vez los menos sucesos y las menos ficticias.
-2. «Mínimo: entre 4 y 8 ficticias». La búsqueda agota su presupuesto sin demostrar el mínimo: solo sabe que no hay una red con menos de 4 y que la mejor encontrada tiene 8.
+- **E**, with A and B: the successors of A, {E}, are in those of B; those of B are not in those of A. One dummy from B to E.
+- **G**, with B and C: likewise, one dummy from B to G.
+- **H**, with E and F: they have the same successors, so none.
+- **I**, with E, F, and G: those of G, {I}, are in those of E and in those of F; those of E, {H, I}, are not in those of G, and neither are those of F. Two dummies, from E to I and from F to I.
+- **K**, with D, H, and J: all three have only K. None.
+
+The two dummies that reach I leave E and F, which have the same successors: they are grouped into one many-to-one dummy. The two that leave B go to E and G, which do not have the same predecessors: they are not grouped. That makes 3 dummies, as with the rules.
+</details>
+:::
+
+:::: {.callout-note .ejercicio #ejercicio-pert-kim title="Exercise · Kim on the industrial project"}
+Apply Kim's method to the portal's Industrial project: A precedes C, D, and E; B precedes D and E; C and D precede G and H; E precedes F, G, and H; F and G precede I; H precedes I, J, and K; I and J precede L; K precedes M.
+
+1. Which one-to-one dummies are needed?
+2. Which ones are grouped?
+3. How many are left?
+
+[Open: the Industrial project, Kim versus the exact minimum](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej4&graph=aoa&view=cmp&pair=kim,min&nota=en){.abrir target="_blank"}
+
+<details>
+<summary>**Show the solution**</summary>
+
+1. D and E have A and B as predecessors: the successors of B, {D, E}, are in those of A, {C, D, E}, but not the other way around, so dummies from A to D and from A to E are needed. G and H have C, D, and E as predecessors: those of C and D, {G, H}, are in those of E, {F, G, H}, but not the other way around, so dummies from E to G and from E to H are needed. I has F, G, and H as predecessors: those of F and G, {I}, are in those of H, {I, J, K}, but not the other way around, so one from H to I is needed. L, with I and J, needs none: both have only L.
+2. The two that leave A go to D and E, which have the same predecessors: they are grouped into one one-to-many dummy. The same goes for the two that leave E toward G and H.
+3. Three dummies, which is the minimum.
 </details>
 ::::
 
-## Comparar los métodos [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-cuantas}
+## Spinrad; Corneil, Gotlieb, and Lee [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-spinrad}
 
-La tabla -@tbl-pert-metodos reúne el número de ficticias que da cada método en las tablas del portal.
+The two remaining methods in the portal's comparator come from research on the minimum number of dummies, and they are not meant to be applied by hand.
 
-| Tabla (actividades) | Prog. | Reglas | C. y S. | Kim | Spinrad | CGL | Mín. |
+**Spinrad (1986)** works in a model of his own: each activity has its own start event and end event, and only the ends of activities with the same successors and the starts of those with the same predecessors are merged. On that model he gives a very simple three-phase heuristic that adds **legal** dummies, which do not create false precedences, and **useful** ones, which satisfy some precedence still pending: first between ends, then between starts, and finally from the end of one activity to the start of another, for the precedences still missing [@spinrad1986, p. 337]. He proved that the heuristic gives the optimum in his model for several families of projects, among them series-parallel ones [@spinrad1986, p. 331]. Since it does not merge events that a classroom network would merge, in his model it counts more dummies: in Mecánicas del Sureste, 10. The portal then contracts the network, removing or merging the unnecessary dummies one by one, and so gets down to 3; that step is not in the paper.
+
+**Corneil, Gotlieb, and Lee (1973)** presented a procedure for building, for networks with no parallel activities, a network with the fewest events and the fewest arrows at the same time. First they distribute the events so that there are as few as possible, and then they choose the dummies by solving a set-covering problem, so the time can grow exponentially with the number of activities [@corneil1973, p. 296]. Sysło showed with a counterexample that, in general, the number of events and the number of dummies cannot both be minimized at once [@syslo1981, p. 252].
+
+:::: {.callout-note .ejercicio #ejercicio-pert-syslo title="Exercise · Sysło's counterexample"}
+Open the table of Sysło's counterexample, with 14 activities, in the comparator.
+
+1. How many dummies and events does the method of Corneil, Gotlieb, and Lee give? And the set rules?
+2. What does the portal say about the minimum?
+
+[Open: Sysło's counterexample in the comparator](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=syslo1981&graph=aoa&view=cmp&ms=rules,cgl,min&nota=en){.abrir target="_blank"}
+
+<details>
+<summary>**Show the solution**</summary>
+
+1. Corneil, Gotlieb, and Lee: 9 dummies and 9 events. The set rules: 8 dummies and 11 events. The rules save one dummy at the cost of two more events: this is exactly what Sysło showed, that you cannot always have the fewest events and the fewest dummies at the same time.
+2. “Minimum: between 4 and 8 dummies”. The search runs out of budget without proving the minimum: it only knows that there is no network with fewer than 4 and that the best one found has 8.
+</details>
+::::
+
+## Comparing the methods [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-cuantas}
+
+Table -@tbl-pert-metodos gathers the number of dummies that each method gives on the portal's tables.
+
+| Table (activities) | Prog. | Rules | C&S | Kim | Spinrad | CGL | Min. |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Mecánicas del Sureste (11) | 3 | 3 | 6 | 3 | 3 | 3 | 3 |
-| Mudanza (8) | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| Nave almacén (9) | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
-| Trece actividades sin duraciones (13) | 2 | 2 | 5 | 2 | 2 | 2 | 2 |
-| Catorce actividades sin duraciones (14) | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| Proyecto industrial (13) | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| Nueve actividades con duraciones (9) | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
-| Caso tipo (5) | 2 | 3 | 3 | 3 | 2 | 2 | 2 |
-| Cohen y Sadeh, tabla 1 (15) | 4 | 5 | 5 | 5 | 4 | 4 | 3–4 |
-| Kim, tabla 1 (17) | 10 | 10 | 15 | 10 | 10 | 10 | 7–10 |
-| Sysło, figura 2.3 (14) | 9 | 8 | 9 | 9 | 9 | 9 | 4–8 |
+| Moving a laboratory (8) | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Warehouse (9) | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Thirteen activities, no durations (13) | 2 | 2 | 5 | 2 | 2 | 2 | 2 |
+| Fourteen activities, no durations (14) | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| Industrial project (13) | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Nine activities with durations (9) | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Typical case (5) | 2 | 3 | 3 | 3 | 2 | 2 | 2 |
+| Cohen and Sadeh, Table 1 (15) | 4 | 5 | 5 | 5 | 4 | 4 | 3–4 |
+| Kim, Table 1 (17) | 10 | 10 | 15 | 10 | 10 | 10 | 7–10 |
+| Sysło, Figure 2.3 (14) | 9 | 8 | 9 | 9 | 9 | 9 | 4–8 |
 
-: Ficticias de cada método en las tablas del portal: dibujo progresivo (Prog.), reglas de los conjuntos, Cohen y Sadeh (C. y S.), Kim, Spinrad (red contraída), Corneil, Gotlieb y Lee (CGL) y mínimo (Mín.). Un intervalo en el mínimo indica que la búsqueda agotó su presupuesto: el mínimo está entre la cota inferior y la mejor red encontrada. En la fila «Kim, tabla 1», las 10 ficticias del método de Kim son las 8 lógicas del artículo más 2 de unicidad que añade el portal. Cifras del comparador del portal. {#tbl-pert-metodos}
+: Dummies for each method on the portal's tables: progressive drawing (Prog.), set rules, Cohen and Sadeh (C&S), Kim, Spinrad (contracted network), Corneil, Gotlieb, and Lee (CGL), and minimum (Min.). A range in the minimum means that the search ran out of budget: the minimum lies between the lower bound and the best network found. In the “Kim, Table 1” row, the 10 dummies of Kim's method are the 8 logical ones from the paper plus 2 uniqueness dummies that the portal adds. Figures from the portal's comparator. {#tbl-pert-metodos}
 
-En las tablas de clase, todos los métodos llegan al mínimo salvo el de Cohen y Sadeh, que se queda por encima en Mecánicas y en «Trece actividades sin duraciones» porque no funde los finales de las actividades con las mismas posteriores. En el caso tipo, el dibujo progresivo, Spinrad y Corneil, Gotlieb y Lee llegan a 2, y las reglas, Cohen y Sadeh y Kim se quedan en 3. En la tabla de Sysło, en cambio, las reglas son las únicas que bajan a 8. Ningún método gana siempre. En una prueba del portal (`tests/aoamethods.test.js`) con 500 tablas al azar de 2 a 12 actividades (cada actividad precede a cada una de las seis siguientes con probabilidad 0,35; semilla 20261209), de las que se cuentan las 464 en las que el mínimo se conoce con exactitud, la red contraída de Spinrad llega al mínimo en el 96,1 % de los casos; el dibujo progresivo, en el 94,2 %; las reglas, en el 88,6 %, y Kim, en el 87,1 %. Son cifras de esa muestra: con otra manera de sortear las tablas cambian unos puntos.
+On the classroom tables, every method reaches the minimum except Cohen and Sadeh's, which stays above it in Mecánicas and in “Thirteen activities, no durations” because it does not merge the ends of activities with the same successors. In the typical case, progressive drawing, Spinrad, and Corneil, Gotlieb, and Lee reach 2, while the rules, Cohen and Sadeh, and Kim stay at 3. In Sysło's table, on the other hand, the rules are the only ones that get down to 8. No method always wins. In a portal test (`tests/aoamethods.test.js`) with 500 random tables of 2 to 12 activities (each activity precedes each of the next six with probability 0.35; seed 20261209), counting the 464 in which the minimum is known exactly, Spinrad's contracted network reaches the minimum in 96.1% of cases; progressive drawing, in 94.2%; the rules, in 88.6%; and Kim, in 87.1%. These are figures for that sample: with another way of drawing the tables at random, they change by a few points.
 
-**Cuándo no hace falta ninguna ficticia.** La red PERT también es un grafo dirigido acíclico, un DAG, pero con las actividades en los arcos y los sucesos en los vértices. Si una red PERT no tiene ficticias, la red ROY se obtiene de ella poniendo un vértice por cada flecha y uniendo a con b cuando la flecha de a termina en el suceso donde empieza la de b. Ese grafo se llama **grafo de líneas** (en inglés, *line digraph*) de la red PERT. Sysło recogió una caracterización clásica: un grafo dirigido es un grafo de líneas si y solo si dos vértices cualesquiera tienen los mismos sucesores o no comparten ninguno [@syslo1981, p. 244]. Y demostró que un proyecto tiene una red PERT sin ficticias si y solo si la reducción transitiva de su red ROY es un grafo de líneas [@syslo1981, p. 246].
+**When no dummy is needed.** The activity-on-arrow network is also a directed acyclic graph, a DAG, but with the activities on the arcs and the events at the vertices. If an activity-on-arrow network has no dummies, the activity-on-node network is obtained from it by putting one vertex for each arrow and joining a to b when the arrow of a ends at the event where the arrow of b starts. That graph is called the **line digraph** of the activity-on-arrow network. Sysło gathered a classical characterization: a directed graph is a line digraph if and only if any two vertices either have the same successors or share none [@syslo1981, p. 244]. And he proved that a project has an activity-on-arrow network without dummies if and only if the transitive reduction of its activity-on-node network is a line digraph [@syslo1981, p. 246].
 
-Es el criterio práctico de la sección -@sec-pert-flechas, con un matiz: Sysło trabaja con redes que admiten flechas paralelas, así que en su resultado no cuentan las ficticias de unicidad. Con las normas de este capítulo hay que añadir que no haya dos actividades con las mismas predecesoras y las mismas sucesoras. Y es también lo que hacen las reglas de los conjuntos: las ficticias de dependencia nacen justo donde dos conjuntos de posteriores se tocan sin coincidir.
+This is the practical criterion of Section -@sec-pert-flechas, with one nuance: Sysło works with networks that allow parallel arrows, so uniqueness dummies do not count in his result. With the rules of this chapter, we must add that no two activities may have the same predecessors and the same successors. And it is also what the set rules do: dependency dummies arise exactly where two successor sets touch without coinciding.
 
-Kelley contaba la construcción inversa (capítulo [](#sec-redes){.capitulo}): sustituir cada nodo por una flecha y quitar las flechas de unión que sobren; las que quedan son las ficticias. Sysło describe la misma idea: si cada actividad tiene sus dos sucesos propios y cada precedencia es una ficticia, la red es correcta, pero tiene tantas ficticias como precedencias; el problema es cuántas se pueden ahorrar [@syslo1981, pp. 252–253]. Es también el punto de partida del modelo de Spinrad.
+Kelley described the reverse construction (Chapter [](#sec-redes){.capitulo}): replace each node with an arrow and remove the joining arrows that are not needed; those left are the dummies. Sysło describes the same idea: if each activity has its own two events and each precedence is a dummy, the network is correct, but it has as many dummies as precedences; the problem is how many can be saved [@syslo1981, pp. 252–253]. It is also the starting point of Spinrad's model.
 
-**El mínimo es difícil.** Krishnamoorthy y Deo demostraron en 1979 que el problema de decisión asociado, ¿existe una red con k ficticias o menos?, es NP-completo [@krishnamoorthy1979, p. 189]. No se conoce ningún método rápido que encuentre siempre la red mínima, y por eso los métodos que se aplican a mano en este capítulo son heurísticos: dan una red correcta, pero no garantizan la mínima. El portal la busca con una búsqueda exacta entre dos cotas: la superior son las ficticias de las reglas, y la inferior sale de contar los sucesos que no se pueden fundir. La búsqueda tiene un presupuesto fijo de trabajo; si se agota, el portal da un intervalo, «entre L y V ficticias», y el mismo enlace da el mismo intervalo en cualquier ordenador.
+**The minimum is hard.** Krishnamoorthy and Deo proved in 1979 that the associated decision problem, does a network with k dummies or fewer exist?, is NP-complete [@krishnamoorthy1979, p. 189]. No fast method is known that always finds the minimum network, and that is why the methods applied by hand in this chapter are heuristics: they give a correct network, but do not guarantee the minimum one. The portal looks for it with an exact search between two bounds: the upper bound is the number of dummies from the rules, and the lower one comes from counting the events that cannot be merged. The search has a fixed work budget; if it runs out, the portal gives a range, “between L and V dummies”, and the same link gives the same range on any computer.
 
-**Cuando las reglas no llegan.** Las reglas trabajan con la tabla depurada y no aprovechan las precedencias implícitas. En el **caso tipo** del portal, A precede a C y a D; B precede a C y a E; D precede a E. Las reglas dan 3 ficticias, y el mínimo es 2 (figura -@fig-pert-tipo). La red mínima hace que E espere a A, cosa que la tabla no dice directamente, pero que ya era cierta: A precede a D, y D precede a E. En el comparador, la red de las reglas marca F3 en rojo: se puede quitar fundiendo sus dos sucesos.
+**When the rules fall short.** The rules work with the cleaned table and do not exploit implied precedences. In the portal's **typical case**, A precedes C and D; B precedes C and E; D precedes E. The rules give 3 dummies, and the minimum is 2 (Figure -@fig-pert-tipo). The minimum network makes E wait for A, which the table does not state directly, but which was already true: A precedes D, and D precedes E. In the comparator, the network from the rules shows F3 in red: it can be removed by merging its two events.
 
-![El caso tipo en el comparador de métodos del portal: a la izquierda, la red de las reglas de los conjuntos, con 3 ficticias y F3 en rojo; a la derecha, la red mínima, con 2. Captura del portal, generada con `figuras/04-capturas.cjs`.](figuras/04-tipo-comparador.png){#fig-pert-tipo fig-alt="Dos tarjetas. Reglas de los conjuntos: 3 ficticias, 6 sucesos, correcta, una por encima del mínimo. A va del suceso 1 al 2, B del 1 al 3, D del 2 al 5, E del 5 al 6 y C del 4 al 6; ficticias F2 del 2 al 4, F3 del 3 al 4, marcada en rojo, y F1 del 3 al 5. Debajo, «F3 se puede quitar». Mínimo exacto: 2 ficticias, 5 sucesos, correcta, en el mínimo. A va del 1 al 2, B del 1 al 3, D del 2 al 4, E del 4 al 5 y C del 3 al 5; ficticias F1 del 2 al 3 y F2 del 3 al 4."}
+![The typical case in the portal's method comparator: on the left, the network from the set rules, with 3 dummies and F3 in red; on the right, the minimum network, with 2. Screenshot of the portal, generated with `figuras/04-capturas.cjs`.](figuras/04-tipo-comparador.png){#fig-pert-tipo fig-alt="Two cards. Set rules: 3 dummies, 6 events, correct, one above the minimum. A goes from event 1 to 2, B from 1 to 3, D from 2 to 5, E from 5 to 6, and C from 4 to 6; dummies F2 from 2 to 4, F3 from 3 to 4, marked in red, and F1 from 3 to 5. Below, “F3 can be removed”. Exact minimum: 2 dummies, 5 events, correct, at the minimum. A goes from 1 to 2, B from 1 to 3, D from 2 to 4, E from 4 to 5, and C from 3 to 5; dummies F1 from 2 to 3 and F2 from 3 to 4."}
 
-:::: {.callout-note .ejercicio #ejercicio-pert-tipo title="Ejercicio · Una ficticia menos"}
-Con la tabla del caso tipo (A precede a C y a D; B precede a C y a E; D precede a E):
+:::: {.callout-note .ejercicio #ejercicio-pert-tipo title="Exercise · One dummy fewer"}
+With the table of the typical case (A precedes C and D; B precedes C and E; D precedes E):
 
-1. Aplica las reglas de los conjuntos. ¿De qué tipo es cada ficticia?
-2. Busca una red correcta con solo 2 ficticias.
+1. Apply the set rules. What kind is each dummy?
+2. Find a correct network with only 2 dummies.
 
-[Abrir: el caso tipo en el comparador, reglas y mínimo lado a lado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=tipo&graph=aoa&view=cmp&pair=rules,min&nota=en){.abrir target="_blank"}
+[Open: the typical case in the comparator, rules and minimum side by side](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=tipo&graph=aoa&view=cmp&pair=rules,min&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Posteriores: A {C, D}; B {C, E}; D {E}. {E}, de D, está contenido en {C, E}, de B: una ficticia de contenidos, del suceso de B al de D. A y B comparten C: un suceso para {C}, con una ficticia desde el suceso de A y otra desde el de B. En total, 3.
-2. A termina en el suceso 2, del que sale D, y B en el 3, del que sale C. La ficticia F1, del 2 al 3, hace que C espere también a A. D termina en el 4, del que sale E, y la ficticia F2, del 3 al 4, hace que E espere a B. De paso, E queda esperando a A, a través de F1 y F2, pero eso ya lo exigía la tabla: A precede a D, y D precede a E. Son 2 ficticias.
+1. Successors: A {C, D}; B {C, E}; D {E}. {E}, of D, is contained in {C, E}, of B: a contained dummy, from B's event to D's. A and B share C: an event for {C}, with one dummy from A's event and another from B's. In total, 3.
+2. A ends at event 2, which D leaves, and B at 3, which C leaves. Dummy F1, from 2 to 3, makes C also wait for A. D ends at 4, which E leaves, and dummy F2, from 3 to 4, makes E wait for B. Incidentally, E ends up waiting for A, through F1 and F2, but the table already required that: A precedes D, and D precedes E. That makes 2 dummies.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-pert-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-pert-ampliaciones}
 
-**Las ficticias, desde el principio.** Las ficticias nacieron con las redes de flechas. En la primera prueba real del método de Kelley y Walker en DuPont, la construcción de una planta química, el proyecto tenía 393 trabajos y necesitó 297 trabajos «ficticios» para ordenar bien el trabajo, marcar puntos de control temporales y ayudar a interpretar los resultados [@kelley1959, p. 168]. Fondahl, que defendía en 1962 un método sin ordenador, explicaba que a veces es imposible que un grupo de actividades termine en un punto común porque comparten solo una parte de sus sucesoras, y que eso obliga a introducir operaciones ficticias de tiempo y coste nulos; en su ejemplo hicieron falta nueve [@fondahl1962, p. 24]. Su notación de círculos, con las actividades en los nodos, las eliminaba [@fondahl1962, p. 70].
+**Dummies, from the start.** Dummies were born with arrow networks. In the first real test of Kelley and Walker's method at DuPont, the construction of a chemical plant, the project had 393 jobs and needed 297 “dummy” jobs to order the work properly, mark temporary checkpoints, and help interpret the results [@kelley1959, p. 168]. Fondahl, who in 1962 advocated a method without computers, explained that sometimes a group of activities cannot end at a common point because they share only part of their successors, and that this forces the introduction of dummy operations with zero time and cost; his example needed nine [@fondahl1962, p. 24]. His circle notation, with the activities on the nodes, eliminated them [@fondahl1962, p. 70].
 
-**¿Por qué seguir enseñando la red PERT?** Sniedovich, desde su experiencia docente, afirma que muchos estudiantes tienen grandes dificultades con las ficticias, y que no está claro qué se gana con ellas si no son esenciales para entender el método del camino crítico [@sniedovich2005, p. 51]. Hay buenas razones para conocerla de todos modos: muchos manuales y exámenes la usan, sus sucesos son hitos naturales del proyecto, y entender por qué hacen falta las ficticias obliga a pensar con cuidado qué espera a qué. El capítulo [](#sec-tiempos){.capitulo} calcula los tiempos en las dos redes y muestra que los resultados de las actividades son los mismos.
+**Why keep teaching the activity-on-arrow network?** Sniedovich, drawing on his teaching experience, states that many students have great difficulty with dummies, and that it is not clear what is gained from them if they are not essential to understanding the critical path method [@sniedovich2005, p. 51]. There are good reasons to know it anyway: many textbooks and exams use it, its events are natural project milestones, and understanding why dummies are needed forces you to think carefully about what waits for what. Chapter [](#sec-tiempos){.capitulo} calculates the times in both networks and shows that the results for the activities are the same.
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Comparar métodos**, en la red PERT de la ruta guiada: la misma tabla con los siete métodos de este capítulo. Cada tarjeta tiene su «Aprende más», con lo que hace el método, qué garantiza y cómo lo aplica el portal; «Ver lado a lado» pone dos redes juntas, y el dibujo progresivo se puede seguir paso a paso.
-- **Construir el PERT**, en la pestaña Ejercicios: el portal genera una tabla nueva y corrige tu red, con la nota de la sección -@sec-pert-comprobar. En Practicar, «Ver una solución» enseña una red correcta con el método que elijas; al entregar en el modo Examen, «Ver la red mínima» y «Ver la red de las reglas» enseñan dos.
-- **Detective**, con la red PERT y los errores de la red, de cálculo o todos. Los de cálculo, en el capítulo [](#sec-tiempos){.capitulo}.
-- **Taller:** escribe o pega tu tabla y pasa a la red PERT para ver la ruta guiada de las reglas, compararla con otros métodos o hacer el Reto de ficticias.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Compare methods**, in the activity-on-arrow network of the Guided tour: the same table with the seven methods of this chapter. Each card has its own “Learn more”, with what the method does, what it guarantees, and how the portal applies it; “View side by side” puts two networks together, and progressive drawing can be followed step by step.
+- **Build the AOA**, in the Exercises tab: the portal generates a new table and marks your network, with the score from Section -@sec-pert-comprobar. In Practice, “See a solution” shows a correct network with the method you choose; when you hand in in Exam mode, “See the minimum network” and “See the network of the rules” show two.
+- **Detective**, with the activity-on-arrow network and errors in the network, in the calculations, or all. The calculation errors are in Chapter [](#sec-tiempos){.capitulo}.
+- **Workshop:** type or paste your table and switch to the activity-on-arrow network to see the Guided tour of the rules, compare it with other methods, or do the Dummy challenge.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

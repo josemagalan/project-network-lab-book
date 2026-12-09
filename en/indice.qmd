@@ -10,12 +10,12 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 
 | Chapter | B | A | + | Examples | In the portal | Exercises |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [1. Proyectos, actividades y redes](01-redes.qmd) | 4 | 0 | 1 | 2 | 1 | 3 |
-| [2. Del enunciado a la tabla](02-enunciado.qmd) | 4 | 1 | 1 | 3 | 2 | 5 |
-| [3. La red ROY](03-roy.qmd) | 4 | 1 | 1 | 2 | 1 | 4 |
-| [4. La red PERT y las ficticias](04-pert.qmd) | 5 | 4 | 1 | 7 | 0 | 9 |
-| [5. Calcular los tiempos](05-tiempos.qmd) | 5 | 3 | 1 | 5 | 2 | 8 |
-| [6. Holguras y caminos críticos](06-holguras.qmd) | 4 | 2 | 1 | 6 | 1 | 6 |
+| [1. Projects, activities, and networks](01-redes.qmd) | 4 | 0 | 1 | 2 | 1 | 3 |
+| [2. From statement to table](02-enunciado.qmd) | 4 | 1 | 1 | 3 | 2 | 5 |
+| [3. The activity-on-node network](03-roy.qmd) | 4 | 1 | 1 | 2 | 1 | 4 |
+| [4. The activity-on-arrow network and dummies](04-pert.qmd) | 5 | 4 | 1 | 7 | 0 | 9 |
+| [5. Calculating the times](05-tiempos.qmd) | 5 | 3 | 1 | 5 | 2 | 8 |
+| [6. Float and critical paths](06-holguras.qmd) | 4 | 2 | 1 | 6 | 1 | 6 |
 | [7. Duraciones inciertas: tres tiempos](07-tres-tiempos.qmd) | 5 | 2 | 1 | 5 | 0 | 6 |
 | [8. El TCL y sus trampas](08-tcl.qmd) | 5 | 1 | 1 | 6 | 1 | 6 |
 | [9. Montecarlo e índices](09-montecarlo.qmd) | 6 | 1 | 1 | 7 | 1 | 7 |
@@ -32,66 +32,66 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 | [20. Preparar una asignatura](20-asignatura.qmd) | — | — | — | 0 | 2 | 0 |
 | **Total** | **67** | **25** | **14** | **69** | **25** | **90** |
 
-## 1. Proyectos, actividades y redes {.unnumbered #cap-1}
+## 1. Projects, activities, and networks {.unnumbered #cap-1}
 
-- [1.1 Proyecto, actividades y precedencias](01-redes.qmd#sec-redes-proyecto) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [1.2 Por qué un Gantt no basta](01-redes.qmd#sec-redes-gantt) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [1.3 Una red, dos lenguajes](01-redes.qmd#sec-redes-dos-lenguajes) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [1.4 Las preguntas que responde una red](01-redes.qmd#sec-redes-preguntas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [1.5 Ampliaciones](01-redes.qmd#sec-redes-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [1.1 Project, activities, and precedences](01-redes.qmd#sec-redes-proyecto) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [1.2 Why a Gantt chart is not enough](01-redes.qmd#sec-redes-gantt) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [1.3 One network, two languages](01-redes.qmd#sec-redes-dos-lenguajes) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [1.4 The questions a network answers](01-redes.qmd#sec-redes-preguntas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [1.5 Further topics](01-redes.qmd#sec-redes-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 2. Del enunciado a la tabla {.unnumbered #cap-2}
+## 2. From statement to table {.unnumbered #cap-2}
 
-- [2.1 Leer un enunciado](02-enunciado.qmd#sec-enunciado-leer) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [2.2 Muchas maneras de decir A → B](02-enunciado.qmd#sec-enunciado-frases) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [2.3 Predecesoras, sucesoras y matriz](02-enunciado.qmd#sec-enunciado-formas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [2.4 Validar y depurar la tabla](02-enunciado.qmd#sec-enunciado-validar) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [2.5 Cierre y reducción transitiva](02-enunciado.qmd#sec-enunciado-transitiva) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [2.6 Ampliaciones](02-enunciado.qmd#sec-enunciado-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [2.1 Reading a statement](02-enunciado.qmd#sec-enunciado-leer) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [2.2 Many ways of saying A → B](02-enunciado.qmd#sec-enunciado-frases) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [2.3 Predecessors, successors, and matrix](02-enunciado.qmd#sec-enunciado-formas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [2.4 Validating and cleaning up the table](02-enunciado.qmd#sec-enunciado-validar) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [2.5 Transitive closure and reduction](02-enunciado.qmd#sec-enunciado-transitiva) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [2.6 Further topics](02-enunciado.qmd#sec-enunciado-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 3. La red ROY {.unnumbered #cap-3}
+## 3. The activity-on-node network {.unnumbered #cap-3}
 
-- [3.1 De la tabla a la red](03-roy.qmd#sec-roy-dibujar) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [3.2 Tipos de prelación](03-roy.qmd#sec-roy-prelaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [3.3 Niveles, columnas y orden topológico](03-roy.qmd#sec-roy-niveles) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [3.4 Comprobar una red dibujada](03-roy.qmd#sec-roy-comprobar) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [3.5 Orden topológico y dibujo por capas](03-roy.qmd#sec-roy-topologico) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [3.6 Ampliaciones](03-roy.qmd#sec-roy-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [3.1 From table to network](03-roy.qmd#sec-roy-dibujar) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [3.2 The building blocks of a network](03-roy.qmd#sec-roy-prelaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [3.3 Levels, columns, and topological order](03-roy.qmd#sec-roy-niveles) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [3.4 Checking a drawn network](03-roy.qmd#sec-roy-comprobar) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [3.5 Topological order and layered drawing](03-roy.qmd#sec-roy-topologico) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [3.6 Further topics](03-roy.qmd#sec-roy-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 4. La red PERT y las ficticias {.unnumbered #cap-4}
+## 4. The activity-on-arrow network and dummies {.unnumbered #cap-4}
 
-- [4.1 Actividades en flechas](04-pert.qmd#sec-pert-flechas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [4.2 El dibujo progresivo](04-pert.qmd#sec-pert-progresivo) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [4.3 Las reglas de los conjuntos](04-pert.qmd#sec-pert-reglas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [4.4 Numerar los sucesos](04-pert.qmd#sec-pert-numerar) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [4.5 Comprobar una red PERT](04-pert.qmd#sec-pert-comprobar) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [4.6 Agrupar por precedentes](04-pert.qmd#sec-pert-cs) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [4.7 El método de Kim](04-pert.qmd#sec-pert-kim) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [4.8 Spinrad y Corneil, Gotlieb y Lee](04-pert.qmd#sec-pert-spinrad) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [4.9 Comparar los métodos](04-pert.qmd#sec-pert-cuantas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [4.10 Ampliaciones](04-pert.qmd#sec-pert-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [4.1 Activities on arrows](04-pert.qmd#sec-pert-flechas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [4.2 Progressive drawing](04-pert.qmd#sec-pert-progresivo) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [4.3 The set rules](04-pert.qmd#sec-pert-reglas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [4.4 Numbering the events](04-pert.qmd#sec-pert-numerar) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [4.5 Checking an activity-on-arrow network](04-pert.qmd#sec-pert-comprobar) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [4.6 Grouping by predecessors](04-pert.qmd#sec-pert-cs) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [4.7 Kim's method](04-pert.qmd#sec-pert-kim) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [4.8 Spinrad; Corneil, Gotlieb, and Lee](04-pert.qmd#sec-pert-spinrad) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [4.9 Comparing the methods](04-pert.qmd#sec-pert-cuantas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [4.10 Further topics](04-pert.qmd#sec-pert-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 5. Calcular los tiempos {.unnumbered #cap-5}
+## 5. Calculating the times {.unnumbered #cap-5}
 
-- [5.1 Cuatro fechas por actividad](05-tiempos.qmd#sec-tiempos-fechas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [5.2 La pasada hacia delante](05-tiempos.qmd#sec-tiempos-delante) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [5.3 La pasada hacia atrás](05-tiempos.qmd#sec-tiempos-atras) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [5.4 Los tiempos de los sucesos en la red PERT](05-tiempos.qmd#sec-tiempos-sucesos) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [5.5 Leer los resultados: notaciones, cajas y Gantt](05-tiempos.qmd#sec-tiempos-leer) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [5.6 La matriz de encadenamiento](05-tiempos.qmd#sec-tiempos-matriz) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [5.7 Por qué funciona: el camino más largo](05-tiempos.qmd#sec-tiempos-dag) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [5.8 El cálculo como programa lineal](05-tiempos.qmd#sec-tiempos-pl) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [5.9 Ampliaciones](05-tiempos.qmd#sec-tiempos-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [5.1 Four dates per activity](05-tiempos.qmd#sec-tiempos-fechas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [5.2 The forward pass](05-tiempos.qmd#sec-tiempos-delante) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [5.3 The backward pass](05-tiempos.qmd#sec-tiempos-atras) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [5.4 Event times in the activity-on-arrow network](05-tiempos.qmd#sec-tiempos-sucesos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [5.5 Reading the results: notations, boxes, and Gantt charts](05-tiempos.qmd#sec-tiempos-leer) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [5.6 The chain matrix](05-tiempos.qmd#sec-tiempos-matriz) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [5.7 Why it works: the longest path](05-tiempos.qmd#sec-tiempos-dag) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [5.8 The calculation as a linear program](05-tiempos.qmd#sec-tiempos-pl) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [5.9 Further topics](05-tiempos.qmd#sec-tiempos-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 6. Holguras y caminos críticos {.unnumbered #cap-6}
+## 6. Float and critical paths {.unnumbered #cap-6}
 
-- [6.1 La holgura total](06-holguras.qmd#sec-holguras-total) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [6.2 Actividades y caminos críticos](06-holguras.qmd#sec-holguras-criticos) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [6.3 La holgura libre](06-holguras.qmd#sec-holguras-libre) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [6.4 ¿Y si se retrasa una actividad?](06-holguras.qmd#sec-holguras-retrasos) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [6.5 Holgura independiente y de seguridad](06-holguras.qmd#sec-holguras-cuatro) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [6.6 Holguras calculadas sobre los sucesos](06-holguras.qmd#sec-holguras-sucesos) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [6.7 Ampliaciones](06-holguras.qmd#sec-holguras-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [6.1 Total float](06-holguras.qmd#sec-holguras-total) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [6.2 Critical activities and paths](06-holguras.qmd#sec-holguras-criticos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [6.3 Free float](06-holguras.qmd#sec-holguras-libre) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [6.4 What if an activity is delayed?](06-holguras.qmd#sec-holguras-retrasos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [6.5 Independent and safety float](06-holguras.qmd#sec-holguras-cuatro) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [6.6 Floats calculated on the events](06-holguras.qmd#sec-holguras-sucesos) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [6.7 Further topics](06-holguras.qmd#sec-holguras-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
 ## 7. Duraciones inciertas: tres tiempos {.unnumbered #cap-7}
 

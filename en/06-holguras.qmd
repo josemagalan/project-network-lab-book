@@ -1,35 +1,35 @@
-# Holguras y caminos críticos {#sec-holguras}
+# Float and critical paths {#sec-holguras}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestañas [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=31&rl=1&nota=en) (red ROY, red PERT y «¿Y si…?»), [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=calc&nota=en) (Cálculo, Detective).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), tabs [Guided tour](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=31&rl=1&nota=en) (AON network, AOA network, and “What if…?”), [Workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en), and [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=calc&nota=en) (Calculation, Detective).
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- calcular la holgura total de cada actividad y explicarla con los caminos que pasan por ella;
-- identificar las actividades y los caminos críticos, también cuando hay varios o el proyecto tiene un plazo;
-- calcular la holgura libre y distinguirla de la total;
-- prever qué pasa en el proyecto si una actividad se retrasa, tarda más de lo previsto o se acorta.
+- calculate the total float of each activity and explain it through the paths that go through it;
+- identify the critical activities and paths, including when there are several or the project has a deadline;
+- calculate the free float and tell it apart from the total float;
+- predict what happens to the project if an activity is delayed, takes longer than planned, or is shortened.
 :::
 
-## La holgura total [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-total}
+## Total float [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-total}
 
-En Mecánicas, ¿por qué G puede empezar en 3 o en 5, y E solo en 3?
+In Mecánicas, why can G start at 3 or at 5, while E can start only at 3?
 
-En el capítulo [](#sec-tiempos){.capitulo} vimos que en algunas actividades el comienzo temprano y el tardío coinciden, y en otras no. La diferencia es la **holgura total** (TF, *total float*):
+In Chapter [](#sec-tiempos){.capitulo} we saw that in some activities the early and late starts coincide, and in others they do not. The difference is the **total float** (TF):
 
 $$
 \mathrm{TF} = \mathrm{LS} - \mathrm{ES} = \mathrm{LF} - \mathrm{EF}
 $$
 
-Es cuánto puede retrasarse una actividad sin retrasar el proyecto, suponiendo que lo anterior va a fechas tempranas y que lo posterior puede ir a fechas tardías [@pmi2025, guía, p. 161; @klastorin2004, p. 91]. Es el campo central de abajo de la caja de 7 campos. En la notación española del portal se escribe HT.
+It is how long an activity can be delayed without delaying the project, assuming that what comes before it runs on early dates and that what comes after it can run on late dates [@pmi2025, guide, p. 161; @klastorin2004, p. 91]. It is the middle field at the bottom of the 7-field box. In the portal's Spanish notation it is written HT.
 
-En Mecánicas del Sureste, A tiene TF = 1 − 0 = 1; C, 3; D, 4; F, 1; G, 2; H, 4. B, E, I, J y K tienen holgura total 0.
+In Mecánicas del Sureste, A has TF = 1 − 0 = 1; C, 3; D, 4; F, 1; G, 2; H, 4. B, E, I, J, and K have a total float of 0.
 
-**La holgura vista desde los caminos.** La holgura de un **camino** es lo que le falta para durar lo que el proyecto: la duración del proyecto menos la del camino. La holgura total de una actividad es la **menor** de las holguras de los caminos que pasan por ella. Domínguez Machuca et al. lo explican así: la holgura total pertenece en realidad al camino de la actividad, y si la actividad está en varios caminos, es la menor de las de esos caminos [@machuca1995, p. 339]<!-- EN: añadir @moder1983, pp. 78–79 («path float», compartida por las actividades del camino) -->.
+**Float seen from the paths.** The float of a **path** is what it lacks to last as long as the project: the project duration minus the duration of the path. The total float of an activity is the **smallest** of the floats of the paths that go through it. Domínguez Machuca et al. explain it this way: the total float actually belongs to the activity's path, and if the activity is on several paths, it is the smallest of the floats of those paths [@machuca1995, p. 339; @moder1983, pp. 78–79].
 
-Mecánicas tiene 9 caminos de Inicio a Fin, los que el portal lista en el último paso de la ruta guiada:
+Mecánicas has 9 paths from Start to End, the ones the portal lists in the last step of the guided tour:
 
-| Camino | Duración | Holgura del camino |
+| Path | Duration | Path float |
 |---|:---:|:---:|
 | B → E → I → J → K | 13 | 0 |
 | A → E → I → J → K | 12 | 1 |
@@ -41,360 +41,360 @@ Mecánicas tiene 9 caminos de Inicio a Fin, los que el portal lista en el últim
 | A → E → H → K | 8 | 5 |
 | B → F → H → K | 8 | 5 |
 
-: Los caminos de Mecánicas del Sureste, con un proyecto de 13 días. {#tbl-holguras-caminos}
+: The paths of Mecánicas del Sureste, with a 13-day project. {#tbl-holguras-caminos}
 
-La figura -@fig-holguras-caminos dibuja la misma tabla: cada camino es una fila de actividades puestas una detrás de otra, y el tramo de trazos es lo que le falta para llegar a 13.
+Figure -@fig-holguras-caminos draws the same table: each path is a row of activities placed one after another, and the dashed stretch is what it lacks to reach 13.
 
-![Los 9 caminos de Mecánicas del Sureste, cada uno con sus actividades seguidas y su holgura de trazos hasta los 13 días del proyecto. Las actividades críticas van en rojo, como en el portal. Las barras no son un calendario: cada actividad empieza donde acaba la anterior del camino. Figura propia, generada con `figuras/06-caminos.py`.](figuras/06-caminos.svg){#fig-holguras-caminos fig-alt="Nueve filas de barras sobre un eje de 0 a 13 días, una por camino, con la holgura a la derecha. B → E → I → J → K llega a 13, holgura 0, todo en rojo. A → E → I → J → K y B → F → I → J → K llegan a 12, holgura 1. B → G → I → J → K, 11, holgura 2. C → G → I → J → K, 10, holgura 3. B → E → H → K y D → K, 9, holgura 4. A → E → H → K y B → F → H → K, 8, holgura 5. B, E, I, J y K van en rojo; A, C, D, F, G y H, en azul claro. El tramo hasta 13 va con un rectángulo de trazos."}
+![The 9 paths of Mecánicas del Sureste, each with its activities one after another and its float, dashed, up to the project's 13 days. Critical activities are in red, as in the portal. The bars are not a schedule: each activity starts where the previous one on the path ends. Original figure, generated with `figuras/06-caminos.py`.](figuras/06-caminos.svg){#fig-holguras-caminos fig-alt="Nine rows of bars on an axis from 0 to 13 days, one per path, with the float on the right. B → E → I → J → K reaches 13, float 0, all in red. A → E → I → J → K and B → F → I → J → K reach 12, float 1. B → G → I → J → K, 11, float 2. C → G → I → J → K, 10, float 3. B → E → H → K and D → K, 9, float 4. A → E → H → K and B → F → H → K, 8, float 5. B, E, I, J, and K are in red; A, C, D, F, G, and H, in light blue. The stretch up to 13 is a dashed rectangle."}
 
-G está en dos caminos, con holguras 2 y 3: su holgura total es 2. C solo está en uno, con holgura 3. H está en tres, con 4, 5 y 5: su holgura total es 4.
+G is on two paths, with floats 2 and 3: its total float is 2. C is on only one, with float 3. H is on three, with 4, 5, and 5: its total float is 4.
 
-Esta manera de verlo evita un error frecuente: **sumar las holguras** de actividades de un mismo camino. C y G están las dos en C → G → I → J → K, que tiene 3 días de holgura. C tiene 3 y G tiene 2, pero entre las dos no tienen 5: si C gasta sus 3 días, G empieza 2 días tarde y se queda sin nada. La holgura de un camino es una sola, y la comparten todas sus actividades.
+This way of looking at it avoids a common mistake: **adding up the floats** of activities on the same path. C and G are both on C → G → I → J → K, which has 3 days of float. C has 3 and G has 2, but together they do not have 5: if C uses up its 3 days, G starts 2 days late and is left with nothing. A path has a single float, and all its activities share it.
 
-Así se cierra, a medias, el ejercicio del capítulo [](#sec-redes){.capitulo}: C puede retrasarse 3 días sin retrasar el proyecto, pero a costa de G. Lo que le cuesta a G se mide con la holgura libre, en la sección -@sec-holguras-libre.
+This half-closes the exercise from Chapter [](#sec-redes){.capitulo}: C can be delayed 3 days without delaying the project, but at G's expense. What it costs G is measured by the free float, in Section -@sec-holguras-libre.
 
-::: {.callout-tip .ejemplo #ejemplo-holguras-total title="Ejemplo reproducible · La holgura total de Mecánicas del Sureste"}
-**Datos.** Mecánicas del Sureste, con las dos pasadas terminadas.
+::: {.callout-tip .ejemplo #ejemplo-holguras-total title="Reproducible example · The total float of Mecánicas del Sureste"}
+**Data.** Mecánicas del Sureste, with both passes done.
 
-**Predice.** Calcula la holgura total de cada actividad con LS − ES. Después, comprueba las de A, F y H con la tabla de caminos.
+**Predict.** Calculate the total float of each activity with LS − ES. Then check those of A, F, and H against the table of paths.
 
-[Abrir: la holgura total en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=31&pred=1&rl=1&nota=en){.abrir target="_blank"}
+[Open: the total float in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=31&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
-El portal pide la holgura total de dos actividades de ejemplo: B, crítica, y D, la de más holgura. Escríbelas y pulsa **Comprobar**: aparecen también las de las demás, para que compruebes tus cálculos en papel. Si alguna está mal, el portal dice qué error parece y te deja un segundo intento.
+The portal asks for the total float of two sample activities: B, which is critical, and D, the one with the most float. Type them in and click **Check**: the floats of the others appear too, so that you can check your calculations on paper. If one is wrong, the portal says what mistake it looks like and gives you a second try.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-A 1, B 0, C 3, D 4, E 0, F 1, G 2, H 4, I 0, J 0, K 0. Con los caminos: A está en A → E → I → J → K (holgura 1) y en A → E → H → K (5), y le queda la menor, 1. F, en B → F → I → J → K (1) y B → F → H → K (5): 1. H, en tres caminos, con 4, 5 y 5: 4.
+A 1, B 0, C 3, D 4, E 0, F 1, G 2, H 4, I 0, J 0, K 0. With the paths: A is on A → E → I → J → K (float 1) and on A → E → H → K (5), and keeps the smaller one, 1. F, on B → F → I → J → K (1) and B → F → H → K (5): 1. H, on three paths, with 4, 5, and 5: 4.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-holguras-total title="Ejercicio · La holgura total de la mudanza"}
-Con las fechas de la mudanza del capítulo [](#sec-tiempos){.capitulo}:
+:::: {.callout-note .ejercicio #ejercicio-holguras-total title="Exercise · The total float of the lab move"}
+With the dates of the lab move from Chapter [](#sec-tiempos){.capitulo}:
 
-1. Calcula la holgura total de cada actividad. ¿Coincide con lo que respondiste en el ejercicio [](#ejercicio-tiempos-atras)?
-2. Repite el cálculo con D de 3 días (ejercicio [](#ejercicio-tiempos-sucesos)).
-3. En la mudanza con D de 3 días, escribe los caminos de Inicio a Fin con su holgura y comprueba con ellos la holgura total de D, H y G.
+1. Calculate the total float of each activity. Does it match what you answered in Exercise [](#ejercicio-tiempos-atras)?
+2. Repeat the calculation with a 3-day D (Exercise [](#ejercicio-tiempos-sucesos)).
+3. In the lab move with a 3-day D, write down the paths from Start to End with their float, and use them to check the total float of D, H, and G.
 
-[Abrir: la mudanza con D de 3 días, paso de la holgura total](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C3%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&step=24&rl=1&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+[Open: the lab move with a 3-day D, total float step](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C3%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&step=24&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Solo G tiene holgura total: LS − ES = 8 − 6 = 2. Las demás, 0. Es la G del capítulo [](#sec-tiempos){.capitulo}, la única actividad con ES distinto de LS.
-2. D, H y G tienen 2; las demás, 0.
-3. A → B → E → F y A → C → E → F duran 9 (holgura 0); D → E → F, D → H → F, A → B → E → G y A → C → E → G, 7 (holgura 2); D → E → G, 5 (holgura 4). D está en D → E → F, D → H → F y D → E → G: holgura total 2. H, solo en D → H → F: 2. G, en tres caminos, con 2, 2 y 4: 2.
+1. Only G has total float: LS − ES = 8 − 6 = 2. The others, 0. It is the G from Chapter [](#sec-tiempos){.capitulo}, the only activity whose ES differs from its LS.
+2. D, H, and G have 2; the others, 0.
+3. A → B → E → F and A → C → E → F take 9 (float 0); D → E → F, D → H → F, A → B → E → G, and A → C → E → G, 7 (float 2); D → E → G, 5 (float 4). D is on D → E → F, D → H → F, and D → E → G: total float 2. H, only on D → H → F: 2. G, on three paths, with 2, 2, and 4: 2.
 </details>
 ::::
 
-## Actividades y caminos críticos [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-criticos}
+## Critical activities and paths [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-criticos}
 
-¿Qué actividades no pueden retrasarse ni un día?
+Which activities cannot be delayed even by a day?
 
-Una **actividad crítica** es la que tiene holgura total 0: cualquier retraso suyo retrasa el proyecto. Un **camino crítico** va de Inicio a Fin solo por actividades críticas, y cada una empieza justo cuando termina la anterior; su duración es la del proyecto. Kelley y Walker ya lo definían así en 1959: un trabajo es crítico si el tiempo disponible para él es igual a su duración, y si un proyecto tiene trabajos críticos, tiene al menos un camino continuo de ellos de principio a fin, el camino crítico [@kelley1959, p. 163].
+A **critical activity** is one with a total float of 0: any delay in it delays the project. A **critical path** goes from Start to End through critical activities only, and each one starts just as the previous one finishes; its duration is the project's. Kelley and Walker already defined it this way in 1959: a job is critical if the time available for it equals its duration, and if a project has critical jobs, it has at least one continuous chain of them from beginning to end, the critical path [@kelley1959, p. 163].
 
-En Mecánicas, las críticas son B, E, I, J y K, y forman un solo camino crítico: B → E → I → J → K, el de 13 días.
+In Mecánicas, the critical activities are B, E, I, J, and K, and they form a single critical path: B → E → I → J → K, the 13-day one.
 
-**La segunda condición importa.** No basta con que todas las actividades de una cadena sean críticas. En una red de cuatro actividades, A de 5 días y B de 3, sin predecesoras; C de 2, que espera a A y a B; y D de 4, que espera a B, el proyecto dura 7 días y las cuatro actividades son críticas: A → C dura 7, y B → D, también. Pero B → C solo dura 5. B termina en 3 y C no empieza hasta 5: entre las dos hay un hueco, y B → C no es un camino crítico. Es un error frecuente pensar que cualquier cadena de actividades críticas lo es.
+**The second condition matters.** It is not enough for all the activities in a chain to be critical. In a network of four activities, A of 5 days and B of 3, with no predecessors; C of 2, which waits for A and B; and D of 4, which waits for B, the project takes 7 days and all four activities are critical: A → C takes 7, and so does B → D. But B → C takes only 5. B finishes at 3 and C does not start until 5: there is a gap between them, and B → C is not a critical path. It is a common mistake to think that any chain of critical activities is one.
 
-**Varios caminos críticos.** Un proyecto puede tener más de uno: todos los que duran lo mismo que el proyecto [@machuca1995, p. 339]<!-- EN: añadir @moder1983, p. 86 -->. Aparecen con los empates del capítulo [](#sec-tiempos){.capitulo}: cuando varias predecesoras mandan a la vez, cada una abre un camino crítico distinto. En la mudanza, B, C y D terminan en 5 y E espera a las tres; E y H terminan en 6, y F espera a las dos. El resultado son cuatro caminos críticos: A → B → E → F, A → C → E → F, D → E → F y D → H → F. Siete de sus ocho actividades son críticas; solo G no lo es.
+**Several critical paths.** A project can have more than one: all those that last as long as the project [@machuca1995, p. 339; @moder1983, p. 86]. They appear with the ties from Chapter [](#sec-tiempos){.capitulo}: when several predecessors govern at once, each one opens a different critical path. In the lab move, B, C, and D finish at 5 and E waits for all three; E and H finish at 6, and F waits for both. The result is four critical paths: A → B → E → F, A → C → E → F, D → E → F, and D → H → F. Seven of its eight activities are critical; only G is not.
 
-**Con un plazo.** Si la pasada hacia atrás parte de un plazo en lugar de la duración, todas las holguras totales se desplazan lo que el plazo se separa de la duración. Con un plazo más largo, ninguna actividad tiene holgura 0. Kelley y Walker solo llamaban críticos a los trabajos de un proyecto cuyo fin fijado coincide con el más temprano [@kelley1959, p. 163]; Domínguez Machuca et al. llaman críticas, en ese caso, a las de **menor** holgura [@machuca1995, p. 339]<!-- EN: añadir @moder1983, p. 80 («the one with the least path float») -->. Con un plazo más corto, la holgura total sale **negativa**: el plan no cabe en el plazo, y las actividades con holgura negativa son las que habría que acelerar [@pmi2025, guía, p. 161]. Con un plazo de 12 días, Mecánicas tiene B, E, I, J y K con holgura −1. A y F tienen holgura 0, pero no son críticas: las críticas son las de holgura mínima, −1.
+**With a deadline.** If the backward pass starts from a deadline instead of the duration, all the total floats shift by the gap between the deadline and the duration. With a longer deadline, no activity has a float of 0. Kelley and Walker called jobs critical only in a project whose fixed completion date coincides with the earliest one [@kelley1959, p. 163]; in that case, Domínguez Machuca et al. call critical the activities with the **least** float [@machuca1995, p. 339; @moder1983, p. 80]. With a shorter deadline, the total float comes out **negative**: the plan does not fit within the deadline, and the activities with negative float are the ones that would have to be sped up [@pmi2025, guide, p. 161]. With a 12-day deadline, Mecánicas has B, E, I, J, and K with a float of −1. A and F have a float of 0, but they are not critical: the critical ones are those with the minimum float, −1.
 
-**En la red PERT.** Cada suceso tiene su **holgura**, el tiempo tardío menos el temprano. El artículo de 1959 que presentó el PERT la llamaba *slack*, y unía los sucesos con holgura 0 para obtener el camino crítico [@malcolm1959, pp. 656–657]. En Mecánicas todos los sucesos tienen holgura 0 menos el 4, que tiene 2. El camino crítico en flechas es 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, y pasa por dos ficticias, f1 y f3, que también son críticas.
+**In the activity-on-arrow network.** Each event has its **slack**, the latest time minus the earliest. The 1959 paper that introduced PERT already used that name, and joined the events with zero slack to obtain the critical path [@malcolm1959, pp. 656–657]. In Mecánicas, all the events have zero slack except event 4, which has 2. The critical path in arrows is 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, and it goes through two dummies, f1 and f3, which are also critical.
 
-Pero un suceso crítico no hace crítica a la actividad que sale de él. Para que una actividad sea crítica, además de que sus dos sucesos lo sean, el tiempo entre ellos tiene que ser igual a su duración [@taha2012, p. 254]<!-- EN: @taha2007, p. 283 -->. F va del suceso 2 al 5, los dos con holgura 0, y tiene holgura total 1: entre TE(2) = 3 y TL(5) = 7 hay 4 días, y F dura 3. En la mudanza, todos los sucesos tienen holgura 0, y G no es crítica.
+But a critical event does not make the activity that leaves it critical. For an activity to be critical, besides both its events being critical, the time between them has to equal its duration [@taha2007, p. 283]. F goes from event 2 to event 5, both with zero slack, and has a total float of 1: between TE(2) = 3 and TL(5) = 7 there are 4 days, and F takes 3. In the lab move, all the events have zero slack, and G is not critical.
 
-::: {.callout-tip .ejemplo #ejemplo-holguras-criticos title="Ejemplo reproducible · Los cuatro caminos críticos de la mudanza"}
-**Datos.** La mudanza en el taller, con las dos pasadas y las holguras calculadas.
+::: {.callout-tip .ejemplo #ejemplo-holguras-criticos title="Reproducible example · The four critical paths of the lab move"}
+**Data.** The lab move in the workshop, with both passes and the floats calculated.
 
-**Predice.** ¿Qué actividades son críticas? ¿Cuántos caminos críticos hay? ¿Dónde se separan y dónde se juntan?
+**Predict.** Which activities are critical? How many critical paths are there? Where do they split and where do they join?
 
-[Abrir: el camino crítico de la mudanza](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C5%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&step=28&rl=1&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+[Open: the critical path of the lab move](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C5%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&step=28&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Todas menos G son críticas, y hay cuatro caminos críticos: A → B → E → F, A → C → E → F, D → E → F y D → H → F. Se separan al empezar, en A y D; después de A, en B y C, y después de D, en E y H; se juntan en E y en F. El panel del paso dice cuántos caminos críticos hay, y la tabla de resultados los lista, con su duración, 9 días.
+All except G are critical, and there are four critical paths: A → B → E → F, A → C → E → F, D → E → F, and D → H → F. They split at the start, into A and D; after A, into B and C; and after D, into E and H; they join at E and at F. The step's panel says how many critical paths there are, and the results table lists them, with their duration, 9 days.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-holguras-criticos title="Ejercicio · Cadenas y sucesos críticos"}
-1. En la red de cuatro actividades del texto (A 5 y B 3, sin predecesoras; C 2, que espera a A y B; D 4, que espera a B), calcula las cuatro fechas y la holgura total de cada actividad. ¿Cuántos caminos críticos hay?
-2. En la red PERT de Mecánicas (figura -@fig-redes-pert), ¿qué sucesos son críticos? ¿Qué flechas, ficticias incluidas, forman el camino crítico?
-3. A, D, F y H unen sucesos críticos. ¿Por qué ninguna de ellas es crítica?
+:::: {.callout-note .ejercicio #ejercicio-holguras-criticos title="Exercise · Critical chains and events"}
+1. In the four-activity network from the text (A 5 and B 3, with no predecessors; C 2, which waits for A and B; D 4, which waits for B), calculate the four dates and the total float of each activity. How many critical paths are there?
+2. In the AOA network of Mecánicas (Figure -@fig-redes-pert), which events are critical? Which arrows, dummies included, make up the critical path?
+3. A, D, F, and H join critical events. Why is none of them critical?
 
-[Abrir: la red de cuatro actividades en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C5%2C%2C%3BB%2C3%2C%2C%3BC%2C2%2CA%252C%2520B%2C%3BD%2C4%2CB%2C&step=18&rl=1&nota=en){.abrir target="_blank"}
+[Open: the four-activity network in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C5%2C%2C%3BB%2C3%2C%2C%3BC%2C2%2CA%252C%2520B%2C%3BD%2C4%2CB%2C&step=18&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. ES, EF, LS, LF: A 0, 5, 0, 5; B 0, 3, 0, 3; C 5, 7, 5, 7; D 3, 7, 3, 7. Las cuatro tienen holgura total 0. Hay dos caminos críticos, A → C y B → D. B → C dura 5 y no es crítico: B termina en 3 y C empieza en 5.
-2. Todos menos el 4. El camino crítico es B (1, 2), f1 (2, 3), E (3, 5), f3 (5, 6), I (6, 7), J (7, 8) y K (8, 9).
-3. Porque el tiempo entre sus sucesos es mayor que su duración. A va del 1 al 3: tiene 3 días y dura 2. D, del 1 al 8: tiene 12 y dura 8. F, del 2 al 5: tiene 4 y dura 3. H, del 5 al 8: tiene 5 y dura 1. Las diferencias son sus holguras totales: 1, 4, 1 y 4.
+1. ES, EF, LS, LF: A 0, 5, 0, 5; B 0, 3, 0, 3; C 5, 7, 5, 7; D 3, 7, 3, 7. All four have a total float of 0. There are two critical paths, A → C and B → D. B → C takes 5 and is not critical: B finishes at 3 and C starts at 5.
+2. All except event 4. The critical path is B (1, 2), f1 (2, 3), E (3, 5), f3 (5, 6), I (6, 7), J (7, 8), and K (8, 9).
+3. Because the time between their events is greater than their duration. A goes from 1 to 3: it has 3 days and takes 2. D, from 1 to 8: it has 12 and takes 8. F, from 2 to 5: it has 4 and takes 3. H, from 5 to 8: it has 5 and takes 1. The differences are their total floats: 1, 4, 1, and 4.
 
-![La red de cuatro actividades en el taller, en el paso del camino crítico: las cuatro son críticas (en rojo), pero la flecha de B a C no lo es, porque B acaba en 3 y C empieza en 5. Captura del portal, generada con `figuras/06-capturas.cjs`.](figuras/06-cuatro.png){#fig-holguras-cuatro fig-alt="Red ROY de Inicio a Fin con cuatro cajas en rojo. Arriba, A (0, 5, 5; 0, 0, 5) y C (5, 2, 7; 5, 0, 7), unidas por una flecha roja. Abajo, B (0, 3, 3; 0, 0, 3) y D (3, 4, 7; 3, 0, 7), unidas por una flecha roja. Una flecha gris, fina, va de B a C. De Inicio a A y a B, y de C y D a Fin, flechas rojas."}
+![The four-activity network in the workshop, at the critical path step: all four are critical (in red), but the arrow from B to C is not, because B ends at 3 and C starts at 5. Portal screenshot, generated with `figuras/06-capturas.cjs`.](figuras/06-cuatro.png){#fig-holguras-cuatro fig-alt="AON network from Start to End with four boxes in red. On top, A (0, 5, 5; 0, 0, 5) and C (5, 2, 7; 5, 0, 7), joined by a red arrow. Below, B (0, 3, 3; 0, 0, 3) and D (3, 4, 7; 3, 0, 7), joined by a red arrow. A thin gray arrow goes from B to C. Red arrows go from Start to A and B, and from C and D to End."}
 
 </details>
 ::::
 
-## La holgura libre [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-libre}
+## Free float [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-libre}
 
-¿Cuánto puede retrasarse una actividad sin molestar a nadie?
+How long can an activity be delayed without bothering anyone?
 
-La holgura total dice cuánto puede retrasarse una actividad sin retrasar el **proyecto**, pero puede retrasar a sus sucesoras. La **holgura libre** (FF, *free float*; HL en la notación española) es cuánto puede retrasarse sin retrasar el comienzo temprano de **ninguna sucesora** [@klastorin2004, p. 91]:
+The total float says how long an activity can be delayed without delaying the **project**, but it may delay its successors. The **free float** (FF; HL in Spanish notation) is how long it can be delayed without delaying the early start of **any successor** [@klastorin2004, p. 91]:
 
 $$
-\mathrm{FF} = \mathop{\text{mín}}\,\{\mathrm{ES}\ \text{de las sucesoras}\} - \mathrm{EF}
+\mathrm{FF} = \min\,\{\mathrm{ES}\ \text{of the successors}\} - \mathrm{EF}
 $$
 
-Para las actividades finales, la sucesora es Fin, cuyo ES es la duración del proyecto.
+For the final activities, the successor is End, whose ES is the project duration.
 
-En Mecánicas, C tiene holgura total 3, pero holgura libre 1: G empieza como pronto en 3, porque también espera a B, y C termina en 2. Si C se retrasa 1 día, G sigue empezando en 3; si se retrasa más, G empieza más tarde. G, en cambio, tiene holgura libre 2, igual que la total: I empieza en 7 porque espera a E, y G termina en 5.
+In Mecánicas, C has a total float of 3, but a free float of 1: G starts at 3 at the earliest, because it also waits for B, and C finishes at 2. If C is delayed 1 day, G still starts at 3; if it is delayed more, G starts later. G, on the other hand, has a free float of 2, the same as its total float: I starts at 7 because it waits for E, and G finishes at 5.
 
-Una actividad tiene holgura libre cuando **todas sus sucesoras esperan además a otra predecesora que termina más tarde**. No depende de dónde esté en la cadena, sino de quién manda en sus sucesoras. Por eso la holgura de un camino suele estar «guardada» en su última actividad antes de juntarse con otro camino: en C → G → I, los 3 días de holgura del camino se reparten en 1 de holgura libre de C y 2 de G.
+An activity has free float when **all its successors also wait for another predecessor that finishes later**. It does not depend on where the activity is in the chain, but on what governs its successors. That is why the float of a path is usually “stored” in its last activity before it joins another path: on C → G → I, the path's 3 days of float are split into 1 day of free float for C and 2 for G.
 
-La holgura libre nunca es mayor que la total si la pasada hacia atrás parte de la duración, o de un plazo más largo. Con un plazo más corto, sí puede serlo: con el plazo de 12 días, B tiene holgura total −1 y holgura libre 0.
+The free float is never larger than the total float if the backward pass starts from the duration, or from a longer deadline. With a shorter deadline, it can be: with the 12-day deadline, B has a total float of −1 and a free float of 0.
 
-Taha propone usar las dos holguras como una **señal roja** al programar las actividades no críticas: si la holgura libre de una actividad es menor que la total, retrasarla más allá de su holgura libre obliga a retrasar también las actividades que la siguen [@taha2012, pp. 257–258]<!-- EN: @taha2007, pp. 286–287; en inglés, «red flag» -->. La línea discontinua del Gantt del portal es la holgura total: para mover una barra sin mover ninguna otra, solo vale la libre.
+Taha suggests using the two floats as a **red flag** when scheduling noncritical activities: if an activity's free float is smaller than its total float, delaying it beyond its free float forces the activities that follow it to be delayed too [@taha2007, pp. 286–287]. The dashed line in the portal's Gantt chart is the total float: to move one bar without moving any other, only the free float will do.
 
-::: {.callout-tip .ejemplo #ejemplo-holguras-libre title="Ejemplo reproducible · La holgura libre de Mecánicas del Sureste"}
-**Datos.** Mecánicas del Sureste, con la holgura total ya calculada.
+::: {.callout-tip .ejemplo #ejemplo-holguras-libre title="Reproducible example · The free float of Mecánicas del Sureste"}
+**Data.** Mecánicas del Sureste, with the total float already calculated.
 
-**Predice.** ¿Qué actividades tienen holgura libre menor que la total? ¿Qué sucesora es la responsable en cada caso?
+**Predict.** Which activities have a free float smaller than their total float? Which successor is responsible in each case?
 
-[Abrir: la holgura libre en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=32&pred=1&rl=1&nota=en){.abrir target="_blank"}
+[Open: the free float in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=32&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
-El portal pide la holgura libre de dos actividades de ejemplo: C, que tiene menos holgura libre que total, y A, que tiene la misma.
+The portal asks for the free float of two sample activities: C, which has less free float than total float, and A, which has the same.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Holgura libre: A 1, B 0, C 1, D 4, E 0, F 1, G 2, H 4, I 0, J 0, K 0. Solo C tiene menos holgura libre que total (1 frente a 3): su sucesora, G, empieza en 3 porque espera a B. En las demás actividades con holgura, la sucesora espera a otra que termina más tarde, y la holgura libre es igual a la total.
+Free float: A 1, B 0, C 1, D 4, E 0, F 1, G 2, H 4, I 0, J 0, K 0. Only C has less free float than total float (1 versus 3): its successor, G, starts at 3 because it waits for B. In the other activities with float, the successor waits for another activity that finishes later, and the free float equals the total float.
 </details>
 :::
 
-La figura -@fig-holguras-gantt dibuja las dos holguras en el Gantt: la libre se puede gastar sin mover a nadie; lo que va de la libre a la total, solo moviendo a alguna sucesora.
+Figure -@fig-holguras-gantt draws the two floats on the Gantt chart: the free float can be used up without moving anyone; the stretch from the free float to the total float, only by moving some successor.
 
-![Holgura libre y holgura total en el Gantt de Mecánicas del Sureste, a fechas tempranas. Detrás de cada actividad no crítica, el tramo relleno claro es su holgura libre y el de trazos, lo que le falta hasta la total. En C se ven las dos (1 y 3); en las demás coinciden. Figura propia, generada con `figuras/06-holguras.py`.](figuras/06-holguras.svg){#fig-holguras-gantt fig-alt="Diagrama de Gantt con once barras, de A a K, y un eje de 0 a 13. B, E, I, J y K, críticas, en rojo y sin holgura. A va de 0 a 2 con 1 de holgura libre; C, de 0 a 2, con 1 de libre (hasta 3) y 2 más de trazos (hasta 5): libre 1, total 3. D, de 0 a 8, con 4 de libre; F, de 3 a 6, con 1; G, de 3 a 5, con 2; H, de 7 a 8, con 4. Cada una lleva a la derecha el rótulo «libre x · total y»."}
+![Free float and total float on the Gantt chart of Mecánicas del Sureste, at early dates. Behind each noncritical activity, the light filled stretch is its free float, and the dashed one, what it lacks to reach the total float. C shows both (1 and 3); in the others they coincide. Original figure, generated with `figuras/06-holguras.py`.](figuras/06-holguras.svg){#fig-holguras-gantt fig-alt="Gantt chart with eleven bars, from A to K, and an axis from 0 to 13. B, E, I, J, and K, critical, in red and without float. A goes from 0 to 2 with 1 of free float; C, from 0 to 2, with 1 of free float (up to 3) and 2 more dashed (up to 5): free 1, total 3. D, from 0 to 8, with 4 of free float; F, from 3 to 6, with 1; G, from 3 to 5, with 2; H, from 7 to 8, with 4. Each one has the label “free x · total y” on its right."}
 
-:::: {.callout-note .ejercicio #ejercicio-holguras-libre title="Ejercicio · Dónde está guardada la holgura"}
-En la mudanza con D de 3 días, D, H y G tienen holgura total 2.
+:::: {.callout-note .ejercicio #ejercicio-holguras-libre title="Exercise · Where the float is stored"}
+In the lab move with a 3-day D, D, H, and G have a total float of 2.
 
-1. Calcula su holgura libre.
-2. D y H están en el mismo camino, D → H → F. ¿Dónde está «guardada» su holgura?
-3. Si D se retrasa 1 día, ¿qué actividad se mueve? ¿Y si se retrasa H 1 día?
+1. Calculate their free float.
+2. D and H are on the same path, D → H → F. Where is its float “stored”?
+3. If D is delayed 1 day, which activity moves? And if H is delayed 1 day?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. D: sus sucesoras, E y H, empiezan como pronto en 5 y en 3; D termina en 3: FF = mín {5, 3} − 3 = 0. H: su sucesora, F, empieza en 6 porque espera a E; H termina en 4: FF = 2. G: es final; Fin empieza en 9, y G termina en 7: FF = 2.
-2. En H, la última actividad del camino antes de juntarse con E → F.
-3. Si D se retrasa 1 día, H empieza en 4 en lugar de 3: se mueve H, pero no F ni el proyecto. Si H se retrasa 1 día, no se mueve nada: F sigue empezando en 6.
+1. D: its successors, E and H, start at 5 and 3 at the earliest; D finishes at 3: FF = min {5, 3} − 3 = 0. H: its successor, F, starts at 6 because it waits for E; H finishes at 4: FF = 2. G: it is final; End starts at 9, and G finishes at 7: FF = 2.
+2. In H, the last activity on the path before it joins E → F.
+3. If D is delayed 1 day, H starts at 4 instead of 3: H moves, but neither F nor the project does. If H is delayed 1 day, nothing moves: F still starts at 6.
 </details>
 ::::
 
-## ¿Y si se retrasa una actividad? [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-retrasos}
+## What if an activity is delayed? [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-holguras-retrasos}
 
-¿Qué pasa en el proyecto si una actividad empieza tarde, o tarda más de lo previsto? ¿Y si dura menos?
+What happens to the project if an activity starts late, or takes longer than planned? And if it takes less?
 
-Con las dos holguras se puede prever el efecto de un retraso en una sola actividad:
+With the two floats you can predict the effect of a delay in a single activity:
 
-- **Hasta su holgura libre**, no se mueve nada más.
-- **Entre la libre y la total**, se retrasan algunas sucesoras, pero el proyecto no.
-- **Más allá de la total**, el proyecto se retrasa lo que el retraso pase de la holgura total.
+- **Up to its free float**, nothing else moves.
+- **Between the free and the total float**, some successors are delayed, but the project is not.
+- **Beyond the total float**, the project is delayed by however much the delay exceeds the total float.
 
-Domínguez Machuca et al. advierten del caso límite: una actividad no crítica que se retrasa tanto como su holgura se convierte en crítica, gasta la holgura de su camino, y ese camino se vuelve crítico también [@machuca1995, p. 341]<!-- EN: añadir @moder1983, pp. 78–79 -->. Por eso las actividades con poca holgura merecen tanta atención como las críticas.
+Domínguez Machuca et al. warn about the limiting case: a noncritical activity that is delayed by as much as its float becomes critical, uses up the float of its path, and that path becomes critical too [@machuca1995, p. 341; @moder1983, pp. 78–79]. That is why activities with little float deserve as much attention as critical ones.
 
-Dos avisos. Los tramos valen para **un** retraso: si se retrasan dos actividades del mismo camino, gastan la misma holgura, y los retrasos se suman. Y no es lo mismo **empezar tarde** que **tardar más**. Las dos cosas mueven igual el fin de la actividad, pero si la actividad tarda más, todas las fechas se recalculan con la nueva duración: mientras el aumento no pase de la holgura total, esta baja lo que haya crecido la duración. La de las actividades que la siguen solo baja cuando el aumento pasa de la holgura libre y empieza a empujarlas (el ejemplo siguiente lo enseña con C y G).
+Two warnings. The ranges hold for **one** delay: if two activities on the same path are delayed, they use up the same float, and the delays add up. And **starting late** is not the same as **taking longer**. Both move the activity's finish in the same way, but if the activity takes longer, all the dates are recalculated with the new duration: as long as the increase does not exceed the total float, the total float drops by as much as the duration has grown. The float of the activities that follow it only drops when the increase exceeds the free float and starts pushing them (the next example shows this with C and G).
 
-Si el aumento pasa de la holgura total, el proyecto se alarga, y sin un plazo fijado la holgura se queda en 0, no en negativo: en Mecánicas, con C de 6 días, el proyecto dura 14 y la holgura de C pasa de 3 a 0. Si se pregunta por la nueva holgura de la actividad, no vale la antigua.
+If the increase exceeds the total float, the project gets longer, and without a fixed deadline the float stays at 0, not negative: in Mecánicas, with C at 6 days, the project takes 14 and the float of C goes from 3 to 0. If you are asked for the activity's new float, the old one will not do.
 
-**Al revés: acortar.** Retrasar y acortar no son simétricos. Si una actividad crítica se retrasa, el proyecto se retrasa lo mismo, porque la actividad está en un camino que dura lo que el proyecto. Pero una actividad crítica que se acorta puede acortar el proyecto lo mismo, menos o nada:
+**The other way around: shortening.** Delaying and shortening are not symmetric. If a critical activity is delayed, the project is delayed by the same amount, because the activity is on a path that lasts as long as the project. But a critical activity that is shortened can shorten the project by the same amount, by less, or not at all:
 
-- **Lo mismo**, si su camino sigue siendo el más largo. En Mecánicas, si J pasa de 3 días a 1, el proyecto pasa de 13 a 11.
-- **Menos**, si otro camino que no pasa por ella toma el relevo. Si B pasa de 3 días a 1, B → E → I → J → K se queda en 11, pero A → E → I → J → K sigue durando 12, y el proyecto solo baja a 12.
-- **Nada**, si hay otro camino crítico que no pasa por ella. En la mudanza, acortar cualquier crítica que no sea F (A, B, C, D, E o H) no gana ni un día: siempre queda otro de sus cuatro caminos críticos con 9 días.
+- **By the same amount**, if its path is still the longest. In Mecánicas, if J goes from 3 days to 1, the project goes from 13 to 11.
+- **By less**, if another path that does not go through it takes over. If B goes from 3 days to 1, B → E → I → J → K drops to 11, but A → E → I → J → K still takes 12, and the project only drops to 12.
+- **Not at all**, if there is another critical path that does not go through it. In the lab move, shortening any critical activity other than F (A, B, C, D, E, or H) does not gain a single day: there is always another of its four critical paths with 9 days.
 
-La nueva duración no se ve a simple vista, pero se calcula: es la mayor entre la del camino más largo que pasa por la actividad, ya acortado, y la del camino más largo que no pasa por ella. Y acortar una actividad **no crítica** no sirve para nada: no está en ningún camino que dure lo que el proyecto, y la duración no cambia. En Mecánicas, aunque H durase 0 días, el proyecto seguiría durando 13. Cuánto cuesta acortar y qué actividades conviene elegir es el tema del capítulo [](#sec-coste){.capitulo}.
+The new duration cannot be seen at a glance, but it can be calculated: it is the larger of the longest path through the activity, already shortened, and the longest path that does not go through it. And shortening a **noncritical** activity is no use at all: it is not on any path that lasts as long as the project, and the duration does not change. In Mecánicas, even if H took 0 days, the project would still take 13. How much shortening costs and which activities are worth choosing is the subject of Chapter [](#sec-coste){.capitulo}.
 
-::: {.callout-tip .ejemplo #ejemplo-holguras-retrasos title="Ejemplo reproducible · ¿Y si C tarda más?"}
-**Datos.** Mecánicas del Sureste. C dura 2 días y tiene holgura total 3 y libre 1.
+::: {.callout-tip .ejemplo #ejemplo-holguras-retrasos title="Reproducible example · What if C takes longer?"}
+**Data.** Mecánicas del Sureste. C takes 2 days and has a total float of 3 and a free float of 1.
 
-**Predice.** ¿Qué pasa si C dura 3 días? ¿Y 4, 5 o 6? Para cada caso: ¿cuánto dura el proyecto, cuándo empieza G, qué holgura total les queda a C y a G, y cuántos caminos críticos hay? ¿A partir de qué duración de C empieza G más tarde? ¿Y a partir de cuál termina el proyecto más tarde?
+**Predict.** What happens if C takes 3 days? And 4, 5, or 6? For each case: how long does the project take, when does G start, what total float is left for C and for G, and how many critical paths are there? From what duration of C on does G start later? And from what duration on does the project finish later?
 
-[Abrir: Mecánicas con C de 5 días](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=36&wi=C:5&rl=1&nota=en){.abrir target="_blank"}
+[Open: Mecánicas with C at 5 days](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=36&wi=C:5&rl=1&nota=en){.abrir target="_blank"}
 
-El enlace abre la ruta guiada con C de 5 días, con el botón **¿Y si…?** ya aplicado. Pulsa **¿Y si…?** para probar las otras duraciones; **Volver a los datos originales** deshace el cambio.
+The link opens the guided tour with C at 5 days, with the **What if…?** button already applied. Click **What if…?** to try the other durations; **Back to the original data** undoes the change.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-| Duración de C | Holgura total de C | Holgura total de G | Empieza G | Empieza I | Fin | Caminos críticos |
+| Duration of C | Total float of C | Total float of G | G starts | I starts | End | Critical paths |
 |:-:|:-:|:-:|:-:|:-:|:-:|:--|
 | 2 | 3 | 2 | 3 | 7 | 13 | B → E → I → J → K |
 | 3 | 2 | 2 | 3 | 7 | 13 | B → E → I → J → K |
 | 4 | 1 | 1 | 4 | 7 | 13 | B → E → I → J → K |
-| 5 | 0 | 0 | 5 | 7 | 13 | B → E → I → J → K y C → G → I → J → K |
+| 5 | 0 | 0 | 5 | 7 | 13 | B → E → I → J → K and C → G → I → J → K |
 | 6 | 0 | 0 | 6 | 8 | 14 | C → G → I → J → K |
 
-Hay dos umbrales. G empieza más tarde a partir de 4 días, cuando el aumento pasa de la holgura libre de C (1); el proyecto, a partir de 6, cuando pasa de la holgura total (3). Con 3 días, la holgura de C baja, pero la de G no: G también espera a B, que acaba en el instante 3. Con 6, B y E ya tienen holgura.
+There are two thresholds. G starts later from 4 days on, when the increase exceeds the free float of C (1); the project, from 6 on, when it exceeds the total float (3). With 3 days, the float of C drops, but that of G does not: G also waits for B, which ends at time 3. With 6, B and E already have float.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-holguras-retrasos title="Ejercicio · Retrasos en la mudanza y en Mecánicas"}
-1. En la mudanza con D de 3 días (holgura total 2 y libre 0), D empieza 1, 2 o 3 días tarde. ¿Qué actividades se mueven en cada caso? ¿Cuánto dura el proyecto?
-2. En Mecánicas, ¿hasta cuántos días puede durar H sin retrasar el proyecto? ¿Qué camino crítico aparece entonces?
-3. Mecánicas tiene un plazo de 12 días. Calcula la holgura total de cada actividad. ¿Cuáles son críticas?
-4. En la mudanza original quieres terminar en 8 días acortando un día una sola actividad. ¿Cuál? ¿Por qué no sirve ninguna otra?
+:::: {.callout-note .ejercicio #ejercicio-holguras-retrasos title="Exercise · Delays in the lab move and in Mecánicas"}
+1. In the lab move with a 3-day D (total float 2 and free float 0), D starts 1, 2, or 3 days late. Which activities move in each case? How long does the project take?
+2. In Mecánicas, up to how many days can H take without delaying the project? Which critical path appears then?
+3. Mecánicas has a 12-day deadline. Calculate the total float of each activity. Which ones are critical?
+4. In the original lab move, you want to finish in 8 days by shortening a single activity by one day. Which one? Why will no other one do?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Con 1 día, D va de 1 a 4 y H, de 4 a 5; F sigue empezando en 6 y el proyecto dura 9. Con 2 días, D va de 2 a 5, H de 5 a 6, y E sigue empezando en 5: el proyecto dura 9, pero D y H se vuelven críticas. Los caminos D → E → F y D → H → F solo suman 7 días de trabajo: lo que los hace críticos es que D arranca en el instante 2, y eso se come su holgura (2 + 3 + 1 + 3 = 9). El calendario es el mismo que si D durase 2 días más, pero en la red ha cambiado otra cosa: una restricción de comienzo, no una duración. Con 3 días, D termina en 6, E y H empiezan en 6, y el proyecto dura 10.
-2. Hasta 5 días: su holgura total es 4. Con 5 días, B → E → H → K dura 13 y es un segundo camino crítico. Con 6, el proyecto dura 14, y B → E → H → K es el único crítico. Compruébalo con **¿Y si…?**.
-3. Todas las holguras totales bajan 1: A 0, B −1, C 2, D 3, E −1, F 0, G 1, H 3, I −1, J −1, K −1. Las críticas son las de holgura mínima, −1: B, E, I, J y K, el mismo camino de siempre, que no cabe en el plazo. A y F tienen holgura 0, pero no son críticas.
-4. Solo F, que está en los cuatro caminos críticos: con 2 días, los cuatro bajan a 8. Si se acorta cualquier otra crítica, queda al menos un camino crítico de 9 días que no pasa por ella; por ejemplo, D → H → F si se acorta E. Y acortar G, que no es crítica, no cambia nada. Compruébalo con **¿Y si…?** en el taller del ejemplo [](#ejemplo-holguras-criticos).
+1. With 1 day, D goes from 1 to 4 and H, from 4 to 5; F still starts at 6 and the project takes 9. With 2 days, D goes from 2 to 5, H from 5 to 6, and E still starts at 5: the project takes 9, but D and H become critical. The paths D → E → F and D → H → F add up to only 7 days of work: what makes them critical is that D starts at time 2, and that eats up their float (2 + 3 + 1 + 3 = 9). The schedule is the same as if D took 2 days longer, but something else has changed in the network: a start constraint, not a duration. With 3 days, D finishes at 6, E and H start at 6, and the project takes 10.
+2. Up to 5 days: its total float is 4. With 5 days, B → E → H → K takes 13 and is a second critical path. With 6, the project takes 14, and B → E → H → K is the only critical one. Check it with **What if…?**.
+3. All the total floats drop by 1: A 0, B −1, C 2, D 3, E −1, F 0, G 1, H 3, I −1, J −1, K −1. The critical activities are those with the minimum float, −1: B, E, I, J, and K, the same path as always, which does not fit within the deadline. A and F have a float of 0, but they are not critical.
+4. Only F, which is on all four critical paths: with 2 days, all four drop to 8. If any other critical activity is shortened, at least one 9-day critical path that does not go through it remains; for example, D → H → F if E is shortened. And shortening G, which is not critical, changes nothing. Check it with **What if…?** in the workshop of Example [](#ejemplo-holguras-criticos).
 </details>
 ::::
 
-::: {.callout-note .en-app title="En el portal · Ruta guiada, «Holguras»"}
-[Explorar las holguras de Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=31&rl=1&nota=en){.explorar target="_blank"}
+::: {.callout-note .en-app title="In the portal · Guided tour, “Floats”"}
+[Explore the floats of Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=31&rl=1&nota=en){.explorar target="_blank"}
 
-- En los pasos de las holguras, pulsa una actividad: el desglose (**Holguras de …**) hace la cuenta de cada holgura con sus números.
-- Con **¿Y si…?**, pon a C 5 días y después 6. ¿Cuándo se retrasa G? ¿Y cuándo el proyecto? Compáralo con su holgura libre y su holgura total.
-- En el último paso, el Gantt: ¿qué barras pueden moverse sin mover a ninguna otra?
+- In the float steps, click an activity: the breakdown (**Floats of …**) works out each float with its numbers.
+- With **What if…?**, give C 5 days and then 6. When is G delayed? And when is the project? Compare it with its free float and its total float.
+- In the last step, the Gantt chart: which bars can move without moving any other?
 :::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- La holgura total, TF = LS − ES, es cuánto puede retrasarse una actividad sin retrasar el proyecto. Es la menor de las holguras de los caminos que pasan por ella, y las actividades de un mismo camino comparten la de ese camino: no se suman.
-- Una actividad es crítica si su holgura total es 0 (o la mínima, si hay un plazo). Un camino crítico va de Inicio a Fin por actividades críticas, cada una empezando cuando termina la anterior. Puede haber varios.
-- Con un plazo más corto que la duración, las holguras totales salen negativas.
-- En la red PERT, los sucesos tienen holgura TL − TE. Un suceso crítico no hace crítica a la actividad que sale de él; las ficticias también pueden ser críticas.
-- La holgura libre, FF = mín ES de las sucesoras − EF, es cuánto puede retrasarse una actividad sin retrasar a ninguna sucesora.
-- Un retraso hasta la holgura libre no mueve nada; hasta la total, mueve sucesoras; más allá, retrasa el proyecto. Gastar holgura crea caminos críticos nuevos.
-- Acortar no es simétrico: acortar una actividad no crítica no acorta el proyecto, y acortar una crítica lo acorta lo mismo, menos o nada, según los demás caminos.
+- The total float, TF = LS − ES, is how long an activity can be delayed without delaying the project. It is the smallest of the floats of the paths that go through it, and the activities on the same path share that path's float: their floats do not add up.
+- An activity is critical if its total float is 0 (or the minimum, if there is a deadline). A critical path goes from Start to End through critical activities, each starting when the previous one finishes. There can be several.
+- With a deadline shorter than the duration, the total floats come out negative.
+- In the activity-on-arrow network, events have a slack of TL − TE. A critical event does not make the activity that leaves it critical; dummies can be critical too.
+- The free float, FF = min ES of the successors − EF, is how long an activity can be delayed without delaying any successor.
+- A delay up to the free float moves nothing; up to the total float, it moves successors; beyond that, it delays the project. Using up float creates new critical paths.
+- Shortening is not symmetric: shortening a noncritical activity does not shorten the project, and shortening a critical one shortens it by the same amount, by less, or not at all, depending on the other paths.
 
-**Puedes seguir cuando** sepas calcular la holgura total y la libre de cada actividad, encontrar los caminos críticos y prever qué pasa si una actividad se retrasa.
+**You can move on when** you can calculate the total and free float of each activity, find the critical paths, and predict what happens if an activity is delayed.
 
-Para seguir el recorrido básico, continúa por el [capítulo «Duraciones inciertas: tres tiempos»](07-tres-tiempos.qmd), donde las duraciones dejan de ser fijas.
+To follow the basic track, continue with [Chapter “Uncertain durations: three estimates”](07-tres-tiempos.qmd), where durations are no longer fixed.
 
-## Holgura independiente y de seguridad [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-holguras-cuatro}
+## Independent and safety float [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-holguras-cuatro}
 
-El portal calcula cuatro holguras, las de Klastorin [@klastorin2004, pp. 91–92]. Las dos primeras ya las conocemos; las otras dos cambian lo que se supone de las predecesoras:
+The portal calculates four floats, Klastorin's [@klastorin2004, pp. 91–92]. We already know the first two; the other two change what is assumed about the predecessors:
 
-| Holgura | Fórmula | Supone que las predecesoras… | …y que las sucesoras |
+| Float | Formula | Assumes the predecessors… | …and the successors |
 |---|---|---|---|
-| Total (TF, HT) | LF − ES − d | terminan pronto | empiezan tarde |
-| Libre (FF, HL) | mín ES sucesoras − ES − d | terminan pronto | empiezan pronto |
-| De seguridad (SF, HS) | LF − máx LF predecesoras − d | terminan tarde | empiezan tarde |
-| Independiente (IF, HI) | máx (0, mín ES sucesoras − máx LF predecesoras − d) | terminan tarde | empiezan pronto |
+| Total (TF, HT) | LF − ES − d | finish early | start late |
+| Free (FF, HL) | min ES of successors − ES − d | finish early | start early |
+| Safety (SF, HS) | LF − max LF of predecessors − d | finish late | start late |
+| Independent (IF, HI) | max (0, min ES of successors − max LF of predecessors − d) | finish late | start early |
 
-: Las cuatro holguras del portal. {#tbl-holguras-cuatro}
+: The portal's four floats. In parentheses, the abbreviation in English notation and in Spanish notation. {#tbl-holguras-cuatro}
 
-La **holgura de seguridad** es el margen que queda aunque todas las predecesoras terminen lo más tarde posible. La **independiente** es el margen que queda en el peor caso por los dos lados: predecesoras tarde y sucesoras pronto. Como ese margen puede no existir, se acota en 0. Klastorin la presenta como lo que puede crecer la duración de la actividad sin afectar a ninguna otra [@klastorin2004, p. 92].
+The **safety float** is the margin left even if all the predecessors finish as late as possible. The **independent float** is the margin left in the worst case on both sides: predecessors late and successors early. Since that margin may not exist, it is bounded below by 0. Klastorin presents it as how much the duration of the activity can grow without affecting any other activity [@klastorin2004, p. 92].
 
-En Mecánicas, G tiene holgura total y libre 2, pero de seguridad e independiente 0. Sus dos días existen solo si C termina pronto: si C termina en su fin tardío, 5, G ya no tiene margen. C, en cambio, no tiene predecesoras, y su holgura de seguridad es igual a la total, 3.
+In Mecánicas, G has a total and a free float of 2, but a safety and an independent float of 0. Its two days exist only if C finishes early: if C finishes at its late finish, 5, G no longer has any margin. C, on the other hand, has no predecessors, and its safety float equals its total float, 3.
 
-Tres de las cuatro son tan antiguas como el CPM. Kelley y Walker ya daban en 1959 la holgura total, la libre, la independiente y una cuarta que el portal no calcula, la **interferente** (*interfering float*), que equivale a la diferencia entre la total y la libre: la parte de la holgura que, si se gasta, interfiere con otras actividades [@kelley1959, p. 163].
+Three of the four are as old as CPM. In 1959, Kelley and Walker already gave the total, the free, and the independent float, and a fourth one that the portal does not calculate, the **interfering float**, which is equivalent to the difference between the total and the free float: the part of the float that, if used up, interferes with other activities [@kelley1959, p. 163].
 
-**Una relación entre las cuatro.** Si llamamos IF* a la holgura independiente sin acotar en 0, es decir, mín ES sucesoras − máx LF predecesoras − d, se cumple siempre:
+**A relationship among the four.** If we call IF* the independent float without the bound at 0, that is, min ES of successors − max LF of predecessors − d, the following always holds:
 
 $$
 \mathrm{TF} + \mathrm{IF}^{*} = \mathrm{FF} + \mathrm{SF}
 $$
 
-Basta con escribir las cuatro fórmulas y sumar: a los dos lados quedan los mismos términos, LF − ES + mín ES de las sucesoras − máx LF de las predecesoras − 2d. Con G: 2 + 0 = 2 + 0. Con C: 3 + 1 = 1 + 3.
+Just write out the four formulas and add: the same terms are left on both sides, LF − ES + min ES of the successors − max LF of the predecessors − 2d. With G: 2 + 0 = 2 + 0. With C: 3 + 1 = 1 + 3.
 
-::: {.callout-tip .ejemplo #ejemplo-holguras-cuatro title="Ejemplo reproducible · Una independiente más pequeña"}
-**Datos.** Un proyecto de seis actividades: A 1 día, B 3 y C 5, sin predecesoras; D 3, que espera a A; E 1, que espera a A; F 1, que espera a B y a E.
+::: {.callout-tip .ejemplo #ejemplo-holguras-cuatro title="Reproducible example · A smaller independent float"}
+**Data.** A project with six activities: A 1 day, B 3, and C 5, with no predecessors; D 3, which waits for A; E 1, which waits for A; F 1, which waits for B and E.
 
-**Predice.** Calcula las cuatro holguras de E. ¿Es la independiente igual a la menor entre la libre y la de seguridad?
+**Predict.** Calculate the four floats of E. Is the independent float equal to the smaller of the free and the safety float?
 
-[Abrir: el proyecto de seis actividades en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C1%2C%2C%3BB%2C3%2C%2C%3BC%2C5%2C%2C%3BD%2C3%2CA%2C%3BE%2C1%2CA%2C%3BF%2C1%2CB%252C%2520E%2C&step=24&rl=1&nota=en){.abrir target="_blank"}
+[Open: the six-activity project in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C1%2C%2C%3BB%2C3%2C%2C%3BC%2C5%2C%2C%3BD%2C3%2CA%2C%3BE%2C1%2CA%2C%3BF%2C1%2CB%252C%2520E%2C&step=24&rl=1&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-El proyecto dura 5 días; solo C es crítica. E: ES 1, EF 2, LS 3, LF 4. Holgura total, 4 − 1 − 1 = 2. Libre: F empieza en 3, porque espera a B; 3 − 2 = 1. De seguridad: A tiene LF 2, porque D, de 3 días, tiene que empezar en 2 como muy tarde; 4 − 2 − 1 = 1. Independiente: 3 − 2 − 1 = 0. La independiente es 0, y la menor de las otras dos es 1: no son iguales. La relación sí se cumple: 2 + 0 = 1 + 1.
+The project takes 5 days; only C is critical. E: ES 1, EF 2, LS 3, LF 4. Total float, 4 − 1 − 1 = 2. Free: F starts at 3, because it waits for B; 3 − 2 = 1. Safety: A has LF 2, because D, which takes 3 days, has to start at 2 at the latest; 4 − 2 − 1 = 1. Independent: 3 − 2 − 1 = 0. The independent float is 0, and the smaller of the other two is 1: they are not equal. The relationship does hold: 2 + 0 = 1 + 1.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-holguras-cuatro title="Ejercicio · Las conjeturas de Klastorin"}
-Klastorin propone a sus lectores demostrar o refutar dos conjeturas [@klastorin2004, p. 102]:
+:::: {.callout-note .ejercicio #ejercicio-holguras-cuatro title="Exercise · Klastorin's conjectures"}
+Klastorin asks his readers to prove or disprove two conjectures [@klastorin2004, p. 102]:
 
-a. La holgura independiente es la menor entre la libre y la de seguridad.
-b. La holgura total más la libre es igual a la de seguridad más la independiente.
+a. The independent float is the smaller of the free and the safety float.
+b. The total float plus the free float equals the safety float plus the independent float.
 
-1. ¿Son ciertas? Busca contraejemplos en Mecánicas o en el ejemplo [](#ejemplo-holguras-cuatro).
-2. Demuestra, con la relación TF + IF* = FF + SF, que la holgura independiente nunca es mayor que la libre ni que la de seguridad.
+1. Are they true? Look for counterexamples in Mecánicas or in Example [](#ejemplo-holguras-cuatro).
+2. Using the relationship TF + IF* = FF + SF, prove that the independent float is never larger than the free float or the safety float.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Las dos son falsas. La b, con G de Mecánicas: 2 + 2 = 4, y 0 + 0 = 0. La a, con E del ejemplo: la independiente es 0 y la menor de las otras dos, 1. La relación verdadera es la del texto, con la libre y la de seguridad en el mismo lado.
-2. IF* = FF − (TF − SF) = SF − (TF − FF). Sin plazo, la total es mayor o igual que la libre y que la de seguridad, así que IF* ≤ FF e IF* ≤ SF. Como FF y SF no son negativas, acotar IF* en 0 no cambia la conclusión: IF ≤ mín (FF, SF). La igualdad de la conjetura a solo se da si TF = FF, si TF = SF o si una de las dos, FF o SF, es 0.
+1. Both are false. Conjecture b, with G in Mecánicas: 2 + 2 = 4, and 0 + 0 = 0. Conjecture a, with E in the example: the independent float is 0 and the smaller of the other two, 1. The true relationship is the one in the text, with the free and the safety float on the same side.
+2. IF* = FF − (TF − SF) = SF − (TF − FF). Without a deadline, the total float is greater than or equal to the free float and to the safety float, so IF* ≤ FF and IF* ≤ SF. Since FF and SF are not negative, bounding IF* below by 0 does not change the conclusion: IF ≤ min (FF, SF). The equality of conjecture a holds only if TF = FF, if TF = SF, or if one of the two, FF or SF, is 0.
 </details>
 ::::
 
-## Holguras calculadas sobre los sucesos [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-holguras-sucesos}
+## Floats calculated on the events [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-holguras-sucesos}
 
-Los manuales que trabajan con la red PERT calculan las holguras de las actividades con los tiempos de los sucesos. Para la actividad que va del suceso i al j, con duración d [@taha2012, p. 257; @klastorin2004, p. 99]<!-- EN: @taha2007, p. 287 -->:
+Textbooks that work with the activity-on-arrow network calculate the floats of the activities from the event times. For the activity that goes from event i to event j, with duration d [@taha2007, p. 287; @klastorin2004, p. 99]:
 
-- holgura total: TL(j) − TE(i) − d;
-- holgura libre: TE(j) − TE(i) − d;
-- holgura de seguridad: TL(j) − TL(i) − d;
-- holgura independiente: máx (0, TE(j) − TL(i) − d).
+- total float: TL(j) − TE(i) − d;
+- free float: TE(j) − TE(i) − d;
+- safety float: TL(j) − TL(i) − d;
+- independent float: max (0, TE(j) − TL(i) − d).
 
-La total es siempre exacta, porque, como vimos en el capítulo [](#sec-tiempos){.capitulo}, ES = TE(i) y LF = TL(j). Las otras tres suponen algo más: que TE(j) es el comienzo temprano de las sucesoras, y que TL(i) es el fin tardío de las predecesoras. Eso es cierto si del suceso j sale alguna actividad y si al suceso i llega alguna. Pero si de j **solo salen ficticias**, las sucesoras empiezan al final de esas ficticias, y TE(j) puede ser menor que su comienzo; y si a i **solo llegan ficticias**, TL(i) puede ser mayor que el fin tardío de las predecesoras.
+The total float is always exact, because, as we saw in Chapter [](#sec-tiempos){.capitulo}, ES = TE(i) and LF = TL(j). The other three assume something more: that TE(j) is the early start of the successors, and that TL(i) is the late finish of the predecessors. That is true if some activity leaves event j and some activity reaches event i. But if **only dummies leave** j, the successors start at the end of those dummies, and TE(j) can be smaller than their start; and if **only dummies reach** i, TL(i) can be larger than the late finish of the predecessors.
 
-Lo hemos comprobado con el núcleo del portal en más de 28 000 actividades de redes al azar: las fórmulas sobre los sucesos nunca dan más holgura de la que hay. A veces dan menos, y solo en esos casos: la libre, cuando del suceso j solo salen ficticias; la de seguridad, cuando al suceso i solo llegan ficticias; la independiente, en cualquiera de los dos. El error es prudente, porque nunca promete un margen que no existe, pero puede esconder parte del que hay.
+We have checked this with the portal's core on more than 28,000 activities from random networks: the formulas on the events never give more float than there is. Sometimes they give less, and only in these cases: the free float, when only dummies leave event j; the safety float, when only dummies reach event i; the independent float, in either of the two. The error is a cautious one, because it never promises a margin that does not exist, but it can hide part of the one that does.
 
-En Mecánicas no ocurre: de todos sus sucesos sale alguna actividad, y a todos llega alguna. En «Nueve actividades con duraciones», un ejemplo del portal, sí. I va del suceso 5 al 8, empieza en 12, dura 9 y termina en 21. Del suceso 8 solo sale una ficticia de unicidad, que separa I de G y llega al suceso final, en 27. Sobre los sucesos, la holgura libre de I es TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0. Pero la sucesora de I es Fin, que empieza en 27, y su holgura libre es 6. El suceso 8 solo existe para que I y G no compartan sus dos sucesos, y su tiempo temprano es el propio fin de I. El «Aprende más» de la red PERT del portal advierte de este caso.
+It does not happen in Mecánicas: some activity leaves each of its events, and some activity reaches each of them. In “Nine activities with durations”, one of the portal's examples, it does. I goes from event 5 to event 8, starts at 12, takes 9, and finishes at 21. Only a uniqueness dummy leaves event 8; it separates I from G and reaches the end event, at 27. On the events, the free float of I is TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0. But the successor of I is End, which starts at 27, and its free float is 6. Event 8 exists only so that I and G do not share both their events, and its earliest time is the finish of I itself. The portal's “Learn more” for the AOA network warns about this case.
 
-::: {.callout-tip .ejemplo #ejemplo-holguras-sucesos title="Ejemplo reproducible · Las holguras de «Nueve actividades con duraciones»"}
-**Datos.** El ejemplo del portal «Nueve actividades con duraciones»: A 10 días, sin predecesoras; B 8, sin predecesoras; C 5 (B); D 4 (A, B); E 12, sin predecesoras; G 6 (E); H 7 (A, E); I 9 (E); J 8 (C, D, H). Su red PERT tiene 9 sucesos y 5 ficticias.
+::: {.callout-tip .ejemplo #ejemplo-holguras-sucesos title="Reproducible example · The floats of “Nine activities with durations”"}
+**Data.** The portal example “Nine activities with durations”: A 10 days, no predecessors; B 8, no predecessors; C 5 (B); D 4 (A, B); E 12, no predecessors; G 6 (E); H 7 (A, E); I 9 (E); J 8 (C, D, H). Its AOA network has 9 events and 5 dummies.
 
-**Predice.** Calcula sobre los sucesos las holguras libre, de seguridad e independiente de D, que va del suceso 4 al 7. Al suceso 4 solo llegan dos ficticias, una desde el final de A y otra desde el final de B.
+**Predict.** Calculate on the events the free, safety, and independent floats of D, which goes from event 4 to event 7. Only two dummies reach event 4, one from the end of A and one from the end of B.
 
-[Abrir: las holguras de «Nueve actividades con duraciones» en la red PERT](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej7&graph=aoa&step=26&rl=2&nota=en){.abrir target="_blank"}
+[Open: the floats of “Nine activities with durations” in the AOA network](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej7&graph=aoa&step=26&rl=2&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Los tiempos son TE(4) = 10, TL(4) = 15, TE(7) = 19 y TL(7) = 19. Sobre los sucesos: libre, 19 − 10 − 4 = 5; de seguridad, 19 − 15 − 4 = 0; independiente, máx (0, 19 − 15 − 4) = 0. La tabla del portal da 5, 1 y 1. La libre es exacta, porque del suceso 7 sale J. Las otras dos se quedan cortas, porque TL(4) = 15 es el comienzo tardío de D, y no el fin tardío de sus predecesoras: A puede terminar como muy tarde en 12, y B en 14. Con 14 en lugar de 15, salen 1 y 1.
+The times are TE(4) = 10, TL(4) = 15, TE(7) = 19, and TL(7) = 19. On the events: free, 19 − 10 − 4 = 5; safety, 19 − 15 − 4 = 0; independent, max (0, 19 − 15 − 4) = 0. The portal's table gives 5, 1, and 1. The free float is exact, because J leaves event 7. The other two fall short, because TL(4) = 15 is the late start of D, not the late finish of its predecessors: A can finish at 12 at the latest, and B at 14. With 14 instead of 15, they come out as 1 and 1.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-holguras-sucesos title="Ejercicio · ¿Cuándo fallan las fórmulas?"}
-1. En «Nueve actividades con duraciones», calcula sobre los sucesos la holgura libre de I y la de A, que va del suceso 1 al 2. Del suceso 2 solo salen dos ficticias. ¿Falla la fórmula en las dos?
-2. ¿Por qué no basta con que de j solo salgan ficticias para que la holgura libre salga mal?
+:::: {.callout-note .ejercicio #ejercicio-holguras-sucesos title="Exercise · When do the formulas fail?"}
+1. In “Nine activities with durations”, calculate on the events the free float of I and that of A, which goes from event 1 to event 2. Only two dummies leave event 2. Does the formula fail in both?
+2. Why is it not enough for only dummies to leave j for the free float to come out wrong?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. I: TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0, y la real es 6: falla. A: TE(2) − TE(1) − 10 = 10 − 0 − 10 = 0, y la real también es 0: las sucesoras de A, D y H, empiezan en 10 y en 12, y la menor es 10. No falla.
-2. Porque la fórmula solo se equivoca si el suceso j ocurre antes de que pueda empezar la primera sucesora. Del suceso 2 salen ficticias hacia el 4, del que sale D, y hacia el 6, del que sale H. TE(4) = 10 = TE(2): D puede empezar justo cuando termina A, y la fórmula acierta. Del suceso 8, en cambio, la ficticia lleva al suceso final, que ocurre en 27, mucho después de que I termine.
+1. I: TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0, and the real one is 6: it fails. A: TE(2) − TE(1) − 10 = 10 − 0 − 10 = 0, and the real one is also 0: the successors of A, D and H, start at 10 and 12, and the smaller is 10. It does not fail.
+2. Because the formula is wrong only if event j occurs before the first successor can start. Dummies leave event 2 toward event 4, which D leaves, and toward event 6, which H leaves. TE(4) = 10 = TE(2): D can start just as A finishes, and the formula is right. From event 8, on the other hand, the dummy leads to the end event, which occurs at 27, long after I finishes.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-holguras-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-holguras-ampliaciones}
 
-**Los «floaters».** Kelley y Walker llamaban *floater* al trabajo con más tiempo disponible que su duración, y explicaban por qué conviene distinguir varias holguras: unos *floaters* pueden desplazarse sin interferir con otros trabajos ni con el fin del proyecto, y otros, si se desplazan, provocan una reacción en cadena de desplazamientos aguas abajo [@kelley1959, p. 163]. Es la diferencia entre la holgura libre y la total.
+**“Floaters.”** Kelley and Walker called a job with more time available than its duration a *floater*, and explained why it is worth distinguishing several floats: some floaters can be shifted without interfering with other jobs or with the end of the project, and others, if shifted, set off a chain reaction of shifts downstream [@kelley1959, p. 163]. That is the difference between the free and the total float.
 
-**¿Cuántas actividades críticas tiene un proyecto?** Domínguez Machuca et al., citando a Meredith y Mantel, afirman que en los proyectos reales las actividades críticas no suelen pasar del 10 % del total, y advierten que en los ejemplos de clase el porcentaje es mayor para simplificar [@machuca1995, p. 341]<!-- EN: añadir @meredith2009, p. 338, que dice lo mismo en la edición consultada -->. En Mecánicas son 5 de 11, un 45 %; en la mudanza, 7 de 8.
+**How many critical activities does a project have?** Domínguez Machuca et al., citing Meredith and Mantel, state that in real projects critical activities do not usually exceed 10% of the total, and warn that in classroom examples the percentage is higher for simplicity [@machuca1995, p. 341; @meredith2009, p. 338]. In Mecánicas there are 5 out of 11, 45%; in the lab move, 7 out of 8.
 
-**Lo crítico, cuando las duraciones son inciertas.** Todo este capítulo supone que las duraciones son conocidas. Si no lo son, un camino con holgura pero con mucha incertidumbre puede acabar marcando el fin del proyecto. Es el tema de los capítulos [](#sec-tres){.capitulo} a [](#sec-montecarlo){.capitulo}, donde «crítica» deja de ser un sí o un no y pasa a ser una probabilidad.
+**What is critical when durations are uncertain.** This whole chapter assumes that durations are known. If they are not, a path with float but with a lot of uncertainty can end up setting the end of the project. That is the subject of Chapters [](#sec-tres){.capitulo} to [](#sec-montecarlo){.capitulo}, where “critical” stops being a yes or a no and becomes a probability.
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **La lista de todos los caminos**, en el último paso de la ruta guiada o del taller, con su duración; y el **Gantt**, con la holgura total de cada actividad como línea discontinua.
-- **¿Y si…?**, en la ruta guiada y en el taller: cambia la duración de una o varias actividades y mira cómo cambian las fechas, las holguras y los caminos críticos.
-- **Cálculo**, en la pestaña Ejercicios: además de las fechas, pide la holgura total, la libre y la independiente (y la de seguridad, si se marca), las actividades críticas y los caminos críticos, y los corrige con error consecuente.
-- **Detective**, con la red ROY o la PERT y los errores de cálculo: siembra holguras mal calculadas y actividades críticas equivocadas.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **The list of all the paths**, in the last step of the guided tour or the workshop, with their durations; and the **Gantt chart**, with the total float of each activity as a dashed line.
+- **What if…?**, in the guided tour and the workshop: change the duration of one or more activities and watch how the dates, the floats, and the critical paths change.
+- **Calculation**, in the Exercises tab: besides the dates, it asks for the total, free, and independent floats (and the safety float, if checked), the critical activities, and the critical paths, and it marks them with errors carried forward.
+- **Detective**, with the AON or the AOA network and calculation errors: it plants miscalculated floats and wrong critical activities.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

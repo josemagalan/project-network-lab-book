@@ -1,260 +1,258 @@
-# La red ROY {#sec-roy}
+# The activity-on-node network {#sec-roy}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestañas [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en), [Ruta guiada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&view=reto&nota=en) (Reto ROY) y [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=roy&nota=en) (Construir el ROY, Detective).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [Workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en), [Guided tour](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&view=reto&nota=en) (AON challenge), and [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=roy&nota=en) (Build the AON, Detective) tabs.
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- dibujar la red ROY de una tabla depurada, con sus nodos de inicio y fin, y comprobar el número de flechas;
-- clasificar los nodos de una red según sus prelaciones: lineales, convergentes y divergentes;
-- calcular el nivel de cada actividad, colocar la red por columnas y obtener un orden topológico;
-- comprobar una red dibujada frente a su tabla, distinguiendo los errores de los avisos.
+- draw the activity-on-node network of a cleaned table, with its start and end nodes, and check the number of arrows;
+- classify the nodes of a network by how they are linked: linear, convergent, and divergent;
+- calculate the level of each activity, lay out the network in columns, and obtain a topological order;
+- check a drawn network against its table, telling errors apart from warnings.
 :::
 
-## De la tabla a la red [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-dibujar}
+## From table to network [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-dibujar}
 
-¿Cómo se pasa de una tabla de precedencias a un dibujo que se pueda calcular?
+How do you go from a precedence table to a drawing you can calculate on?
 
-En el capítulo [](#sec-redes){.capitulo} vimos la red ROY de Mecánicas del Sureste ya dibujada. Ahora la construimos nosotros, siguiendo unas normas que no dejan nada al azar:
+In Chapter [](#sec-redes){.capitulo} we saw the activity-on-node network of Mecánicas del Sureste already drawn. Now we build it ourselves, following a few rules that leave nothing to chance:
 
-- Cada **actividad** es un **nodo**: una caja con su nombre y su duración.
-- Cada **precedencia inmediata** de la tabla es una **flecha**, de la predecesora a la sucesora.
-- Se añaden dos nodos más, **Inicio** y **Fin**. Son hitos, no trabajos: duran 0. Inicio se une a todas las actividades iniciales, las que no tienen predecesoras, y todas las actividades finales, las que no tienen sucesoras, se unen a Fin.
-- No hace falta ningún otro nodo ni ninguna otra flecha. A diferencia de la red PERT, la red ROY no necesita ficticias.
+- Each **activity** is a **node**: a box with its name and its duration.
+- Each **immediate precedence** in the table is an **arrow**, from the predecessor to the successor.
+- Two more nodes are added, **Start** and **End**. They are milestones, not work: they last 0. Start is joined to all the start activities, those with no predecessors, and all the end activities, those with no successors, are joined to End.
+- No other node or arrow is needed. Unlike the activity-on-arrow network, the activity-on-node network needs no dummies.
 
-Inicio y Fin solo son imprescindibles cuando hay varias actividades iniciales o varias finales: así la red tiene un solo principio y un solo final, que es donde empiezan y terminan los cálculos de los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}. El portal los dibuja siempre, por uniformidad.
+Start and End are only essential when there are several start activities or several end activities: that way the network has a single beginning and a single end, which is where the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} start and finish. The portal always draws them, for uniformity.
 
-La red se dibuja a partir de la **tabla depurada** del capítulo [](#sec-enunciado){.capitulo}. Si la tabla tiene una precedencia redundante, la red tendrá una flecha que no hace falta: no cambia el proyecto, pero complica el dibujo.
+The network is drawn from the **cleaned table** of Chapter [](#sec-enunciado){.capitulo}. If the table has a redundant precedence, the network will have an arrow that is not needed: it does not change the project, but it complicates the drawing.
 
-Con estas normas, el número de flechas se puede prever antes de dibujar, y sirve para comprobar el dibujo al terminar:
+With these rules, the number of arrows can be predicted before drawing, and it serves to check the drawing at the end:
 
 $$
-\text{flechas} = \text{precedencias inmediatas} + \text{actividades iniciales} + \text{actividades finales}
+\text{arrows} = \text{immediate precedences} + \text{start activities} + \text{end activities}
 $$
 
-En Mecánicas del Sureste son 14 precedencias, 4 iniciales (A, B, C y D) y 1 final (K): 19 flechas, las de la figura -@fig-redes-roy.
+In Mecánicas del Sureste there are 14 precedences, 4 start activities (A, B, C, and D), and 1 end activity (K): 19 arrows, those in Figure -@fig-redes-roy.
 
-::: {.callout-tip .ejemplo #ejemplo-roy-mudanza title="Ejemplo reproducible · La red ROY de la mudanza"}
-**Datos.** La tabla depurada de la mudanza del capítulo [](#sec-enunciado){.capitulo}: A 3 días, sin predecesoras; B 2 (A); C 2 (A); D 5, sin predecesoras; E 1 (B, C, D); F 3 (E, H); G 1 (E); H 1 (D).
+::: {.callout-tip .ejemplo #ejemplo-roy-mudanza title="Reproducible example · The lab move's activity-on-node network"}
+**Data.** The cleaned table of the lab move from Chapter [](#sec-enunciado){.capitulo}: A 3 days, no predecessors; B 2 (A); C 2 (A); D 5, no predecessors; E 1 (B, C, D); F 3 (E, H); G 1 (E); H 1 (D).
 
-**Predice.** ¿Cuántos nodos tendrá la red ROY? ¿Cuántas flechas? ¿Qué actividades saldrán de Inicio y cuáles llegarán a Fin?
+**Predict.** How many nodes will the activity-on-node network have? How many arrows? Which activities will leave Start and which will reach End?
 
-[Abrir: la mudanza en el taller, como red ROY](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C5%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&step=5&rl=1&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+[Open: the lab move in the workshop, as an activity-on-node network](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C5%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&step=5&rl=1&nota=en){.abrir target="_blank"}
 
-En el capítulo [](#sec-enunciado){.capitulo} se llegaba a esta misma red desde «Del enunciado a la tabla», con el botón **Red ROY (M1)** de la tabla depurada.
+In Chapter [](#sec-enunciado){.capitulo} you reached this same network from “From statement to table”, with the cleaned table's **AON network (M1)** button.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Diez nodos: las ocho actividades más Inicio y Fin. Trece flechas: 9 precedencias inmediatas (A → B, A → C, B → E, C → E, D → E, D → H, E → F, E → G y H → F), 2 desde Inicio (a A y a D) y 2 hacia Fin (desde F y G). La precedencia A → E del enunciado no aparece: era redundante, y la tabla depurada ya no la tiene. La red es la de la figura -@fig-roy-mudanza, en la sección siguiente.
+Ten nodes: the eight activities plus Start and End. Thirteen arrows: 9 immediate precedences (A → B, A → C, B → E, C → E, D → E, D → H, E → F, E → G, and H → F), 2 from Start (to A and D), and 2 to End (from F and G). The precedence A → E in the statement does not appear: it was redundant, and the cleaned table no longer has it. The network is the one in Figure -@fig-roy-mudanza, in the next section.
 </details>
 :::
 
-## Tipos de prelación [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-prelaciones}
+## The building blocks of a network [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-prelaciones}
 
-<!-- EN: reescribir: «tipos de prelación» es el nombre de los manuales en español; en inglés no hay un nombre asentado: describir las piezas sin atribuirles un nombre de los manuales -->
+Seen up close, an activity-on-node network is made of a few building blocks that repeat, depending on how the activities are linked to one another:
 
-Mirada de cerca, una red ROY está hecha de unas pocas piezas que se repiten. Los manuales en español las llaman **tipos de prelación**, según cómo se enlazan unas actividades con otras:
+- **Linear:** an activity has a single predecessor, and that predecessor a single successor. A → B, in a row.
+- **Convergent:** several activities have to finish for another to start. A → C and B → C.
+- **Divergent:** several activities can start when one finishes. A → B and A → C.
+- **Convergent-divergent:** several activities start when several others finish. A and B precede C and D.
 
-- **Lineal:** una actividad tiene una sola predecesora, y esta una sola sucesora. A → B, en fila.
-- **Convergente:** varias actividades tienen que terminar para que empiece otra. A → C y B → C.
-- **Divergente:** varias actividades pueden empezar al terminar una. A → B y A → C.
-- **Convergente-divergente:** varias actividades empiezan al terminar varias otras. A y B preceden a C y a D.
+Applied to a node, these blocks say how many arrows come in and how many go out: a node is linear with one and one, convergent if several come in, divergent if several go out, and convergent-divergent if both happen. Figure -@fig-roy-prelaciones draws the four in an activity-on-node network. In the fourth panel, the block is formed by the four activities together: a single node is convergent-divergent only if several arrows come in and several go out, like E in Mecánicas.
 
-Aplicados a un nodo, los tipos dicen cuántas flechas le llegan y cuántas salen: es lineal con una y una, convergente si le llegan varias, divergente si salen varias y convergente-divergente si pasan las dos cosas. La figura -@fig-roy-prelaciones dibuja los cuatro en una red ROY. En el cuarto panel, el tipo lo forman las cuatro actividades juntas: un nodo solo es convergente-divergente si le llegan y le salen varias flechas, como E en Mecánicas.
+![The four building blocks of an activity-on-node network. Original figure, generated with `figuras/03-prelaciones.py`.](figuras/03-prelaciones.svg){#fig-roy-prelaciones fig-alt="Four panels with boxes and arrows from left to right. Linear: A goes to B. Convergent: A and B go to C. Divergent: A goes to B and to C. Convergent-divergent: A goes to C and to D, and B also goes to C and to D, with two arrows that cross."}
 
-![Los cuatro tipos de prelación en una red ROY. Figura propia, generada con `figuras/03-prelaciones.py`.](figuras/03-prelaciones.svg){#fig-roy-prelaciones fig-alt="Cuatro paneles con cajas y flechas de izquierda a derecha. Lineal: A va a B. Convergente: A y B van a C. Divergente: A va a B y a C. Convergente-divergente: A va a C y a D, y B también va a C y a D, con dos flechas que se cruzan."}
+These blocks are not a matter of vocabulary. The PMI guide calls an activity with several predecessors **path convergence** and one with several successors **path divergence**, and warns that they carry the most risk: a convergent activity can be delayed by any of its predecessors, and a divergent one delays all its successors [@pmi2025, guide, p. 127]. Convergence will come up again in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}, when durations are uncertain.
 
-Los tipos no son una curiosidad de vocabulario. La guía del PMI llama **convergencia de caminos** a una actividad con varias predecesoras y **divergencia** a una con varias sucesoras, y advierte que son las de más riesgo: a una actividad convergente la puede retrasar cualquiera de sus predecesoras, y una divergente retrasa a todas sus sucesoras [@pmi2025, guía, p. 127]. La convergencia volverá a aparecer en los capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo}, cuando las duraciones sean inciertas.
+To classify the nodes, we will not count the arrows from Start or to End: they belong to the network, not to the project.
 
-Para clasificar los nodos no contaremos las flechas de Inicio ni las de Fin: son de la red, no del proyecto.
+:::: {.callout-note .ejercicio #ejercicio-roy-prelaciones title="Exercise · The building blocks of Mecánicas del Sureste"}
+Using the activity-on-node network of Mecánicas del Sureste (Figure -@fig-redes-roy), without counting Start or End:
 
-:::: {.callout-note .ejercicio #ejercicio-roy-prelaciones title="Ejercicio · Las piezas de Mecánicas del Sureste"}
-Con la red ROY de Mecánicas del Sureste (figura -@fig-redes-roy), sin contar Inicio ni Fin:
-
-1. ¿Qué nodos son divergentes, es decir, tienen varias sucesoras?
-2. ¿Cuáles son convergentes, con varias predecesoras?
-3. ¿Hay algún nodo con varias predecesoras y varias sucesoras a la vez?
-4. En el capítulo [](#sec-redes){.capitulo} vimos que la red PERT de Mecánicas del Sureste necesita 3 ficticias. ¿Alrededor de qué nodos crees que aparecen?
+1. Which nodes are divergent, that is, have several successors?
+2. Which are convergent, with several predecessors?
+3. Is there any node with several predecessors and several successors at once?
+4. In Chapter [](#sec-redes){.capitulo} we saw that the activity-on-arrow network of Mecánicas del Sureste needs 3 dummies. Around which nodes do you think they appear?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. B (sucesoras E, F y G) y F (H e I). También E, que aparece en la respuesta 3.
-2. G (B y C), H (E y F), I (E, F y G) y K (D, H y J). También E (A y B), que aparece en la respuesta 3.
-3. Sí: E, con dos predecesoras (A y B) y dos sucesoras (H e I), es convergente-divergente. Por eso aparece en las dos respuestas anteriores: las categorías no se excluyen.
-4. Donde varias actividades comparten solo una parte de sus predecesoras. E espera a A y B; F, solo a B; G, a B y C: B aparece en las tres, cada vez con compañías distintas. Y H espera a E y F, mientras que I espera a E, F y G. Son justo los lugares de las ficticias f1, f2 y f3 de la figura -@fig-redes-pert: las dos primeras salen del suceso donde termina B, y la tercera une E y F con el comienzo de I. El capítulo [](#sec-pert){.capitulo} explica por qué.
+1. B (successors E, F, and G) and F (H and I). Also E, which appears in answer 3.
+2. G (B and C), H (E and F), I (E, F, and G), and K (D, H, and J). Also E (A and B), which appears in answer 3.
+3. Yes: E, with two predecessors (A and B) and two successors (H and I), is convergent-divergent. That is why it appears in the two previous answers: the categories are not mutually exclusive.
+4. Where several activities share only part of their predecessors. E waits for A and B; F, only for B; G, for B and C: B appears in all three, each time in different company. And H waits for E and F, while I waits for E, F, and G. These are exactly the places of dummies f1, f2, and f3 in Figure -@fig-redes-pert: the first two leave the event where B finishes, and the third joins E and F to the start of I. Chapter [](#sec-pert){.capitulo} explains why.
 </details>
 ::::
 
-## Niveles, columnas y orden topológico [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-niveles}
+## Levels, columns, and topological order [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-niveles}
 
-¿Dónde va cada nodo en el dibujo?
+Where does each node go in the drawing?
 
-Una red se lee mejor si todas las flechas van en el mismo sentido, de izquierda a derecha. Para conseguirlo, cada actividad se coloca en una **columna** según su **nivel**:
+A network is easier to read if all the arrows go the same way, from left to right. To achieve that, each activity is placed in a **column** according to its **level**:
 
-- Inicio está en el nivel 0.
-- El nivel de una actividad es 1 más el nivel más alto de sus predecesoras. Las actividades iniciales, cuya única predecesora es Inicio, están en el nivel 1.
-- Fin va en la columna siguiente a la última actividad.
+- Start is at level 0.
+- The level of an activity is 1 plus the highest level of its predecessors. The start activities, whose only predecessor is Start, are at level 1.
+- End goes in the column after the last activity.
 
-Dicho de otra manera, el nivel de una actividad es el número de flechas del **camino más largo** desde Inicio hasta ella, contando flechas y no días. Por eso una precedencia redundante no cambia ningún nivel: siempre hay otro camino más largo que ella.
+Put another way, the level of an activity is the number of arrows on the **longest path** from Start to it, counting arrows, not days. That is why a redundant precedence does not change any level: there is always another, longer path.
 
-![Red ROY de la mudanza (tabla depurada del capítulo [](#sec-enunciado){.capitulo}) en el taller del portal. Columnas por niveles: Inicio; A y D; B, C y H; E; F y G; Fin. Captura del portal, generada con `figuras/03-capturas.cjs`.](figuras/03-roy-mudanza.png){#fig-roy-mudanza fig-alt="Red de nodos de izquierda a derecha. Inicio va a A y a D. A va a B y a C, en la columna siguiente, igual que H, que sale de D. B y C van a E; D también va a E con una flecha larga que pasa por debajo. E va a G y a F; H va a F con una flecha larga. F y G van a Fin."}
+![Activity-on-node network of the lab move (cleaned table from Chapter [](#sec-enunciado){.capitulo}) in the portal's workshop. Columns by level: Start; A and D; B, C, and H; E; F and G; End. Portal screenshot, generated with `figuras/03-capturas.cjs`.](figuras/03-roy-mudanza.png){#fig-roy-mudanza fig-alt="Network of nodes from left to right. Start goes to A and to D. A goes to B and to C, in the next column, as does H, which comes from D. B and C go to E; D also goes to E with a long arrow that passes underneath. E goes to G and to F; H goes to F with a long arrow. F and G go to End."}
 
-En la mudanza (figura -@fig-roy-mudanza), A y D son iniciales: nivel 1. B y C esperan a A, y H a D: nivel 2. E espera a B, C y D; la más alta de las tres está en el nivel 2, así que E está en el 3. F espera a E (nivel 3) y a H (nivel 2), así que va en el 4, igual que G. Fin, en el 5.
+In the lab move (Figure -@fig-roy-mudanza), A and D are start activities: level 1. B and C wait for A, and H for D: level 2. E waits for B, C, and D; the highest of the three is at level 2, so E is at 3. F waits for E (level 3) and for H (level 2), so it goes at 4, as does G. End, at 5.
 
-Fíjate en las flechas **D → E** y **H → F**: saltan una columna. Una flecha así no es un error. Significa que la sucesora tiene otra predecesora más alejada del inicio, que es la que fija su nivel.
+Look at the arrows **D → E** and **H → F**: they skip a column. An arrow like that is not an error. It means that the successor has another predecessor farther from the start, which is the one that sets its level.
 
-**El orden topológico.** Leer la red columna a columna da una lista de las actividades en la que cada una aparece después de todas sus predecesoras: A, D, B, C, H, E, F, G. Una lista así se llama **orden topológico**. Es lo primero que hacen los cálculos de los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}: para calcular cuándo puede empezar una actividad, hay que haber calculado antes todas sus predecesoras, y el orden topológico garantiza que así es.
+**The topological order.** Reading the network column by column gives a list of the activities in which each one appears after all its predecessors: A, D, B, C, H, E, F, G. A list like that is called a **topological order**. It is the first thing the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} do: to calculate when an activity can start, all its predecessors must have been calculated first, and the topological order guarantees that they have.
 
-El orden topológico no es único. Dentro de una columna, el orden da igual, y a veces se puede adelantar una actividad de una columna posterior: A, B, C, D, E, G, H, F también es un orden topológico de la mudanza, porque H solo espera a D y F, a E y a H.
+The topological order is not unique. Within a column the order does not matter, and sometimes an activity from a later column can be moved forward: A, B, C, D, E, G, H, F is also a topological order of the lab move, because H only waits for D, and F for E and H.
 
-:::: {.callout-note .ejercicio #ejercicio-roy-niveles title="Ejercicio · Los niveles de Mecánicas del Sureste"}
-Calcula el nivel de cada actividad de Mecánicas del Sureste (tabla de predecesoras del capítulo [](#sec-enunciado){.capitulo}) y compáralo con las columnas de la figura -@fig-redes-roy.
+:::: {.callout-note .ejercicio #ejercicio-roy-niveles title="Exercise · The levels of Mecánicas del Sureste"}
+Calculate the level of each activity of Mecánicas del Sureste (predecessor table from Chapter [](#sec-enunciado){.capitulo}) and compare it with the columns in Figure -@fig-redes-roy.
 
-1. ¿En qué nivel está cada actividad? ¿Y Fin?
-2. ¿Qué flechas saltan columnas?
-3. Escribe un orden topológico.
+1. What level is each activity at? And End?
+2. Which arrows skip columns?
+3. Write a topological order.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. A, B, C y D: nivel 1. E, F y G: 2. H e I: 3, porque esperan a actividades del nivel 2. J: 4, porque espera a I. K: 5, porque espera a J, que está en el 4 (D está en el 1 y H en el 3). Fin: 6.
-2. D → K (del nivel 1 al 5) y H → K (del 3 al 5).
-3. Por columnas: A, B, C, D, E, F, G, H, I, J, K. Aquí coincide con el orden alfabético, pero no tiene por qué: los nombres de las actividades no dicen nada del orden.
+1. A, B, C, and D: level 1. E, F, and G: 2. H and I: 3, because they wait for activities at level 2. J: 4, because it waits for I. K: 5, because it waits for J, which is at 4 (D is at 1 and H at 3). End: 6.
+2. D → K (from level 1 to 5) and H → K (from 3 to 5).
+3. By columns: A, B, C, D, E, F, G, H, I, J, K. Here it coincides with alphabetical order, but it need not: the names of the activities say nothing about the order.
 </details>
 ::::
 
-::: {.callout-note .en-app title="En el portal · Ruta guiada, «La red por niveles»"}
-[Explorar: los niveles de Mecánicas en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=1&pred=1&rl=1&nota=en){.explorar target="_blank"}
+::: {.callout-note .en-app title="In the portal · Guided tour, “Building by levels”"}
+[Explore: the levels of Mecánicas in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=1&pred=1&rl=1&nota=en){.explorar target="_blank"}
 
-- La ruta guiada construye la red ROY nivel a nivel: los pasos 2 a 6 colocan una columna cada uno, y el paso 7 completa la red con Fin.
-- En modo predicción, el portal te pide en cada paso las actividades del nivel antes de colocarlas. Si falta alguna, te dice cuál ya tiene dibujadas todas sus predecesoras.
+- The guided tour builds the activity-on-node network level by level: steps 2 to 6 place one column each, and step 7 completes the network with End.
+- In prediction mode, the portal asks you at each step for the activities of the level before placing them. If one is missing, it tells you which one already has all its predecessors drawn.
 :::
 
-## Comprobar una red dibujada [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-comprobar}
+## Checking a drawn network [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-comprobar}
 
-Una red dibujada a mano puede tener errores que no se ven a simple vista. Comprobarla es comparar lo que dice el dibujo con lo que dice la tabla.
+A network drawn by hand can have errors that are not visible at a glance. Checking it means comparing what the drawing says with what the table says.
 
-La comparación se hace, como en el capítulo [](#sec-enunciado){.capitulo}, por lo que **implican** el dibujo y la tabla, y no flecha a flecha. Estos son los problemas que detecta el corrector del portal, con los mensajes que muestra (el portal, como la teoría de grafos, llama **arcos** a las flechas):
+The comparison is made, as in Chapter [](#sec-enunciado){.capitulo}, by what the drawing and the table **imply**, and not arrow by arrow. These are the problems that the portal's checker detects, with the messages it shows (the portal, like graph theory, calls the arrows **arcs**):
 
-- **Arco al revés:** «la tabla pide A antes que B, y tu arco va de B a A».
-- **Precedencia falsa:** «el arco A → B hace esperar a B por A, y la tabla no lo pide». Es una flecha que sobra.
-- **Falta una precedencia:** «A va antes que B y ningún camino las une».
-- **Ciclo:** «C, D y E acaban esperándose a sí mismas».
-- **Uniones con Inicio y Fin:** «A no tiene predecesoras: sale de Inicio», «A tiene predecesoras: no sale de Inicio», y lo mismo con Fin.
-- **Aviso de redundancia:** «El arco A → C ya lo implica A → B → C: sobra, pero no resta».
+- **Reversed arc:** “the table puts A before B, but your arc goes from B to A”.
+- **False precedence:** “the arc A → B makes B wait for A, which the table does not ask for”. It is an extra arrow.
+- **Missing precedence:** “activity A comes before B, but no path joins them”.
+- **Cycle:** “C, D and E end up waiting for themselves”.
+- **Joins with Start and End:** “Activity A has no predecessors: it starts from Start”, “Activity A has predecessors: it does not start from Start”, and the same with End.
+- **Redundancy warning:** “The arc A → C is already implied by A → B → C: it is redundant, but costs nothing”.
 
-Que la comparación sea por lo que implican las dos tiene una consecuencia. Si falta una flecha, pero hay otro camino que une las dos actividades, el corrector no dice que falta: ese otro camino hace que alguna actividad espere a otra sin que la tabla lo pida, y el error es de **precedencia falsa** en una de sus flechas. «Falta una precedencia» solo aparece cuando ningún camino une las dos actividades.
+That the comparison is by what both imply has a consequence. If an arrow is missing but another path joins the two activities, the checker does not say it is missing: that other path makes some activity wait for another without the table asking for it, and the error is a **false precedence** on one of its arrows. “Missing precedence” only appears when no path joins the two activities.
 
-Como en la tabla, una flecha redundante es un **aviso**, no un error: la red sigue diciendo lo mismo que la tabla. Los demás problemas sí son errores, porque cambian el proyecto.
+As with the table, a redundant arrow is a **warning**, not an error: the network still says the same as the table. The other problems are errors, because they change the project.
 
-En el portal, el botón **Colocar por niveles** coloca tu dibujo en columnas según **tus** flechas, no según la tabla. Por eso sirve también para diagnosticar: una flecha que sobra o que va al revés puede desplazar algún nodo a una columna que no es la suya. No siempre: con una flecha A → F de más, F sigue en la segunda columna, por B.
+In the portal, the **Arrange by levels** button lays out your drawing in columns according to **your** arrows, not the table. That is why it also helps with diagnosis: an extra or reversed arrow can push some node into a column that is not its own. Not always: with an extra arrow A → F, F stays in the second column, because of B.
 
-::: {.callout-tip .ejemplo #ejemplo-roy-reto title="Ejemplo reproducible · El Reto ROY"}
-**Datos.** La tabla de Mecánicas del Sureste.
+::: {.callout-tip .ejemplo #ejemplo-roy-reto title="Reproducible example · The AON challenge"}
+**Data.** The Mecánicas del Sureste table.
 
-**Predice.** Dibuja la red ROY en papel, sin mirar la figura del capítulo [](#sec-redes){.capitulo}. Después, reprodúcela en el portal: coloca cada ficha en el lienzo y une los nodos.
+**Predict.** Draw the activity-on-node network on paper, without looking at the figure in Chapter [](#sec-redes){.capitulo}. Then reproduce it in the portal: place each tile on the canvas and join the nodes.
 
-[Abrir: el Reto ROY de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&view=reto&nota=en){.abrir target="_blank"}
+[Open: the AON challenge for Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&view=reto&nota=en){.abrir target="_blank"}
 
-Cuando esté, pulsa **Colocar por niveles** para ver la estructura y, después, **Comprobar**. Si quieres ver cómo reacciona el corrector, provoca un error a propósito: dibuja una flecha de E a B, o quita la de D a K.
+When you are done, press **Arrange by levels** to see the structure and then **Check**. If you want to see how the checker reacts, make a mistake on purpose: draw an arrow from E to B, or remove the one from D to K.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Si la red está bien, el corrector dice «Tu red es correcta». Si cambias B → E por E → B, avisa de un **arco al revés**. Y, de paso, de dos redundancias: E → H y E → I sobran, porque ahora E llega a H y a I a través de B y F. Un solo error puede cambiar lo que implica el resto de la red. Si dejas las dos flechas, B → E y E → B, señala además un **ciclo** entre B y E. Si quitas D → K, dice que **falta una precedencia**: D va antes que K y ningún camino las une; y si unes D a Fin, añade: «D tiene posteriores: no llega a Fin». **Ver la red correcta** muestra la de la ruta guiada.
+If the network is right, the checker says “Your network is correct”. If you replace B → E with E → B, it reports a **reversed arc**. And, along the way, two redundancies: E → H and E → I are superfluous, because E now reaches H and I through B and F. A single error can change what the rest of the network implies. If you keep both arrows, B → E and E → B, it also flags a **cycle** between B and E. If you remove D → K, it says that a **precedence is missing**: D comes before K, and no path joins them; and if you join D to End, it adds: “Activity D has successors: it does not lead to End.” **See the correct network** shows the one from the guided tour.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-roy-detective title="Ejercicio · El detective"}
-El portal tiene un modo **Detective**: muestra una red ya dibujada con errores sembrados, junto con su tabla, y hay que encontrarlos. En este ejercicio, la tabla es: A 13, sin predecesoras; B 15, sin predecesoras; C 1, sin predecesoras; D 6 (A, B); E 7 (A, B); F 2 (D); G 13 (A); H 2 (C, F); I 1 (G, H); J 5 (E); K 3 (H, J); L 6 (I, J).
+:::: {.callout-note .ejercicio #ejercicio-roy-detective title="Exercise · The detective"}
+The portal has a **Detective** mode: it shows an already drawn network with planted errors, together with its table, and you have to find them. In this exercise, the table is: A 13, no predecessors; B 15, no predecessors; C 1, no predecessors; D 6 (A, B); E 7 (A, B); F 2 (D); G 13 (A); H 2 (C, F); I 1 (G, H); J 5 (E); K 3 (H, J); L 6 (I, J).
 
-[Abrir: el detective, red ROY, semilla 11](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=det&dg=aon&dk=net&lv=hard&sd=11&nota=en&gv=1){.abrir target="_blank"}
+[Open: the detective, activity-on-node network, seed 11](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=det&dg=aon&dk=net&lv=hard&sd=11&nota=en&gv=1){.abrir target="_blank"}
 
-La red tiene tres errores. Encuéntralos: pulsa cada arco o nodo sospechoso y elige qué le pasa. Después, pulsa **Comprobar**.
+The network has three errors. Find them: click each suspicious arc or node and choose what is wrong with it. Then press **Check**.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-- **C → G es un arco que sobra:** C y G no tienen ninguna relación en la tabla.
-- **H → B cierra un ciclo:** B → D → F → H, y el arco H → B vuelve a B.
-- **Falta el arco E → J:** la tabla pone E como predecesora inmediata de J, y la red no los une.
+- **C → G is an extra arc:** C and G have no relationship in the table.
+- **H → B closes a cycle:** B → D → F → H, and the arc H → B goes back to B.
+- **The arc E → J is missing:** the table gives E as an immediate predecessor of J, and the network does not join them.
 
-Si no los encuentras todos, **Ver los errores** los marca en la red.
+If you do not find them all, **See the errors** marks them on the network.
 </details>
 ::::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- En la red ROY, cada actividad es un nodo y cada precedencia inmediata, una flecha. Se añaden Inicio y Fin, de duración 0, unidos a las actividades iniciales y finales. No hacen falta ficticias.
-- El número de flechas es la suma de las precedencias inmediatas, las actividades iniciales y las finales.
-- Según sus flechas, los nodos son lineales, convergentes, divergentes o convergentes-divergentes. En los convergentes pueden confluir los retrasos de varias predecesoras, y desde los divergentes se propagan a varias sucesoras; cuánto pesan depende de las duraciones y de las holguras.
-- El nivel de una actividad es el número de flechas del camino más largo desde Inicio. Colocar la red por niveles hace que todas las flechas vayan hacia la derecha; algunas saltan columnas.
-- Un orden topológico pone cada actividad después de sus predecesoras. No es único, y es el punto de partida de los cálculos.
-- Al comprobar una red, una flecha redundante es un aviso; las flechas al revés, las que sobran, las que faltan y los ciclos son errores.
+- In the activity-on-node network, each activity is a node and each immediate precedence, an arrow. Start and End are added, with duration 0, joined to the start and end activities. No dummies are needed.
+- The number of arrows is the sum of the immediate precedences, the start activities, and the end activities.
+- By their arrows, nodes are linear, convergent, divergent, or convergent-divergent. At convergent nodes the delays of several predecessors can combine, and from divergent nodes they spread to several successors; how much they matter depends on the durations and the floats.
+- The level of an activity is the number of arrows on the longest path from Start. Laying out the network by levels makes all the arrows point to the right; some skip columns.
+- A topological order puts each activity after its predecessors. It is not unique, and it is the starting point for the calculations.
+- When checking a network, a redundant arrow is a warning; reversed arrows, extra ones, missing ones, and cycles are errors.
 
-**Puedes seguir cuando** sepas dibujar la red ROY de una tabla, con Inicio y Fin, colocada por niveles.
+**You can move on when** you can draw the activity-on-node network of a table, with Start and End, laid out by levels.
 
-Para seguir el recorrido básico, continúa por el [capítulo «La red PERT y las ficticias»](04-pert.qmd), donde las actividades pasan a las flechas.
+To follow the basic track, continue with [Chapter “The activity-on-arrow network and dummies”](04-pert.qmd), where the activities move onto the arrows.
 
-## Orden topológico y dibujo por capas [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-roy-topologico}
+## Topological order and layered drawing [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-roy-topologico}
 
-Un orden topológico **existe si y solo si no hay ciclos**, es decir, si la red es un grafo dirigido acíclico o DAG (sección -@sec-enunciado-transitiva). Si la red tiene un ciclo, ninguna de sus actividades puede ir la primera: cada una espera a otra del ciclo, y no hay orden topológico. Si no hay ciclos, siempre hay al menos una actividad sin predecesoras pendientes, porque si no, recorriendo predecesoras hacia atrás volveríamos a pasar por una actividad ya vista, y eso sería un ciclo. Se pone esa actividad la primera, se quita de la red y se repite.
+A topological order **exists if and only if there are no cycles**, that is, if the network is a directed acyclic graph or DAG (Section -@sec-enunciado-transitiva). If the network has a cycle, none of its activities can go first: each one waits for another in the cycle, and there is no topological order. If there are no cycles, there is always at least one activity with no pending predecessors, because otherwise, going back through predecessors, we would pass through an activity already seen again, and that would be a cycle. That activity is put first, removed from the network, and the process is repeated.
 
-Ese razonamiento es un algoritmo, y Kahn lo publicó en 1962 pensando precisamente en las redes PERT. Explicaba que, en el cálculo de una red PERT, ordenarla topológicamente era la parte más difícil desde el punto de vista computacional, y que la solución manual, numerar los sucesos de modo que los números crezcan a lo largo de cada camino, se volvía inmanejable en redes grandes que se revisan periódicamente [@kahn1962, p. 558]. Su método lleva la cuenta de cuántas predecesoras le quedan a cada elemento: los que llegan a 0 pasan a la lista ordenada, y su salida descuenta una predecesora a cada uno de sus sucesores [@kahn1962, p. 559]. Con él estimaba ordenar una red PERT de 30 000 actividades en menos de una hora de un IBM 7090 [@kahn1962, p. 558].
+That reasoning is an algorithm, and Kahn published it in 1962 with activity-on-arrow networks precisely in mind. He explained that, in the calculation of such a network, sorting it topologically was the hardest part from a computational point of view, and that the manual solution, numbering the events so that the numbers increase along every path, became unmanageable in large networks that are revised periodically [@kahn1962, p. 558]. His method keeps count of how many predecessors each element has left: those that reach 0 go into the sorted list, and their output takes one predecessor off each of their successors [@kahn1962, p. 559]. With it, he estimated that an activity-on-arrow network of 30,000 activities could be sorted in less than an hour on an IBM 7090 [@kahn1962, p. 558].
 
 ```
-para cada actividad X: cuenta[X] ← número de predecesoras de X
-listas ← actividades con cuenta 0
-mientras listas no esté vacía:
-    sacar de listas una actividad X y añadirla al orden
-    para cada sucesora Y de X:
-        cuenta[Y] ← cuenta[Y] − 1
-        si cuenta[Y] = 0, añadir Y a listas
-si el orden no tiene todas las actividades: hay un ciclo
+for each activity X: count[X] ← number of predecessors of X
+ready ← activities with count 0
+while ready is not empty:
+    take an activity X out of ready and add it to the order
+    for each successor Y of X:
+        count[Y] ← count[Y] − 1
+        if count[Y] = 0, add Y to ready
+if the order does not have all the activities: there is a cycle
 ```
 
-En el lenguaje de los grafos, el algoritmo hace dos cosas a la vez: si el grafo es un DAG, lo ordena; si no lo es, lo descubre, porque las actividades de un ciclo nunca llegan a cuenta 0.
+In the language of graphs, the algorithm does two things at once: if the graph is a DAG, it sorts it; if it is not, it finds out, because the activities of a cycle never reach a count of 0.
 
-El portal usa este método con un desempate: cuando hay varias actividades listas, saca primero la de nombre menor. Así, el mismo proyecto da siempre el mismo orden, el primero en orden alfabético de entre todos los posibles. Los niveles salen del mismo recorrido: cada actividad toma 1 más el nivel más alto de sus predecesoras, que ya están calculadas.
+The portal uses this method with a tie-break: when several activities are ready, it takes out first the one with the smallest name. That way, the same project always gives the same order, the first in alphabetical order of all the possible ones. The levels come out of the same pass: each activity takes 1 plus the highest level of its predecessors, which have already been calculated.
 
-Una consecuencia: si se ordenan las filas y las columnas de la matriz del capítulo [](#sec-enunciado){.capitulo} en orden topológico, todas las marcas quedan a un lado de la diagonal. La matriz es **triangular**, y eso solo es posible si no hay ciclos.
+A consequence: if the rows and columns of the matrix in Chapter [](#sec-enunciado){.capitulo} are sorted in topological order, all the marks fall on one side of the diagonal. The matrix is **triangular**, and that is only possible if there are no cycles.
 
-**Dibujar por capas.** Colocar los nodos en columnas no basta para que la red se lea bien: dentro de cada columna, el orden de los nodos decide cuántas flechas se cruzan. Sugiyama, Tagawa y Toda (1981) propusieron un método en cuatro pasos para dibujar estas jerarquías, y citaban como ejemplo las redes PERT, que los ingenieros de un proyecto necesitan ver a diario [@sugiyama1981, p. 110]:
+**Layered drawing.** Placing the nodes in columns is not enough for the network to read well: within each column, the order of the nodes decides how many arrows cross. Sugiyama, Tagawa, and Toda (1981) proposed a four-step method for drawing these hierarchies, and gave as an example project networks, which a project's engineers need to see every day [@sugiyama1981, p. 110]:
 
-1. Se asigna un nivel a cada nodo, y cada flecha que salta niveles se parte con **vértices ficticios**, uno en cada nivel intermedio.
-2. Se reordenan los nodos de cada nivel para reducir los cruces de flechas. Uno de sus métodos, el **baricéntrico**, coloca cada nodo según la posición media de sus vecinos en el nivel contiguo.
-3. Se fijan las posiciones horizontales sin deshacer lo conseguido en el paso anterior.
-4. Se dibuja la red, y los vértices ficticios se convierten en los puntos por los que pasan las flechas largas [@sugiyama1981, p. 111].
+1. Each node is assigned a level, and each arrow that skips levels is split with **dummy vertices**, one at each intermediate level.
+2. The nodes of each level are reordered to reduce arrow crossings. One of their methods, the **barycentric** method, places each node according to the average position of its neighbors in the adjacent level.
+3. The horizontal positions are fixed without undoing what was achieved in the previous step.
+4. The network is drawn, and the dummy vertices become the points through which the long arrows pass [@sugiyama1981, p. 111].
 
-El portal sigue esta idea. En la figura -@fig-roy-mudanza, la flecha D → E da un rodeo por debajo de la columna de B, C y H: pasa por un vértice ficticio que ocupa su propio carril, para no cruzar por detrás de una caja. En el dibujo por capas, esos vértices son una herramienta de dibujo, no actividades: no tienen nada que ver con las ficticias de la red PERT.
+The portal follows this idea. In Figure -@fig-roy-mudanza, the arrow D → E makes a detour below the column of B, C, and H: it passes through a dummy vertex that has its own lane, so as not to cross behind a box. In layered drawing, these vertices are a drawing tool, not activities: they have nothing to do with the dummies of the activity-on-arrow network.
 
-:::: {.callout-note .ejercicio #ejercicio-roy-kahn title="Ejercicio · Kahn a mano"}
-Aplica el algoritmo de Kahn a la mudanza, sacando siempre primero la actividad de nombre menor, como hace el portal.
+:::: {.callout-note .ejercicio #ejercicio-roy-kahn title="Exercise · Kahn by hand"}
+Apply Kahn's algorithm to the lab move, always taking out first the activity with the smallest name, as the portal does.
 
-1. ¿Qué orden sale?
-2. Compáralo con el orden por columnas de la sección -@sec-roy-niveles. ¿Son los dos válidos?
+1. What order comes out?
+2. Compare it with the column order of Section -@sec-roy-niveles. Are both valid?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Al principio están listas A y D. Sale A, y B y C quedan listas. Sale B (E pasa a esperar a 2), después C (E espera a 1) y después D (E y H quedan listas). Sale E (G queda lista; F espera a 1), después G, después H (F queda lista) y por último F. El orden es A, B, C, D, E, G, H, F.
-2. El orden por columnas era A, D, B, C, H, E, F, G. Son distintos, y los dos son órdenes topológicos: en los dos, cada actividad va después de sus predecesoras.
+1. At the start, A and D are ready. A comes out, and B and C become ready. B comes out (E is left waiting for 2), then C (E waits for 1), and then D (E and H become ready). E comes out (G becomes ready; F waits for 1), then G, then H (F becomes ready), and finally F. The order is A, B, C, D, E, G, H, F.
+2. The column order was A, D, B, C, H, E, F, G. They are different, and both are topological orders: in both, each activity comes after its predecessors.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-roy-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-roy-ampliaciones}
 
-**Más allá del fin a comienzo.** En la red ROY, una flecha une dos actividades y nada más. Por eso es fácil ponerle una etiqueta que diga qué tipo de relación es: de comienzo a comienzo, de fin a fin, con un desfase de dos días… Los nodos no cambian. En la red PERT, en cambio, las flechas son las actividades, y una relación que no sea de fin a comienzo obliga a partir actividades o a añadir sucesos y ficticias. Esa flexibilidad es una de las ventajas de la red de nodos, y es el tema del capítulo [](#sec-desfases){.capitulo}.
+**Beyond finish-to-start.** In the activity-on-node network, an arrow joins two activities and nothing else. That is why it is easy to give it a label saying what type of relationship it is: start-to-start, finish-to-finish, with a lag of two days… The nodes do not change. In the activity-on-arrow network, on the other hand, the arrows are the activities, and a relationship other than finish-to-start forces you to split activities or add events and dummies. That flexibility is one of the advantages of the node network, and it is the subject of Chapter [](#sec-desfases){.capitulo}.
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Construir el ROY**, en la pestaña Ejercicios: el portal genera una tabla nueva y corrige tu red. En el modo examen, la corrección aparece al entregar, con una nota.
-- **Detective**, en la misma pestaña: elige la red ROY y el tipo de errores (de la red, de cálculo o todos). Los errores de cálculo, en los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}.
-- **Taller:** escribe o pega tu propia tabla y obtén su red ROY. La vista **Reto ROY** del taller te deja dibujarla y comprobarla.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Build the AON**, in the Exercises tab: the portal generates a new table and corrects your network. In Exam mode, the correction appears when you hand in, with a mark.
+- **Detective**, in the same tab: choose the activity-on-node network and the type of errors (in the network, in the calculations, or all). The calculation errors are in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}.
+- **Workshop:** type or paste your own table and get its activity-on-node network. The workshop's **AON challenge** view lets you draw it and check it.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

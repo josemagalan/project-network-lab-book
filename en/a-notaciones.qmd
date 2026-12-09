@@ -1,72 +1,70 @@
-# Notaciones {#sec-notaciones}
+# Notations {#sec-notaciones}
 
-<!-- EN: reescribir: todo el apéndice. En inglés sirve a quien lee manuales en español o usa la notación española del portal: la columna «Anglosajona» pasa a ser la del libro y la «Española» se explica como la alternativa; la tabla de las relaciones (FC, CC, FF y CF), igual -->
+This appendix gathers the notations of the book and of the portal. The book uses the usual notation in English, that of the PMI guide and of almost all scheduling software. Many Spanish textbooks use another one, the **Spanish notation**, which the portal also offers in **Settings**; the one chosen travels in the link (`nota=en` or `nota=es`). The appendix is for anyone who reads Spanish textbooks or uses the Spanish notation in the portal: each table gives the book's symbol first and the Spanish one next to it.
 
-Este apéndice reúne las notaciones del libro y del portal. El libro usa por defecto la **notación anglosajona**, la de la guía del PMI y la de casi todos los programas; muchos manuales en español usan la **española**. El portal ofrece las dos en **Ajustes**, y la elegida viaja en el enlace (`nota=en` o `nota=es`).
+## Times and floats {#sec-notaciones-tiempos}
 
-## Tiempos y holguras {#sec-notaciones-tiempos}
-
-| Concepto | Anglosajona | Española | Definición | Cap. |
+| Concept | This book | Spanish | Definition | Ch. |
 |:--|:-:|:-:|:--|:-:|
-| Comienzo temprano | ES | tᵢ | ES = máx EF de las predecesoras (0 si no tiene) | 5 |
-| Fin temprano | EF | fᵢ | EF = ES + d | 5 |
-| Comienzo tardío | LS | tᵢ* | LS = LF − d | 5 |
-| Fin tardío | LF | fᵢ* | LF = mín LS de las sucesoras (la duración del proyecto o el plazo si no tiene) | 5 |
-| Holgura total | TF | HT | TF = LS − ES = LF − EF | 6 |
-| Holgura libre | FF | HL | FF = mín ES de las sucesoras − EF | 6 |
-| Holgura independiente | IF | HI | IF = máx (0, mín ES de las sucesoras − máx LF de las predecesoras − d) | 6 |
-| Holgura de seguridad | SF | HS | SF = LF − máx LF de las predecesoras − d | 6 |
-| Tiempo temprano de un suceso | TE | tᵢ | Mayor suma de duraciones desde el suceso inicial | 5 |
-| Tiempo tardío de un suceso | TL | tᵢ* | Duración del proyecto (o plazo) menos la mayor suma de duraciones desde el suceso hasta el suceso final | 5 |
+| Early start | ES | tᵢ | ES = max EF of the predecessors (0 if none) | 5 |
+| Early finish | EF | fᵢ | EF = ES + d | 5 |
+| Late start | LS | tᵢ* | LS = LF − d | 5 |
+| Late finish | LF | fᵢ* | LF = min LS of the successors (the project duration or the deadline if none) | 5 |
+| Total float | TF | HT | TF = LS − ES = LF − EF | 6 |
+| Free float | FF | HL | FF = min ES of the successors − EF | 6 |
+| Independent float | IF | HI | IF = max (0, min ES of the successors − max LF of the predecessors − d) | 6 |
+| Safety float | SF | HS | SF = LF − max LF of the predecessors − d | 6 |
+| Earliest event time | TE | tᵢ | Longest sum of durations from the initial event | 5 |
+| Latest event time | TL | tᵢ* | Project duration (or deadline) minus the longest sum of durations from the event to the final event | 5 |
 
-: Las dos notaciones del portal. d es la duración de la actividad. En la española, la misma letra sirve para actividades y sucesos: el contexto dice cuál es. La holgura de un suceso es TL − TE, sin símbolo propio. {#tbl-notaciones-tiempos}
+: The portal's two notations. d is the duration of the activity. In the Spanish notation, the same letter is used for activities and events: the context tells which. Event slack is TL − TE, with no symbol of its own. {#tbl-notaciones-tiempos}
 
-Las fechas son **instantes**, medidos desde el comienzo del proyecto en el instante 0: una actividad con ES = 0 y d = 3 ocupa los días 1, 2 y 3 (capítulo [](#sec-tiempos-fechas){.capitulo}).
+Dates are **instants**, measured from the start of the project at instant 0: an activity with ES = 0 and d = 3 occupies days 1, 2, and 3 (Chapter [](#sec-tiempos-fechas){.capitulo}).
 
-**Dónde empiezan las pasadas.** La pasada hacia delante parte de Inicio en el instante 0. La pasada hacia atrás parte de Fin en la duración del proyecto, el mayor EF, salvo que se dé un plazo. Con la duración, las críticas son las de TF = 0 y la holgura libre nunca supera a la total. Con un plazo, todas las holguras totales se desplazan lo que el plazo se separa de la duración, y las críticas son las de holgura total mínima, que ya no es 0; con un plazo más corto, alguna holgura libre puede superar a la total (capítulo [](#sec-holguras){.capitulo}). Cuando una fórmula de este apéndice dice «la duración o el plazo», se refiere a esta elección.
+**Where the passes start.** The forward pass starts from Start at instant 0. The backward pass starts from End at the project duration, the largest EF, unless a deadline is given. With the duration, the critical activities are those with TF = 0, and free float never exceeds total float. With a deadline, all the total floats shift by the difference between the deadline and the duration, and the critical activities are those with the minimum total float, which is no longer 0; with a shorter deadline, some free float can exceed total float (Chapter [](#sec-holguras){.capitulo}). When a formula in this appendix says “the duration or the deadline”, it refers to this choice.
 
-## Las cajas del nodo {#sec-notaciones-cajas}
+## The node boxes {#sec-notaciones-cajas}
 
-El portal dibuja cada actividad de la red ROY en uno de tres formatos, también en **Ajustes** (figura [-@fig-notaciones-cajas]): la caja de **7 campos** (ES · d · EF arriba, la actividad en medio, LS · TF · LF abajo), que es la de este libro; la de **4 campos** (la actividad arriba, ES a la izquierda, LS a la derecha y la duración abajo); y la **compacta** (ES / d / LS sobre el nodo).
+The portal draws each activity of the activity-on-node network in one of three formats, also in **Settings** (Figure [-@fig-notaciones-cajas]): the **7 fields** box (ES · d · EF on top, the activity in the middle, LS · TF · LF at the bottom), which is the one in this book; the **4 fields** box (the activity on top, ES on the left, LS on the right, and the duration at the bottom); and the **Compact** one (ES / d / LS above the node).
 
-![La caja de la actividad F de Mecánicas del Sureste en los tres formatos del portal. Figura propia, generada con `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-notaciones-cajas fig-alt="Tres paneles con la misma actividad F de Mecánicas del Sureste. A la izquierda, la caja de 7 campos: arriba 3, 3 y 6 (ES, d y EF); en medio, F; abajo 4, 1 y 7 (LS, TF y LF). En el centro, la caja de 4 campos: F arriba, 3 a la izquierda (ES), 4 a la derecha (LS) y 3 abajo (duración). A la derecha, el nodo compacto con 3 / 3 / 4 encima (ES, d y LS)."}
+![The box of activity F of Mecánicas del Sureste in the portal's three formats. Original figure, generated with `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-notaciones-cajas fig-alt="Three panels with the same activity F of Mecánicas del Sureste. On the left, the 7-field box: on top 3, 3, and 6 (ES, d, and EF); in the middle, F; at the bottom 4, 1, and 7 (LS, TF, and LF). In the center, the 4-field box: F on top, 3 on the left (ES), 4 on the right (LS), and 3 at the bottom (duration). On the right, the compact node with 3 / 3 / 4 above it (ES, d, and LS)."}
 
-## Las relaciones con desfase {#sec-notaciones-desfases}
+## Relationships with lags {#sec-notaciones-desfases}
 
-| Relación | Anglosajona | Española | Condición (desfase l) | Cap. |
+| Relationship | This book | Spanish | Condition (lag l) | Ch. |
 |:--|:-:|:-:|:--|:-:|
-| Fin–comienzo | FS | FC | ES(j) ≥ EF(i) + l | 11 |
-| Comienzo–comienzo | SS | CC | ES(j) ≥ ES(i) + l | 11 |
-| Fin–fin | FF | FF | EF(j) ≥ EF(i) + l | 11 |
-| Comienzo–fin | SF | CF | EF(j) ≥ ES(i) + l | 11 |
+| Finish-to-start | FS | FC | ES(j) ≥ EF(i) + l | 11 |
+| Start-to-start | SS | CC | ES(j) ≥ ES(i) + l | 11 |
+| Finish-to-finish | FF | FF | EF(j) ≥ EF(i) + l | 11 |
+| Start-to-finish | SF | CF | EF(j) ≥ ES(i) + l | 11 |
 
-: Las cuatro relaciones de precedencia, de i a j. Un desfase positivo es una espera; uno negativo, un adelanto. {#tbl-notaciones-desfases}
+: The four precedence relationships, from i to j. A positive lag is a wait; a negative one, a lead. In the Spanish notation, the initials are those of *fin* (finish) and *comienzo* (start). {#tbl-notaciones-desfases}
 
-En la notación anglosajona, **FF** es a la vez la relación fin–fin y la holgura libre, y **SF**, la relación comienzo–fin y la holgura de seguridad. Por eso el capítulo [](#sec-desfases-relaciones){.capitulo} escribe la relación con palabras.
+In the book's notation, **FF** is both the finish-to-finish relationship and free float, and **SF** both the start-to-finish relationship and safety float. That is why Chapter [](#sec-desfases-relaciones){.capitulo} writes the relationship out in words.
 
-## Otros símbolos {#sec-notaciones-simbolos}
+## Other symbols {#sec-notaciones-simbolos}
 
-| Símbolo | Significado | Cap. |
+| Symbol | Meaning | Ch. |
 |:-:|:--|:-:|
-| A → B | A tiene que terminar antes de que empiece B (fin–comienzo sin desfase) | 2 |
-| f1, f2…; F1, F2… | Ficticias de la red PERT: en minúscula si el proyecto tiene una actividad F (o F1, F2…) | 4 |
-| post(X), pre(X) | Conjunto de las actividades posteriores y de las precedentes de X, en las reglas de los conjuntos | 4 |
-| a, m, b | Duración optimista, más probable y pesimista | 7 |
-| α, β | Parámetros de la beta-PERT | 7 |
-| α, γ | Exponentes de la beta de Malcolm et al. (los parámetros menos 1) | 7 |
-| tₑ | Media de una duración: (a + 4m + b)/6 | 7 |
-| σ², σ | Varianza y desviación típica de una duración o de un camino; en el cálculo clásico, la de una duración es ((b − a)/6)² | 7 |
-| μ | Media: de una duración (capítulo 7) y de la duración de un camino o del proyecto (capítulo 8) | 7 |
-| T | Duración del proyecto (en el capítulo [](#sec-coste){.capitulo}, la que se pide) | 9 |
-| z, Φ | Valor tipificado, z = (plazo − μ)/σ, y función de distribución de la normal | 8 |
-| ρ | Coeficiente de correlación | 8 |
-| φ | Función de densidad de la normal | 8 |
-| c | Índice de criticidad de una actividad | 9 |
-| δ | Lo poco que se acorta una actividad (la criticidad como derivada) | 9 |
-| E[T] | Valor esperado de la duración del proyecto | 9 |
-| P50, P80, P90, P95 | Percentiles: el plazo que se cumple con esa probabilidad | 9 |
-| n | Número de réplicas de una simulación | 9 |
-| l | Desfase de una relación: espera si es positivo, adelanto si es negativo | 11 |
-| ⌈x⌉ | x redondeado hacia arriba (en la cota de Baker) | 13 |
+| A → B | A has to finish before B starts (finish-to-start with no lag) | 2 |
+| f1, f2…; F1, F2… | Dummies of the activity-on-arrow network: lowercase if the project has an activity F (or F1, F2…) | 4 |
+| post(X), pre(X) | Set of the successors and set of the predecessors of X, in the set rules | 4 |
+| a, m, b | Optimistic, most likely, and pessimistic duration | 7 |
+| α, β | Parameters of the beta-PERT | 7 |
+| α, γ | Exponents of the beta of Malcolm et al. (the parameters minus 1) | 7 |
+| tₑ | Mean of a duration: (a + 4m + b)/6 | 7 |
+| σ², σ | Variance and standard deviation of a duration or of a path; in the classical calculation, that of a duration is ((b − a)/6)² | 7 |
+| μ | Mean: of a duration (Chapter 7) and of the duration of a path or of the project (Chapter 8) | 7 |
+| T | Project duration (in Chapter [](#sec-coste){.capitulo}, the one required) | 9 |
+| z, Φ | Standardized value, z = (deadline − μ)/σ, and cumulative distribution function of the normal | 8 |
+| ρ | Correlation coefficient | 8 |
+| φ | Density function of the normal | 8 |
+| c | Criticality index of an activity | 9 |
+| δ | The small amount by which an activity is shortened (criticality as a derivative) | 9 |
+| E[T] | Expected value of the project duration | 9 |
+| P50, P80, P90, P95 | Percentiles: the deadline that is met with that probability | 9 |
+| n | Number of replications of a simulation | 9 |
+| l | Lag of a relationship: a wait if positive, a lead if negative | 11 |
+| ⌈x⌉ | x rounded up (in Baker's bound) | 13 |
 
-: Otros símbolos del libro. {#tbl-notaciones-simbolos}
+: Other symbols in the book. {#tbl-notaciones-simbolos}

@@ -1,157 +1,155 @@
-# Del enunciado a la tabla {#sec-enunciado}
+# From statement to table {#sec-enunciado}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestaña [Del enunciado a la tabla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [From statement to table](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){target="_blank"} tab.
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- localizar en un enunciado las actividades, las duraciones y las frases que dan precedencias, y las que no dan ninguna;
-- traducir a la forma A → B las distintas maneras de expresar una precedencia, en el sentido correcto;
-- escribir la misma tabla por predecesoras, por sucesoras y como matriz, y reconocer en ella las actividades iniciales y finales;
-- detectar ciclos y precedencias redundantes, y depurar la tabla.
+- find in a statement the activities, the durations, and the phrases that give precedences, and those that give none;
+- translate the different ways of expressing a precedence into the form A → B, in the right direction;
+- write the same table by predecessors, by successors, and as a matrix, and recognize in it the start and end activities;
+- detect cycles and redundant precedences, and clean up the table.
 :::
 
-## Leer un enunciado [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-leer}
+## Reading a statement [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-leer}
 
-¿De dónde sale la tabla de precedencias?
+Where does the precedence table come from?
 
-En el capítulo anterior la tabla venía dada. En la práctica, casi nunca es así: alguien describe el proyecto con palabras, en una reunión, en un informe o en el enunciado de un ejercicio, y quien planifica tiene que convertir esas palabras en una tabla. Es el primer paso, y también el más fácil de hacer mal: una precedencia que falta, o que se lee al revés, cambia todo lo que se calcula después.
+In the previous chapter the table was given. In practice, that is almost never the case: someone describes the project in words, in a meeting, in a report, or in the statement of an exercise, and the planner has to turn those words into a table. It is the first step, and also the easiest one to get wrong: a precedence that is missing, or read the wrong way around, changes everything calculated afterward.
 
-Un enunciado contiene tres tipos de información, y conviene buscarlos por separado:
+A statement contains three kinds of information, and it pays to look for them separately:
 
-- **Actividades:** los trabajos del proyecto, con su nombre y, a menudo, una letra que las identifica.
-- **Duraciones:** cuánto tarda cada actividad, con su unidad (días, semanas…).
-- **Frases de dependencia:** las que dicen que una actividad tiene que esperar a otra. Cada una da una o varias precedencias. Hay frases que parecen de dependencia y no lo son, como veremos en la sección siguiente.
+- **Activities:** the pieces of work in the project, with their names and, often, a letter that identifies them.
+- **Durations:** how long each activity takes, with its unit (days, weeks…).
+- **Dependency phrases:** those that say that one activity has to wait for another. Each one gives one or more precedences. Some phrases look like dependency phrases and are not, as we will see in the next section.
 
-Escribiremos una precedencia como **A → B**: A tiene que terminar antes de que empiece B. Es la relación de fin a comienzo del capítulo [](#sec-redes){.capitulo}, la única que usaremos hasta el capítulo [](#sec-desfases){.capitulo}.
+We will write a precedence as **A → B**: A has to finish before B starts. It is the finish-to-start relationship of Chapter [](#sec-redes){.capitulo}, the only one we will use until Chapter [](#sec-desfases){.capitulo}.
 
-Este es el enunciado de la mudanza de un laboratorio, uno de los que trae el portal:
+This is the *Moving a laboratory* statement, one of those that come with the portal:
 
-> Un grupo de investigación cambia de edificio. Primero hay que hacer el inventario de los equipos (A, 3 días). Una vez hecho el inventario, se puede embalar el vidrio y desconectar los equipos: embalar el material de vidrio (B) lleva 2 días y desconectar y embalar los equipos grandes (C), otros 2 días. B y C usan la misma furgoneta de la universidad, pero el orden da igual. Mientras tanto, el servicio técnico tiene que preparar el laboratorio nuevo (D, 5 días); D puede ir en paralelo con A, B y C. El transporte empieza cuando acaban B, C y D: transportarlo todo (E) se hace en 1 día. Evidentemente, el transporte no puede empezar antes del inventario. En cuanto el laboratorio nuevo está preparado, hay que revisar su seguridad (H, 1 día). F y G siguen a E: instalar y calibrar los equipos (F) lleva 3 días y desembalar el vidrio (G), 1 día. Antes de instalar los equipos hay que haber revisado la seguridad.
+> A research group is moving to a new building. First, someone has to take an inventory of the equipment (A, 3 days). Once the inventory is done, the glassware can be packed and the equipment disconnected: packing the glassware (B) takes 2 days and disconnecting and packing the large equipment (C) another 2 days. B and C use the same university van, but the order does not matter. Meanwhile, the technical service has to get the new laboratory ready (D, 5 days); D can run in parallel with A, B and C. The move starts when B, C and D have finished: moving everything (E) takes 1 day. Obviously, the move cannot start before the inventory. As soon as the new laboratory is ready, someone has to check its safety (H, 1 day). F and G follow E: installing and calibrating the equipment (F) takes 3 days and unpacking the glassware (G), 1 day. Before the equipment is installed, the safety check must be done.
 
-::: {.callout-tip .ejemplo #ejemplo-enunciado-mudanza title="Ejemplo reproducible · La mudanza, frase a frase"}
-**Datos.** El enunciado de la mudanza.
+::: {.callout-tip .ejemplo #ejemplo-enunciado-mudanza title="Reproducible example · The lab move, phrase by phrase"}
+**Data.** The statement of the lab move.
 
-**Predice.** Antes de abrirlo, subraya en el texto las actividades, las duraciones y las frases de dependencia. ¿Cuántas actividades hay? ¿Qué precedencias da cada frase?
+**Predict.** Before opening it, underline the activities, the durations, and the dependency phrases in the text. How many activities are there? What precedences does each phrase give?
 
-[Abrir: la ruta paso a paso de la mudanza](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&mm=route&pred=1&nota=en){.abrir target="_blank"}
+[Open: the lab move, step by step](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&mm=route&pred=1&nota=en){.abrir target="_blank"}
 
-La ruta recorre el texto fragmento a fragmento. Con el modo predicción activado, en cada frase de dependencia te pregunta qué precedencias da antes de mostrar la respuesta, y a la derecha va creciendo la tabla.
+The tour goes through the text fragment by fragment. With prediction mode on, at each dependency phrase it asks you which precedences it gives before showing the answer, and the table grows on the right.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Hay ocho actividades, de la A a la H; el enunciado no las presenta en orden alfabético, porque H aparece antes que F y G. Las frases de dependencia dan:
+There are eight activities, A to H; the statement does not present them in alphabetical order, because H appears before F and G. The dependency phrases give:
 
-| Frase | Precedencias |
+| Phrase | Precedences |
 |---|---|
-| «Una vez hecho el inventario, se puede embalar el vidrio y desconectar los equipos» | A → B, A → C |
-| «El transporte empieza cuando acaban B, C y D» | B → E, C → E, D → E |
-| «Evidentemente, el transporte no puede empezar antes del inventario» | A → E |
-| «En cuanto el laboratorio nuevo está preparado, hay que revisar su seguridad» | D → H |
-| «F y G siguen a E» | E → F, E → G |
-| «Antes de instalar los equipos hay que haber revisado la seguridad» | H → F |
+| “Once the inventory is done, the glassware can be packed and the equipment disconnected” | A → B, A → C |
+| “The move starts when B, C and D have finished” | B → E, C → E, D → E |
+| “Obviously, the move cannot start before the inventory” | A → E |
+| “As soon as the new laboratory is ready, someone has to check its safety” | D → H |
+| “F and G follow E” | E → F, E → G |
+| “Before the equipment is installed, the safety check must be done” | H → F |
 
-Dos frases no dan ninguna: la de la furgoneta y la de «D puede ir en paralelo con A, B y C». Y A → E es correcta, pero no hacía falta escribirla; en la sección -@sec-enunciado-validar veremos por qué.
+Two phrases give none: the one about the van and “D can run in parallel with A, B and C”. And A → E is correct, but it did not need to be written; in Section -@sec-enunciado-validar we will see why.
 </details>
 :::
 
-La figura -@fig-enunciado-ruta es la ruta en el paso de la frase del transporte: el fragmento subrayado en el texto, lo que da arriba a la derecha y la tabla tal como va hasta ese paso.
+Figure -@fig-enunciado-ruta shows the tour at the step for the phrase about the move: the fragment underlined in the text, what it gives at the top right, and the table as it stands up to that step.
 
-![La mudanza en la ruta paso a paso de «Del enunciado a la tabla», en el paso 13 de 26: la frase «El transporte empieza cuando acaban B, C y D» subrayada en el texto, las tres precedencias que da y la tabla hasta ese paso, con la fila de E resaltada. Captura del portal, generada con `figuras/02-capturas.cjs`.](figuras/02-ruta.png){#fig-enunciado-ruta fig-alt="Captura en dos columnas. A la izquierda, el texto del enunciado de la mudanza con la frase «El transporte empieza cuando acaban B, C y D» recuadrada en amarillo. A la derecha, arriba, el recuadro «Frase de dependencia» dice que la frase da B → E, C → E y D → E; en medio, el reproductor en el paso 13 de 26; abajo, la tabla hasta este paso: A Inventario 3 sin predecesoras; B Embalar el vidrio 2, A; C Embalar equipos 2, A; D Preparar el laboratorio 5 sin predecesoras; E Transporte, sin duración todavía, con predecesoras B, C y D, fila resaltada."}
+![The lab move in the “Step by step” tour of “From statement to table”, at step 13 of 26: the phrase “The move starts when B, C and D have finished” underlined in the text, the three precedences it gives, and the table up to that step, with the row for E highlighted. Portal screenshot, generated with `figuras/02-capturas.cjs`.](figuras/02-ruta.png){#fig-enunciado-ruta fig-alt="Two-column screenshot. On the left, the text of the lab move statement with the phrase “The move starts when B, C and D have finished” boxed in yellow. On the right, at the top, the “Dependency phrase” box says that the phrase gives B → E, C → E, and D → E; in the middle, the player at step 13 of 26; at the bottom, the table up to this step: A Inventory 3 with no predecessors; B Pack glassware 2, A; C Pack equipment 2, A; D Prepare the lab 5 with no predecessors; E Move, with no duration yet, with predecessors B, C, and D, row highlighted."}
 
-::: {.callout-note .en-app title="En el portal · Del enunciado a la tabla, «Practicar»"}
-[Explorar la mudanza en «Practicar»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){.explorar target="_blank"}
+::: {.callout-note .en-app title="In the portal · From statement to table, “Practice”"}
+[Explore the lab move in “Practice”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){.explorar target="_blank"}
 
-- Pulsa **Subrayar** y marca en el texto una actividad, una duración y una frase de dependencia. Cada subrayado pregunta qué da: la actividad y su letra, la duración, o las precedencias de la frase.
-- Lo que subrayas pasa a la tabla de la derecha. También puedes escribir la tabla directamente, sin subrayar.
-- Pulsa **Comprobar** para comparar tu tabla con la del enunciado. La corrección dice qué falta, qué sobra y qué está al revés.
+- Press **Underline** and mark an activity, a duration, and a dependency phrase in the text. Each underline asks what it gives: the activity and its letter, the duration, or the precedences of the phrase.
+- What you underline goes into the table on the right. You can also write the table directly, without underlining.
+- Press **Check** to compare your table with the statement's. The correction says what is missing, what is extra, and what is the wrong way around.
 :::
 
-<!-- EN: reescribir: toda la sección, con el ejercicio 2.2 y su solución. Las frases tienen que ser las maneras inglesas de decir A → B (precedes, follows, cannot start until…, depends on…) con sus trampas de sentido propias; las del español no se traducen una a una -->
+## Many ways of saying A → B [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-frases}
 
-## Muchas maneras de decir A → B [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-frases}
+Why isn't it enough to look for the word “precedes”?
 
-¿Por qué no basta con buscar la palabra «precede»?
+Because the same precedence can be said in many ways. All these phrases give **A → B**:
 
-Porque la misma precedencia se puede decir de muchas maneras. Todas estas frases dan **A → B**:
+- “A precedes B.”
+- “B follows A.”
+- “A is followed by B.”
+- “B is preceded by A.”
+- “B cannot start until A has finished.”
+- “B starts when A finishes.”
+- “A must be done before B.”
+- “As soon as A finishes, B can start.”
+- “Once A is finished, B can be done.”
+- “B depends on A.”
+- “B cannot start without knowing the result of A.”
 
-- «A precede a B».
-- «B sigue a A».
-- «B no puede empezar hasta que acabe A».
-- «B empieza cuando acaba A».
-- «Antes de B hay que hacer A».
-- «En cuanto termina A, se puede hacer B».
-- «Una vez terminado A, se puede hacer B».
-- «B depende de A».
-- «B no puede empezar sin saber el resultado de A».
+Watch the **direction**. “B follows A” and “B is preceded by A” name B first, but B goes second: read in a hurry, they give B → A, exactly the opposite. The passive turns things around again: “A is followed by B” names A first, and A does go first. So neither the order of the letters nor the verb alone settles it; ask which activity has to wait. “Until” and “before” are traps too: “B cannot start until A has finished” and “A must be done before B” are the same precedence, although one names B first and the other A. A reversed precedence is not always noticeable in the table, but it changes the project and, sometimes, creates a cycle that cannot be met (Section -@sec-enunciado-validar).
 
-Hay que fijarse en el **sentido**. «B sigue a A» nombra primero a B, pero B va después: leída deprisa, da B → A, que es justo la contraria. Una precedencia al revés no siempre se nota en la tabla, pero cambia el proyecto y, a veces, crea un ciclo imposible de cumplir (sección -@sec-enunciado-validar).
+Other precedences are not stated in a dependency phrase but deduced from what each activity does. In the kitchen refit, “Once the kitchen is empty, the electrician can rewire the kitchen” says that the rewiring waits for stripping out the old kitchen, although not in those words. The fewer explicit phrases a statement has, the more you have to reason about the work.
 
-Otras precedencias no se dicen con una frase de dependencia, sino que se deducen de lo que hace cada actividad. En la reforma de una cocina, «Con la cocina vacía, el electricista puede renovar la instalación eléctrica» dice que la instalación espera a desmontar la cocina vieja, aunque no lo diga con esas palabras. Cuantas menos frases explícitas tiene un enunciado, más hay que razonar sobre el trabajo.
+And some phrases look like dependency phrases but **give no precedence**:
 
-Y hay frases que parecen de dependencia, pero **no dan ninguna precedencia**:
+- **“In parallel” or “at the same time.”** It says precisely that the two activities do not wait for each other.
+- **Sharing a resource.** That the electrician and the painter use the same ladder, or that B and C use the same van, does not force one to be done before the other: it is a resource constraint, not an ordering one. How to plan with limited resources is covered in Chapter [](#sec-recursos){.capitulo}.
 
-- **«Ir en paralelo» o «a la vez».** Dice precisamente que las dos actividades no se esperan.
-- **Compartir un recurso.** Que el electricista y el pintor usen la misma escalera, o que B y C usen la misma furgoneta, no obliga a hacer una antes que otra: es una limitación de recursos, no de orden. Cómo se planifica con recursos limitados se verá en el capítulo [](#sec-recursos){.capitulo}.
+:::: {.callout-note .ejercicio #ejercicio-enunciado-frases title="Exercise · Translating phrases"}
+Write the precedences that each phrase gives, or “none”. The first four are from a product launch: market research (A), product design (B), set the price (C), advertising campaign (D), manufacture the first batch (E), and launch (F). The other four are from the kitchen refit: strip out the old kitchen (A), rewire the kitchen (B), replace the pipes (C), tile the walls (D), paint the ceiling (E), and fit the units (F).
 
-:::: {.callout-note .ejercicio #ejercicio-enunciado-frases title="Ejercicio · Traducir frases"}
-Escribe las precedencias que da cada frase, o «ninguna». Las cuatro primeras son del lanzamiento de un producto: estudio de mercado (A), diseño (B), fijar el precio (C), campaña de publicidad (D), fabricar la primera serie (E) y lanzamiento (F). Las otras cuatro, de la reforma de la cocina: desmontar la cocina vieja (A), instalación eléctrica (B), tuberías (C), alicatar las paredes (D), pintar el techo (E) y montar los muebles (F).
-
-1. «El diseño y el precio dependen del estudio de mercado.»
-2. «La campaña no puede empezar sin saber el precio.»
-3. «Fabricar y hacer la campaña pueden ir a la vez.»
-4. «F sigue a D y a E.»
-5. «Con la cocina vacía, el electricista puede renovar la instalación eléctrica (3 días) y el fontanero cambiar las tuberías (2 días).»
-6. «El electricista y el pintor comparten la misma escalera, pero se organizan sin problema.»
-7. «En cuanto la cocina esté desmontada, el pintor puede pintar el techo en 1 día.»
-8. «Los muebles se montan cuando las paredes están alicatadas y el techo pintado.»
+1. “Both the design and the price depend on the market research.”
+2. “The campaign cannot start without knowing the price.”
+3. “Manufacturing and the campaign can happen at the same time.”
+4. “F follows D and E.”
+5. “Once the kitchen is empty, the electrician can rewire the kitchen (3 days) and the plumber can replace the pipes (2 days).”
+6. “The electrician and the painter share the same ladder, but they manage without any trouble.”
+7. “As soon as the kitchen has been stripped out, the painter can paint the ceiling in 1 day.”
+8. “The units are fitted when the walls are tiled and the ceiling is painted.”
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. A → B y A → C.
+1. A → B and A → C.
 2. C → D.
-3. Ninguna: van en paralelo.
-4. D → F y E → F. Cuidado con el sentido: F va después.
-5. A → B y A → C. La frase no nombra la actividad A; se deduce de «con la cocina vacía».
-6. Ninguna: es un recurso compartido.
+3. None: they run in parallel.
+4. D → F and E → F. Watch the direction: F goes after.
+5. A → B and A → C. The phrase does not name activity A; it is deduced from “once the kitchen is empty”.
+6. None: it is a shared resource.
 7. A → E.
-8. D → F y E → F.
+8. D → F and E → F.
 </details>
 ::::
 
-::: {.callout-note .en-app title="En el portal · Del enunciado a la tabla, «Ruta paso a paso»"}
-[Explorar el lanzamiento paso a paso](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=lanzamiento&mm=route&pred=1&nota=en){.explorar target="_blank"}
+::: {.callout-note .en-app title="In the portal · From statement to table, “Step by step”"}
+[Explore the product launch step by step](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=lanzamiento&mm=route&pred=1&nota=en){.explorar target="_blank"}
 
-- Recorre el enunciado completo del lanzamiento con el modo predicción. Fíjate en las dos últimas frases, «el lanzamiento es lo último» y «lo primero es el estudio de mercado»: las verás en la sección siguiente.
-- Cambia de enunciado en el selector **Enunciado** y repite con la reforma de la cocina, que no usa letras.
+- Go through the whole product launch statement in prediction mode. Notice the last two phrases, “the launch is the last task” and “market research comes first”: you will see them in the next section.
+- Switch statements in the **Statement** selector and repeat with the kitchen refit, which uses no letters.
 :::
 
-## Predecesoras, sucesoras y matriz [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-formas}
+## Predecessors, successors, and matrix [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-formas}
 
-¿Hay una sola forma de escribir la tabla?
+Is there only one way of writing the table?
 
-No: hay tres, y las tres dicen lo mismo. En el capítulo [](#sec-redes){.capitulo} escribimos la tabla de Mecánicas del Sureste **por sucesoras**: para cada actividad, las que van inmediatamente después. La forma más habitual, y la que usa el portal por defecto, es **por predecesoras**: para cada actividad, las que tienen que terminar antes de que empiece.
+No: there are three, and all three say the same thing. In Chapter [](#sec-redes){.capitulo} we wrote the Mecánicas del Sureste table **by successors**: for each activity, the ones that come immediately after it. The most common form, and the one the portal uses by default, is **by predecessors**: for each activity, the ones that have to finish before it starts.
 
-<!-- EN: reescribir: los sinónimos son los de los manuales en español (precedentes, posteriores, prelaciones, el signo <); en inglés, predecessors, successors, immediate predecessors, precedence relationships -->
+The names vary from text to text. Since the table lists only the activities directly before each one, and not those further back, many textbooks speak of **immediate predecessors**, and likewise of **immediate successors**. Each pair in the table, such as A → E, is a **precedence relationship**.
 
-Los nombres varían según el texto. Las **predecesoras** también se llaman *precedentes*, y las **sucesoras**, *posteriores*, que es como las llama el portal. Muchos manuales en español hablan de **prelaciones**, y escriben las precedencias con el signo <: «A, B < E» quiere decir que A y B preceden a E.
-
-:::: {.callout-note .ejercicio #ejercicio-enunciado-predecesoras title="Ejercicio · De sucesoras a predecesoras"}
-Escribe la tabla de Mecánicas del Sureste (tabla -@tbl-redes-mecanicas, en el capítulo [](#sec-redes){.capitulo}) por predecesoras. Truco: recorre la tabla de sucesoras y, cada vez que veas que X tiene como sucesora a Y, apunta X en la fila de Y.
+:::: {.callout-note .ejercicio #ejercicio-enunciado-predecesoras title="Exercise · From successors to predecessors"}
+Write the Mecánicas del Sureste table (Table -@tbl-redes-mecanicas, in Chapter [](#sec-redes){.capitulo}) by predecessors. Tip: go through the successors table and, each time you see that X has Y as a successor, write X in Y's row.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-| Actividad | A | B | C | D | E | F | G | H | I | J | K |
+| Activity | A | B | C | D | E | F | G | H | I | J | K |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Duración (días) | 2 | 3 | 2 | 8 | 4 | 3 | 2 | 1 | 2 | 3 | 1 |
-| Predecesoras | — | — | — | — | A, B | B | B, C | E, F | E, F, G | I | D, H, J |
+| Duration (days) | 2 | 3 | 2 | 8 | 4 | 3 | 2 | 1 | 2 | 3 | 1 |
+| Predecessors | — | — | — | — | A, B | B | B, C | E, F | E, F, G | I | D, H, J |
 </details>
 ::::
 
-La tercera forma es la **matriz de precedencias**: una fila y una columna por actividad, y una marca en la casilla de la fila Y y la columna X cuando X precede a Y. Así la dibuja el portal: **fila, la actividad; columna, su predecesora**. La de Mecánicas del Sureste es esta:
+The third form is the **precedence matrix**: one row and one column per activity, and a mark in the cell in row Y and column X when X precedes Y. That is how the portal draws it: **row, the activity; column, its predecessor**. The one for Mecánicas del Sureste is this:
 
 | | A | B | C | D | E | F | G | H | I | J | K |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -167,166 +165,166 @@ La tercera forma es la **matriz de precedencias**: una fila y una columna por ac
 | **J** | | | | | | | | | ● | | |
 | **K** | | | | ● | | | | ● | | ● | |
 
-: Matriz de precedencias de Mecánicas del Sureste. Fila: la actividad; columna: su predecesora. {#tbl-enunciado-matriz}
+: Precedence matrix of Mecánicas del Sureste. Row: the activity; column: its predecessor. {#tbl-enunciado-matriz}
 
-La matriz ocupa más que la lista, pero se lee de un vistazo. Cada fila es la lista de predecesoras de su actividad, y cada columna, la lista de sucesoras. Por eso una **fila vacía** es una **actividad inicial**, que puede empezar sin esperar a nadie (A, B, C y D), y una **columna vacía** es una **actividad final**, a la que no espera nadie (K).
+The matrix takes up more room than the list, but it can be read at a glance. Each row is the list of predecessors of its activity, and each column, the list of successors. That is why an **empty row** is a **start activity**, which can start without waiting for anyone (A, B, C, and D), and an **empty column** is an **end activity**, which nobody waits for (K).
 
-Algunos enunciados dicen expresamente cuál es la primera o la última: «lo primero es el estudio de mercado», «el lanzamiento es lo último». No basta con que el lanzamiento no tenga sucesoras: si otra rama también acaba sin sucesoras, podría terminar después que él. «El lanzamiento es lo último» quiere decir que todo lo demás tiene que haber acabado antes, así que el lanzamiento tiene que ser la **única** actividad final; del mismo modo, si el enunciado dice que A es la primera, A tiene que ser la **única** actividad inicial. Si la tabla no lo cumple, conviene preguntar al cliente: o falta una precedencia, o la frase no quería decir tanto. Y al revés, cuidado con leer demasiado en las palabras: la mudanza empieza diciendo «Primero hay que hacer el inventario», pero D, preparar el laboratorio nuevo, tampoco espera a nadie. La mudanza tiene dos actividades iniciales, A y D.
+Some statements say explicitly which activity is the first or the last: “market research comes first”, “the launch is the last task”. It is not enough for the launch to have no successors: if another branch also ends with no successors, it could finish after the launch. “The launch is the last task” means that everything else has to have finished before, so the launch has to be the **only** end activity; in the same way, if the statement says that A is the first, A has to be the **only** start activity. If the table does not comply, it is worth asking the client: either a precedence is missing, or the phrase did not mean that much. And conversely, beware of reading too much into the words: the lab move begins by saying “First, someone has to take an inventory of the equipment”, but D, getting the new laboratory ready, does not wait for anyone either. The lab move has two start activities, A and D.
 
-::: {.callout-tip .ejemplo #ejemplo-enunciado-matriz title="Ejemplo reproducible · La matriz en el portal"}
-**Datos.** La tabla de Mecánicas del Sureste por predecesoras, en la vista de matriz.
+::: {.callout-tip .ejemplo #ejemplo-enunciado-matriz title="Reproducible example · The matrix in the portal"}
+**Data.** The Mecánicas del Sureste table by predecessors, in the matrix view.
 
-**Predice.** ¿Qué filas de la matriz estarán vacías? ¿Y qué columnas? ¿Qué actividades iniciales y finales dirá la validación?
+**Predict.** Which rows of the matrix will be empty? And which columns? Which start and end activities will the validation report?
 
-[Abrir: la matriz de Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=ej6&tv=matrix&t=A%2C2%2C%2C%3BB%2C3%2C%2C%3BC%2C2%2C%2C%3BD%2C8%2C%2C%3BE%2C4%2CA%252C%2520B%2C%3BF%2C3%2CB%2C%3BG%2C2%2CB%252C%2520C%2C%3BH%2C1%2CE%252C%2520F%2C%3BI%2C2%2CE%252C%2520F%252C%2520G%2C%3BJ%2C3%2CI%2C%3BK%2C1%2CD%252C%2520H%252C%2520J%2C&nota=en){.abrir target="_blank"}
+[Open: the Mecánicas del Sureste matrix](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=ej6&tv=matrix&t=A%2C2%2C%2C%3BB%2C3%2C%2C%3BC%2C2%2C%2C%3BD%2C8%2C%2C%3BE%2C4%2CA%252C%2520B%2C%3BF%2C3%2CB%2C%3BG%2C2%2CB%252C%2520C%2C%3BH%2C1%2CE%252C%2520F%2C%3BI%2C2%2CE%252C%2520F%252C%2520G%2C%3BJ%2C3%2CI%2C%3BK%2C1%2CD%252C%2520H%252C%2520J%2C&nota=en){.abrir target="_blank"}
 
-La matriz se puede editar: marca o desmarca una casilla y mira cómo cambian la lista (botón **Lista**) y la validación.
+The matrix can be edited: check or uncheck a cell and watch how the list (the **List** button) and the validation change.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Están vacías las filas de A, B, C y D, y la columna de K. La validación lo confirma: «Iniciales: A, B, C, D · Finales: K». Además dice «Sin ciclos ni precedencias redundantes»: es lo que comprueba la sección siguiente.
+The rows for A, B, C, and D are empty, and so is the column for K. The validation confirms it: “Start: A, B, C, D · End: K.” It also says “No cycles and no redundant precedences.” That is what the next section checks.
 </details>
 :::
 
-## Validar y depurar la tabla [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-validar}
+## Validating and cleaning up the table [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-validar}
 
-Una tabla puede estar bien escrita y, aun así, tener dos problemas: decir más de lo necesario o pedir algo imposible.
+A table can be well written and still have two problems: saying more than necessary or asking for something impossible.
 
-**Precedencias transitivas y redundantes.** Si A → B y B → E, entonces A también va antes que E, aunque ninguna frase lo diga: es una precedencia **transitiva**, que sale de encadenar otras. En la mudanza, «el transporte no puede empezar antes del inventario» da A → E, que ya estaba implicada por A → B → E (y por A → C → E). Una precedencia así se llama **redundante**: escribirla no cambia el proyecto, porque las demás ya la exigen.
+**Transitive and redundant precedences.** If A → B and B → E, then A also goes before E, although no phrase says so: it is a **transitive** precedence, which comes from chaining others. In the lab move, “the move cannot start before the inventory” gives A → E, which was already implied by A → B → E (and by A → C → E). A precedence like that is called **redundant**: writing it does not change the project, because the others already require it.
 
-Una redundancia **no es un error**. La tabla con A → E describe el mismo proyecto que la tabla sin ella, y los tiempos y las holguras que se calculen serán los mismos. Pero conviene quitarla antes de dibujar. Cada precedencia redundante es una flecha de más en la red ROY, y en la red PERT puede obligar a dibujar ficticias que no hacen falta (capítulo [](#sec-pert){.capitulo}). La tabla sin ninguna precedencia redundante es la **tabla depurada**: dice lo mismo que la original y no le sobra nada.
+A redundancy **is not an error**. The table with A → E describes the same project as the table without it, and the times and floats calculated will be the same. But it is worth removing it before drawing. Each redundant precedence is one arrow too many in the activity-on-node network, and in the activity-on-arrow network it can force you to draw dummies that are not needed (Chapter [](#sec-pert){.capitulo}). The table without any redundant precedence is the **cleaned table**: it says the same as the original and has nothing to spare.
 
-Todo esto vale para las relaciones de fin a comienzo sin desfase, las únicas que usamos de momento. Con desfases (capítulo [](#sec-desfases){.capitulo}), A → B → C ya no implica necesariamente lo mismo que A → C.
+All this holds for finish-to-start relationships with no lag, the only ones we use for now. With lags (Chapter [](#sec-desfases){.capitulo}), A → B → C no longer necessarily implies the same as A → C.
 
-**Ciclos.** Un **ciclo** es una cadena de precedencias que vuelve a su punto de partida: A → C, C → B y B → A. Cada actividad del ciclo tendría que esperar a terminar ella misma, así que ninguna de ellas puede empezar, y el proyecto no se puede completar (las actividades que no dependen del ciclo sí podrían empezar). Un ciclo no es un aviso, sino un **error**: casi siempre viene de una frase leída al revés, y hay que corregirlo antes de seguir. Con un ciclo tampoco hay tabla depurada, porque no tiene sentido preguntarse qué precedencias sobran en un proyecto imposible.
+**Cycles.** A **cycle** is a chain of precedences that comes back to its starting point: A → C, C → B, and B → A. Each activity in the cycle would have to wait for itself to finish, so none of them can start, and the project cannot be completed (the activities that do not depend on the cycle could start). A cycle is not a warning but an **error**: it almost always comes from a phrase read the wrong way around, and it has to be corrected before going on. With a cycle there is no cleaned table either, because it makes no sense to ask which precedences are superfluous in an impossible project.
 
-![Una precedencia redundante frente a un ciclo. A la izquierda, A → B y B → E ya implican A → E (de trazos): sobra, pero no es un error. A la derecha, A → C, C → B y B → A vuelven al punto de partida: ninguna de las tres puede empezar. Figura propia, generada con `figuras/02-redundancia.py`.](figuras/02-redundancia.svg){#fig-enunciado-redundancia fig-alt="Dos paneles con cajas y flechas. Precedencia redundante: flechas de A a B y de B a E, y una flecha curva de trazos de A a E; debajo, «sobra, pero no es un error». Ciclo: tres cajas rojas, A arriba, C abajo a la derecha y B abajo a la izquierda, con flechas rojas de A a C, de C a B y de B a A; debajo, «ninguna puede empezar: es un error»."}
+![A redundant precedence versus a cycle. On the left, A → B and B → E already imply A → E (dashed): it is superfluous, but not an error. On the right, A → C, C → B, and B → A come back to the starting point: none of the three can start. Original figure, generated with `figuras/02-redundancia.py`.](figuras/02-redundancia.svg){#fig-enunciado-redundancia fig-alt="Two panels with boxes and arrows. Redundant precedence: arrows from A to B and from B to E, and a curved dashed arrow from A to E; below, “superfluous, but not an error”. Cycle: three red boxes, A at the top, C at the bottom right, and B at the bottom left, with red arrows from A to C, from C to B, and from B to A; below, “none can start: it is an error”."}
 
-::: {.callout-tip .ejemplo #ejemplo-enunciado-mudanza-depurar title="Ejemplo reproducible · La redundancia de la mudanza"}
-**Datos.** La tabla de la mudanza tal como sale de leer todas las frases, con A → E incluida: E tiene como predecesoras A, B, C y D.
+::: {.callout-tip .ejemplo #ejemplo-enunciado-mudanza-depurar title="Reproducible example · The lab move's redundancy"}
+**Data.** The lab move table as it comes out of reading all the phrases, with A → E included: E has A, B, C, and D as predecessors.
 
-**Predice.** ¿Qué dirá la validación? ¿Será correcta la tabla al compararla con el enunciado?
+**Predict.** What will the validation say? Will the table be correct when compared with the statement?
 
-[Abrir: la tabla de la mudanza con A → E](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&t=A%2C3%2C%2C%3BB%2C2%2CA%2C%3BC%2C2%2CA%2C%3BD%2C5%2C%2C%3BE%2C1%2CA%252C%2520B%252C%2520C%252C%2520D%2C%3BF%2C3%2CE%252C%2520H%2C%3BG%2C1%2CE%2C%3BH%2C1%2CD%2C&nota=en){.abrir target="_blank"}
+[Open: the lab move table with A → E](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&t=A%2C3%2C%2C%3BB%2C2%2CA%2C%3BC%2C2%2CA%2C%3BD%2C5%2C%2C%3BE%2C1%2CA%252C%2520B%252C%2520C%252C%2520D%2C%3BF%2C3%2CE%252C%2520H%2C%3BG%2C1%2CE%2C%3BH%2C1%2CD%2C&nota=en){.abrir target="_blank"}
 
-Después pulsa **Comprobar** y, por último, **Ver la tabla depurada**.
+Then press **Check** and, finally, **Show the cleaned table**.
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-La validación da un aviso: «A → E es redundante: A → B → E ya la implica». Al pulsar el aviso, el portal marca ese camino. También indica las actividades iniciales y finales: «Iniciales: A, D · Finales: F, G». Al comprobar, la tabla es correcta, con el aviso de la redundancia: coincide con la del enunciado en todo lo que implica. La tabla depurada es la misma sin A en las predecesoras de E.
+The validation gives a warning: “A → E is redundant: A → B → E already implies it.” When you click the warning, the portal marks that path. It also gives the start and end activities: “Start: A, D · End: F, G.” When checked, the table is correct, with the warning about the redundancy: it matches the statement's in everything it implies. The cleaned table is the same without A among E's predecessors.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-enunciado-congreso title="Ejercicio · El congreso"}
-Un departamento organiza un congreso con siete tareas: elegir la fecha y la sede (A), enviar las invitaciones a los ponentes (B), diseñar la web del congreso (C), abrir las inscripciones (D), contratar el catering (E), imprimir el programa (F) y celebrar el congreso (G). El enunciado dice:
+:::: {.callout-note .ejercicio #ejercicio-enunciado-congreso title="Exercise · The conference"}
+A department is organizing a conference with seven tasks: choose the date and the venue (A), send the invitations to the speakers (B), design the conference website (C), open registration (D), hire the catering (E), print the program (F), and hold the conference (G). The statement says:
 
-> B sigue a A, y C no puede empezar hasta que acabe A. Las invitaciones no se envían hasta que la web está terminada, porque llevan su enlace. D empieza cuando acaban B y C. Antes de E hay que hacer D, para saber cuántas personas vienen. Una vez terminado B, se puede hacer F. E y F pueden ir en paralelo. E y F preceden a G. Resumiendo: todo empieza por A y G es lo último.
+> B follows A, and C cannot start until A has finished. The invitations are not sent until the website is finished, because they include its link. D starts when B and C have finished. Before E, D must be done, so that we know how many people are coming. Once B is finished, F can be done. E and F can run in parallel. E and F precede G. In short, everything starts with A and G is the last task.
 
-1. Un compañero ha leído «B sigue a A» como B → A. Con el resto de las frases bien leídas, ¿qué le pasa a su tabla?
-2. Escribe la tabla bien leída, por predecesoras, con todas las precedencias que dan las frases.
-3. ¿Qué precedencias son redundantes? Escribe la tabla depurada.
+1. A classmate has read “B follows A” as B → A. With the rest of the phrases read correctly, what happens to their table?
+2. Write the correctly read table, by predecessors, with all the precedences the phrases give.
+3. Which precedences are redundant? Write the cleaned table.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Tiene un ciclo: A → C (C espera a A), C → B (las invitaciones esperan a la web) y B → A. Ninguna de las tres actividades podría empezar.
-2. A: ninguna; B: A, C; C: A; D: B, C; E: D; F: B; G: E, F. «Todo empieza por A» y «G es lo último» no añaden ninguna precedencia necesaria: A es la única inicial y G la única final.
-3. A → B es redundante, porque A → C → B ya la implica; y C → D, porque C → B → D. La tabla depurada es: A: ninguna; B: C; C: A; D: B; E: D; F: B; G: E, F. Fíjate en que la frase que más cuesta leer, «B sigue a A», es justo la que da una precedencia redundante: bien leída, sobra; mal leída, rompe el proyecto.
+1. It has a cycle: A → C (C waits for A), C → B (the invitations wait for the website), and B → A. None of the three activities could start.
+2. A: none; B: A, C; C: A; D: B, C; E: D; F: B; G: E, F. “Everything starts with A” and “G is the last task” add no necessary precedence: A is the only start activity and G the only end activity.
+3. A → B is redundant, because A → C → B already implies it; and so is C → D, because of C → B → D. The cleaned table is: A: none; B: C; C: A; D: B; E: D; F: B; G: E, F. Notice that the phrase that is hardest to read, “B follows A”, is exactly the one that gives a redundant precedence: read correctly, it is superfluous; misread, it breaks the project.
 </details>
 ::::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- Un enunciado da tres tipos de información: actividades, duraciones y frases de dependencia. Cada frase de dependencia da una o varias precedencias A → B.
-- La misma precedencia se dice de muchas maneras, y hay que leerla en el sentido correcto. «En paralelo», «a la vez» y los recursos compartidos no dan precedencias.
-- La tabla se escribe por predecesoras, por sucesoras o como matriz. En la matriz, una fila vacía es una actividad inicial y una columna vacía, una final.
-- Una precedencia redundante es la que otras ya implican: no es un error, pero conviene quitarla antes de dibujar. La tabla sin redundancias es la tabla depurada.
-- Un ciclo es un error: el proyecto no se podría completar. Casi siempre viene de una frase leída al revés.
+- A statement gives three kinds of information: activities, durations, and dependency phrases. Each dependency phrase gives one or more precedences A → B.
+- The same precedence can be said in many ways, and it has to be read in the right direction. “In parallel”, “at the same time”, and shared resources do not give precedences.
+- The table is written by predecessors, by successors, or as a matrix. In the matrix, an empty row is a start activity and an empty column, an end activity.
+- A redundant precedence is one that others already imply: it is not an error, but it is worth removing before drawing. The table without redundancies is the cleaned table.
+- A cycle is an error: the project could not be completed. It almost always comes from a phrase read the wrong way around.
 
-**Puedes seguir cuando** sepas pasar un enunciado corto a una tabla de predecesoras depurada, sin ciclos, y justificar cada precedencia con una frase del enunciado.
+**You can move on when** you can turn a short statement into a cleaned predecessor table, with no cycles, and justify each precedence with a phrase from the statement.
 
-Para seguir el recorrido básico, continúa por el [capítulo «La red ROY»](03-roy.qmd), donde la tabla depurada se convierte en una red.
+To follow the basic track, continue with [Chapter “The activity-on-node network”](03-roy.qmd), where the cleaned table becomes a network.
 
-## Cierre y reducción transitiva [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-enunciado-transitiva}
+## Transitive closure and reduction [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-enunciado-transitiva}
 
-Las ideas de la sección -@sec-enunciado-validar tienen nombre en la teoría de grafos. Una tabla de precedencias es un **grafo dirigido**: las actividades son los vértices y cada precedencia X → Y es un arco. Si la tabla es válida, el grafo no tiene ciclos: es un **grafo dirigido acíclico**, o **DAG** por sus siglas en inglés (*directed acyclic graph*). Es el nombre con el que aparece en cualquier texto de algoritmos, y el que usaremos en el nivel avanzado de los capítulos siguientes.
+The ideas in Section -@sec-enunciado-validar have names in graph theory. A precedence table is a **directed graph**: the activities are the vertices and each precedence X → Y is an arc. If the table is valid, the graph has no cycles: it is a **directed acyclic graph**, or **DAG**. That is the name it goes by in any algorithms text, and the one we will use in the advanced level of the following chapters.
 
-- El **cierre transitivo** del grafo es el grafo que tiene un arco X → Y siempre que se pueda ir de X a Y siguiendo arcos. Contiene todas las precedencias, las escritas y las transitivas.
-- Una **reducción transitiva** es un grafo con el menor número de arcos que tiene el mismo cierre transitivo. Es la tabla depurada.
+- The **transitive closure** of the graph is the graph that has an arc X → Y whenever you can get from X to Y by following arcs. It contains all the precedences, those written and the transitive ones.
+- A **transitive reduction** is a graph with the fewest arcs that has the same transitive closure. It is the cleaned table.
 
-Dos tablas describen el mismo proyecto si tienen el mismo cierre transitivo, aunque una tenga redundancias y la otra no. Por eso el portal no compara la tabla del alumno con la del enunciado casilla a casilla, sino por lo que implican las dos: una tabla con redundancias que, por lo demás, coincide se da por buena, con un aviso por cada redundancia.
+Two tables describe the same project if they have the same transitive closure, even if one has redundancies and the other does not. That is why the portal does not compare the student's table with the statement's cell by cell, but by what the two imply: a table with redundancies that otherwise matches is accepted, with a warning for each redundancy.
 
-**La reducción es única si no hay ciclos.** En un grafo sin ciclos, un arco X → Y es redundante si y solo si hay otro camino de X a Y. Si se quitan a la vez todos los arcos redundantes, el cierre no cambia. Cualquier camino que usara un arco quitado se puede desviar por un camino más largo que lo evita, y como en un grafo sin ciclos los caminos no pueden alargarse indefinidamente, el desvío termina usando solo arcos que se quedan. Así que hay una sola tabla depurada. Con ciclos no es así: en un grafo con los seis arcos posibles entre A, B y C, tanto A → B → C → A como A → C → B → A conservan el cierre, y ninguna de las dos es mejor que la otra. Es otra razón para corregir los ciclos antes de depurar.
+**The reduction is unique if there are no cycles.** In a graph with no cycles, an arc X → Y is redundant if and only if there is another path from X to Y. If all the redundant arcs are removed at once, the closure does not change. Any path that used a removed arc can be rerouted along a longer path that avoids it, and since in a graph with no cycles paths cannot grow indefinitely, the detour ends up using only arcs that stay. So there is only one cleaned table. With cycles that is not so: in a graph with all six possible arcs between A, B, and C, both A → B → C → A and A → C → B → A preserve the closure, and neither is better than the other. It is another reason to correct cycles before cleaning up.
 
-**El algoritmo de Roy y Warshall.** Para calcular el cierre transitivo de una matriz hay un algoritmo clásico, que Bernard Roy publicó en 1959 y Stephen Warshall en 1962, de forma independiente [@roy1959b; @warshall1962; citados en @bouyssou2019, p. 5]. Se escribe la matriz de forma que la casilla (X, Y) vale 1 si X → Y. Ojo: es la **traspuesta** de la matriz del portal, que pone la actividad en la fila y su predecesora en la columna. El algoritmo toma cada actividad K, una tras otra, y para cada par (X, Y) aplica una regla: si X llega a K y K llega a Y, entonces X llega a Y.
+**The Roy–Warshall algorithm.** To calculate the transitive closure of a matrix there is a classic algorithm, which Bernard Roy published in 1959 and Stephen Warshall in 1962, independently [@roy1959b; @warshall1962; cited in @bouyssou2019, p. 5]. The matrix is written so that cell (X, Y) is 1 if X → Y. Watch out: it is the **transpose** of the portal's matrix, which puts the activity in the row and its predecessor in the column. The algorithm takes each activity K, one after another, and for each pair (X, Y) applies one rule: if X reaches K and K reaches Y, then X reaches Y.
 
 ```
-para cada actividad K:
-    para cada actividad X:
-        para cada actividad Y:
-            si M[X][K] = 1 y M[K][Y] = 1, entonces M[X][Y] ← 1
+for each activity K:
+    for each activity X:
+        for each activity Y:
+            if M[X][K] = 1 and M[K][Y] = 1, then M[X][Y] ← 1
 ```
 
-Al terminar, M es el cierre transitivo. Con n actividades, el algoritmo hace n³ comprobaciones, y no necesita que la tabla esté ordenada. Si hay un ciclo, lo delata: alguna actividad acaba llegando a sí misma, y la casilla (X, X) de su diagonal vale 1.
+At the end, M is the transitive closure. With n activities, the algorithm makes n³ checks, and it does not need the table to be sorted. If there is a cycle, it gives it away: some activity ends up reaching itself, and the cell (X, X) on its diagonal is 1.
 
-El portal usa otro método, más directo cuando no hay ciclos. Primero ordena las actividades de modo que cada una vaya después de sus predecesoras (un **orden topológico**, que veremos en el capítulo [](#sec-roy){.capitulo}). Después recorre ese orden al revés: lo que alcanza una actividad es lo que alcanzan sus sucesoras, más las propias sucesoras. Y marca X → Y como redundante si desde X se llega a otra predecesora de Y.
+The portal uses another method, more direct when there are no cycles. First it orders the activities so that each one comes after its predecessors (a **topological order**, which we will see in Chapter [](#sec-roy){.capitulo}). Then it goes through that order backward: what an activity reaches is what its successors reach, plus the successors themselves. And it marks X → Y as redundant if from X you can reach another predecessor of Y.
 
-:::: {.callout-note .ejercicio #ejercicio-enunciado-warshall title="Ejercicio · Roy y Warshall a mano"}
-Un proyecto tiene cuatro actividades y estas precedencias: A → B, A → C, B → C y C → D.
+:::: {.callout-note .ejercicio #ejercicio-enunciado-warshall title="Exercise · Roy–Warshall by hand"}
+A project has four activities and these precedences: A → B, A → C, B → C, and C → D.
 
-1. Escribe la matriz M (fila X, columna Y, un 1 si X → Y) y aplica el algoritmo con K = A, B, C y D, por ese orden. ¿Qué casillas pasan de 0 a 1, y con qué K?
-2. ¿Hay alguna precedencia redundante? Escribe la tabla depurada.
+1. Write the matrix M (row X, column Y, a 1 if X → Y) and apply the algorithm with K = A, B, C, and D, in that order. Which cells change from 0 to 1, and with which K?
+2. Is there any redundant precedence? Write the cleaned table.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Al principio hay un 1 en (A, B), (A, C), (B, C) y (C, D).
-    - K = A: ninguna actividad llega a A, así que no cambia nada.
-    - K = B: A llega a B, y B llega a C; pero (A, C) ya vale 1.
-    - K = C: llegan a C las actividades A y B, y C llega a D. Pasan a valer 1 las casillas (A, D) y (B, D).
-    - K = D: D no llega a nadie, así que no cambia nada.
+1. At the start there is a 1 in (A, B), (A, C), (B, C), and (C, D).
+    - K = A: no activity reaches A, so nothing changes.
+    - K = B: A reaches B, and B reaches C; but (A, C) is already 1.
+    - K = C: activities A and B reach C, and C reaches D. Cells (A, D) and (B, D) become 1.
+    - K = D: D reaches nobody, so nothing changes.
 
-    El cierre transitivo añade A → D y B → D: precedencias que nadie escribió, pero que la tabla exige.
-2. A → C es redundante: sin ella, A sigue llegando a C por A → B → C. La tabla depurada tiene A → B, B → C y C → D: es una cadena.
+    The transitive closure adds A → D and B → D: precedences that nobody wrote, but that the table requires.
+2. A → C is redundant: without it, A still reaches C through A → B → C. The cleaned table has A → B, B → C, and C → D: it is a chain.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-enunciado-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-enunciado-ampliaciones}
 
-**Electrona: un enunciado sin frases de dependencia.** Al abrir la pestaña «Del enunciado a la tabla», el portal muestra Electrona. Describe las once fases de fabricación de un producto XYZ, y ninguna frase dice qué espera a qué: todas las precedencias hay que deducirlas de lo que hace cada fase. Es el tipo de enunciado más parecido a un proyecto real, en el que nadie escribe las precedencias por nosotros.
+**Electrona: a statement with no dependency phrases.** When you open the “From statement to table” tab, the portal shows Electrona. It describes the eleven production stages of a product XYZ, and no phrase says what waits for what: all the precedences have to be deduced from what each stage does. It is the kind of statement closest to a real project, in which nobody writes the precedences for us.
 
-:::: {.callout-note .ejercicio #ejercicio-enunciado-electrona title="Ejercicio · Electrona"}
-Las fases de fabricación del producto XYZ, con su duración en días, son: A) aprovisionamiento de materiales para fabricar los componentes X e Y (3); B) puesta a punto de la maquinaria que elabora los componentes X, Y y Z (1); C) aprovisionamiento de materiales para fabricar el componente Z (2); D) fabricar el componente Y (7); E) fabricar el componente Z (5); F) fabricar el componente X (6); G) transportar el componente X a la segunda sección (1); H) ensamblar los componentes Y y Z (2); I) transportar el subproducto YZ, ya ensamblado, a la segunda sección (1); J) ensamblar el componente X con el subproducto YZ, para obtener el producto final XYZ (3); K) envasado del producto (1).
+:::: {.callout-note .ejercicio #ejercicio-enunciado-electrona title="Exercise · Electrona"}
+The production stages of product XYZ, with their durations in days, are: A) procurement of materials to make components X and Y (3); B) set-up of the machinery that makes components X, Y and Z (1); C) procurement of materials to make component Z (2); D) make component Y (7); E) make component Z (5); F) make component X (6); G) carry component X to the second section (1); H) assemble components Y and Z (2); I) carry the assembled YZ subproduct to the second section (1); J) assemble component X with the YZ subproduct to obtain the final product XYZ (3); K) packaging of the product (1).
 
-Escribe la tabla por predecesoras, justificando cada precedencia con lo que hace la fase.
+Write the table by predecessors, justifying each precedence by what the stage does.
 
-[Abrir: Electrona en el portal](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=ej5&nota=en){.abrir target="_blank"}
+[Open: Electrona in the portal](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=ej5&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-- A, B y C no esperan a nadie.
-- D (fabricar Y) espera a sus materiales y a la maquinaria: A, B. F (fabricar X), igual: A, B. E (fabricar Z) espera a la maquinaria y a sus materiales: B, C.
-- G (transportar X) espera a que X esté fabricado: F.
-- H (ensamblar Y y Z) espera a los dos componentes: D, E. I (transportar YZ) espera al ensamblaje: H.
-- J (ensamblaje final, en la segunda sección) espera a que hayan llegado X e YZ: G, I.
-- K (envasar) espera al producto final: J.
+- A, B, and C do not wait for anyone.
+- D (make Y) waits for its materials and for the machinery: A, B. F (make X), the same: A, B. E (make Z) waits for the machinery and for its materials: B, C.
+- G (carry X) waits for X to be made: F.
+- H (assemble Y and Z) waits for both components: D, E. I (carry YZ) waits for the assembly: H.
+- J (final assembly, in the second section) waits for X and YZ to have arrived: G, I.
+- K (package) waits for the final product: J.
 
-Es la tabla que el portal da por correcta. Pulsa **Comprobar** con tu tabla para compararla.
+This is the table the portal accepts as correct. Press **Check** with your table to compare it.
 </details>
 ::::
 
-**Matrices y grafos.** El algoritmo de Roy y Warshall no es una rareza: Roy publicó a finales de los años cincuenta varios resultados pioneros sobre conexión y transitividad en grafos, en los mismos años en que desarrollaba el método de los potenciales del capítulo [](#sec-redes){.capitulo} [@bouyssou2019, p. 5].
+**Matrices and graphs.** The Roy–Warshall algorithm is no oddity: in the late 1950s Roy published several pioneering results on connectivity and transitivity in graphs, in the same years in which he was developing the potentials method of Chapter [](#sec-redes){.capitulo} [@bouyssou2019, p. 5].
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Enunciado al azar.** En el selector **Enunciado**, la opción **Enunciado al azar** escribe uno nuevo en uno de cuatro contextos (reformar una vivienda, lanzar un producto, organizar un congreso o mudar un laboratorio) y en tres niveles. En el difícil, el texto va en prosa, sin letras, con un recurso compartido y una precedencia redundante escrita a propósito.
-- **Abrir la tabla depurada** directamente como red ROY, como red PERT o en el taller, con los botones de debajo de la validación. Es el paso a los capítulos [](#sec-roy){.capitulo} y [](#sec-pert){.capitulo}.
-- **Preparar un enunciado.** El profesorado puede pegar su propio texto, subrayarlo y escribir la solución, y compartirlo con un enlace. Se explica en el capítulo [](#sec-taller-enunciado){.capitulo}.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Random statement.** In the **Statement** selector, the **Random statement** option writes a new one in one of four contexts (refurbishing an apartment, launching a product, organizing a conference, or moving a laboratory) and at three levels. At the hard level, the text is in prose, with no letters, with a shared resource and a redundant precedence written in on purpose.
+- **Open the cleaned table** directly as an activity-on-node network, as an activity-on-arrow network, or in the workshop, with the buttons below the validation. It is the step to Chapters [](#sec-roy){.capitulo} and [](#sec-pert){.capitulo}.
+- **Prepare a statement.** Teachers can paste their own text, underline it, write the solution, and share it with a link. This is explained in Chapter [](#sec-taller-enunciado){.capitulo}.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::
