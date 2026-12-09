@@ -128,7 +128,7 @@ The exam, `examen.html`, has its own parameters, after `#`:
 | `ed` | `aon`, `aoa` | In the detective part, the network: AON (by default) or AOA |
 | `mi` | number | The form on screen, counting from 0 (Form A) |
 
-The header, the extras, the paper, the scale, and the marks also travel in the link (`eh`, `ea`, `pp`, `es`, `pt`): they are chosen on the page. The scale, `es`, is `10` (without the parameter), `20`, or `100`. The Moodle bank, `moodle.html`, only reads `v=moodle`, `lang`, and `nota` from its address; the rest is chosen on the page.
+The header, the extras, the paper, the scale, and the points also travel in the link (`eh`, `ea`, `pp`, `es`, `pt`): they are chosen on the page. The scale, `es`, is `10` (without the parameter), `20`, or `100`. The Moodle bank, `moodle.html`, only reads `v=moodle`, `lang`, and `nota` from its address; the rest is chosen on the page.
 
 ## What can be exported {#sec-direcciones-exportar}
 

@@ -27,7 +27,7 @@ We will write a precedence as **A → B**: A has to finish before B starts. It i
 
 This is the *Moving a laboratory* statement, one of those that come with the portal:
 
-> A research group is moving to a new building. First, someone has to take an inventory of the equipment (A, 3 days). Once the inventory is done, the glassware can be packed and the equipment disconnected: packing the glassware (B) takes 2 days and disconnecting and packing the large equipment (C) another 2 days. B and C use the same university van, but the order does not matter. Meanwhile, the technical service has to get the new laboratory ready (D, 5 days); D can run in parallel with A, B and C. The move starts when B, C and D have finished: moving everything (E) takes 1 day. Obviously, the move cannot start before the inventory. As soon as the new laboratory is ready, someone has to check its safety (H, 1 day). F and G follow E: installing and calibrating the equipment (F) takes 3 days and unpacking the glassware (G), 1 day. Before the equipment is installed, the safety check must be done.
+> A research group is moving to a new building. First, someone has to take an inventory of the equipment (A, 3 days). Once the inventory is done, the glassware can be packed and the equipment disconnected: packing the glassware (B) takes 2 days and disconnecting and packing the large equipment (C) another 2 days. B and C use the same university van, but the order does not matter. Meanwhile, the technical service has to get the new laboratory ready (D, 5 days); D can run in parallel with A, B, and C. The move starts when B, C, and D have finished: moving everything (E) takes 1 day. Obviously, the move cannot start before the inventory. As soon as the new laboratory is ready, someone has to check its safety (H, 1 day). F and G follow E: installing and calibrating the equipment (F) takes 3 days and unpacking the glassware (G), 1 day. Before the equipment is installed, the safety check must be done.
 
 ::: {.callout-tip .ejemplo #ejemplo-enunciado-mudanza title="Reproducible example · The lab move, phrase by phrase"}
 **Data.** The statement of the lab move.
@@ -46,19 +46,19 @@ There are eight activities, A to H; the statement does not present them in alpha
 | Phrase | Precedences |
 |---|---|
 | “Once the inventory is done, the glassware can be packed and the equipment disconnected” | A → B, A → C |
-| “The move starts when B, C and D have finished” | B → E, C → E, D → E |
+| “The move starts when B, C, and D have finished” | B → E, C → E, D → E |
 | “Obviously, the move cannot start before the inventory” | A → E |
 | “As soon as the new laboratory is ready, someone has to check its safety” | D → H |
 | “F and G follow E” | E → F, E → G |
 | “Before the equipment is installed, the safety check must be done” | H → F |
 
-Two phrases give none: the one about the van and “D can run in parallel with A, B and C”. And A → E is correct, but it did not need to be written; in Section -@sec-enunciado-validar we will see why.
+Two phrases give none: the one about the van and “D can run in parallel with A, B, and C”. And A → E is correct, but it did not need to be written; in Section -@sec-enunciado-validar we will see why.
 </details>
 :::
 
 Figure -@fig-enunciado-ruta shows the tour at the step for the phrase about the move: the fragment underlined in the text, what it gives at the top right, and the table as it stands up to that step.
 
-![The lab move in the “Step by step” tour of “From statement to table”, at step 13 of 26: the phrase “The move starts when B, C and D have finished” underlined in the text, the three precedences it gives, and the table up to that step, with the row for E highlighted. Portal screenshot, generated with `figuras/02-capturas.cjs`.](figuras/02-ruta.png){#fig-enunciado-ruta fig-alt="Two-column screenshot. On the left, the text of the lab move statement with the phrase “The move starts when B, C and D have finished” boxed in yellow. On the right, at the top, the “Dependency phrase” box says that the phrase gives B → E, C → E, and D → E; in the middle, the player at step 13 of 26; at the bottom, the table up to this step: A Inventory 3 with no predecessors; B Pack glassware 2, A; C Pack equipment 2, A; D Prepare the lab 5 with no predecessors; E Move, with no duration yet, with predecessors B, C, and D, row highlighted."}
+![The lab move in the “Step by step” tour of “From statement to table”, at step 13 of 26: the phrase “The move starts when B, C, and D have finished” underlined in the text, the three precedences it gives, and the table up to that step, with the row for E highlighted. Portal screenshot, generated with `figuras/02-capturas.cjs`.](figuras/02-ruta.png){#fig-enunciado-ruta fig-alt="Two-column screenshot. On the left, the text of the lab move statement with the phrase “The move starts when B, C, and D have finished” boxed in yellow. On the right, at the top, the “Dependency phrase” box says that the phrase gives B → E, C → E, and D → E; in the middle, the player at step 13 of 26; at the bottom, the table up to this step: A Inventory 3 with no predecessors; B Pack glassware 2, A; C Pack equipment 2, A; D Prepare the lab 5 with no predecessors; E Move, with no duration yet, with predecessors B, C, and D, row highlighted."}
 
 ::: {.callout-note .en-app title="In the portal · From statement to table, “Practice”"}
 [Explore the lab move in “Practice”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){.explorar target="_blank"}

@@ -211,7 +211,7 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 - [18.2 Choosing the parts](18-examen.qmd#sec-examen-partes)
 - [18.3 The project](18-examen.qmd#sec-examen-proyecto)
 - [18.4 Several forms](18-examen.qmd#sec-examen-modelos)
-- [18.5 Header, extras and paper](18-examen.qmd#sec-examen-cabecera)
+- [18.5 Header, extras, and paper](18-examen.qmd#sec-examen-cabecera)
 - [18.6 Printing](18-examen.qmd#sec-examen-imprimir)
 - [18.7 Two links](18-examen.qmd#sec-examen-enlaces)
 - [18.8 Marking with the guide](18-examen.qmd#sec-examen-corregir)

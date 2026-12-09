@@ -2,7 +2,7 @@
 
 <!-- Generado por traduccion/en-citas.cjs; se reescribe en cada ejecución. -->
 
-674 citas entre “ ”: 499 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 165 que no están en el portal (3459 textos del portal en «en»).
+674 citas entre “ ”: 499 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 165 que no están en el portal (3458 textos del portal en «en»).
 
 ## Con otras mayúsculas
 

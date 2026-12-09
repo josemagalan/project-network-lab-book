@@ -18,7 +18,7 @@ The examples in the first part of the book are fixed: Mecánicas, Electrona, and
 
 Changing the level, the mode, or the type keeps the seed, but starts from scratch: what was typed is lost, and the portal asks about this too. Changing the language or the notation does not change the exercise.
 
-The **More options** drop-down has the rest, and its label says what it holds for each type: in Calculation, “More options: seed, Customize, what to find and statement”; in Probability, “seed, Customize and what to find”; in Lags, only “seed”; in the others, “seed and Customize”.
+The **More options** drop-down has the rest, and its label says what it holds for each type: in Calculation, “More options: seed, Customize, what to find, and statement”; in Probability, “seed, Customize, and what to find”; in Lags, only “seed”; in the others, “seed and Customize”.
 
 - **Seed**, to type a specific one, from 1 to 999,999. It is the way for two people to see the same exercise without passing each other a link.
 - **Customize**, in every type except Lags, to set the parameters of the table instead of a level: from 4 to 30 activities, from 1.0 to 3.0 predecessors per activity on average when the table is drawn (the redundant ones are removed afterward, so the final table has fewer: at Hard, about 1.4 instead of 2), the dummies of the minimum AOA network (only up to 16 activities, and at most a third of them), from 1 to 3 critical paths, and a whole-number maximum duration from 2 to 30. **Generate** looks for a table like that. If the values do not fit together, the portal says so before searching; if it finds none, it says what failed most and what it is best to relax.
@@ -86,7 +86,7 @@ Both modes give the same exercise. What changes is what you see while solving it
 
 ::: {.callout-caution .ojo title="Watch out: Exam mode is a self-assessment"}
 - In Calculation, Probability, Monte Carlo, and Lags, the portal says so on the page itself: there are no marks, hints, or solution link until you hand in, but **the seed reproduces the exercise**. The same goes for the other types. With the same seed in Practice you see the solution, and the **Practice** button opens the same exercise, empty.
-- **A “handed-in” link can be forged.** The mode, what was typed, and the hand-in go in the address. Anyone who can read it can prepare a link with everything right and the handed-in mark, without having solved anything.
+- **A “handed-in” link can be forged.** The mode, what was typed, and the hand-in go in the address. Anyone who can read it can prepare a link with everything right and the handed-in score, without having solved anything.
 - That is why a link from “Exercises” **never counts as evidence for a grade**. For a grade, use a Moodle quiz (Chapter [](#sec-moodle){.capitulo}) or a paper exam (Chapter [](#sec-examen){.capitulo}).
 :::
 
@@ -130,7 +130,7 @@ Three details of the marking in Calculation:
 
 - **An empty cell** counts as not answered, and it carries nothing forward: the cells that depend on it are judged with the correct value.
 - **The critical activities** are judged with the student's total floats, if they have written them: an activity is critical if its total float is 0.
-- **The critical paths** are judged with the critical activities checked and the student's duration: they are worth as many marks as there are paths that follow from their checks, and leaving one unwritten also lowers the score. Each path that is not critical, repeated, or badly written loses one mark, without going below zero.
+- **The critical paths** are judged with the critical activities checked and the student's duration: they are worth as many points as there are paths that follow from their checks, and leaving one unwritten also lowers the score. Each path that is not critical, repeated, or badly written loses one point, without going below zero.
 
 ::: {.callout-caution .ojo title="Watch out"}
 An unchecked **Critical** box is an answer: “not critical”. Whoever leaves the column empty gets the noncritical activities right and the critical ones wrong. If you only want to practice the times, uncheck **Floats** and **Critical paths** in **What to find**. In Lags the same happens with the critical activity and critical relationship boxes.
