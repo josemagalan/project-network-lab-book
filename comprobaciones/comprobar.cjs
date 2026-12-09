@@ -128,6 +128,12 @@ function comprobarEnlaces(dir, lista) {
       // examen.html tiene su propio estado (js/exam-app.js): decode avisa de cualquier clave o valor que no vale.
       const { warning } = require(path.join(dir, 'js', 'exam-app.js')).decode(u.hash);
       if (warning) { anotar('error', `el examen no acepta este estado: ${url}`, archivo, linea); continue; }
+      // Sin nota, el examen en español abre la notación de los apuntes (exam-app.js, F6d E8): el libro la escribe.
+      const h = new URLSearchParams(u.hash.slice(1));
+      if ((h.get('lang') || lang || 'es') !== 'en' && !h.has('nota')) {
+        anotar('error', `sin nota: en español el portal abre la notación de los apuntes, no ES · EF · LS · LF (añadir nota=en): ${url}`, archivo, linea);
+        continue;
+      }
     } else if (u.hash && pagina !== 'index.html') {
       const { warning } = urlstate.decode(u.hash);
       if (warning === 'malformed' || warning === 'unknownParam') {
@@ -135,7 +141,8 @@ function comprobarEnlaces(dir, lista) {
         continue;
       }
       // Lo que el portal decide cuando el enlace no lo dice ha cambiado con el tiempo (F6c, F6d, D2): el libro lo escribe.
-      if (pagina === 'moodle.html' || pagina === 'examen.html') {
+      // (examen.html va por la rama de arriba, que hace la misma comprobación.)
+      if (pagina === 'moodle.html') {
         const h = new URLSearchParams(u.hash.slice(1));
         if ((h.get('lang') || lang || 'es') !== 'en' && !h.has('nota')) {
           anotar('error', `sin nota: en español el portal abre la notación de los apuntes, no ES · EF · LS · LF (añadir nota=en): ${url}`, archivo, linea);
@@ -154,8 +161,10 @@ function comprobarEnlaces(dir, lista) {
           anotar('error', `paso sin rl: el portal renumera los pasos de los enlaces antiguos (rl=1 en la red ROY, rl=2 en la PERT): ${url}`, archivo, linea);
           continue;
         }
-        if (v === 'ex' && h.has('sd') && !h.has('gv')) {
-          anotar('error', `ejercicio con semilla sin gv: si el generador cambia, el portal abriría otro ejercicio sin avisar (añadir gv=1): ${url}`, archivo, linea);
+        // «Desfases» (xk=lag) tiene su propio generador y su versión, lgv (T056).
+        const gen = h.get('xk') === 'lag' ? 'lgv' : 'gv';
+        if (v === 'ex' && h.has('sd') && !h.has(gen)) {
+          anotar('error', `ejercicio con semilla sin ${gen}: si el generador cambia, el portal abriría otro ejercicio sin avisar (añadir ${gen}=1): ${url}`, archivo, linea);
           continue;
         }
         if (v === 'unc' && !h.has('ue')) anotar('notice', `«Duraciones inciertas» sin ue: abre Mecánicas con tres tiempos`, archivo, linea);

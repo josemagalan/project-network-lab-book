@@ -17,6 +17,7 @@ function read(name) {
     assert.equal(new Set(ids).size, ids.length, `${name}: identificadores duplicados`);
     assert.ok(!/quarto-unresolved-ref|katex-error|\?@(?:sec|fig)-/.test(html), `${name}: referencia sin resolver`);
     assert.ok(!/<!--\s*(?:Seguimiento interno|BORRADOR|PENDIENTE)/.test(html), `${name}: seguimiento interno en la página (va en memoria/seguimiento/)`);
+    assert.ok(!/<!--\s*EN:/.test(html), `${name}: un comentario <!-- EN: … --> en la página (lo quita filtros/sin-en.lua)`);
     cache.set(name, {html, ids: new Set(ids)});
   }
   return cache.get(name);

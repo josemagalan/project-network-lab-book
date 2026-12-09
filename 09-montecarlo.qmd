@@ -16,6 +16,8 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 ### Un problema de examen
 
+<!-- EN: la Primitiva se queda (está explicada aquí); las figuras 09-boleto y 09-loteria, con rótulos en inglés -->
+
 Para quien no la conozca: la Primitiva es una lotería pública española, con sorteos varios días a la semana. En cada sorteo se sacan de un bombo, al azar, 6 bolas distintas de las 49 que hay, numeradas del 1 al 49; aparte se sortean un número complementario y el reintegro, que aquí no cuentan. Quien juega marca 6 números en un bloque del boleto y gana un premio si acierta al menos tres; acertar los seis es una posibilidad entre C(49, 6) = 13 983 816. En el bloque, los números están colocados en una cuadrícula de diez filas y cinco columnas; en este capítulo, como en la figura -@fig-mc-boleto.
 
 Al primer autor de este libro le pusieron este problema, cuando era estudiante, en un examen de Estadística. ¿Con qué probabilidad tres de los seis números que salen forman una diagonal de tres casillas, en un sentido o en el otro, como 11, 22 y 33 o 27, 36 y 45?
@@ -83,7 +85,7 @@ Mecánicas tiene once actividades, nueve de ellas inciertas (H y K duran siempre
 | 4 | 1,47 | 4,13 | 5,37 | 8,21 | 3,92 | 3,35 | 1,94 | 1,16 | 3,53 | 13,73 | B E I J K |
 | 5 | 2,25 | 3,77 | 2,07 | 8,11 | 4,51 | 4,93 | 2,38 | 1,46 | 2,49 | 13,64 | B F I J K |
 
-Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimales, y la del proyecto se calcula sin redondear: al sumar las celdas puede salir una centésima de diferencia). En la primera, el camino crítico es el de las medias, B → E → I → J → K: 2,97 + 4,49 + 1,69 + 3,55 + 1 = 13,70 días. En la segunda, C se alarga hasta 6,11 días y el crítico es C → G → I → J → K, un camino que en la red de las medias tiene 2,67 días de holgura (14,17 − 11,50). En la quinta, F dura 4,93 y manda B → F → I → J → K, el casi crítico de los capítulos [](#sec-tres){.capitulo} y [](#sec-tcl){.capitulo} (en el 6, el camino con 1 día de holgura). En cada réplica hay al menos un camino crítico; cuál es, cambia de una a otra.
+Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimales, y la del proyecto se calcula sin redondear: al sumar las celdas puede salir una centésima de diferencia). En la primera, el camino crítico es el de las medias, B → E → I → J → K: 2,97 + 4,49 + 1,69 + 3,55 + 1 = 13,70 días. En la segunda, C se alarga hasta 6,11 días y el crítico es C → G → I → J → K, un camino que en la red de las medias tiene 2,67 días de holgura (14,17 − 11,50). En la quinta, F dura 4,93 y manda B → F → I → J → K, el casi crítico de los capítulos [](#sec-tres){.capitulo} y [](#sec-tcl){.capitulo} (en el [](#sec-holguras){.capitulo}, el camino con 1 día de holgura). En cada réplica hay al menos un camino crítico; cuál es, cambia de una a otra.
 
 **Los empates.** Si en una réplica dos caminos duran lo mismo y son los más largos, los dos son críticos, y todas sus actividades tienen holgura total 0. Con duraciones continuas casi no pasa; con duraciones enteras o discretas pasa a menudo. El portal cuenta como críticas, en cada réplica, todas las actividades con holgura total 0.
 
@@ -154,7 +156,7 @@ Para cumplir el 90 % de las veces, el taller tiene que prometer 16,7 días, o 17
 
 ### Dónde se pierde el medio día
 
-El capítulo [](#sec-roy){.capitulo} anunció que la **convergencia** de caminos volvería con las duraciones inciertas. Aquí está. En la red de Mecánicas, I es convergente: empieza cuando terminan E, F y G. En la red de las medias empieza el día 7,67; en la simulación, su comienzo medio es el día 8,13. Cada réplica espera a la última de sus tres predecesoras, y la media de la última es mayor que la última de las medias. Lo mismo pasa en K, que espera a D, H y J: empieza de media el día 13,66, frente al 13,17 de la red de las medias. Casi todo el medio día de retraso esperado se pierde en la convergencia de I. Es la fusión de caminos del capítulo [](#sec-tcl){.capitulo}, ahora dentro de la red.
+El capítulo [](#sec-roy){.capitulo} anunció que la **convergencia** de caminos volvería con las duraciones inciertas. Aquí está. En la red de Mecánicas, I es convergente: empieza cuando terminan E, F y G. En la red de las medias empieza en el instante 7,67; en la simulación, su comienzo medio es 8,13. Cada réplica espera a la última de sus tres predecesoras, y la media de la última es mayor que la última de las medias. Lo mismo pasa en K, que espera a D, H y J: empieza de media en 13,66, frente al 13,17 de la red de las medias. Casi todo el medio día de retraso esperado se pierde en la convergencia de I. Es la fusión de caminos del capítulo [](#sec-tcl){.capitulo}, ahora dentro de la red.
 
 **Con discretas, la curva va a saltos.** En el ejemplo de Klastorin, el 60 % de las veces el proyecto dura exactamente 25 semanas, la duración máxima. Por eso el P50, el P80 y el P90 valen los tres 25: la función de distribución salta de 0,4 a 1 justo ahí.
 
@@ -244,7 +246,7 @@ Diez veces: de ± 0,28 a ± 0,03. La vista **Convergencia** dibuja la media, P(d
 <summary>**Ver la solución**</summary>
 
 1. Media: ± 1,96 · 1,54/√1 000 ≈ ± 0,095. Probabilidad: ± 1,96 · √(0,83 · 0,17/1 000) ≈ ± 0,023.
-2. n = 1,96² · 0,81 · 0,19/0,005² ≈ 23 650 réplicas: unas 25 000, o directamente 100 000. Con 0,83, la de 1 000 réplicas, saldrían 21 682: cerca de 0,8, el resultado cambia poco con p.
+2. n = 1,96² · 0,81 · 0,19/0,005² ≈ 23 649 réplicas: unas 25 000, o directamente 100 000. Con 0,83, la de 1 000 réplicas, saldrían 21 682: cerca de 0,8, el resultado cambia poco con p.
 3. ± 1,96 · √(0,25/400) ≈ ± 0,049. La regla de Williams da ± 0,1, el doble: es una cota prudente, fácil de calcular de cabeza.
 </details>
 ::::
@@ -307,7 +309,7 @@ K, I y J, B, E, F, C y G, D, A y H, con los valores de la tabla de arriba. K tie
 
 ## La crucialidad [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-crucialidad}
 
-El ejemplo (a) de Williams del ejercicio anterior enseña el primer límite de la criticidad: solo mira **probabilidades**, no cuánto alarga el proyecto cada actividad. A es crítica el 99 % de las veces, pero el riesgo está en B. Y hay un segundo límite: si A pasa a durar 10 o 20 días (ejemplo b), o 2 o 99 (ejemplo c), su peso en el proyecto cambia por completo, y la criticidad sigue en 99 % y 1 %. Engaña y no distingue situaciones muy distintas [@williams2002, pp. 105–107]. Hay un tercero: con recursos limitados, el camino crítico deja de estar bien definido, y con él la criticidad [@williams2002, p. 107]; el capítulo -@sec-recursos vuelve sobre ello (sección -@sec-recursos-limitados).
+El ejemplo (a) de Williams del ejercicio anterior enseña el primer límite de la criticidad: solo mira **probabilidades**, no cuánto alarga el proyecto cada actividad. A es crítica el 99 % de las veces, pero el riesgo está en B. Y hay un segundo límite: si A pasa a durar 10 o 20 días (ejemplo b), o 2 o 99 (ejemplo c), su peso en el proyecto cambia por completo, y la criticidad sigue en 99 % y 1 %. Engaña y no distingue situaciones muy distintas [@williams2002, pp. 105–107]. Hay un tercero: con recursos limitados, el camino crítico deja de estar bien definido, y con él la criticidad [@williams2002, p. 107]; el capítulo [](#sec-recursos){.capitulo} vuelve sobre ello (sección -@sec-recursos-limitados).
 
 Por eso Williams propuso otro índice, que Bowers llamó **crucialidad**: la correlación entre la duración de la actividad y la del proyecto [@williams1992; citado por @williams2002, p. 107]. Si el proyecto se alarga cuando se alarga la actividad y se acorta cuando se acorta, la actividad explica buena parte de la incertidumbre del proyecto. Con los ejemplos de Williams, la cuenta exacta del portal da:
 
@@ -513,7 +515,7 @@ A, con 0,97, frente a 0,21 de B. Con Pearson, al revés: 0,01 y 1,00. El tornado
 
 **Varios hitos.** Si el proyecto tiene varias fechas comprometidas, la crucialidad hay que medirla respecto a cada una, no solo respecto al final [@williams2002, p. 113].
 
-**Reservas.** La crucialidad y la holgura sirven también para repartir las reservas de tiempo entre las actividades [@williams2002, p. 114]. El capítulo -@sec-recursos vuelve sobre los colchones (o amortiguadores) de la cadena crítica (sección -@sec-recursos-colchones).
+**Reservas.** La crucialidad y la holgura sirven también para repartir las reservas de tiempo entre las actividades [@williams2002, p. 114]. El capítulo [](#sec-recursos){.capitulo} vuelve sobre los colchones (o amortiguadores) de la cadena crítica (sección -@sec-recursos-colchones).
 
 **Simulación, aprendizaje automático y explicabilidad.** Los índices de este capítulo resumen cada actividad en un solo número. Santos et al. [-@santos2023] proponen ir más allá. Con las réplicas de una simulación de Montecarlo ajustan un modelo de aprendizaje automático que predice el resultado del proyecto (su duración, o si cumplirá el plazo) a partir de las duraciones de las actividades, y lo explican con los **valores de Shapley** (SHAP), que reparten la predicción de cada réplica entre las actividades de forma justa, como se reparte el pago de un juego cooperativo entre sus jugadores. Lo hacen dentro del control del proyecto con el valor ganado, y en dos sentidos. El **análisis hacia delante**, desde un punto del avance, señala qué actividades, y con qué duraciones, deciden que el proyecto llegue bien a un punto posterior: sirve para decidir y replanificar. El **análisis hacia atrás**, en un punto de control, reparte entre las actividades la responsabilidad de la situación actual [@santos2023, p. 10]. Frente a la criticidad y la crucialidad, combina la importancia de cada actividad con su incertidumbre, recoge las interacciones entre actividades y da información de cada réplica, que después se puede agregar [@santos2023, p. 12]. Además, no depende del tipo de modelo ni de las distribuciones de las duraciones.
 

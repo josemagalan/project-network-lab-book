@@ -76,7 +76,7 @@ Con las fechas de la mudanza del capítulo [](#sec-tiempos){.capitulo}:
 2. Repite el cálculo con D de 3 días (ejercicio [](#ejercicio-tiempos-sucesos)).
 3. En la mudanza con D de 3 días, escribe los caminos de Inicio a Fin con su holgura y comprueba con ellos la holgura total de D, H y G.
 
-[Abrir: la mudanza con D de 3 días, paso de la holgura total](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=24&rl=1&nota=en){.abrir target="_blank"}
+[Abrir: la mudanza con D de 3 días, paso de la holgura total](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=24&rl=1&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
 
 <details>
 <summary>**Ver la solución**</summary>
@@ -110,7 +110,7 @@ Pero un suceso crítico no hace crítica a la actividad que sale de él. Para qu
 
 **Predice.** ¿Qué actividades son críticas? ¿Cuántos caminos críticos hay? ¿Dónde se separan y dónde se juntan?
 
-[Abrir: el camino crítico de la mudanza](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=28&rl=1&nota=en){.abrir target="_blank"}
+[Abrir: el camino crítico de la mudanza](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=28&rl=1&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
 
 <details>
 <summary>**Ver el resultado**</summary>
@@ -238,7 +238,7 @@ El enlace abre la ruta guiada con C de 5 días, con el botón **¿Y si…?** ya 
 | 5 | 0 | 0 | 5 | 7 | 13 | B → E → I → J → K y C → G → I → J → K |
 | 6 | 0 | 0 | 6 | 8 | 14 | C → G → I → J → K |
 
-Hay dos umbrales. G empieza más tarde a partir de 4 días, cuando el aumento pasa de la holgura libre de C (1); el proyecto, a partir de 6, cuando pasa de la holgura total (3). Con 3 días, la holgura de C baja, pero la de G no: G también espera a B, que acaba el día 3. Con 6, B y E ya tienen holgura.
+Hay dos umbrales. G empieza más tarde a partir de 4 días, cuando el aumento pasa de la holgura libre de C (1); el proyecto, a partir de 6, cuando pasa de la holgura total (3). Con 3 días, la holgura de C baja, pero la de G no: G también espera a B, que acaba en el instante 3. Con 6, B y E ya tienen holgura.
 </details>
 :::
 

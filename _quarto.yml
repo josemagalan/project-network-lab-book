@@ -119,7 +119,7 @@ book:
 
 lang: es
 libro-version: "0.8"                         # borrador; la 1.0 será la primera edición archivada en Zenodo
-libro-revision: "7 de diciembre de 2026"     # fecha de la última revisión; cambiarla con cada versión
+libro-revision: "9 de diciembre de 2026"     # fecha de la última revisión; cambiarla con cada versión
 portal-url: https://josemagalan.github.io/project-network-lab/
 
 language:   # etiquetas accesibles
@@ -134,6 +134,7 @@ link-citations: true
 filters:
   - filtros/numeracion.lua   # número de ejemplos y ejercicios y referencias a ellos
   - filtros/version.lua      # <meta name="libro-version"> para comentarios.js
+  - filtros/sin-en.lua       # quita los comentarios <!-- EN: … --> de la edición inglesa
 
 crossref:
   fig-title: Figura

@@ -106,7 +106,7 @@ paquete de trabajo|work package||[@demeulemeester2002, p. 15]||14
 valor ganado (EV)|earned value (EV)||[@pmi2025, guía, pp. 169 y 207]||14
 cronograma ganado (ES)|earned schedule (ES)||[@lipke2003]||14
 RCPSP estocástico|stochastic resource-constrained project scheduling problem (stochastic RCPSP)||[@demeulemeester2002, p. 559]||14
-actividad final|end activity|final activit|||1
+actividad final|end activity|end activit|||1
 actividad inicial|start activity|start activit|||1
 cierre transitivo|transitive closure|transitive closure|||2
 reducción transitiva|transitive reduction|transitive reduction|||2

@@ -55,6 +55,8 @@ El botón **Ajustes**, arriba a la derecha, tiene tres opciones:
 
 El portal sigue el tema claro u oscuro del sistema operativo.
 
+<!-- EN: reescribir: en inglés, un enlace sin notación ya abre la anglosajona; lo de «en español, la española» se dice como aviso para quien comparta enlaces en español -->
+
 **Los ajustes viajan en el enlace,** no se guardan en el navegador (la portada y la página del profesorado recuerdan el idioma; el laboratorio, si el enlace no lo dice, toma el del navegador). Un enlace sin notación abre la del idioma: en español, la española; en inglés, la anglosajona. Cambiar el idioma en **Ajustes** no cambia la notación. Este libro usa la anglosajona, y por eso sus enlaces llevan la notación, casi siempre `nota=en`. Los botones de la portada y de la página del profesorado no la llevan: quien entre por ellos en español verá tᵢ, fᵢ…, no las siglas de las figuras del libro. La caja, si el enlace no dice nada, es la de 7 campos.
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Las dos notaciones»"}
@@ -64,6 +66,8 @@ El enlace abre la pasada hacia atrás de Mecánicas con la caja de 4 campos, que
 :::
 
 ::: {.callout-caution .ojo title="Ojo"}
+<!-- EN: reescribir: en inglés el riesgo es el contrario (una asignatura con la notación española) -->
+
 Si una asignatura usa una notación, conviene que todos sus enlaces la lleven: `nota=es` o `nota=en`. Quien abra un enlace sin ella verá la del idioma de la página, que puede no ser la de clase.
 :::
 

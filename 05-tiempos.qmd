@@ -222,7 +222,7 @@ Supón que preparar el laboratorio nuevo, D, dura 3 días en lugar de 5. La red 
 2. Deduce de los sucesos las cuatro fechas de D y de H.
 3. Comprueba el resultado con la red ROY en el taller.
 
-[Abrir: la mudanza con D de 3 días en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=29&rl=1&nota=en){.abrir target="_blank"}
+[Abrir: la mudanza con D de 3 días en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C3%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=29&rl=1&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
 
 <details>
 <summary>**Ver la solución**</summary>

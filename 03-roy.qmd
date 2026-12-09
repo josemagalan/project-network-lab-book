@@ -39,7 +39,7 @@ En Mecánicas del Sureste son 14 precedencias, 4 iniciales (A, B, C y D) y 1 fin
 
 **Predice.** ¿Cuántos nodos tendrá la red ROY? ¿Cuántas flechas? ¿Qué actividades saldrán de Inicio y cuáles llegarán a Fin?
 
-[Abrir: la mudanza en el taller, como red ROY](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=5&rl=1&nota=en){.abrir target="_blank"}
+[Abrir: la mudanza en el taller, como red ROY](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad&step=5&rl=1&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
 
 En el capítulo [](#sec-enunciado){.capitulo} se llegaba a esta misma red desde «Del enunciado a la tabla», con el botón **Red ROY (M1)** de la tabla depurada.
 

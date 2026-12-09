@@ -144,7 +144,7 @@ A 8 días, A → E → I → J → K y B → E → I → J → K tienen todas su
 
 **Acortar gasta las holguras.** A 9 días, todas las actividades son críticas menos H, que conserva 3 días de holgura total, y hay cinco caminos críticos (figura -@fig-coste-gantt). El plan es más corto, pero también más frágil: si las duraciones son inciertas, cuantos más caminos críticos, más probable es que alguno se retrase (capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo}). Es la otra cara de la reserva del capítulo [](#sec-caso){.capitulo}: acortar el plan o guardar margen.
 
-![Gantt de Mecánicas acortada a 9 días, tal como lo dibuja la pestaña: todas las barras son críticas (en rojo) salvo H, con 3 días de holgura en trazos. Captura del portal, generada con `figuras/12-capturas.cjs`.](figuras/12-gantt.png){#fig-coste-gantt fig-alt="Diagrama de Gantt con once barras y un eje de 0 a 9 días. En rojo: A y B de 0 a 1, C de 0 a 2, D de 0 a 8, E y F de 1 a 4, G de 2 a 4, I de 4 a 6, J de 6 a 8 y K de 8 a 9. En azul, H de 4 a 5, con una línea de trazos hasta el día 8."}
+![Gantt de Mecánicas acortada a 9 días, tal como lo dibuja la pestaña: todas las barras son críticas (en rojo) salvo H, con 3 días de holgura en trazos. Captura del portal, generada con `figuras/12-capturas.cjs`.](figuras/12-gantt.png){#fig-coste-gantt fig-alt="Diagrama de Gantt con once barras y un eje de 0 a 9 días. En rojo: A y B de 0 a 1, C de 0 a 2, D de 0 a 8, E y F de 1 a 4, G de 2 a 4, I de 4 a 6, J de 6 a 8 y K de 8 a 9. En azul, H de 4 a 5, con una línea de trazos hasta 8."}
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-gantt title="Ejemplo reproducible · Mecánicas a 9 días"}
 **Datos.** Mecánicas con costes, con la fila de 9 días elegida, la red ROY y el Gantt.
@@ -234,7 +234,7 @@ Con 7, **9 días** (136): compensan los pasos de 2, 3, 4 y 6, pero no el de 8. L
 
 **Puedes seguir cuando** sepas aplicar la regla paso a paso a una red pequeña y encontrar, con costes indirectos, la duración de coste total mínimo.
 
-Para seguir el recorrido básico, continúa por el capítulo -@sec-recursos, que empieza también con Mecánicas del Sureste.
+Para seguir el recorrido básico, continúa por el [capítulo «Recursos»](13-recursos.qmd), que empieza también con Mecánicas del Sureste.
 
 ## Cuando la regla no da el mínimo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-optimo}
 
@@ -340,7 +340,7 @@ Todo urgente: 6 días y 20 + 19 + 5 + 14 + 2 = 60. El atajo alarga primero A, la
 
 **Un problema que se sigue estudiando.** El coste–tiempo de este capítulo, con rectas y días enteros, es el punto de partida de una literatura muy amplia: opciones discretas para cada actividad, la calidad como tercer objetivo, duraciones y costes inciertos, y métodos exactos, heurísticos y metaheurísticos (algoritmos genéticos, colonias de hormigas). Dos revisiones sirven de entrada. @zhou2013 clasifican los métodos en matemáticos, heurísticos y metaheurísticos (p. 1091) y tratan el paso a un problema de tiempo, coste y calidad (p. 1092), con ejemplos de construcción. @hosseinpour2023 repasan los algoritmos de los últimos quince años y las formas de tratar la incertidumbre, borrosa, probabilística, por intervalos o robusta (p. 141), y la extensión con la calidad (p. 144).
 
-**Acortar con recursos.** La intensificación supone que los recursos que se añaden existen: otro turno necesita personas, y un proveedor urgente, que lo haya. Cuando los recursos son limitados, el problema cambia: es el capítulo -@sec-recursos.
+**Acortar con recursos.** La intensificación supone que los recursos que se añaden existen: otro turno necesita personas, y un proveedor urgente, que lo haya. Cuando los recursos son limitados, el problema cambia: es el capítulo [](#sec-recursos){.capitulo}.
 
 **Intensificar o solapar.** La guía del PMI compara las dos técnicas de compresión: la intensificación cuesta dinero y puede aumentar el riesgo; la ejecución rápida, solapar, puede obligar a rehacer trabajo y exige más coordinación [@pmi2025, guía, pp. 196–197]. Las dos acortan el camino crítico; ninguna sirve fuera de él.
 

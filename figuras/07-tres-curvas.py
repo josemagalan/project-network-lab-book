@@ -93,7 +93,7 @@ linea(X0, Y0, X1, Y0)
 for d in range(A, B + 1):
     linea(sx(d), Y0, sx(d), Y0 + 5)
     texto(sx(d), Y0 + 21, d, 13, 400, SUAVE)
-texto((X0 + X1) / 2, Y0 + 42, 'duración de A (días)', 13, 400, SUAVE)
+texto((X0 + X1) / 2, Y0 + 42, 'duración de A (semanas)', 13, 400, SUAVE)
 linea(sx(M), Y0, sx(M), Y1 - 4, TINTA, 1.3)
 texto(sx(M) - 6, Y1 + 6, 'm = 6', 13, 600, TINTA, 'end')
 linea(sx(MEDIA_PERT), Y0, sx(MEDIA_PERT), Y1 + 16, TINTA, 1.3, '5 4')

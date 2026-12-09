@@ -21,7 +21,7 @@ Los cuatro son **proyectos**. La guía del Project Management Institute (PMI), u
 
 Dirigir un proyecto obliga a atender muchos frentes a la vez. La guía del PMI los agrupa en siete **dominios de desempeño**: gobernanza, alcance (con la calidad), cronograma, finanzas, interesados, recursos y riesgo [@pmi2025, estándar, p. 37]. Este libro trata de uno de ellos, el del **cronograma**, lo que tradicionalmente se llama en español **gestión del plazo**. El cronograma es el plan que dice cómo y cuándo entregará el proyecto lo que se ha comprometido a entregar [@pmi2025, guía, p. 47]. Las redes, las fechas, las holguras y la probabilidad de cumplir un plazo, todo lo que veremos, son herramientas de ese dominio.
 
-La gestión del plazo es esencial, pero es solo una parte del trabajo de quien dirige un proyecto. También tiene que decidir qué se entrega y con qué calidad, cuánto cuesta y cómo se financia, quién hace el trabajo y con qué medios, qué esperan las personas y organizaciones afectadas, qué riesgos amenazan al proyecto y cómo se toman las decisiones. Y esos frentes no son independientes: el alcance, el cronograma y las finanzas están tan ligados que un cambio en uno suele afectar a los otros [@pmi2025, guía, p. 57]. Detrás de cada fecha que calculemos hay, por tanto, decisiones de alcance, de coste y de recursos. Algunos capítulos rozan esa frontera: el 12 relaciona el plazo con el coste, y el 13, con los recursos.
+La gestión del plazo es esencial, pero es solo una parte del trabajo de quien dirige un proyecto. También tiene que decidir qué se entrega y con qué calidad, cuánto cuesta y cómo se financia, quién hace el trabajo y con qué medios, qué esperan las personas y organizaciones afectadas, qué riesgos amenazan al proyecto y cómo se toman las decisiones. Y esos frentes no son independientes: el alcance, el cronograma y las finanzas están tan ligados que un cambio en uno suele afectar a los otros [@pmi2025, guía, p. 57]. Detrás de cada fecha que calculemos hay, por tanto, decisiones de alcance, de coste y de recursos. Algunos capítulos rozan esa frontera: el [](#sec-coste){.capitulo} relaciona el plazo con el coste, y el [](#sec-recursos){.capitulo}, con los recursos.
 
 Para planificar un proyecto se descompone en **actividades**: trabajos con un comienzo y un fin que se pueden asignar y medir. Cada actividad tiene una **duración**, el tiempo que se estima que tardará. Y entre las actividades hay **precedencias**: relaciones de dependencia, lógicas o temporales, que condicionan el orden en que pueden empezar o terminar. La más sencilla es que una actividad no pueda empezar hasta que termine otra: no se pueden poner azulejos en una pared antes de levantarla. Levantar la pared es la actividad **predecesora**; poner los azulejos, la **sucesora**; y la relación entre ellas es **de fin a comienzo**.
 
@@ -58,7 +58,7 @@ Pueden empezar el primer día A, B, C y D: ninguna aparece como sucesora de otra
 
 La forma más habitual de mostrar un plan es el **diagrama de Gantt**: una barra por actividad sobre un eje de tiempo. Cada barra empieza el día en que empieza la actividad y es tan larga como su duración. La figura -@fig-redes-gantt es el Gantt de Mecánicas del Sureste, con cada actividad empezando lo antes posible.
 
-![Diagrama de Gantt de barras de Mecánicas del Sureste. Cada actividad empieza lo antes posible; el proyecto termina el día 13. Figura propia, generada con `figuras/01-gantt.py`.](figuras/01-gantt.svg){#fig-redes-gantt fig-alt="Diagrama de Gantt con once barras horizontales, de A a K, sobre un eje de días de 0 a 13. A, B, C y D empiezan en 0 y duran 2, 3, 2 y 8 días. E, F y G empiezan en 3 y duran 4, 3 y 2. H e I empiezan en 7 y duran 1 y 2. J empieza en 9 y dura 3. K empieza en 12 y dura 1, hasta el día 13."}
+![Diagrama de Gantt de barras de Mecánicas del Sureste. Cada actividad empieza lo antes posible; el proyecto termina a los 13 días. Figura propia, generada con `figuras/01-gantt.py`.](figuras/01-gantt.svg){#fig-redes-gantt fig-alt="Diagrama de Gantt con once barras horizontales, de A a K, sobre un eje de días de 0 a 13. A, B, C y D empiezan en 0 y duran 2, 3, 2 y 8 días. E, F y G empiezan en 3 y duran 4, 3 y 2. H e I empiezan en 7 y duran 1 y 2. J empieza en 9 y dura 3. K empieza en 12 y dura 1, hasta el día 13."}
 
 El Gantt responde bien a la pregunta *¿cuándo?*: qué se hace cada día y cuándo termina todo. Pero un Gantt de barras, sin flechas entre ellas, no dice *quién espera a quién*. Y para saber si una actividad puede retrasarse hace falta saberlo.
 
@@ -66,15 +66,15 @@ El Gantt responde bien a la pregunta *¿cuándo?*: qué se hace cada día y cuá
 En el Gantt, C ocupa los dos primeros días, de 0 a 2, y después no empieza nada hasta 3.
 
 1. Mirando solo el Gantt, ¿cuántos días puede retrasarse C sin que termine más tarde el proyecto?
-2. Ahora sabes, por la tabla, que la única sucesora de C es G, y que la única sucesora de G es I, que empieza el día 7. ¿Cuántos días puede retrasarse C?
+2. Ahora sabes, por la tabla, que la única sucesora de C es G, y que la única sucesora de G es I, que empieza a los 7 días. ¿Cuántos días puede retrasarse C?
 3. Imagina que C precediera a E en lugar de a G. ¿Cambia la respuesta? Fíjate en que todo lo que viene detrás de E (H, I, J y K) empieza justo cuando termina lo anterior.
 
 <details>
 <summary>**Ver la solución**</summary>
 
 1. No se puede saber. El Gantt dice cuándo está programada C, pero no qué actividades la esperan.
-2. Tres días. Si C termina el día 5, G puede ir del 5 al 7, y I sigue empezando el día 7. Con un día más, I empezaría el 8 y todo lo que la sigue se retrasaría.
-3. Sí: solo un día. E empieza el día 3 porque espera a B; si C acabara el día 3, E seguiría empezando a tiempo. Pero un día más retrasaría E y, con ella, H, I, J y K. Y, sin embargo, el Gantt sería el mismo: G seguiría empezando el día 3, porque también espera a B, y ninguna barra temprana se movería. Con las mismas barras, C tiene 3 días de margen en una red y 1 en la otra.
+2. Tres días. Si C termina a los 5 días, G puede ir de 5 a 7, e I sigue empezando a los 7. Con un día más, I empezaría a los 8 y todo lo que la sigue se retrasaría.
+3. Sí: solo un día. E empieza a los 3 días porque espera a B; si C acabara a los 3, E seguiría empezando a tiempo. Pero un día más retrasaría E y, con ella, H, I, J y K. Y, sin embargo, el Gantt sería el mismo: G seguiría empezando a los 3 días, porque también espera a B, y ninguna barra temprana se movería. Con las mismas barras, C tiene 3 días de margen en una red y 1 en la otra.
 
 El margen de una actividad no depende de su barra, sino de quién la espera. Ese margen se llama **holgura**, y se calcula en el capítulo [](#sec-holguras){.capitulo}. Para calcularla, primero hay que dibujar las esperas: eso es una red.
 </details>

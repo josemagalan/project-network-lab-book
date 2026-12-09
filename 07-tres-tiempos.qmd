@@ -15,7 +15,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 ¿Cuánto tardarías en escribir un informe?
 
-Domínguez Machuca et al. abren así el tema, y suponen que la respuesta será «depende» [@machuca1995, p. 336]. Hasta ahora, cada actividad de Mecánicas del Sureste tenía una duración fija: E dura 4 días, F dura 3. Pero nadie sabe de antemano cuánto va a tardar una actividad que todavía no se ha hecho. Como vimos en el capítulo [](#sec-redes){.capitulo}, *PERT* a secas es el método que estima la duración de cada actividad con tres valores.
+Domínguez Machuca et al. abren así el tema, y suponen que la respuesta será «depende» [@machuca1995, p. 336]<!-- EN: se queda solo Domínguez Machuca: opinión o ejemplo suyo, sin pareja inglesa -->. Hasta ahora, cada actividad de Mecánicas del Sureste tenía una duración fija: E dura 4 días, F dura 3. Pero nadie sabe de antemano cuánto va a tardar una actividad que todavía no se ha hecho. Como vimos en el capítulo [](#sec-redes){.capitulo}, *PERT* a secas es el método que estima la duración de cada actividad con tres valores.
 
 **Por qué tres.** Los creadores del PERT, al planificar el programa Polaris, pidieron a los ingenieros tres estimaciones de cada actividad en lugar de una. Querían despegarlos del calendario que ya conocían y recoger más información sobre la dificultad y la variabilidad de cada actividad [@malcolm1959, pp. 650–651]. Las estimaciones las dan quienes mejor conocen la actividad: expertos o las personas que la van a hacer [@nicholas2012, p. 247].
 
@@ -301,14 +301,14 @@ Esto importa en los capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.ca
 ::: {.callout-tip .ejemplo #ejemplo-tres-betas title="Ejemplo reproducible · Las dos betas de A"}
 **Datos.** La actividad A del proyecto de Klastorin, (2, 6, 14), con la beta clásica superpuesta.
 
-**Predice.** ¿Cuál de las dos betas tiene la joroba más alta? ¿Cuál tiene más varianza?
+**Predice.** ¿Cuál de las dos betas tiene el pico más alto? ¿Cuál tiene más varianza?
 
 [Abrir: A con la beta clásica superpuesta](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&ue=kl&uc=1&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
 
-La beta clásica es más estrecha y tiene la joroba más alta: tiene menos varianza, 4, frente a 4,89 de la beta-PERT. La tabla de comparación lo resume: fórmula del PERT 6,67 y 4; beta-PERT 6,67 y 4,89; beta clásica 6,54 y 4; triangular 7,33 y 6,22. Sus dos últimas filas dan la probabilidad de no pasar de m y de la media del PERT: con la beta-PERT, 0,417 y 0,525; con la triangular, 0,333 y 0,440. Con la cola a la derecha, la media no deja la mitad de la probabilidad a cada lado.
+La beta clásica es más estrecha y tiene el pico más alto: tiene menos varianza, 4, frente a 4,89 de la beta-PERT. La tabla de comparación lo resume: fórmula del PERT 6,67 y 4; beta-PERT 6,67 y 4,89; beta clásica 6,54 y 4; triangular 7,33 y 6,22. Sus dos últimas filas dan la probabilidad de no pasar de m y de la media del PERT: con la beta-PERT, 0,417 y 0,525; con la triangular, 0,333 y 0,440. Con la cola a la derecha, la media no deja la mitad de la probabilidad a cada lado.
 </details>
 :::
 
@@ -332,7 +332,7 @@ La beta clásica es más estrecha y tiene la joroba más alta: tiene menos varia
 
 La figura -@fig-tres-curvas pone las tres curvas juntas con los tiempos de A de Klastorin. Las tres tienen la moda en m, pero la triangular deja la cola derecha mucho más gruesa, y por eso su media se va a 7,33 y su probabilidad de no pasar de la media del PERT baja a 0,440.
 
-![Las tres curvas del portal con los mismos tres tiempos, los de la actividad A de Klastorin (a = 2, m = 6, b = 14): la beta-PERT, la beta clásica de Malcolm et al. y la triangular, con la duración más probable y la media del PERT. Debajo, las cifras de la tabla de comparación del apartado «Tres tiempos». Figura propia, generada con `figuras/07-tres-curvas.py`; las cifras salen del núcleo del portal.](figuras/07-tres-curvas.svg){#fig-tres-curvas fig-alt="Tres curvas entre 2 y 14 días, todas con el máximo en 6. La beta clásica, de trazos grises, es la más alta y estrecha; la beta-PERT, azul, algo más baja; la triangular, ocre, son dos rectas que suben de 2 a 6 y bajan hasta 14, con la cola derecha por encima de las otras dos. Una línea vertical continua marca m = 6 y otra de trazos la media del PERT, 6,67. Debajo, una tabla: beta-PERT, media 6,67, varianza 4,89, P(≤ m) 0,417 y P(≤ 6,67) 0,525; beta clásica, 6,54, 4,00, 0,427 y 0,548; triangular, 7,33, 6,22, 0,333 y 0,440."}
+![Las tres curvas del portal con los mismos tres tiempos, los de la actividad A de Klastorin (a = 2, m = 6, b = 14): la beta-PERT, la beta clásica de Malcolm et al. y la triangular, con la duración más probable y la media del PERT. Debajo, las cifras de la tabla de comparación del apartado «Tres tiempos». Figura propia, generada con `figuras/07-tres-curvas.py`; las cifras salen del núcleo del portal.](figuras/07-tres-curvas.svg){#fig-tres-curvas fig-alt="Tres curvas entre 2 y 14 semanas, todas con el máximo en 6. La beta clásica, de trazos grises, es la más alta y estrecha; la beta-PERT, azul, algo más baja; la triangular, ocre, son dos rectas que suben de 2 a 6 y bajan hasta 14, con la cola derecha por encima de las otras dos. Una línea vertical continua marca m = 6 y otra de trazos la media del PERT, 6,67. Debajo, una tabla: beta-PERT, media 6,67, varianza 4,89, P(≤ m) 0,417 y P(≤ 6,67) 0,525; beta clásica, 6,54, 4,00, 0,427 y 0,548; triangular, 7,33, 6,22, 0,333 y 0,440."}
 
 Con las medias triangulares, Mecánicas dura 16 días, y el camino crítico es **B → F → I → J → K**; B → E → I → J → K se queda en 15,33. Con la beta, el crítico de las medias era el otro. Elegir la curva cambia la duración del plan y puede cambiar el camino crítico.
 

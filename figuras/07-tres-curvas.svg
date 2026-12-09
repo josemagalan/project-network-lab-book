@@ -29,7 +29,7 @@
 <text x="637.5" y="291.0" text-anchor="middle" font-size="13" font-weight="400" fill="#6b6862">13</text>
 <line x1="690.0" y1="270.0" x2="690.0" y2="275.0" stroke="#6b6862" stroke-width="1" stroke-dasharray="0"/>
 <text x="690.0" y="291.0" text-anchor="middle" font-size="13" font-weight="400" fill="#6b6862">14</text>
-<text x="375.0" y="312.0" text-anchor="middle" font-size="13" font-weight="400" fill="#6b6862">duración de A (días)</text>
+<text x="375.0" y="312.0" text-anchor="middle" font-size="13" font-weight="400" fill="#6b6862">duración de A (semanas)</text>
 <line x1="270.0" y1="270.0" x2="270.0" y2="36.0" stroke="#222222" stroke-width="1.3" stroke-dasharray="0"/>
 <text x="264.0" y="46.0" text-anchor="end" font-size="13" font-weight="600" fill="#222222">m = 6</text>
 <line x1="305.0" y1="270.0" x2="305.0" y2="56.0" stroke="#222222" stroke-width="1.3" stroke-dasharray="5 4"/>

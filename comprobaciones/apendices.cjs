@@ -79,7 +79,7 @@ module.exports = function comprobarApendices(raiz, dir, anotar) {
     });
   }
   // Al revés: lo que usan los enlaces del libro está en el apéndice (salvo lo que guarda el portal solo: ans y own).
-  const enApendice = { lab: new Set(['ans', 'own']), exa: new Set(['eh', 'ea', 'pp', 'pt']) };
+  const enApendice = { lab: new Set(['ans', 'own']), exa: new Set(['eh', 'ea', 'pp', 'es', 'pt']) };
   {
     let examen = false;
     for (const l of fs.readFileSync(path.join(raiz, dirArch), 'utf8').split('\n')) {

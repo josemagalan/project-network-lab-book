@@ -2,15 +2,20 @@
 
 El estilo de citas (CSL) siempre escribe «y» («Galán y Izquierdo»), y en los libros de Quarto
 las citas se resuelven al final, así que un filtro Lua no llega a verlas. Este script se ejecuta
-como «post-render» del proyecto y solo toca el texto entre etiquetas, nunca atributos ni código.
+como «post-render» del proyecto y solo toca el texto entre etiquetas, nunca atributos ni código, y solo en
+las páginas con <html lang="es">: en inglés, «y» es una variable («where y is…»).
 No cambia «y» ante diptongo (hie-, hia-, io-…: «y hierro», «y Iowa») ni ante siglas que empiezan
-por H, que se leen «hache» («y HI», holgura independiente).
+por H, que se leen «hache» («y HI», holgura independiente), ni ante los nombres extranjeros con h
+aspirada de H_ASPIRADA («y Hillier»).
 """
 import os
 import re
 import sys
 
-PATRON = re.compile(r'(?<![\w-])y(\s+)(?!H[IÍ](?![a-záéíóúñ]))(?=(?:[Hh])?[IiÍí](?![aeoáéóAEOÁÉÓ]))')
+# Apellidos y nombres extranjeros con h aspirada, que piden «y» («Klastorin y Hillier»).
+H_ASPIRADA = ('Hillier', 'Hill', 'Higgins', 'Hing', 'Hironori', 'Hitchcock')
+PATRON = re.compile(r'(?<![\w-])y(\s+)(?!H[IÍ](?![a-záéíóúñ]))(?!(?:' + '|'.join(H_ASPIRADA) + r')\b)'
+                    r'(?=(?:[Hh])?[IiÍí](?![aeoáéóAEOÁÉÓ]))')
 TROZO = re.compile(r'(<(script|style|pre|code)\b.*?</\2>)|(<[^>]*>)|([^<]+)', re.S | re.I)
 
 
@@ -30,6 +35,10 @@ def main():
         ruta = a if os.path.isabs(a) or os.path.exists(a) else os.path.join(salida, a)
         with open(ruta, encoding='utf-8') as fh:
             antes = fh.read()
+        # Solo en las páginas en español: en una edición inglesa, «y» es una variable («where y is…»).
+        idioma = re.search(r'<html[^>]*\blang="([a-z]+)', antes)
+        if idioma and idioma.group(1) != 'es':
+            continue
         despues = corregir(antes)
         if despues != antes:
             with open(ruta, 'w', encoding='utf-8') as fh:

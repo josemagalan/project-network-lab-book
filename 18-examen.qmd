@@ -170,7 +170,7 @@ En las series de Moodle, un error temprano se paga en todas las preguntas que de
 ## Resumen {.unnumbered #resumen}
 
 - `examen.html` genera, con una semilla, un examen en papel sobre un solo proyecto: el enunciado, la solución y la rúbrica.
-- Se eligen hasta trece partes, con sus apartados y sus puntos. Ninguna parte da lo que pide otra anterior, y los puntos propuestos suman 10.
+- Se eligen hasta trece partes, con sus apartados y sus puntos. Ninguna parte da lo que pide otra anterior, y los puntos propuestos suman la escala elegida (10, 20 o 100).
 - El proyecto del modelo A puede ser una tabla generada, un ejemplo del portal o una tabla propia de hasta 16 actividades. Hasta ocho modelos, cada uno con su proyecto.
 - El enunciado no lleva la semilla. El enlace y el QR para repasar sí, y con ella la solución: empiezan desmarcados.
 - La rúbrica aplica el error consecuente: cada error se penaliza una vez, en la casilla donde empieza.

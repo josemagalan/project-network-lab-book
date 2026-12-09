@@ -59,14 +59,14 @@ $$
 
 Para el 95 %, la tabla da 1,64 o 1,65 (o 1,645, entre las dos), y el plazo sale de 16,44 a 16,45 días. Los ejercicios del portal aceptan las tres.
 
-**Otras preguntas.** Con la misma normal se responde a cualquier pregunta sobre el plazo. Domínguez Machuca et al. lo hacen con un proyecto de media 80 días y varianza 20 [@machuca1995, p. 342]:
+**Otras preguntas.** Con la misma normal se responde a cualquier pregunta sobre el plazo. Domínguez Machuca et al. lo hacen con un proyecto de media 80 días y varianza 20 [@machuca1995, p. 342]<!-- EN: se queda solo Domínguez Machuca: opinión o ejemplo suyo, sin pareja inglesa -->:
 
-- terminar el día 85 o antes: z = 5/√20 = 1,12, y P = 0,8686;
-- terminar después del día 75: 1 − P(duración ≤ 75) = 1 − 0,1314 = 0,8686;
-- terminar entre el día 90 y el 95: P(duración ≤ 95) − P(duración ≤ 90) = 0,9996 − 0,9875 = 0,0121 (un 1,21 %);
+- tardar 85 días o menos: z = 5/√20 = 1,12, y P = 0,8686;
+- tardar más de 75 días: 1 − P(duración ≤ 75) = 1 − 0,1314 = 0,8686;
+- tardar entre 90 y 95 días: P(duración ≤ 95) − P(duración ≤ 90) = 0,9996 − 0,9875 = 0,0121 (un 1,21 %);
 - el plazo con un 80 % de probabilidad: z = 0,84, y 80 + 0,84 · √20 ≈ 84 días.
 
-**Empates de medias.** Si dos caminos empatan en media, el cálculo toma el de **mayor varianza** [@taha2012, p. 263; @klastorin2004, p. 137; @machuca1995, p. 341]<!-- EN: @taha2007, p. 294 -->. Es el más prudente cuando el plazo pasa de la media, que es el caso habitual: entonces da la probabilidad más baja. Con un plazo por debajo de la media es al revés: con media 10 y plazo 9, una desviación típica de 1 da 0,159, y una de 2, 0,309. En el ejemplo de Domínguez Machuca et al. hay dos caminos críticos de 80 días, con varianzas 16 y 20, y se usa 20 [-@machuca1995, p. 342]. El portal hace lo mismo y nombra los demás caminos empatados.
+**Empates de medias.** Si dos caminos empatan en media, el cálculo toma el de **mayor varianza** [@taha2012, p. 263; @klastorin2004, p. 137; @machuca1995, p. 341]<!-- EN: @taha2007, p. 294 -->. Es el más prudente cuando el plazo pasa de la media, que es el caso habitual: entonces da la probabilidad más baja. Con un plazo por debajo de la media es al revés: con media 10 y plazo 9, una desviación típica de 1 da 0,159, y una de 2, 0,309. En el ejemplo de Domínguez Machuca et al. hay dos caminos críticos de 80 días, con varianzas 16 y 20, y se usa 20 [-@machuca1995, p. 342]<!-- EN: se queda solo Domínguez Machuca: opinión o ejemplo suyo, sin pareja inglesa -->. El portal hace lo mismo y nombra los demás caminos empatados.
 
 La idea es tan antigua como el PERT. Malcolm et al. ya calculaban la probabilidad de llegar a tiempo a cada suceso. En su ejemplo, el suceso 50 estaba programado para la semana 82 y se esperaba en la 92, con varianza 38: la probabilidad salía de 0,05, y con valores tan bajos, concluían, el calendario está en peligro [@malcolm1959, p. 658].
 
@@ -88,7 +88,7 @@ Y otros tres que conviene vigilar: en el plazo para una probabilidad, multiplica
 <details>
 <summary>**Ver el resultado**</summary>
 
-El camino crítico de las medias es B → E → I → J → K, con μ = 14,17 y σ² = 1,92. Con el plazo de 16 días, z = 1,32 y P = 0,9066 con la tabla (0,9073 sin redondear z). Para el 90 %, z = 1,28 y el plazo es de 15,94 días. En el primer paso, el portal añade una nota: «Casi crítico: B–F–I–J–K (14)». Es el camino del capítulo [](#sec-holguras){.capitulo} y del 7, y en la sección -@sec-tcl-fusion veremos por qué importa.
+El camino crítico de las medias es B → E → I → J → K, con μ = 14,17 y σ² = 1,92. Con el plazo de 16 días, z = 1,32 y P = 0,9066 con la tabla (0,9073 sin redondear z). Para el 90 %, z = 1,28 y el plazo es de 15,94 días. En el primer paso, el portal añade una nota: «Casi crítico: B–F–I–J–K (14)». Es el camino del capítulo [](#sec-holguras){.capitulo} y del [](#sec-tres){.capitulo}, y en la sección -@sec-tcl-fusion veremos por qué importa.
 </details>
 :::
 
@@ -122,7 +122,7 @@ Hillier y Lieberman resumen el método en **tres aproximaciones** [@hillier2001,
 
 En su ejemplo, el camino crítico de las medias dura 44 semanas, con varianza 9, y el plazo es de 47: z = 1 y P = 0,84. Avisan de que es solo una aproximación grosera y de que, por la primera aproximación, suele exagerar la probabilidad; su protagonista sospecha que la de verdad puede estar entre el 70 y el 80 % [@hillier2001, p. 491].
 
-**¿Cuántas son «muchas»?** Para Hillier y Lieberman y para Nicholas y Steyn, 5 o más [@hillier2001, p. 490; @nicholas2012, p. 271]; según Domínguez Machuca et al., la mayoría de los autores piden 10 o 15 [@machuca1995, p. 341]. El camino crítico de Mecánicas tiene 5 actividades, y una de ellas, K, dura siempre 1 día.
+**¿Cuántas son «muchas»?** Para Hillier y Lieberman y para Nicholas y Steyn, 5 o más [@hillier2001, p. 490; @nicholas2012, p. 271]; según Domínguez Machuca et al., la mayoría de los autores piden 10 o 15 [@machuca1995, p. 341]<!-- EN: se queda solo Domínguez Machuca: opinión o ejemplo suyo, sin pareja inglesa -->. El camino crítico de Mecánicas tiene 5 actividades, y una de ellas, K, dura siempre 1 día.
 
 **Independientes, en qué sentido.** La independencia es la de las duraciones, no la de las precedencias: quiere decir que lo que tarda una actividad no influye en lo que tarda otra, aunque una tenga que esperar a la otra [@nicholas2012, p. 270].
 
@@ -403,9 +403,9 @@ Con cov = 0, a = √8 ≈ 2,83 y α = 0: E[máx] = 20 + 2,83 · 0,399 ≈ 21,13.
 
 **La ley de Parkinson.** El trabajo se estira hasta llenar el tiempo disponible. Klastorin muestra que poner un plazo, aunque sea razonable, puede retrasar el proyecto: si lo que podría terminar antes se estira hasta el plazo, en su ejemplo la duración esperada pasa de 24 a 25 días; y si quien va bien lo deja para el último momento, a 24,3 [@klastorin2004, pp. 153–154]. Schonberger lleva la idea más lejos: si se alargaran las estimaciones para recoger lo que enseña la simulación, la gente trabajaría con los nuevos plazos y el proyecto volvería a retrasarse. Por eso, más que simular, proponía seguir con el camino crítico de siempre y corregir sus fechas con criterio, sabiendo que se quedan cortas [@schonberger1981, p. 68]. Al mismo tiempo, pedía que la simulación de redes se enseñara en los cursos de PERT y CPM, quizá en lugar del PERT de tres tiempos, porque a mano se entiende enseguida [@schonberger1981, p. 70]. La incertidumbre no solo está en las curvas: también en cómo trabaja la gente.
 
-**La agregación de riesgos.** Al sumar n duraciones independientes, la varianza crece como n, pero la desviación típica solo como √n. Un margen para todo el camino puede ser mucho menor que la suma de los márgenes de cada actividad. Es la base de los colchones (o amortiguadores) de la cadena crítica [@nicholas2012, p. 272], que se ven con los recursos en el capítulo -@sec-recursos (sección -@sec-recursos-colchones).
+**La agregación de riesgos.** Al sumar n duraciones independientes, la varianza crece como n, pero la desviación típica solo como √n. Un margen para todo el camino puede ser mucho menor que la suma de los márgenes de cada actividad. Es la base de los colchones (o amortiguadores) de la cadena crítica [@nicholas2012, p. 272], que se ven con los recursos en el capítulo [](#sec-recursos){.capitulo} (sección -@sec-recursos-colchones).
 
-**Comprimir con duraciones inciertas.** Cuando hay que acortar un proyecto con duraciones inciertas, @johnson1990 proponen tres reglas: acortar la actividad del camino crítico de las medias con menor coste por periodo, la de mayor índice de criticidad o la de menor coste esperado por periodo [citados por @klastorin2004, p. 157]. La compresión se ve en el capítulo [](#sec-coste){.capitulo}, y la criticidad, en el 9.
+**Comprimir con duraciones inciertas.** Cuando hay que acortar un proyecto con duraciones inciertas, @johnson1990 proponen tres reglas: acortar la actividad del camino crítico de las medias con menor coste por periodo, la de mayor índice de criticidad o la de menor coste esperado por periodo [citados por @klastorin2004, p. 157]. La compresión se ve en el capítulo [](#sec-coste){.capitulo}, y la criticidad, en el [](#sec-montecarlo){.capitulo}.
 
 **El primer análisis de los supuestos.** @maccrimmon1964 estudiaron con detalle matemático los supuestos del PERT, actividad a actividad y en la red, y midieron sus errores. El «Aprende más» del apartado «El TCL y sus trampas» del portal los cita junto a Schonberger.
 

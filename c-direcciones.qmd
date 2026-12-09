@@ -14,7 +14,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 - `step` cuenta **desde 0**: `step=11` es el «Paso 12» del contador.
 - Los textos (una tabla propia, un enunciado propio, los costes o los recursos) van **empaquetados**: no se escriben a mano, sino que se copian del portal.
 - **Límites.** La dirección admite unos 8000 caracteres. En una tabla propia del taller, cada nombre admite hasta 80 caracteres, cada duración 12 y cada lista de precedencias 200; un enunciado propio, 3000. Lo que pase de ahí se corta, sin aviso, al recargar o compartir.
-- Los enlaces de este libro llevan siempre `nota=en`, porque el libro usa la notación anglosajona (la comprobación del libro lo exige).
+- Los enlaces de este libro llevan siempre `nota=en`, porque el libro usa la notación anglosajona (la comprobación del libro lo exige).<!-- EN: reescribir: en inglés es el valor por defecto; los enlaces lo llevan igual, para no depender de él -->
 
 ## Parámetros comunes {#sec-direcciones-comunes}
 
@@ -135,7 +135,7 @@ La cabecera, los extras, el papel, la escala y los puntos también viajan en el 
 |:--|:--|:--|:--|
 | Un enlace a lo que se ve | Cualquier pestaña | La dirección de la página | -@sec-portal-enlace |
 | Las redes ROY y PERT y el Gantt | **Exportar**, junto a cada red | SVG, PNG (al doble de tamaño), TikZ para copiar o un archivo .tex | -@sec-portal-exportar |
-| La tabla del taller | Taller → **Más opciones** | XML de Microsoft Project y ProjectLibre (y se abre un .xml de esos programas) | -@sec-taller-programas |
+| La tabla del taller, de Desfases y de Recursos | Taller → **Más opciones**; en Desfases y en Recursos, bajo el título de la tabla o bajo «Pegar desde una hoja de cálculo» | XML de Microsoft Project y ProjectLibre, con las relaciones y los desfases o con los recursos (y se abre un .xml de esos programas, también en «Tu tabla» del examen) | -@sec-taller-programas |
 | Un banco de preguntas | `moodle.html` | Moodle XML | -@sec-moodle-generar |
 | Un examen | `examen.html` | Impresión del navegador (también a PDF) y su enlace | -@sec-examen-imprimir |
 | El proyecto de M7 y su simulación | Duraciones inciertas → M7, **Descargar** | Proyecto en JSON y código en Python que repite el Montecarlo | -@sec-mc-ampliaciones |
