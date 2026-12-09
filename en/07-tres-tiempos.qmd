@@ -1,377 +1,375 @@
-# Duraciones inciertas: tres tiempos {#sec-tres}
+# Uncertain durations: three estimates {#sec-tres}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestaña [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&nota=en), apartado «Tres tiempos (M5)», y pestaña [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&nota=en) («Probabilidad (TCL)»).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), tab [Uncertain durations](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&nota=en), section “Three-point estimates (M5)”, and tab [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&nota=en) (“Probability (CLT)”).
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- explicar qué significan las tres estimaciones de una actividad y por qué se piden tres;
-- calcular la media y la varianza de una actividad, y distinguir la duración más probable, la mediana y la media;
-- calcular el proyecto con las medias y la media y la varianza de un camino;
-- decir qué supone el método y en qué capítulo se revisa cada supuesto.
+- explain what the three estimates of an activity mean and why three are asked for;
+- calculate the mean and variance of an activity, and tell apart the most likely duration, the median, and the mean;
+- calculate the project with the means, and the mean and variance of a path;
+- say what the method assumes and in which chapter each assumption is revisited.
 :::
 
-## Una duración, tres estimaciones [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-estimaciones}
+## One duration, three estimates [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-estimaciones}
 
-¿Cuánto tardarías en escribir un informe?
+How long would it take you to write a report?
 
-Domínguez Machuca et al. abren así el tema, y suponen que la respuesta será «depende» [@machuca1995, p. 336]<!-- EN: se queda solo Domínguez Machuca: opinión o ejemplo suyo, sin pareja inglesa -->. Hasta ahora, cada actividad de Mecánicas del Sureste tenía una duración fija: E dura 4 días, F dura 3. Pero nadie sabe de antemano cuánto va a tardar una actividad que todavía no se ha hecho. Como vimos en el capítulo [](#sec-redes){.capitulo}, *PERT* a secas es el método que estima la duración de cada actividad con tres valores.
+Domínguez Machuca et al. open the topic this way, and assume that the answer will be “it depends” [@machuca1995, p. 336, our translation]. Until now, each activity of Mecánicas del Sureste had a fixed duration: E takes 4 days, F takes 3. But no one knows in advance how long an activity that has not been done yet will take. As we saw in Chapter [](#sec-redes){.capitulo}, *PERT* on its own is the method that estimates the duration of each activity with three values.
 
-**Por qué tres.** Los creadores del PERT, al planificar el programa Polaris, pidieron a los ingenieros tres estimaciones de cada actividad en lugar de una. Querían despegarlos del calendario que ya conocían y recoger más información sobre la dificultad y la variabilidad de cada actividad [@malcolm1959, pp. 650–651]. Las estimaciones las dan quienes mejor conocen la actividad: expertos o las personas que la van a hacer [@nicholas2012, p. 247].
+**Why three.** The creators of PERT, when planning the Polaris program, asked the engineers for three estimates of each activity instead of one. They wanted to detach them from the schedule they already knew and to gather more information about the difficulty and variability of each activity [@malcolm1959, pp. 650–651]. The estimates are given by those who know the activity best: experts or the people who are going to do it [@nicholas2012, p. 247].
 
-Las tres estimaciones son:
+The three estimates are:
 
-- la **optimista**, *a*: lo que dura si todo va extremadamente bien [@taha2012, p. 262]<!-- EN: @taha2007, p. 293 -->;
-- la **más probable**, *m*: la duración que más se repetiría si la actividad se hiciera muchas veces [@nicholas2012, p. 248], el punto más alto de la curva [@hillier2001, p. 486]. En estadística, la **moda**;
-- la **pesimista**, *b*: lo que dura si todo va extremadamente mal [@taha2012, p. 262]<!-- EN: @taha2007, p. 293 -->.
+- the **optimistic** one, *a*: how long the activity takes if everything goes extremely well [@taha2007, p. 293];
+- the **most likely** one, *m*: the duration that would come up most often if the activity were done many times [@nicholas2012, p. 248], the highest point of the curve [@hillier2001, p. 486]. In statistics, the **mode**;
+- the **pessimistic** one, *b*: how long it takes if everything goes extremely badly [@taha2007, p. 293].
 
-La más probable puede estar en cualquier punto entre las otras dos [@malcolm1959, p. 651]. Sobre los extremos, los manuales no dicen exactamente lo mismo. Para Hillier y Lieberman, a y b están en los extremos de lo posible [@hillier2001, p. 486]. Para Domínguez Machuca et al., la probabilidad de terminar antes de a, o de pasar de b, es como mucho del 1 % [@machuca1995, p. 337]<!-- EN: añadir @meredith2009, p. 345 (el 99 %) -->. Y para Nicholas y Steyn, la pesimista cuenta con los problemas que es razonable esperar, pero no con catástrofes como un desastre natural [@nicholas2012, p. 248]. Lo que tienen en común es que a y b son poco probables, y m es lo normal.
+The most likely estimate can be anywhere between the other two [@malcolm1959, p. 651]. On the extremes, the textbooks do not say exactly the same thing. For Hillier and Lieberman, a and b are at the extremes of what is possible [@hillier2001, p. 486]. For Domínguez Machuca et al., the probability of finishing before a, or of going beyond b, is at most 1% [@machuca1995, p. 337; @meredith2009, p. 345]. And for Nicholas and Steyn, the pessimistic estimate allows for the problems that can reasonably be expected, but not for catastrophes such as a natural disaster [@nicholas2012, p. 248]. What they have in common is that a and b are unlikely, and m is the normal case.
 
-**La forma de la curva.** Con las tres estimaciones se dibuja una curva de probabilidad con un solo pico, en m, y muy poca probabilidad de llegar a a o a b [@malcolm1959, p. 651]. Lo habitual es que la curva no sea simétrica: casi siempre es más fácil llegar tarde que llegar pronto. Nicholas y Steyn lo explican con un trayecto en coche: si todo va bien, se llega pronto; lo más probable es tardar un poco más; y con un atasco o una avería se puede tardar mucho más [@nicholas2012, p. 245]. La curva tiene entonces una **cola a la derecha**, larga, hacia b.
+**The shape of the curve.** With the three estimates, a probability curve is drawn with a single peak, at m, and very little probability of reaching a or b [@malcolm1959, p. 651]. The curve is usually not symmetric: it is almost always easier to be late than to be early. Nicholas and Steyn explain it with a car trip: if all goes well, you arrive early; most likely, it takes a little longer; and with a traffic jam or a breakdown it can take much longer [@nicholas2012, p. 245]. The curve then has a long **right tail**, toward b.
 
-El PERT supone que esa curva es una **distribución beta** [@malcolm1959, p. 651]. El portal dibuja una beta concreta, la **beta-PERT**, cuya media es exactamente la fórmula de la sección siguiente; sus parámetros se ven en la sección -@sec-tres-betas. Junto a ella dibuja la **triangular**, que sube en línea recta de a hasta m y baja de m hasta b.
+PERT assumes that this curve is a **beta distribution** [@malcolm1959, p. 651]. The portal draws a specific beta, the **beta-PERT**, whose mean is exactly the formula in the next section; its parameters are given in Section -@sec-tres-betas. Next to it, the portal draws the **triangular** distribution, which rises in a straight line from a to m and falls from m to b.
 
-<!-- EN: reescribir: «la notación española del portal» se presenta como la alternativa de Settings; las demás notaciones (Klastorin, Hillier y Lieberman, PMI) se quedan -->
+**Notations.** This book and the portal write a, m, and b, like Malcolm et al. and Taha. The portal also offers, under **Settings**, the Spanish notation, which writes tₒ, tₘ, and tₚ, like Klastorin with superscripts [@klastorin2004, pp. 49 and 136]; Hillier and Lieberman write o, m, and p; and the PMI guide, t~O~, t~M~, and t~P~, and calls the method **multipoint estimating** [@pmi2025, guide, p. 183].
 
-**Notaciones.** Este libro y el portal escriben a, m y b, como Malcolm et al. y Taha. La notación española del portal usa tₒ, tₘ y tₚ, como Klastorin con superíndices [@klastorin2004, pp. 49 y 136]; Hillier y Lieberman escriben o, m y p; y la guía del PMI, t~O~, t~M~ y t~P~, y llama al método **estimación multipunto** [@pmi2025, guía, p. 183].
+::: {.callout-tip .ejemplo #ejemplo-tres-curva title="Reproducible example · The curve of an activity"}
+**Data.** Klastorin's 6-task IT project, one of the tab's examples (the tab opens with “Mecánicas with three-point estimates”). Its activity A, requirements analysis, has a = 2, m = 6, and b = 14 weeks.
 
-::: {.callout-tip .ejemplo #ejemplo-tres-curva title="Ejemplo reproducible · La curva de una actividad"}
-**Datos.** El proyecto informático de 6 tareas de Klastorin, uno de los ejemplos de la pestaña (la pestaña abre con Mecánicas con tres tiempos). Su actividad A, el análisis de requisitos, tiene a = 2, m = 6 y b = 14 semanas.
+**Predict.** Which way does the tail of A's curve point? What happens to the curve if you move b closer to m? And if you set a = m = b?
 
-**Predice.** ¿Hacia qué lado tiene la cola la curva de A? ¿Qué pasa con la curva si acercas b a m? ¿Y si pones a = m = b?
-
-[Abrir: el apartado «Tres tiempos» con el ejemplo de Klastorin](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&nota=en){.abrir target="_blank"}
+[Open: the “Three-point estimates” section with Klastorin's example](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-La cola va a la derecha: de m a b hay 8 semanas, y de a a m, solo 4. Al acercar b a m, la curva se estrecha y se vuelve más simétrica. Con a = m = b no hay incertidumbre: el portal avisa de que la duración es fija y dibuja una marca en lugar de la curva. Al mover a, m o b, el proyecto pasa a ser una tabla propia; para volver, elige otra vez el ejemplo en **Proyecto**.
+The tail points to the right: from m to b there are 8 weeks, and from a to m, only 4. As b gets closer to m, the curve narrows and becomes more symmetric. With a = m = b there is no uncertainty: the portal warns that the duration is fixed and draws a mark instead of the curve. When you move a, m, or b, the project becomes your own table; to go back, choose the example again under **Project**.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-tres-estimaciones title="Ejercicio · Tres actividades"}
-Tres actividades tienen estas estimaciones (a, m, b): (1, 2, 3), (2, 3, 9) y (6, 11, 14).
+:::: {.callout-note .ejercicio #ejercicio-tres-estimaciones title="Exercise · Three activities"}
+Three activities have these estimates (a, m, b): (1, 2, 3), (2, 3, 9), and (6, 11, 14).
 
-1. ¿Cuál es simétrica? ¿Cuál tiene la cola a la derecha y cuál a la izquierda?
-2. ¿Cuál dirías que es más incierta? Vuelve a esta pregunta después de la sección siguiente.
+1. Which one is symmetric? Which one has a right tail, and which one a left tail?
+2. Which one would you say is the most uncertain? Come back to this question after the next section.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. (1, 2, 3) es simétrica: m está en el centro. (2, 3, 9) tiene la cola a la derecha: de m a b hay 6 días, y de a a m, 1. (6, 11, 14) tiene la cola a la izquierda: de a a m hay 5, y de m a b, 3.
-2. La que tenga más distancia entre a y b, que es lo que mide la varianza: (6, 11, 14), con b − a = 8, aunque (2, 3, 9) tenga la cola más larga (b − a = 7). Con la fórmula de la sección siguiente, sus varianzas son 1,78 y 1,36.
+1. (1, 2, 3) is symmetric: m is in the center. (2, 3, 9) has a right tail: from m to b there are 6 days, and from a to m, 1. (6, 11, 14) has a left tail: from a to m there are 5, and from m to b, 3.
+2. The one with the greatest distance between a and b, which is what the variance measures: (6, 11, 14), with b − a = 8, even though (2, 3, 9) has the longer tail (b − a = 7). With the formula in the next section, their variances are 1.78 and 1.36.
 </details>
 ::::
 
-## La media y la varianza de una actividad [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-media}
+## The mean and variance of an activity [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-media}
 
-Si una actividad dura entre a y b, ¿qué duración se pone en la red?
+If an activity takes between a and b, what duration goes into the network?
 
-**Las fórmulas.** El PERT resume las tres estimaciones en dos números, la **media** o duración esperada, tₑ, y la **varianza**, σ² [@malcolm1959, p. 652; @taha2012, p. 262; @klastorin2004, p. 136]<!-- EN: @taha2007, p. 293 -->:
+**The formulas.** PERT sums up the three estimates in two numbers, the **mean** or expected duration, tₑ, and the **variance**, σ² [@malcolm1959, p. 652; @taha2007, p. 293; @klastorin2004, p. 136]:
 
 $$
 t_e = \frac{a + 4m + b}{6} \qquad \sigma^2 = \left(\frac{b - a}{6}\right)^2
 $$
 
-La media pesa cuatro veces la duración más probable y una vez cada extremo. La varianza supone que entre a y b caben unas seis desviaciones típicas, σ, como en la distribución normal, que tiene el 99,73 % de sus valores entre μ − 3σ y μ + 3σ [@hillier2001, p. 486]. La desviación típica es σ = (b − a)/6, y la varianza, su cuadrado. Son las **fórmulas del PERT**, las clásicas del método, y las que se usan para calcular a mano.
+The mean weights the most likely duration four times and each extreme once. The variance assumes that about six standard deviations, σ, fit between a and b, as in the normal distribution, which has 99.73% of its values between μ − 3σ and μ + 3σ [@hillier2001, p. 486]. The standard deviation is σ = (b − a)/6, and the variance, its square. These are the **PERT formulas**, the classic ones of the method, and the ones used to calculate by hand.
 
-En Mecánicas, F tiene a = 2, m = 3 y b = 9 días:
+In Mecánicas, F has a = 2, m = 3, and b = 9 days:
 
-- tₑ = (2 + 4 · 3 + 9)/6 = 23/6 ≈ 3,83 días;
-- σ = (9 − 2)/6 = 7/6 ≈ 1,17 días, y σ² = 49/36 ≈ 1,36 días².
+- tₑ = (2 + 4 · 3 + 9)/6 = 23/6 ≈ 3.83 days;
+- σ = (9 − 2)/6 = 7/6 ≈ 1.17 days, and σ² = 49/36 ≈ 1.36 days².
 
-La media queda por encima de la más probable, porque la cola va a la derecha. Con la cola a la izquierda queda por debajo: la tarea de programación del capítulo 2 de Klastorin, que tarda 6 días en el mejor caso, 14 en el peor y 11 lo más probable, tiene media (6 + 44 + 14)/6 ≈ 10,67 días y σ = 8/6 ≈ 1,33 [@klastorin2004, pp. 49 y 136]. Si la actividad es simétrica, como A de Mecánicas (1, 2, 3), la media es m. Y si a = m = b, como en H y K (1, 1, 1), no hay incertidumbre: media 1 y varianza 0, sin hacer cuentas.
+The mean is above the most likely duration, because the tail points to the right. With a left tail it is below: the programming task in Chapter 2 of Klastorin, which takes 6 days in the best case, 14 in the worst, and 11 most likely, has a mean of (6 + 44 + 14)/6 ≈ 10.67 days and σ = 8/6 ≈ 1.33 [@klastorin2004, pp. 49 and 136]. If the activity is symmetric, like A in Mecánicas (1, 2, 3), the mean is m. And if a = m = b, as in H and K (1, 1, 1), there is no uncertainty: mean 1 and variance 0, with no calculation needed.
 
-La tabla completa de Mecánicas con tres tiempos, que usaremos en lo que queda de capítulo, es esta. La más probable es la duración de los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}. Cinco actividades tienen la cola a la derecha (B, C, D, F e I), cuatro son simétricas (A, E, G y J) y dos tienen la duración fija (H y K).
+This is the complete table of Mecánicas with three-point estimates, which we will use for the rest of the chapter. The most likely duration is the one from Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}. Five activities have a right tail (B, C, D, F, and I), four are symmetric (A, E, G, and J), and two have a fixed duration (H and K).
 
-| Actividad | a | m | b | tₑ | σ² |
+| Activity | a | m | b | tₑ | σ² |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| A | 1 | 2 | 3 | 2 | 0,11 |
-| B | 2 | 3 | 8 | 3,67 | 1 |
-| C | 1 | 2 | 9 | 3 | 1,78 |
-| D | 6 | 8 | 16 | 9 | 2,78 |
-| E | 3 | 4 | 5 | 4 | 0,11 |
-| F | 2 | 3 | 9 | 3,83 | 1,36 |
-| G | 1 | 2 | 3 | 2 | 0,11 |
+| A | 1 | 2 | 3 | 2 | 0.11 |
+| B | 2 | 3 | 8 | 3.67 | 1 |
+| C | 1 | 2 | 9 | 3 | 1.78 |
+| D | 6 | 8 | 16 | 9 | 2.78 |
+| E | 3 | 4 | 5 | 4 | 0.11 |
+| F | 2 | 3 | 9 | 3.83 | 1.36 |
+| G | 1 | 2 | 3 | 2 | 0.11 |
 | H | 1 | 1 | 1 | 1 | 0 |
-| I | 1 | 2 | 6 | 2,5 | 0,69 |
-| J | 2 | 3 | 4 | 3 | 0,11 |
+| I | 1 | 2 | 6 | 2.5 | 0.69 |
+| J | 2 | 3 | 4 | 3 | 0.11 |
 | K | 1 | 1 | 1 | 1 | 0 |
 
-: Mecánicas del Sureste con tres tiempos, en días. Las precedencias son las de siempre. {#tbl-tres-mecanicas}
+: Mecánicas del Sureste with three-point estimates, in days. The precedences are the usual ones. {#tbl-tres-mecanicas}
 
-En los ejemplos del libro y del portal, a y b son los **extremos** de la curva: la duración nunca baja de a ni pasa de b. Si quien estima da en su lugar valores que se superan de vez en cuando (por ejemplo, el 5 % de las veces), no son extremos, y tomarlos como a y b recorta unas colas que existen. La sección -@sec-tres-triangular vuelve sobre ello.
+In the examples of the book and the portal, a and b are the **extremes** of the curve: the duration never falls below a or goes beyond b. If the person estimating gives instead values that are exceeded now and then (for example, 5% of the time), they are not extremes, and taking them as a and b cuts off tails that do exist. Section -@sec-tres-triangular comes back to this.
 
-**La media no es el 50 %.** Es tentador leer tₑ como la duración que tiene la mitad de probabilidad de quedarse corta y la mitad de pasarse. Si la curva es simétrica, la media y la mediana coinciden [@klastorin2004, p. 53]; si no, en general no. En las beta-PERT con la cola a la derecha, como las de este capítulo, el orden es **más probable < mediana < media**. En F, con la beta-PERT: la más probable es 3, la mediana 3,64 y la media 3,83 (figura -@fig-tres-media). F termina en 3 días o antes solo el 28 % de las veces, y en su media o antes, el 56 %.
+**The mean is not the 50% point.** It is tempting to read tₑ as the duration with an even chance of falling short or being exceeded. If the curve is symmetric, the mean and the median coincide [@klastorin2004, p. 53]; if not, in general they do not. In beta-PERTs with a right tail, like those in this chapter, the order is **most likely < median < mean**. In F, with the beta-PERT: the most likely duration is 3, the median 3.64, and the mean 3.83 (Figure -@fig-tres-media). F finishes in 3 days or less only 28% of the time, and by its mean or earlier, 56%.
 
-![La beta-PERT de F (a = 2, m = 3, b = 9) con la duración más probable, la mediana y la media. La zona sombreada es la probabilidad de terminar en 3 días o antes. Figura propia, generada con `figuras/07-media-mediana.py`; las cifras salen del núcleo del portal.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curva con un pico en 3 y una cola larga hacia la derecha, entre 2 y 9 días. Tres líneas verticales: más probable, 3; mediana, 3,64, de trazos; y media, 3,83. El área bajo la curva entre 2 y 3 está sombreada y marcada con un 28 %. A la derecha, P(F ≤ 3) = 0,28, P(F ≤ media) = 0,56 y P(F ≤ mediana) = 0,50."}
+![The beta-PERT of F (a = 2, m = 3, b = 9) with the most likely duration, the median, and the mean. The shaded area is the probability of finishing in 3 days or less. Original figure, generated with `figuras/07-media-mediana.py`; the numbers come from the portal's core.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curve with a peak at 3 and a long tail to the right, between 2 and 9 days. Three vertical lines: most likely, 3; median, 3.64, dashed; and mean, 3.83. The area under the curve between 2 and 3 is shaded and labeled 28%. On the right, P(F ≤ 3) = 0.28, P(F ≤ mean) = 0.56, and P(F ≤ median) = 0.50."}
 
-Con el ejemplo de Nicholas y Steyn, una actividad de 3, 5 y 13 días [@nicholas2012, p. 248], la probabilidad de terminar en la media o antes es del 55 % con la beta-PERT, y no del 50 %. El portal da estas probabilidades en las dos últimas filas de la tabla de comparación del apartado «Tres tiempos» (sección -@sec-tres-betas), y en el capítulo [](#sec-montecarlo){.capitulo} se pueden ver simulando.
+With Nicholas and Steyn's example, an activity of 3, 5, and 13 days [@nicholas2012, p. 248], the probability of finishing by the mean or earlier is 55% with the beta-PERT, not 50%. The portal gives these probabilities in the last two rows of the comparison table in the “Three-point estimates” section (Section -@sec-tres-betas), and in Chapter [](#sec-montecarlo){.capitulo} you can see them by simulating.
 
-**Errores frecuentes.** El paso a paso del portal reconoce tres, y te avisa si escribes uno de estos valores:
+**Common mistakes.** The portal's step-by-step mode recognizes three, and warns you if you type one of these values:
 
-- dar la desviación típica, (b − a)/6, como si fuera la varianza;
-- dar la media de la triangular, (a + m + b)/3, en lugar de la del PERT, que cuenta m cuatro veces;
-- dar la varianza de la curva beta-PERT que dibuja el portal, que se parece, pero no es la fórmula del PERT (sección -@sec-tres-betas).
+- giving the standard deviation, (b − a)/6, as if it were the variance;
+- giving the mean of the triangular, (a + m + b)/3, instead of the PERT mean, which counts m four times;
+- giving the variance of the beta-PERT curve that the portal draws, which is close, but is not the PERT formula (Section -@sec-tres-betas).
 
-Y un cuarto que no se ve en el número: la varianza se mide en **días al cuadrado**. Es fácil escribir, por inercia, «8,25 semanas» para una varianza que en realidad son 8,25 semanas².
+And a fourth one that does not show in the number: the variance is measured in **days squared**. It is easy to write, out of habit, “8.25 weeks” for a variance that is really 8.25 weeks².
 
-::: {.callout-tip .ejemplo #ejemplo-tres-media title="Ejemplo reproducible · Paso a paso con predicción"}
-**Datos.** El proyecto de Klastorin, en el apartado «Tres tiempos», con el paso a paso y el modo predicción activados.
+::: {.callout-tip .ejemplo #ejemplo-tres-media title="Reproducible example · Step by step with prediction"}
+**Data.** Klastorin's project, in the “Three-point estimates” section, with the step-by-step mode and prediction mode turned on.
 
-**Predice.** Para cada actividad, el portal pide primero la media y después la varianza. Escribe tu valor, pulsa **Comprobar** y después **Siguiente**. Prueba a escribir a propósito uno de los errores frecuentes en la varianza de A.
+**Predict.** For each activity, the portal first asks for the mean and then for the variance. Type your value, click **Check**, and then **Next**. Try typing one of the common mistakes on purpose in the variance of A.
 
-[Abrir: el paso a paso de «Tres tiempos» en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&uw=1&pred=1&nota=en){.abrir target="_blank"}
+[Open: the “Three-point estimates” step by step in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&uw=1&pred=1&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-A (2, 6, 14): media (2 + 24 + 14)/6 = 6,67 y varianza ((14 − 2)/6)² = 4. Si escribes 2, el portal te dice que es la desviación típica; si escribes 4,89, que es la varianza de la beta-PERT que se dibuja. Las demás: B 7,33 y 1,78; C 7,83 y 3,36; D 14,33 y 1; E 5 y 0,44; F 4,33 y 0,44. Son las de la figura 6.1 de Klastorin [-@klastorin2004, p. 137].
+A (2, 6, 14): mean (2 + 24 + 14)/6 = 6.67 and variance ((14 − 2)/6)² = 4. If you type 2, the portal tells you that it is the standard deviation; if you type 4.89, that it is the variance of the beta-PERT being drawn. The others: B 7.33 and 1.78; C 7.83 and 3.36; D 14.33 and 1; E 5 and 0.44; F 4.33 and 0.44. These are the values in Figure 6.1 of Klastorin [-@klastorin2004, p. 137].
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-tres-media title="Ejercicio · Las actividades de Mecánicas con cola"}
-1. Calcula la media y la varianza de B, C, D, F e I de Mecánicas (tabla -@tbl-tres-mecanicas), como fracción y con dos decimales.
-2. ¿Por qué H y K no necesitan ningún cálculo?
-3. Vuelve al ejercicio [](#ejercicio-tres-estimaciones): ¿cuál de las tres actividades es más incierta?
+:::: {.callout-note .ejercicio #ejercicio-tres-media title="Exercise · The Mecánicas activities with a tail"}
+1. Calculate the mean and variance of B, C, D, F, and I in Mecánicas (Table -@tbl-tres-mecanicas), as a fraction and to two decimal places.
+2. Why do H and K need no calculation?
+3. Go back to Exercise [](#ejercicio-tres-estimaciones): which of the three activities is the most uncertain?
 
-[Abrir: Mecánicas con tres tiempos en el portal](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=mec&ua=F&nota=en){.abrir target="_blank"}
+[Open: Mecánicas with three-point estimates in the portal](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=mec&ua=F&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. B: 22/6 ≈ 3,67 y 36/36 = 1. C: 18/6 = 3 y 64/36 ≈ 1,78. D: 54/6 = 9 y 100/36 ≈ 2,78. F: 23/6 ≈ 3,83 y 49/36 ≈ 1,36. I: 15/6 = 2,5 y 25/36 ≈ 0,69. El portal las muestra en las columnas tₑ y σ² de la tabla del ejemplo.
-2. Porque a = m = b: la duración es fija, la media es esa duración y la varianza es 0.
-3. (6, 11, 14), con varianza 64/36 ≈ 1,78, frente a 49/36 ≈ 1,36 de (2, 3, 9) y 4/36 ≈ 0,11 de (1, 2, 3). La varianza solo depende de b − a, no de hacia dónde va la cola.
+1. B: 22/6 ≈ 3.67 and 36/36 = 1. C: 18/6 = 3 and 64/36 ≈ 1.78. D: 54/6 = 9 and 100/36 ≈ 2.78. F: 23/6 ≈ 3.83 and 49/36 ≈ 1.36. I: 15/6 = 2.5 and 25/36 ≈ 0.69. The portal shows them in the tₑ and σ² columns of the example's table.
+2. Because a = m = b: the duration is fixed, the mean is that duration, and the variance is 0.
+3. (6, 11, 14), with a variance of 64/36 ≈ 1.78, versus 49/36 ≈ 1.36 for (2, 3, 9) and 4/36 ≈ 0.11 for (1, 2, 3). The variance depends only on b − a, not on which way the tail points.
 </details>
 ::::
 
-## El proyecto con las medias [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-proyecto}
+## The project with the means [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-proyecto}
 
-Y con once actividades inciertas, ¿cuánto dura el proyecto?
+And with eleven uncertain activities, how long does the project take?
 
-El PERT clásico pone en la red la media de cada actividad, como si fuera su duración fija, y calcula fechas, holguras y camino crítico como en los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo} [@klastorin2004, p. 136; @taha2012, p. 262]<!-- EN: @taha2007, p. 293 -->. Al camino crítico que sale se le llama **camino crítico de las medias**.
+Classic PERT puts the mean of each activity into the network, as if it were its fixed duration, and calculates dates, floats, and the critical path as in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} [@klastorin2004, p. 136; @taha2007, p. 293]. The resulting critical path is called the **critical path of the means**.
 
-En Mecánicas, con las duraciones más probables, el proyecto dura 13 días, y el camino crítico es B → E → I → J → K, como en el capítulo [](#sec-tiempos){.capitulo}. Con las medias dura **14,17 días**, y el camino crítico de las medias sigue siendo el mismo (figura -@fig-tres-red). El proyecto se alarga algo más de un día porque B e I, que tienen la cola a la derecha, tienen una media mayor que su duración más probable.
+In Mecánicas, with the most likely durations, the project takes 13 days, and the critical path is B → E → I → J → K, as in Chapter [](#sec-tiempos){.capitulo}. With the means it takes **14.17 days**, and the critical path of the means is still the same (Figure -@fig-tres-red). The project gets a little more than a day longer because B and I, which have a right tail, have a mean larger than their most likely duration.
 
-![Mecánicas del Sureste con tres tiempos en el apartado «Tres tiempos» del portal: la red ROY con las medias como duraciones y el camino crítico de las medias, B–E–I–J–K, en rojo. F, la actividad elegida, está marcada en naranja: tiene holgura total 0,17. Captura del portal, generada con `figuras/07-capturas.cjs`.](figuras/07-red-medias.png){#fig-tres-red fig-alt="Red ROY de Mecánicas con cajas de 7 campos. B empieza en 0 y termina en 3,67; E va de 3,67 a 7,67; I, de 7,67 a 10,17; J, de 10,17 a 13,17; y K, de 13,17 a 14,17. Esas cinco cajas y sus flechas están en rojo. F va de 3,67 a 7,5, con holgura total 0,17, recuadrada en naranja. D tiene holgura 4,17; A, 1,67; C, 2,67; G, 2; y H, 4,5."}
+![Mecánicas del Sureste with three-point estimates in the portal's “Three-point estimates” section: the activity-on-node network with the means as durations and the critical path of the means, B–E–I–J–K, in red. F, the selected activity, is marked in orange: it has a total float of 0.17. Portal screenshot, generated with `figuras/07-capturas.cjs`.](figuras/07-red-medias.png){#fig-tres-red fig-alt="AON network of Mecánicas with 7-field boxes. B starts at 0 and finishes at 3.67; E goes from 3.67 to 7.67; I, from 7.67 to 10.17; J, from 10.17 to 13.17; and K, from 13.17 to 14.17. Those five boxes and their arrows are in red. F goes from 3.67 to 7.5, with a total float of 0.17, outlined in orange. D has a float of 4.17; A, 1.67; C, 2.67; G, 2; and H, 4.5."}
 
-F es la que más ha cambiado. En el capítulo [](#sec-holguras){.capitulo} tenía holgura total 1: su camino, B → F → I → J → K, duraba 12 días, uno menos que el crítico. Con las medias dura 14,00, y F se queda con 1/6 de día de holgura, unas cuatro horas. La cola larga de F ha gastado casi toda su holgura.
+F is the activity that has changed most. In Chapter [](#sec-holguras){.capitulo} it had a total float of 1: its path, B → F → I → J → K, took 12 days, one less than the critical one. With the means it takes 14.00, and F is left with 1/6 of a day of float, about four hours. The long tail of F has used up almost all its float.
 
-**La suma de las más probables no es lo más probable.** Planificar con las duraciones más probables parece razonable, pero cuando casi todas las colas van a la derecha, sale corto. Nicholas y Steyn lo dicen sin rodeos: aunque cada valor m pueda considerarse realista, la suma de los valores m no es nada realista, y sumar duraciones y costes más probables es una de las razones por las que los proyectos se retrasan y se pasan de presupuesto [@nicholas2012, p. 254].
+**Adding up the most likely durations does not give the most likely total.** Planning with the most likely durations seems reasonable, but when almost all the tails point to the right, the plan falls short. Nicholas and Steyn put it bluntly: although each m value may be considered realistic, the sum of the m values is not realistic at all, and adding up most likely durations and costs is one of the reasons why projects run late and over budget [@nicholas2012, p. 254].
 
-**Tampoco sirven los extremos.** Con todas las duraciones optimistas, Mecánicas duraría 9 días; con todas las pesimistas, 28, y el camino crítico ya no sería B → E → I → J → K (24 días), sino **B → F → I → J → K**. Que todas las actividades salgan mal a la vez es muy improbable, así que 28 días no es un plan. Pero el cálculo enseña algo: el camino crítico depende de las duraciones, y con otras duraciones puede ser otro. Hillier y Lieberman hacen el mismo ejercicio con su ejemplo, y con las pesimistas su camino crítico también cambia [@hillier2001, p. 487].
+**Nor do the extremes work.** With all the optimistic durations, Mecánicas would take 9 days; with all the pessimistic ones, 28, and the critical path would no longer be B → E → I → J → K (24 days), but **B → F → I → J → K**. All the activities going wrong at once is very unlikely, so 28 days is not a plan. But the calculation teaches something: the critical path depends on the durations, and with other durations it can be a different one. Hillier and Lieberman do the same exercise with their example, and with the pessimistic durations their critical path changes too [@hillier2001, p. 487].
 
-::: {.callout-tip .ejemplo #ejemplo-tres-proyecto title="Ejemplo reproducible · Mecánicas con las medias"}
-**Datos.** Mecánicas del Sureste con las tres estimaciones de la tabla -@tbl-tres-mecanicas, el ejemplo «Mecánicas con tres tiempos» del apartado «Tres tiempos». La actividad elegida es F.
+::: {.callout-tip .ejemplo #ejemplo-tres-proyecto title="Reproducible example · Mecánicas with the means"}
+**Data.** Mecánicas del Sureste with the three estimates in Table -@tbl-tres-mecanicas, the example “Mecánicas with three-point estimates” in the “Three-point estimates” section. The selected activity is F.
 
-**Predice.** ¿Cuánto dura el proyecto con las medias? ¿Cuál es el camino crítico de las medias? ¿Cuánta holgura le queda a F?
+**Predict.** How long does the project take with the means? What is the critical path of the means? How much float does F have left?
 
-[Abrir: Mecánicas con tres tiempos en el portal](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=mec&ua=F&nota=en){.abrir target="_blank"}
+[Open: Mecánicas with three-point estimates in the portal](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=mec&ua=F&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-14,17 días, con el camino crítico de las medias B → E → I → J → K. F tiene holgura total 0,17 (1/6 de día). Prueba a subir la b de F en la tabla: con b = 10, B → F → I → J → K empata con el crítico, y con b = 11 pasa a ser el camino crítico de las medias.
+14.17 days, with the critical path of the means B → E → I → J → K. F has a total float of 0.17 (1/6 of a day). Try raising F's b in the table: with b = 10, B → F → I → J → K ties with the critical path, and with b = 11 it becomes the critical path of the means.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-tres-proyecto title="Ejercicio · Cuatro proyectos de Klastorin"}
-Con el proyecto de Klastorin del ejemplo [](#ejemplo-tres-curva) (A 2, 6, 14, sin predecesoras; B 4, 7, 12 (A); C 2, 8, 13 (A); D 12, 14, 18 (A); E 3, 5, 7 (B, C); F 3, 4, 7 (E); en semanas), calcula la duración del proyecto y el camino crítico:
+:::: {.callout-note .ejercicio #ejercicio-tres-proyecto title="Exercise · Four Klastorin projects"}
+With Klastorin's project from Example [](#ejemplo-tres-curva) (A 2, 6, 14, no predecessors; B 4, 7, 12 (A); C 2, 8, 13 (A); D 12, 14, 18 (A); E 3, 5, 7 (B, C); F 3, 4, 7 (E); in weeks), calculate the project duration and the critical path:
 
-1. con todas las duraciones optimistas;
-2. con las más probables;
-3. con las medias;
-4. con las pesimistas.
+1. with all the optimistic durations;
+2. with the most likely ones;
+3. with the means;
+4. with the pessimistic ones.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-Los caminos son A → B → E → F, A → C → E → F y A → D.
+The paths are A → B → E → F, A → C → E → F, and A → D.
 
-1. Optimistas: 12, 10 y 14. El crítico es A → D, de 14 semanas.
-2. Más probables: 22, 23 y 20. A → C → E → F, de 23.
-3. Medias: 23,33, 23,83 y 21. A → C → E → F, de 23,83 [@klastorin2004, p. 137].
-4. Pesimistas: 40, 41 y 32. A → C → E → F, de 41.
+1. Optimistic: 12, 10, and 14. The critical one is A → D, at 14 weeks.
+2. Most likely: 22, 23, and 20. A → C → E → F, at 23.
+3. Means: 23.33, 23.83, and 21. A → C → E → F, at 23.83 [@klastorin2004, p. 137].
+4. Pessimistic: 40, 41, and 32. A → C → E → F, at 41.
 
-Con las optimistas, el crítico es otro: D, la formación de los usuarios, es poco incierta y larga, y cuando las demás van bien, manda ella.
+With the optimistic durations, the critical path is a different one: D, user training, has little uncertainty and is long, and when the others go well, it governs.
 </details>
 ::::
 
-## Media y varianza de un camino [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-camino}
+## Mean and variance of a path [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-camino}
 
-¿Cuánto puede variar la duración de un camino?
+How much can the duration of a path vary?
 
-La duración de un camino es la suma de las duraciones de sus actividades. Su **media** es la suma de las medias, siempre. Su **varianza** es la suma de las varianzas si las duraciones de las actividades son **independientes**, es decir, si lo que tarda una no dice nada de lo que tarda otra [@taha2012, p. 263]<!-- EN: @taha2007, p. 294 -->. Se suman las varianzas, no las desviaciones típicas [@klastorin2004, p. 137].
+The duration of a path is the sum of the durations of its activities. Its **mean** is the sum of the means, always. Its **variance** is the sum of the variances if the durations of the activities are **independent**, that is, if how long one takes says nothing about how long another takes [@taha2007, p. 294]. You add the variances, not the standard deviations [@klastorin2004, p. 137].
 
-En Mecánicas, con los valores exactos:
+In Mecánicas, with the exact values:
 
-- B → E → I → J → K: μ = 22/6 + 4 + 2,5 + 3 + 1 = 85/6 ≈ 14,17 días, y σ² = 1 + 4/36 + 25/36 + 4/36 + 0 = 69/36 ≈ 1,92 días² (σ ≈ 1,38).
-- B → F → I → J → K: μ = 22/6 + 23/6 + 2,5 + 3 + 1 = 14 días, y σ² = 1 + 49/36 + 25/36 + 4/36 + 0 = 114/36 ≈ 3,17 días² (σ ≈ 1,78).
+- B → E → I → J → K: μ = 22/6 + 4 + 2.5 + 3 + 1 = 85/6 ≈ 14.17 days, and σ² = 1 + 4/36 + 25/36 + 4/36 + 0 = 69/36 ≈ 1.92 days² (σ ≈ 1.38).
+- B → F → I → J → K: μ = 22/6 + 23/6 + 2.5 + 3 + 1 = 14 days, and σ² = 1 + 49/36 + 25/36 + 4/36 + 0 = 114/36 ≈ 3.17 days² (σ ≈ 1.78).
 
-El camino crítico de las medias es el menos incierto de los dos. El otro está a 1/6 de día y tiene bastante más varianza (3,17 frente a 1,92). Domínguez Machuca et al. advierten de este caso: un camino no crítico con una varianza mayor que la del crítico, y con una duración cercana, puede volverse crítico en cualquier momento, y es una posible fuente de incumplimiento de plazos [@machuca1995, pp. 342–343]<!-- EN: añadir @meredith2009, p. 359 -->. Es lo que anunciaba el capítulo [](#sec-holguras){.capitulo}: un camino con holgura, pero con mucha incertidumbre, puede acabar marcando el fin del proyecto. Qué probabilidad tiene cada camino de terminar a tiempo, y qué pasa con los dos a la vez, es la pregunta del capítulo [](#sec-tcl){.capitulo}.
+The critical path of the means is the less uncertain of the two. The other one is 1/6 of a day shorter and has considerably more variance (3.17 versus 1.92). Domínguez Machuca et al. warn about this case: a noncritical path with a larger variance than the critical one, and with a similar duration, can become critical at any moment, and is a possible source of missed deadlines [@machuca1995, pp. 342–343; @meredith2009, p. 359]. This is what Chapter [](#sec-holguras){.capitulo} anticipated: a path with float, but with a lot of uncertainty, can end up setting the end of the project. What probability each path has of finishing on time, and what happens with both at once, is the question of Chapter [](#sec-tcl){.capitulo}.
 
-**Errores frecuentes.**
+**Common mistakes.**
 
-- **Sumar desviaciones.** En B → E → I → J → K, las desviaciones son 1, 1/3, 5/6, 1/3 y 0; su suma es 2,5, y al cuadrado da 6,25, más del triple de la varianza del camino, 1,92.
-- **Redondear antes de sumar.** Con las varianzas redondeadas a dos decimales, 1 + 0,11 + 0,69 + 0,11 da 1,91, y no 1,92. Hay que sumar fracciones, o arrastrar más decimales y redondear al final.
-- **Sumar las varianzas de otro camino.** La varianza que se usa es la del camino crítico de las medias. Si dos caminos empatan en media, se toma el de mayor varianza, que es el más prudente cuando el plazo pasa de la media [@klastorin2004, p. 137; @taha2012, p. 263; @machuca1995, p. 341]<!-- EN: @taha2007, p. 294 -->; se verá en el capítulo [](#sec-tcl){.capitulo}.
+- **Adding standard deviations.** In B → E → I → J → K, the standard deviations are 1, 1/3, 5/6, 1/3, and 0; their sum is 2.5, and squared it gives 6.25, more than three times the variance of the path, 1.92.
+- **Rounding before adding.** With the variances rounded to two decimal places, 1 + 0.11 + 0.69 + 0.11 gives 1.91, not 1.92. Add fractions, or carry more decimals and round at the end.
+- **Adding the variances of another path.** The variance used is that of the critical path of the means. If two paths tie on the mean, take the one with the larger variance, which is the more cautious choice when the deadline is beyond the mean [@klastorin2004, p. 137; @taha2007, p. 294; @machuca1995, p. 341]; we will see this in Chapter [](#sec-tcl){.capitulo}.
 
-**Un aviso para lo que viene.** La duración del proyecto es la del camino más largo, y con duraciones inciertas cualquiera de los caminos puede acabar siendo el más largo. Tomar solo el camino crítico de las medias es una simplificación. Malcolm et al. ya advirtieron en 1959 que da tiempos esperados demasiado pequeños [@malcolm1959, p. 654]. Nunca demasiado grandes: en el mejor caso, cuando un mismo camino es siempre el más largo, acierta. Los capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo} miden cuánto.
+**A warning for what comes next.** The project duration is that of the longest path, and with uncertain durations any of the paths can end up being the longest. Taking only the critical path of the means is a simplification. Malcolm et al. already warned in 1959 that it gives expected times that are too small [@malcolm1959, p. 654]. Never too large: in the best case, when the same path is always the longest, it is right. Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo} measure by how much.
 
-::: {.callout-tip .ejemplo #ejemplo-tres-camino title="Ejemplo reproducible · El camino crítico de Klastorin"}
-**Datos.** El proyecto de Klastorin, con las medias y las varianzas del ejemplo [](#ejemplo-tres-media).
+::: {.callout-tip .ejemplo #ejemplo-tres-camino title="Reproducible example · Klastorin's critical path"}
+**Data.** Klastorin's project, with the means and variances from Example [](#ejemplo-tres-media).
 
-**Predice.** ¿Cuál es el camino crítico de las medias? Calcula su media y su varianza.
+**Predict.** What is the critical path of the means? Calculate its mean and variance.
 
-[Abrir: el proyecto de Klastorin en «Tres tiempos»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&nota=en){.abrir target="_blank"}
+[Open: Klastorin's project in “Three-point estimates”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-A → C → E → F, con μ = 6,67 + 7,83 + 5 + 4,33 = 23,83 semanas y σ² = (144 + 121 + 16 + 16)/36 = 297/36 = 8,25 semanas². Con los sumandos ya redondeados, 4 + 3,36 + 0,44 + 0,44, saldría 8,24: por eso conviene redondear al final. Son las cifras de la figura 6.2 de Klastorin [-@klastorin2004, p. 137]. El portal muestra el camino crítico de las medias en el título de la red, y las fechas de cada actividad en sus cajas.
+A → C → E → F, with μ = 6.67 + 7.83 + 5 + 4.33 = 23.83 weeks and σ² = (144 + 121 + 16 + 16)/36 = 297/36 = 8.25 weeks². With the terms already rounded, 4 + 3.36 + 0.44 + 0.44, it would come out as 8.24: that is why it is better to round at the end. These are the values in Figure 6.2 of Klastorin [-@klastorin2004, p. 137]. The portal shows the critical path of the means in the title of the network, and the dates of each activity in its boxes.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-tres-camino title="Ejercicio · Un proyecto del portal"}
-En la pestaña Ejercicios, el tipo «Probabilidad (TCL)», nivel fácil y semilla 7, da un proyecto de seis actividades con sus tres estimaciones, en semanas.
+:::: {.callout-note .ejercicio #ejercicio-tres-camino title="Exercise · A project from the portal"}
+In the Exercises tab, the “Probability (CLT)” type, easy level, seed 7, gives a project with six activities and their three estimates, in weeks.
 
-1. Rellena la media y la varianza de cada actividad, y marca el camino crítico de las medias.
-2. Calcula la media y la varianza del proyecto.
+1. Fill in the mean and variance of each activity, and mark the critical path of the means.
+2. Calculate the mean and variance of the project.
 
-Deja para el capítulo [](#sec-tcl){.capitulo} la z, la probabilidad y el plazo.
+Leave z, the probability, and the deadline for Chapter [](#sec-tcl){.capitulo}.
 
-[Abrir: Probabilidad (TCL), nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
+[Open: Probability (CLT), easy level, seed 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. A (4, 5, 10): 5,67 y 1. B (6, 7, 10): 7,33 y 0,44. C (1, 1, 1): 1 y 0. D (7, 9, 11): 9 y 0,44. E (5, 5, 6): 5,17 y 0,03. F (3, 6, 12): 6,5 y 2,25. El camino crítico de las medias es B → C → D → F, de 23,83 semanas; A → C → D → F dura 22,17.
-2. μ = 7,33 + 1 + 9 + 6,5 = 23,83 semanas y σ² = 16/36 + 0 + 16/36 + 81/36 = 113/36 ≈ 3,14 semanas².
+1. A (4, 5, 10): 5.67 and 1. B (6, 7, 10): 7.33 and 0.44. C (1, 1, 1): 1 and 0. D (7, 9, 11): 9 and 0.44. E (5, 5, 6): 5.17 and 0.03. F (3, 6, 12): 6.5 and 2.25. The critical path of the means is B → C → D → F, at 23.83 weeks; A → C → D → F takes 22.17.
+2. μ = 7.33 + 1 + 9 + 6.5 = 23.83 weeks and σ² = 16/36 + 0 + 16/36 + 81/36 = 113/36 ≈ 3.14 weeks².
 </details>
 ::::
 
-## Lo que suponen las fórmulas [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-supuestos}
+## What the formulas assume [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tres-supuestos}
 
-¿Qué hay que creerse para usar estas fórmulas?
+What do you have to believe to use these formulas?
 
-| Supuesto | Qué dice | Dónde se revisa |
+| Assumption | What it says | Where it is revisited |
 |:--|:--|:--|
-| La forma | La duración sigue una beta entre a y b, con el pico en m. | Secciones -@sec-tres-betas y -@sec-tres-triangular |
-| Los extremos | En el modelo, la duración nunca sale de [a, b]. En la realidad puede salir: b deja fuera las catástrofes, y si a y b se estiman como percentiles, se salen alguna vez por definición. | Sección -@sec-tres-triangular |
-| La independencia | Lo que tarda una actividad no dice nada de lo que tarda otra. Por eso se suman las varianzas. | Capítulo [](#sec-tcl){.capitulo} (correlación) |
-| El camino crítico de las medias | Marca la duración del proyecto, como si los demás caminos no pudieran adelantarlo. | Capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo} |
+| The shape | The duration follows a beta between a and b, with its peak at m. | Sections -@sec-tres-betas and -@sec-tres-triangular |
+| The extremes | In the model, the duration never leaves [a, b]. In reality it can: b leaves out catastrophes, and if a and b are estimated as percentiles, they are exceeded now and then by definition. | Section -@sec-tres-triangular |
+| Independence | How long one activity takes says nothing about how long another takes. That is why the variances are added. | Chapter [](#sec-tcl){.capitulo} (correlation) |
+| The critical path of the means | It sets the project duration, as if the other paths could not overtake it. | Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo} |
 
-: Los supuestos del PERT de tres tiempos. Los tres últimos son los del panel «Supuestos» del «Aprende más» del portal. {#tbl-tres-supuestos}
+: The assumptions of three-point PERT. The last three are those of the “Assumptions” panel in the portal's “Learn more”. {#tbl-tres-supuestos}
 
-**Las críticas a la estimación.** La elección de la beta fue arbitraria, aunque razonable [@clark1962; citado por @klastorin2004, p. 49]. Se duda de que alguien pueda estimar bien los extremos de una actividad que nunca ha vivido, y de que quien estima distinga la duración más probable de la mediana [@klastorin2004, p. 50]; Domínguez Machuca et al. reconocen que los responsables de las estimaciones no se sienten seguros con los valores extremos, porque muchas actividades se hacen pocas veces [@machuca1995, p. 337]<!-- EN: añadir @meredith2009, p. 361 -->. Y quien estima no es neutral. Si va a tener que hacer la actividad y le penalizan por pasarse, tiende a inflar su estimación [@klastorin2004, pp. 48 y 53]; quien quiere vender el proyecto tiende a quedarse corto [@nicholas2012, p. 255]. Son dos sesgos opuestos, y ninguna fórmula los corrige.
+**Criticisms of the estimates.** The choice of the beta was arbitrary, though reasonable [@clark1962; cited in @klastorin2004, p. 49]. There are doubts that anyone can estimate well the extremes of an activity they have never lived through, and that the person estimating can tell the most likely duration from the median [@klastorin2004, p. 50]; Domínguez Machuca et al. acknowledge that those responsible for the estimates do not feel confident about the extreme values, because many activities are done only a few times [@machuca1995, p. 337; @meredith2009, p. 361]. And the person estimating is not neutral. Someone who will have to do the activity and is penalized for overrunning tends to inflate the estimate [@klastorin2004, pp. 48 and 53]; someone who wants to sell the project tends to fall short [@nicholas2012, p. 255]. These are two opposite biases, and no formula corrects them.
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- Una duración incierta se describe con tres estimaciones: la optimista a, la más probable m (la moda) y la pesimista b. Lo habitual es que la curva tenga la cola a la derecha.
-- Las fórmulas del PERT son tₑ = (a + 4m + b)/6 y σ² = ((b − a)/6)². La varianza se mide en unidades al cuadrado.
-- La media no es el 50 %: con la cola a la derecha, más probable < mediana < media.
-- El PERT calcula el proyecto con las medias. La suma de las duraciones más probables sale corta, y la de las pesimistas no es un plan; el camino crítico depende de las duraciones.
-- La media de un camino es la suma de las medias; su varianza, la suma de las varianzas si las actividades son independientes. Nunca se suman las desviaciones, y conviene no redondear antes de sumar.
-- Tomar solo el camino crítico de las medias da una duración esperada que nunca es demasiado grande y suele ser demasiado pequeña: un camino casi crítico y más incierto puede acabar mandando.
+- An uncertain duration is described with three estimates: the optimistic a, the most likely m (the mode), and the pessimistic b. The curve usually has a right tail.
+- The PERT formulas are tₑ = (a + 4m + b)/6 and σ² = ((b − a)/6)². The variance is measured in squared units.
+- The mean is not the 50% point: with a right tail, most likely < median < mean.
+- PERT calculates the project with the means. The sum of the most likely durations falls short, and that of the pessimistic ones is not a plan; the critical path depends on the durations.
+- The mean of a path is the sum of the means; its variance, the sum of the variances if the activities are independent. Standard deviations are never added, and it is best not to round before adding.
+- Taking only the critical path of the means gives an expected duration that is never too large and is usually too small: a near-critical, more uncertain path can end up governing.
 
-**Puedes seguir cuando** sepas calcular tₑ y σ² con las fórmulas del PERT, y la media y la varianza del camino crítico de las medias.
+**You can move on when** you can calculate tₑ and σ² with the PERT formulas, and the mean and variance of the critical path of the means.
 
-Para seguir el recorrido básico, continúa por el [capítulo «El TCL y sus trampas»](08-tcl.qmd), donde la media y la varianza del camino crítico se convierten en la probabilidad de cumplir un plazo.
+To follow the basic track, continue with [Chapter “The CLT and its pitfalls”](08-tcl.qmd), where the mean and variance of the critical path turn into the probability of meeting a deadline.
 
-## De dónde salen las fórmulas: dos betas [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tres-betas}
+## Where the formulas come from: two betas [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tres-betas}
 
-**La beta de Malcolm et al.** El artículo que presentó el PERT supone que la duración sigue una beta, f(t) = K (t − a)^α^ (b − t)^γ^, y que su desviación típica es la sexta parte del recorrido, (b − a)/6. De ahí sacan sus dos ecuaciones [@malcolm1959, pp. 651–652]. La de la media está escrita de otra manera:
+**The beta of Malcolm et al.** The paper that introduced PERT assumes that the duration follows a beta, f(t) = K (t − a)^α^ (b − t)^γ^, and that its standard deviation is one sixth of the range, (b − a)/6. From there they derive their two equations [@malcolm1959, pp. 651–652]. The one for the mean is written differently:
 
 $$
 t_e = \tfrac{1}{3}\left[\,2m + \tfrac{1}{2}\,(a + b)\right]
 $$
 
-Dos tercios de la moda y un tercio del punto medio del recorrido, que es lo mismo que (a + 4m + b)/6. Un aviso de notación: los exponentes de Malcolm et al. son los parámetros habituales de la beta menos 1. Una beta(4, 4), en su notación, tiene α = γ = 3.
+Two thirds of the mode and one third of the midpoint of the range, which is the same as (a + 4m + b)/6. A note on notation: the exponents of Malcolm et al. are the usual parameters of the beta minus 1. A beta(4, 4), in their notation, has α = γ = 3.
 
-**Ninguna beta cumple siempre las dos fórmulas.** Fijados a, m y b, hay que elegir qué beta se dibuja, y no hay ninguna que tenga a la vez, en todos los casos, la media y la varianza del PERT. El portal maneja dos («Aprende más» del apartado «Tres tiempos»):
+**No beta always meets both formulas.** Once a, m, and b are fixed, you have to choose which beta to draw, and there is none that has, in every case, both the PERT mean and the PERT variance. The portal handles two (“Learn more” in the “Three-point estimates” section):
 
-- La **beta-PERT**, con parámetros α = 1 + 4(m − a)/(b − a) y β = 1 + 4(b − m)/(b − a). Su media es exactamente la del PERT. Su varianza no: es (μ − a)(b − μ)/7, donde μ es la media. Si es simétrica, α = β = 3, y la varianza es (b − a)²/28, mayor que (b − a)²/36: el recorrido abarca entonces √28 ≈ 5,29 desviaciones, no 6. Es la que dibuja y simula el portal.
-- La **beta clásica**, la de Malcolm et al.: moda en m y desviación (b − a)/6. Su varianza es exactamente la del PERT; su media se aparta un poco. Si es simétrica, es la beta(4, 4), y su media es m.
+- The **beta-PERT**, with parameters α = 1 + 4(m − a)/(b − a) and β = 1 + 4(b − m)/(b − a). Its mean is exactly the PERT mean. Its variance is not: it is (μ − a)(b − μ)/7, where μ is the mean. If it is symmetric, α = β = 3, and the variance is (b − a)²/28, larger than (b − a)²/36: the range then spans √28 ≈ 5.29 standard deviations, not 6. It is the one that the portal draws and simulates.
+- The **classic beta**, that of Malcolm et al.: mode at m and standard deviation (b − a)/6. Its variance is exactly the PERT variance; its mean moves away a little. If it is symmetric, it is the beta(4, 4), and its mean is m.
 
-¿Cuándo tiene la beta-PERT más varianza que la fórmula del PERT? Llamando p = (m − a)/(b − a) a la posición de m en el recorrido, la beta-PERT tiene más varianza si p está entre ½ − √2/4 y ½ + √2/4, es decir, entre 0,146 y 0,854; si m está muy cerca de un extremo, tiene menos. En la actividad A de Klastorin, (2, 6, 14), la fórmula del PERT da 6,67 y 4; la beta-PERT, 6,67 y 4,89; y la beta clásica, 6,54 y 4. En F de Mecánicas, (2, 3, 9), con p = 1/7 ≈ 0,143, la beta-PERT tiene varianza 1,35, un poco menos que 1,36.
+When does the beta-PERT have more variance than the PERT formula? Calling p = (m − a)/(b − a) the position of m in the range, the beta-PERT has more variance if p is between ½ − √2/4 and ½ + √2/4, that is, between 0.146 and 0.854; if m is very close to an extreme, it has less. In Klastorin's activity A, (2, 6, 14), the PERT formula gives 6.67 and 4; the beta-PERT, 6.67 and 4.89; and the classic beta, 6.54 and 4. In F of Mecánicas, (2, 3, 9), with p = 1/7 ≈ 0.143, the beta-PERT has a variance of 1.35, slightly less than 1.36.
 
-Esto importa en los capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo}: la simulación del portal sortea con la beta-PERT, así que su varianza no es exactamente la del PERT, unas veces mayor y otras menor.
+This matters in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}: the portal's simulation samples from the beta-PERT, so its variance is not exactly the PERT variance, sometimes larger and sometimes smaller.
 
-::: {.callout-tip .ejemplo #ejemplo-tres-betas title="Ejemplo reproducible · Las dos betas de A"}
-**Datos.** La actividad A del proyecto de Klastorin, (2, 6, 14), con la beta clásica superpuesta.
+::: {.callout-tip .ejemplo #ejemplo-tres-betas title="Reproducible example · The two betas of A"}
+**Data.** Activity A of Klastorin's project, (2, 6, 14), with the classic beta overlaid.
 
-**Predice.** ¿Cuál de las dos betas tiene el pico más alto? ¿Cuál tiene más varianza?
+**Predict.** Which of the two betas has the higher peak? Which one has more variance?
 
-[Abrir: A con la beta clásica superpuesta](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&uc=1&nota=en){.abrir target="_blank"}
+[Open: A with the classic beta overlaid](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&ue=kl&uc=1&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-La beta clásica es más estrecha y tiene el pico más alto: tiene menos varianza, 4, frente a 4,89 de la beta-PERT. La tabla de comparación lo resume: fórmula del PERT 6,67 y 4; beta-PERT 6,67 y 4,89; beta clásica 6,54 y 4; triangular 7,33 y 6,22. Sus dos últimas filas dan la probabilidad de no pasar de m y de la media del PERT: con la beta-PERT, 0,417 y 0,525; con la triangular, 0,333 y 0,440. Con la cola a la derecha, la media no deja la mitad de la probabilidad a cada lado.
+The classic beta is narrower and has the higher peak: it has less variance, 4, versus 4.89 for the beta-PERT. The comparison table sums it up: PERT formula 6.67 and 4; beta-PERT 6.67 and 4.89; classic beta 6.54 and 4; triangular 7.33 and 6.22. Its last two rows give the probability of not exceeding m and the PERT mean: with the beta-PERT, 0.417 and 0.525; with the triangular, 0.333 and 0.440. With a right tail, the mean does not leave half of the probability on each side.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-tres-betas title="Ejercicio · ¿Más o menos varianza?"}
-1. Calcula la varianza de la beta-PERT de B de Mecánicas, (2, 3, 8), con (μ − a)(b − μ)/7, y compárala con la del PERT.
-2. Haz lo mismo con C, (1, 2, 9).
-3. ¿Por qué una sale mayor que la del PERT y la otra menor? Compruébalo en el portal eligiendo B y C en el ejemplo de Mecánicas.
+:::: {.callout-note .ejercicio #ejercicio-tres-betas title="Exercise · More or less variance?"}
+1. Calculate the variance of the beta-PERT of B in Mecánicas, (2, 3, 8), with (μ − a)(b − μ)/7, and compare it with the PERT variance.
+2. Do the same with C, (1, 2, 9).
+3. Why does one come out larger than the PERT variance and the other smaller? Check it in the portal by choosing B and C in the Mecánicas example.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. μ = 22/6: (22/6 − 2)(8 − 22/6)/7 = (5/3)(13/3)/7 = 65/63 ≈ 1,03, frente a 1.
-2. μ = 3: (3 − 1)(9 − 3)/7 = 12/7 ≈ 1,71, frente a 64/36 ≈ 1,78.
-3. En B, p = (3 − 2)/6 ≈ 0,167, dentro del intervalo de 0,146 a 0,854: la beta-PERT tiene más varianza. En C, p = (2 − 1)/8 = 0,125, fuera: m está tan cerca de a que la beta-PERT tiene menos.
+1. μ = 22/6: (22/6 − 2)(8 − 22/6)/7 = (5/3)(13/3)/7 = 65/63 ≈ 1.03, versus 1.
+2. μ = 3: (3 − 1)(9 − 3)/7 = 12/7 ≈ 1.71, versus 64/36 ≈ 1.78.
+3. In B, p = (3 − 2)/6 ≈ 0.167, inside the interval from 0.146 to 0.854: the beta-PERT has more variance. In C, p = (2 − 1)/8 = 0.125, outside it: m is so close to a that the beta-PERT has less.
 </details>
 ::::
 
-## La triangular y las estimaciones con percentiles [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tres-triangular}
+## The triangular and percentile estimates [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tres-triangular}
 
-**La triangular.** Con los mismos a, m y b, la distribución triangular tiene media (a + m + b)/3. Es la única fórmula que da la guía del PMI para la estimación multipunto, y la recomienda cuando faltan datos históricos o las estimaciones son de juicio [@pmi2025, guía, p. 183]. Su varianza es (a² + b² + m² − ab − am − bm)/18. La triangular da más peso a las colas que la beta: en F, su media es 14/3 ≈ 4,67, frente a 3,83, y su varianza, 43/18 ≈ 2,39, frente a 1,36.
+**The triangular.** With the same a, m, and b, the triangular distribution has mean (a + m + b)/3. It is the only formula that the PMI guide gives for multipoint estimating, and the guide recommends it when historical data are lacking or the estimates are based on judgment [@pmi2025, guide, p. 183]. Its variance is (a² + b² + m² − ab − am − bm)/18. The triangular gives more weight to the tails than the beta: in F, its mean is 14/3 ≈ 4.67, versus 3.83, and its variance, 43/18 ≈ 2.39, versus 1.36.
 
-La figura -@fig-tres-curvas pone las tres curvas juntas con los tiempos de A de Klastorin. Las tres tienen la moda en m, pero la triangular deja la cola derecha mucho más gruesa, y por eso su media se va a 7,33 y su probabilidad de no pasar de la media del PERT baja a 0,440.
+Figure -@fig-tres-curvas puts the three curves together with the times of Klastorin's A. All three have their mode at m, but the triangular leaves a much heavier right tail, and that is why its mean goes up to 7.33 and its probability of not exceeding the PERT mean drops to 0.440.
 
-![Las tres curvas del portal con los mismos tres tiempos, los de la actividad A de Klastorin (a = 2, m = 6, b = 14): la beta-PERT, la beta clásica de Malcolm et al. y la triangular, con la duración más probable y la media del PERT. Debajo, las cifras de la tabla de comparación del apartado «Tres tiempos». Figura propia, generada con `figuras/07-tres-curvas.py`; las cifras salen del núcleo del portal.](figuras/07-tres-curvas.svg){#fig-tres-curvas fig-alt="Tres curvas entre 2 y 14 semanas, todas con el máximo en 6. La beta clásica, de trazos grises, es la más alta y estrecha; la beta-PERT, azul, algo más baja; la triangular, ocre, son dos rectas que suben de 2 a 6 y bajan hasta 14, con la cola derecha por encima de las otras dos. Una línea vertical continua marca m = 6 y otra de trazos la media del PERT, 6,67. Debajo, una tabla: beta-PERT, media 6,67, varianza 4,89, P(≤ m) 0,417 y P(≤ 6,67) 0,525; beta clásica, 6,54, 4,00, 0,427 y 0,548; triangular, 7,33, 6,22, 0,333 y 0,440."}
+![The portal's three curves with the same three estimates, those of Klastorin's activity A (a = 2, m = 6, b = 14): the beta-PERT, the classic beta of Malcolm et al., and the triangular, with the most likely duration and the PERT mean. Below, the numbers from the comparison table in the “Three-point estimates” section. Original figure, generated with `figuras/07-tres-curvas.py`; the numbers come from the portal's core.](figuras/07-tres-curvas.svg){#fig-tres-curvas fig-alt="Three curves between 2 and 14 weeks, all with their maximum at 6. The classic beta, dashed gray, is the highest and narrowest; the beta-PERT, blue, somewhat lower; the triangular, ocher, is two straight lines that rise from 2 to 6 and fall to 14, with the right tail above the other two. A solid vertical line marks m = 6 and a dashed one the PERT mean, 6.67. Below, a table: beta-PERT, mean 6.67, variance 4.89, P(≤ m) 0.417, and P(≤ 6.67) 0.525; classic beta, 6.54, 4.00, 0.427, and 0.548; triangular, 7.33, 6.22, 0.333, and 0.440."}
 
-Con las medias triangulares, Mecánicas dura 16 días, y el camino crítico es **B → F → I → J → K**; B → E → I → J → K se queda en 15,33. Con la beta, el crítico de las medias era el otro. Elegir la curva cambia la duración del plan y puede cambiar el camino crítico.
+With the triangular means, Mecánicas takes 16 days, and the critical path is **B → F → I → J → K**; B → E → I → J → K stays at 15.33. With the beta, the critical path of the means was the other one. Choosing the curve changes the duration of the plan and can change the critical path.
 
-**Percentiles en lugar de extremos.** Como es difícil estimar los extremos, varios autores proponen pedir percentiles: por ejemplo, la duración que solo se supera un 5 % de las veces, en lugar de la pesimista. Entonces el divisor 6 ya no vale. En una normal, entre los percentiles 5 y 95 hay 3,29 desviaciones; @moder1968, tras estudiar varias distribuciones, propusieron dividir entre 3,2. @perry1975 y @pearson1965 dieron otras fórmulas, y @lau1998 proponen pedir cinco o siete percentiles; con ellos, además, se pide la mediana, que se estima mejor que la moda [todos citados por @klastorin2004, pp. 50–53, que fecha el de Lau et al. en 1996].
+**Percentiles instead of extremes.** Since the extremes are hard to estimate, several authors propose asking for percentiles: for example, the duration that is exceeded only 5% of the time, instead of the pessimistic one. Then the divisor 6 no longer works. In a normal, there are 3.29 standard deviations between the 5th and the 95th percentiles; @moder1968, after studying several distributions, proposed dividing by 3.2. @perry1975 and @pearson1965 gave other formulas, and @lau1998 propose asking for five or seven percentiles; with them, moreover, the median is asked for, which is estimated better than the mode [all cited in @klastorin2004, pp. 50–53, who dates Lau et al. to 1996].
 
-:::: {.callout-note .ejercicio #ejercicio-tres-triangular title="Ejercicio · Con la triangular"}
-1. Calcula las medias triangulares de Mecánicas (tabla -@tbl-tres-mecanicas). ¿Cuánto dura el proyecto y cuál es el camino crítico?
-2. Haz lo mismo con el proyecto de Klastorin.
+:::: {.callout-note .ejercicio #ejercicio-tres-triangular title="Exercise · With the triangular"}
+1. Calculate the triangular means of Mecánicas (Table -@tbl-tres-mecanicas). How long does the project take, and what is the critical path?
+2. Do the same with Klastorin's project.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. A 2, B 13/3 ≈ 4,33, C 4, D 10, E 4, F 14/3 ≈ 4,67, G 2, H 1, I 3, J 3, K 1. B → F → I → J → K dura 16 y es el crítico; B → E → I → J → K, 15,33; B → G → I → J → K, 13,33.
-2. A 7,33, B 7,67, C 7,67, D 14,67, E 5, F 4,67. A → B → E → F y A → C → E → F empatan en 24,67; A → D dura 22.
+1. A 2, B 13/3 ≈ 4.33, C 4, D 10, E 4, F 14/3 ≈ 4.67, G 2, H 1, I 3, J 3, K 1. B → F → I → J → K takes 16 and is the critical path; B → E → I → J → K, 15.33; B → G → I → J → K, 13.33.
+2. A 7.33, B 7.67, C 7.67, D 14.67, E 5, F 4.67. A → B → E → F and A → C → E → F tie at 24.67; A → D takes 22.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-tres-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-tres-ampliaciones}
 
-**Solo el tiempo, y un atajo.** El equipo del PERT quería evaluar a la vez el tiempo, los recursos y las prestaciones técnicas del programa, pero no encontró un criterio que los integrara, y una red de unos 10 000 sucesos hacía impracticable el cálculo. Se quedó solo con el tiempo [@malcolm1959, p. 650]. Tampoco calculó el máximo de varios caminos, porque con caminos que comparten actividades el esfuerzo era desorbitado: tomó el camino de mayor media hasta cada suceso, sabiendo que eso sesga los tiempos esperados a la baja [@malcolm1959, p. 654].
+**Only time, and a shortcut.** The PERT team wanted to evaluate the time, the resources, and the technical performance of the program at once, but found no criterion to integrate them, and a network of about 10,000 events made the calculation impracticable. It kept only time [@malcolm1959, p. 650]. Nor did it calculate the maximum of several paths, because with paths that share activities the effort was prohibitive: it took the path with the largest mean up to each event, knowing that this biases the expected times downward [@malcolm1959, p. 654].
 
-**Otra versión de la historia.** Klastorin recoge el relato de @craven2001, que era científico jefe de la Oficina de Proyectos Especiales: según él, el PERT se inventó sobre la marcha para dar a los contratistas la ilusión de que se les estaba gestionando, y el almirante Raborn le puso el nombre por el apodo de su esposa [citado por @klastorin2004, p. 135]. Es una versión menos solemne que la oficial, y encaja con lo que contaba Sapolsky en el capítulo [](#sec-redes){.capitulo}.
+**Another version of the story.** Klastorin reports the account of @craven2001, who was chief scientist of the Special Projects Office: according to him, PERT was invented on the fly to give the contractors the illusion that they were being managed, and Admiral Raborn named it after his wife's nickname [cited in @klastorin2004, p. 135]. It is a less solemn version than the official one, and it fits what Sapolsky recounted in Chapter [](#sec-redes){.capitulo}.
 
-**Estimar es también un problema humano.** La mente humana tiene límites al estimar duraciones, incluso con mucha experiencia; por ejemplo, una mala experiencia reciente con una tarea lleva a estimar más largas las parecidas [@kahneman1982, y Silverman, 1991; citados por @klastorin2004, p. 48]. Nicholas y Steyn cuentan el caso del túnel del canal de la Mancha: costó el doble de lo previsto y se terminó con casi 18 meses de retraso, en parte por el optimismo con que se vendió [@nicholas2012, p. 255].
+**Estimating is also a human problem.** The human mind has limits when estimating durations, even with a lot of experience; for example, a bad recent experience with a task leads people to estimate similar tasks as longer [@kahneman1982, and Silverman, 1991; cited in @klastorin2004, p. 48]. Nicholas and Steyn tell the case of the Channel Tunnel: it cost twice as much as planned and was finished almost 18 months late, partly because of the optimism with which it was sold [@nicholas2012, p. 255].
 
-**Independientes o no correlacionadas.** Para sumar varianzas no hace falta la independencia completa: basta con que las duraciones no estén correlacionadas. Si lo están, la varianza del camino suma también las covarianzas; es uno de los casos del capítulo [](#sec-tcl){.capitulo}.
+**Independent or uncorrelated.** To add variances, full independence is not needed: it is enough for the durations to be uncorrelated. If they are correlated, the variance of the path also adds the covariances; this is one of the cases in Chapter [](#sec-tcl){.capitulo}.
 
-**Otras distribuciones.** El apartado «Montecarlo e índices» del portal permite elegir, actividad a actividad, otras curvas además de la beta-PERT y la triangular: uniforme, normal truncada, lognormal y discreta. Se ven en el capítulo [](#sec-montecarlo){.capitulo}.
+**Other distributions.** The portal's “Monte Carlo and indices” section lets you choose, activity by activity, other curves besides the beta-PERT and the triangular: uniform, truncated normal, lognormal, and discrete. They are covered in Chapter [](#sec-montecarlo){.capitulo}.
 
-**Las fuentes de los ejemplos.** El portal y este libro citan a Klastorin por la edición original [-@klastorin2004]; el portal da la figura de cada ejemplo, que tiene el mismo número en la traducción española. De Hillier y Lieberman, el portal cita la edición de 2015 (tablas 22.4 y 22.6) y este libro la de 2001, cuya tabla 10.4 [-@hillier2001, p. 488] tiene los mismos datos que el ejemplo «Reliable Construction Co.» del portal.
+**The sources of the examples.** The portal and this book cite Klastorin in the original edition [-@klastorin2004]; the portal gives the figure of each example, which has the same number in the Spanish translation. For Hillier and Lieberman, the portal cites the 2015 edition (Tables 22.4 and 22.6) and this book the 2001 edition, whose Table 10.4 [-@hillier2001, p. 488] has the same data as the portal's “Reliable Construction Co.” example.
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Tres tiempos (M5)**, en la pestaña Duraciones inciertas: la curva beta-PERT y la triangular de cada actividad, con la beta clásica superpuesta si se quiere; la tabla que compara la media y la varianza de cada curva; el paso a paso con predicción, que reconoce los errores frecuentes; y la red con las medias y su camino crítico.
-- **Tus propios datos:** una tabla propia con a, m y b, **Pegar una tabla** desde una hoja de cálculo o **Partir del taller**, que copia la red del taller con a = m = b.
-- **Aprende más**, en el apartado «Tres tiempos»: de dónde salen las fórmulas, las dos betas, la triangular y los supuestos.
-- **Probabilidad (TCL)**, en la pestaña Ejercicios: proyectos generados con su semilla, que se corrigen con error consecuente. Las medias, las varianzas y el camino son de este capítulo; el resto, del siguiente.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Three-point estimates (M5)**, in the Uncertain durations tab: the beta-PERT and triangular curves of each activity, with the classic beta overlaid if you want it; the table that compares the mean and variance of each curve; the step-by-step mode with prediction, which recognizes the common mistakes; and the network with the means and its critical path.
+- **Your own data:** your own table with a, m, and b, **Paste a table** from a spreadsheet, or **Start from the workshop**, which copies the workshop network with a = m = b.
+- **Learn more**, in the “Three-point estimates” section: where the formulas come from, the two betas, the triangular, and the assumptions.
+- **Probability (CLT)**, in the Exercises tab: projects generated from their seed, marked with errors carried forward. The means, the variances, and the path belong to this chapter; the rest, to the next one.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

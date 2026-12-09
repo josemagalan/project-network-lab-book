@@ -1,98 +1,96 @@
-# Precedencias con desfases {#sec-desfases}
+# Precedences with lags {#sec-desfases}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestaña [Extensiones](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en){target="_blank"}, extensión «Desfases».
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [Extensions](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en){target="_blank"} tab, “Lags” extension.
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- distinguir las cuatro relaciones de precedencia (fin–comienzo, comienzo–comienzo, fin–fin y comienzo–fin) y leer un desfase como una espera o como un adelanto;
-- escribirlas en una tabla y dibujarlas en la red ROY;
-- calcular fechas, holguras y camino crítico con desfases, y reconocer las dos sorpresas del cálculo;
-- saber que, con desfases, alargar una actividad crítica puede no alargar el proyecto;
-- explicar por qué estas relaciones se trabajan en la red ROY y no en la PERT.
+- tell apart the four precedence relationships (finish-to-start, start-to-start, finish-to-finish, and start-to-finish) and read a lag as a wait or as a lead;
+- write them in a table and draw them in the activity-on-node network;
+- calculate dates, floats, and the critical path with lags, and recognize the two surprises in the calculation;
+- know that, with lags, lengthening a critical activity may not lengthen the project;
+- explain why these relationships are worked on in the activity-on-node network and not in the activity-on-arrow network.
 :::
 
-Hasta aquí, una precedencia ha querido decir siempre lo mismo: A termina y después empieza B. En los proyectos reales no es así. El personal de una empresa que se muda puede empezar a instalarse cuando ya ha llegado parte de los muebles; las líneas de un aparcamiento no se pueden terminar de pintar antes de que se termine de asfaltar; el andamio no se quita hasta que el yeso ha secado unos días [@nicholas2012, pp. 212–214]. La pregunta con la que el portal presenta esta extensión lo resume: **¿y si B puede empezar antes de que acabe A?**
+Up to now, a precedence has always meant the same thing: A finishes and then B starts. Real projects are not like that. The staff of a company that is moving can start settling in once part of the furniture has arrived; the lines in a parking lot cannot be finished before the paving is finished; the scaffolding is not removed until the plaster has dried for a few days [@nicholas2012, pp. 212–214]. The question with which the portal introduces this extension sums it up: **what if B can start before A finishes?**
 
-El capítulo [](#sec-redes){.capitulo} ya presentó estas relaciones y prometió tratarlas aquí. En la guía del PMI forman el **método de diagramación por precedencias**, y los desfases se llaman adelantos y retrasos [@pmi2025, guía, pp. 179–180 y 185–186]. Son también las que ofrecen los programas de planificación, con la relación de fin a comienzo por defecto [@klastorin2004, p. 83]. Como en los capítulos de las extensiones que vienen después, el punto de partida es Mecánicas del Sureste.
+Chapter [](#sec-redes){.capitulo} already introduced these relationships and promised to cover them here. In the PMI guide they make up the **precedence diagramming method**, and the guide speaks of leads and lags [@pmi2025, guide, pp. 179–180 and 185–186]. They are also the ones that scheduling software offers, with finish-to-start as the default [@klastorin2004, p. 83]. As in the extension chapters that follow, the starting point is Mecánicas del Sureste.
 
-## Cuatro relaciones y un desfase [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-relaciones}
+## Four relationships and a lag [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-relaciones}
 
-Una relación de precedencia une un punto de la predecesora i con un punto de la sucesora j. Cada punto puede ser el comienzo o el fin, así que hay cuatro relaciones. Su nombre se lee siempre igual: **la primera palabra dice de dónde sale la relación en la predecesora, y la segunda, dónde actúa en la sucesora** [@klastorin2004, p. 83; @pmi2025, guía, pp. 185–186]:
+A precedence relationship joins a point of the predecessor i with a point of the successor j. Each point can be the start or the finish, so there are four relationships. Their names always read the same way: **the first word says where the relationship leaves the predecessor, and the second, where it acts on the successor** [@klastorin2004, p. 83; @pmi2025, guide, pp. 185–186]:
 
-- **Fin–comienzo (FS):** j no puede empezar hasta que acabe i. Es la de siempre.
-- **Comienzo–comienzo (SS):** j no puede empezar hasta que empiece i. La documentación de un producto nuevo puede empezar cuando empieza el diseño, sin esperar a que termine.
-- **Fin–fin (FF):** j no puede acabar hasta que acabe i. La revisión de un documento no puede terminar antes que su redacción.
-- **Comienzo–fin (SF):** j no puede acabar hasta que empiece i. Se usa muy poco; el ejemplo clásico es el cambio de un sistema por otro: el sistema viejo (sucesora) no se apaga hasta que arranca el nuevo (predecesora) [@nicholas2012, p. 213; @pmi2025, guía, pp. 185–186].
+- **Finish-to-start (FS):** j cannot start until i finishes. It is the usual one.
+- **Start-to-start (SS):** j cannot start until i starts. The documentation of a new product can start when the design starts, without waiting for it to finish.
+- **Finish-to-finish (FF):** j cannot finish until i finishes. The review of a document cannot finish before its writing does.
+- **Start-to-finish (SF):** j cannot finish until i starts. It is rarely used; the classic example is replacing one system with another: the old system (successor) is not shut down until the new one (predecessor) starts up [@nicholas2012, p. 213; @pmi2025, guide, pp. 185–186].
 
-<!-- EN: reescribir: en inglés las siglas FS, SS, FF y SF son las de siempre: basta decir que la notación española del portal escribe FC, CC, FF y CF; el choque de FF y SF con las holguras se queda -->
+The abbreviations are the usual ones, from *finish* and *start*, as in the rest of the book's notation (Chapter [](#sec-tiempos){.capitulo}) and in the portal. With the Spanish notation in **Settings**, the portal writes FC, CC, FF, and CF instead. There are two clashes worth noticing from the start: **FF** is also the free float, and **SF**, the safety float (the tab does not calculate it with lags, so here SF is always the relationship). To avoid confusing them, in this chapter the relationships are written in words (“finish-to-finish”, “start-to-finish”), and in tables they always go right after their predecessor (“I FF+1”), as the portal does.
 
-Las siglas son las inglesas, de *finish* y *start*, como el resto de la notación del libro (capítulo [](#sec-tiempos){.capitulo}) y como el portal por defecto. Con la notación española de **Ajustes**, el portal escribe FC, CC, FF y CF. Hay dos choques que conviene ver desde el principio: **FF** es también la holgura libre, y **SF**, la holgura de seguridad (la pestaña no la calcula con desfases, así que aquí SF es siempre la relación). Para no confundirlas, en este capítulo las relaciones se escriben con palabras («fin–fin», «comienzo–fin»), y en las tablas van siempre pegadas a su predecesora («I FF+1»), como hace el portal.
+**The lag.** Each relationship can carry a lag l, which is added to the point it leaves from. If it is positive, it is a **wait**: the scaffolding is removed at least 5 days after the plastering finishes, a finish-to-start +5 [@nicholas2012, p. 214]. If it is negative, it is a **lead**: the landscaping of a building can start 2 weeks before the punch list is finished, a finish-to-start with a 2-week lead, which software writes as a lag of −2 [@pmi2025, guide, pp. 179–180]. Chapter [](#sec-redes){.capitulo} already said so: a negative lag is a lead. It is what lets the two activities overlap. A lag can also go with the other relationships: a technical writing team can start editing a long document 15 days after starting to write it, a start-to-start +15 (p. 180). Software uses the same names. In Microsoft Project, both are typed in the **Lag** column of the task's predecessors: **lag time** delays the successor, and **lead time**, which makes it overlap its predecessor, is written as a negative lag, in days or as a percentage of the predecessor's duration [@microsoft-lag].
 
-**El desfase.** Cada relación puede llevar un desfase l, que se suma al punto de salida. Si es positivo, es una **espera**: el andamio se quita al menos 5 días después de terminar el enlucido, una fin–comienzo +5 [@nicholas2012, p. 214]. Si es negativo, es un **adelanto**: el ajardinamiento de un edificio puede empezar 2 semanas antes de que termine la lista de remates, una fin–comienzo con un adelanto de 2 semanas, que los programas escriben como un desfase de −2 [@pmi2025, guía, pp. 179–180]. El capítulo [](#sec-redes){.capitulo} ya lo anunciaba: un desfase negativo es un adelanto. Es lo que deja que las dos actividades se solapen. Un desfase también puede ir con las demás relaciones: un equipo de redacción técnica puede empezar a editar un documento largo 15 días después de empezar a escribirlo, una comienzo–comienzo +15 (p. 180). Los programas no siempre usan estos nombres. En la versión española de Microsoft Project, el desfase se llama **posposición** (o tiempo de posposición; la ayuda también lo llama retardo), la columna de las predecesoras donde se escribe lleva ese nombre, y un adelanto se escribe como una posposición negativa, en días o en porcentaje de la duración de la predecesora [@microsoft-retardo].<!-- EN: reescribir: en inglés, Microsoft Project llama al desfase «lag» y al adelanto «lead time» (lag negativo); citar la página inglesa, https://support.microsoft.com/en-us/project/add-lead-or-lag-time-to-a-task, «Add lead or lag time to a task» -->
+The four types with their lag are written as four inequalities between the dates of i and j:
 
-Los cuatro tipos con su desfase se escriben como cuatro desigualdades entre las fechas de i y de j:
-
-| Relación | Condición |
+| Relationship | Condition |
 |:--|:--|
-| fin–comienzo (FS) | ES(j) ≥ EF(i) + l |
-| comienzo–comienzo (SS) | ES(j) ≥ ES(i) + l |
-| fin–fin (FF) | EF(j) ≥ EF(i) + l |
-| comienzo–fin (SF) | EF(j) ≥ ES(i) + l |
+| finish-to-start (FS) | ES(j) ≥ EF(i) + l |
+| start-to-start (SS) | ES(j) ≥ ES(i) + l |
+| finish-to-finish (FF) | EF(j) ≥ EF(i) + l |
+| start-to-finish (SF) | EF(j) ≥ ES(i) + l |
 
-: Las cuatro relaciones con un desfase l. {#tbl-desfases-condiciones}
+: The four relationships with a lag l. {#tbl-desfases-condiciones}
 
-![Las cuatro relaciones con un desfase l = 2 entre una predecesora i de 6 días y una sucesora j de 4. La flecha sale del punto de i indicado por la primera palabra (comienzo o fin) y llega, l días después, al punto de j indicado por la segunda; j está en su fecha más temprana. Figura propia, generada con `figuras/11-relaciones.py`.](figuras/11-relaciones.svg){#fig-desfases-relaciones fig-alt="Cuatro diagramas de Gantt pequeños, cada uno con una barra i de 6 días que empieza en 3 y una barra j de 4 días debajo. Fin–comienzo: j empieza en 11, 2 días después del fin de i. Comienzo–comienzo: j empieza en 5, 2 días después del comienzo de i. Fin–fin: j acaba en 11, 2 días después del fin de i, así que empieza en 7. Comienzo–fin: j acaba en 5, 2 días después del comienzo de i, así que empieza en 1."}
+![The four relationships with a lag l = 2 between a 6-day predecessor i and a 4-day successor j. The arrow leaves the point of i given by the first word (start or finish) and reaches, l days later, the point of j given by the second; j is at its earliest date. Original figure, generated with `figuras/11-relaciones.py`.](figuras/11-relaciones.svg){#fig-desfases-relaciones fig-alt="Four small Gantt charts, each with a 6-day bar i that starts at 3 and a 4-day bar j below it. Finish-to-start: j starts at 11, 2 days after i finishes. Start-to-start: j starts at 5, 2 days after i starts. Finish-to-finish: j finishes at 11, 2 days after i finishes, so it starts at 7. Start-to-finish: j finishes at 5, 2 days after i starts, so it starts at 1."}
 
-**Son desfases mínimos.** Todas las relaciones dicen «al menos»: con una fin–comienzo +5, el andamio puede quitarse 5 días después del enlucido, u 8, pero no 3. Un desfase máximo («como mucho 5 días después») es otra restricción, que la pestaña no admite; se comenta en las secciones avanzadas.
+**They are minimum lags.** All the relationships say “at least”: with a finish-to-start +5, the scaffolding can be removed 5 days after the plastering, or 8, but not 3. A maximum lag (“at most 5 days later”) is a different constraint, which the tab does not accept; it is discussed in the advanced sections.
 
-**Dos equivalencias.** Una fin–comienzo sin desfase es la relación de siempre. Y una comienzo–comienzo con un desfase igual o mayor que la duración de la predecesora equivale a una fin–comienzo con desfase l − d(i): si j tiene que esperar 10 días desde que empieza una i de 8, espera 2 desde que acaba. Equivale mientras la duración de i no cambie: con la comienzo–comienzo, alargar i no retrasa a j; con la fin–comienzo, sí (sección -@sec-desfases-clases). El portal lo avisa y calcula igualmente.
+**Two equivalences.** A finish-to-start with no lag is the usual relationship. And a start-to-start with a lag equal to or greater than the duration of the predecessor is equivalent to a finish-to-start with a lag of l − d(i): if j has to wait 10 days from when an 8-day i starts, it waits 2 from when it finishes. They are equivalent as long as the duration of i does not change: with the start-to-start, lengthening i does not delay j; with the finish-to-start, it does (Section -@sec-desfases-clases). The portal warns about this and calculates anyway.
 
-**En las dos redes.** En la red ROY, una relación generalizada es solo una etiqueta en la flecha: «SS+2», «FF», «FS−1». Los nodos no cambian, como anunciaba el capítulo [](#sec-roy){.capitulo}. En la red PERT, en cambio, las flechas son las actividades, y una relación que no sale de un fin ni llega a un comienzo no tiene dónde engancharse: habría que partir la actividad en trozos. Por eso los desfases se trabajan casi siempre en la red ROY, y así lo hace el recorrido básico de este capítulo; cómo queda la red PERT se ve en la sección avanzada -@sec-desfases-pert.
+**In the two networks.** In the AON network, a generalized relationship is just a label on the arrow: “SS+2”, “FF”, “FS−1”. The nodes do not change, as Chapter [](#sec-roy){.capitulo} anticipated. In the AOA network, on the other hand, the arrows are the activities, and a relationship that does not leave a finish or reach a start has nowhere to hook on: the activity would have to be split into pieces. That is why lags are almost always worked on in the AON network, and that is what the basic track of this chapter does; what the AOA network looks like is covered in the advanced Section -@sec-desfases-pert.
 
-::: {.callout-tip .ejemplo #ejemplo-desfases-cc title="Ejemplo reproducible · Esperar o solapar"}
-**Datos.** El ejemplo «Demora comienzo–comienzo» de la pestaña: A dura 8 y B dura 7, con una comienzo–comienzo +3 de A a B, en el Gantt. El ejemplo «Demora fin–comienzo» tiene las mismas duraciones y una fin–comienzo +3.
+::: {.callout-tip .ejemplo #ejemplo-desfases-cc title="Reproducible example · Wait or overlap"}
+**Data.** The tab's “Start-to-start lag” example: A takes 8 and B takes 7, with a start-to-start +3 from A to B, in the Gantt chart. The “Finish-to-start lag” example has the same durations and a finish-to-start +3.
 
-**Predice.** ¿Cuánto dura el proyecto con cada relación?
+**Predict.** How long does the project take with each relationship?
 
-[Abrir: la demora comienzo–comienzo en el Gantt](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=cc&qn=roy&qg=1){.abrir target="_blank"}
+[Open: the start-to-start lag in the Gantt chart](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=cc&qn=roy&qg=1){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Con la comienzo–comienzo, B empieza en 3 y acaba en 10: el proyecto dura 10 días, y A y B se solapan entre 3 y 8. Con la fin–comienzo +3 ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qn=roy&qg=1){target="_blank"}), B empieza en 11 y el proyecto dura 18: 8 de A, 3 de espera y 7 de B. Elige el ejemplo en la lista **Proyecto** para pasar de uno a otro.
+With the start-to-start, B starts at 3 and finishes at 10: the project takes 10 days, and A and B overlap between 3 and 8. With the finish-to-start +3 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qn=roy&qg=1){target="_blank"}), B starts at 11 and the project takes 18: 8 for A, 3 of waiting, and 7 for B. Choose the example in the **Project** list to switch from one to the other.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-frases title="Ejercicio · De la frase a la relación"}
-Escribe cada frase como una relación: predecesora, tipo y desfase.
+:::: {.callout-note .ejercicio #ejercicio-desfases-frases title="Exercise · From sentence to relationship"}
+Write each sentence as a relationship: predecessor, type, and lag.
 
-1. El hormigón tiene que fraguar 3 días antes de que se pueda desencofrar.
-2. La documentación no puede empezar hasta 5 días después de empezar el diseño.
-3. Las pruebas no pueden terminar hasta 2 días después de terminar la programación.
-4. El turno de noche no puede terminar hasta que empiece el de mañana.
-5. El montaje puede empezar 2 días antes de que termine la entrega de piezas.
+1. The concrete has to set for 3 days before the formwork can be removed.
+2. The documentation cannot start until 5 days after the design starts.
+3. The testing cannot finish until 2 days after the programming finishes.
+4. The night shift cannot finish until the morning shift starts.
+5. The assembly can start 2 days before the delivery of parts finishes.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Hormigonado → desencofrado, fin–comienzo +3 (una espera).
-2. Diseño → documentación, comienzo–comienzo +5.
-3. Programación → pruebas, fin–fin +2.
-4. Turno de mañana (predecesora) → turno de noche (sucesora), comienzo–fin sin desfase: el comienzo de uno limita el fin del otro.
-5. Entrega → montaje, fin–comienzo −2 (un adelanto).
+1. Pouring the concrete → removing the formwork, finish-to-start +3 (a wait).
+2. Design → documentation, start-to-start +5.
+3. Programming → testing, finish-to-finish +2.
+4. Morning shift (predecessor) → night shift (successor), start-to-finish with no lag: the start of one limits the finish of the other.
+5. Delivery → assembly, finish-to-start −2 (a lead).
 </details>
 ::::
 
-## Mecánicas con desfases [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-mecanicas}
+## Mecánicas with lags [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-mecanicas}
 
-Mecánicas del Sureste dura 13 días sin desfases, con el camino crítico B → E → I → J → K (capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}). El libro le añade tres desfases, uno de cada clase, cada uno con una frase que lo justifica, igual que el capítulo [](#sec-tres){.capitulo} le puso tres tiempos:
+Mecánicas del Sureste takes 13 days without lags, with the critical path B → E → I → J → K (Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}). The book adds three lags to it, one of each kind, each with a sentence that justifies it, just as Chapter [](#sec-tres){.capitulo} gave it three estimates:
 
-- **Una espera.** Lo que produce A tiene que reposar 2 días antes de que empiece E (un secado, un curado, un plazo del proveedor): A → E, fin–comienzo +2.
-- **Un solape.** J trabaja sobre lo que va saliendo de I: puede empezar 1 día después de que empiece I, pero no puede terminar hasta 1 día después de que termine I, porque necesita lo último que sale de I. Son dos relaciones a la vez entre las mismas actividades, comienzo–comienzo +1 y fin–fin +1. La pareja es habitual [@nicholas2012, p. 214]: la primera deja empezar antes; la segunda impide terminar antes de tiempo. La guía del PMI, en cambio, desaconseja poner dos relaciones entre las mismas actividades y pide elegir la de más impacto [@pmi2025, guía, p. 186]; aquí se ponen las dos porque cuál de ellas manda es justo una de las cosas que hay que aprender a ver.
-- **Un adelanto.** K puede empezar 2 días antes de que termine D: los dos últimos días de D no le hacen falta. D → K, fin–comienzo −2.
+- **A wait.** What A produces has to rest for 2 days before E starts (drying, curing, a supplier's lead time): A → E, finish-to-start +2.
+- **An overlap.** J works on what comes out of I: it can start 1 day after I starts, but it cannot finish until 1 day after I finishes, because it needs the last of what comes out of I. These are two relationships at once between the same activities, start-to-start +1 and finish-to-finish +1. The pair is common [@nicholas2012, p. 214]: the first lets the successor start earlier; the second keeps it from finishing too soon. The PMI guide, on the other hand, advises against putting two relationships between the same activities and asks you to choose the one with the most impact [@pmi2025, guide, p. 186]; here both are used because which of them governs is precisely one of the things you have to learn to see.
+- **A lead.** K can start 2 days before D finishes: it does not need the last two days of D. D → K, finish-to-start −2.
 
-| Actividad | Duración | Predecesoras y relaciones |
+| Activity | Duration | Predecessors and relations |
 |:-:|:-:|:--|
 | A | 2 | — |
 | B | 3 | — |
@@ -106,104 +104,104 @@ Mecánicas del Sureste dura 13 días sin desfases, con el camino crítico B → 
 | J | 3 | I SS+1, I FF+1 |
 | K | 1 | D FS−2, H, J |
 
-: Mecánicas del Sureste con desfases, en días. Una predecesora sin tipo es una fin–comienzo sin desfase. {#tbl-desfases-mecanicas}
+: Mecánicas del Sureste with lags, in days. A predecessor with no type is a finish-to-start with no lag. {#tbl-desfases-mecanicas}
 
-Así se escribe en la pestaña: en la columna de predecesoras, cada predecesora sola es una fin–comienzo sin desfase, y detrás puede llevar el tipo y el desfase con su signo. La red ROY (figura -@fig-desfases-roy) es la de siempre con cuatro etiquetas: FS+2 en la flecha de A a E, SS+1 y FF+1 en la de I a J y FS−2 en la de D a K.
+This is how it is written in the tab: in the predecessors column, each predecessor on its own is a finish-to-start with no lag, and it can be followed by the type and the lag with its sign. The AON network (Figure -@fig-desfases-roy) is the usual one with four labels: FS+2 on the arrow from A to E, SS+1 and FF+1 on the one from I to J, and FS−2 on the one from D to K.
 
-![La red ROY de Mecánicas con desfases, con los tiempos ya calculados (caja: ES · d · EF arriba, LS · TF · LF abajo). Las flechas sin etiqueta son fin–comienzo sin desfase; las críticas, en rojo. Captura del portal, generada con `figuras/11-capturas.cjs`.](figuras/11-roy.png){#fig-desfases-roy fig-alt="Red ROY de Mecánicas del Sureste con Inicio y Fin. Del Inicio salen flechas a D, A, B y C. A va a E con la etiqueta FS+2; B va a E, F y G; C va a G. E y F van a H; E, F y G van a I. I va a J con dos etiquetas, SS+1 y FF+1. D va a K con la etiqueta FS−2; H y J van a K, y K a Fin. En rojo, el camino crítico Inicio, A, E, I, J, K, Fin. Cada caja lleva sus tiempos; por ejemplo, E 4, 4, 8 arriba y 4, 0, 8 abajo; J 9, 3, 12 y 9, 0, 12; K 12, 1, 13 y 12, 0, 13."}
+![The AON network of Mecánicas with lags, with the times already calculated (box: ES · d · EF on top, LS · TF · LF at the bottom). Arrows without a label are finish-to-start with no lag; the critical ones are in red. Portal screenshot, generated with `figuras/11-capturas.cjs`.](figuras/11-roy.png){#fig-desfases-roy fig-alt="AON network of Mecánicas del Sureste with Start and End. Arrows go from Start to D, A, B, and C. A goes to E with the label FS+2; B goes to E, F, and G; C goes to G. E and F go to H; E, F, and G go to I. I goes to J with two labels, SS+1 and FF+1. D goes to K with the label FS−2; H and J go to K, and K to End. In red, the critical path Start, A, E, I, J, K, End. Each box shows its times; for example, E 4, 4, 8 on top and 4, 0, 8 at the bottom; J 9, 3, 12 and 9, 0, 12; K 12, 1, 13 and 12, 0, 13."}
 
-Antes de calcular nada, una predicción con el Gantt del capítulo [](#sec-tiempos){.capitulo} en la cabeza. Si solo hubiera la espera de A, ¿el proyecto pasaría de 13 a 15 días? ¿Y el solape de I y J, gana tiempo o lo pierde? Las respuestas, con el cálculo de la sección siguiente y el balance del final de la sección -@sec-desfases-holguras.
+Before calculating anything, a prediction with the Gantt chart from Chapter [](#sec-tiempos){.capitulo} in mind. If there were only the wait after A, would the project go from 13 to 15 days? And does the overlap of I and J gain time or lose it? The answers come with the calculation in the next section and the summary at the end of Section -@sec-desfases-holguras.
 
-::: {.callout-tip .ejemplo #ejemplo-desfases-mecanicas title="Ejemplo reproducible · Mecánicas con desfases en la pestaña"}
-**Datos.** La tabla -@tbl-desfases-mecanicas como tabla propia de la pestaña, con la red ROY.
+::: {.callout-tip .ejemplo #ejemplo-desfases-mecanicas title="Reproducible example · Mecánicas with lags in the tab"}
+**Data.** Table -@tbl-desfases-mecanicas as the tab's own table, with the AON network.
 
-**Predice.** ¿Cuánto dura el proyecto? ¿Sigue siendo crítica B?
+**Predict.** How long does the project take? Is B still critical?
 
-[Abrir: Mecánicas con desfases](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qn=roy){.abrir target="_blank"}
+[Open: Mecánicas with lags](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qn=roy){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Dura 13 días, como sin desfases, pero el camino crítico es otro: A → E → I → J → K. B tiene ahora 1 día de holgura. Para llegar aquí desde el taller, con Mecánicas en el taller, se pulsa **Partir del taller**: la pestaña copia la tabla con todas las relaciones fin–comienzo sin desfase (el taller no cambia), y basta con escribir las cuatro relaciones con desfase en las filas de E, J y K.
+It takes 13 days, as without lags, but the critical path is a different one: A → E → I → J → K. B now has 1 day of float. To get here from the workshop, with Mecánicas in the workshop, press **Start from the workshop**: the tab copies the table with every relationship finish-to-start with no lag (the workshop does not change), and you only have to write the four relationships with lags in the rows of E, J, and K.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-casillas title="Ejercicio · De la frase a la casilla"}
-1. Escribe las predecesoras de E, J y K a partir de las tres frases de esta sección, como en la tabla de la pestaña.
-2. Si la frase de J fuera solo «J puede empezar 1 día después de que empiece I», ¿qué relación desaparecería y qué podría pasar que antes no?
+:::: {.callout-note .ejercicio #ejercicio-desfases-casillas title="Exercise · From sentence to cell"}
+1. Write the predecessors of E, J, and K from the three sentences in this section, as in the tab's table.
+2. If the sentence for J were only “J can start 1 day after I starts”, which relationship would disappear, and what could happen that could not before?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
 1. E: `A FS+2, B`. J: `I SS+1, I FF+1`. K: `D FS-2, H, J`.
-2. Desaparece la fin–fin. Con la comienzo–comienzo sola, nada impide que J termine antes que I si I se alarga: J usaría trabajo de I que todavía no está hecho. Por eso la comienzo–comienzo suele ir acompañada de una fin–fin.
+2. The finish-to-finish disappears. With the start-to-start alone, nothing prevents J from finishing before I if I takes longer: J would be using work from I that has not been done yet. That is why a start-to-start usually comes with a finish-to-finish.
 </details>
 ::::
 
-## Las fechas con desfases [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-fechas}
+## The dates with lags [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-fechas}
 
-**La pasada hacia delante** es la del capítulo [](#sec-tiempos){.capitulo} con más términos. El comienzo temprano de una actividad es el mayor de 0 y de lo que exige cada relación que le llega. Para escribirlo todo con comienzos, cada relación de i a j tiene un **peso**, lo que obliga a separar el comienzo de j del comienzo de i:
+**The forward pass** is the one from Chapter [](#sec-tiempos){.capitulo} with more terms. The early start of an activity is the largest of 0 and of what each incoming relationship requires. To write everything in terms of starts, each relationship from i to j has a **weight**, the gap it forces between the start of i and the start of j:
 
-| Relación | Peso sobre los comienzos | Condición |
+| Relationship | Weight on the starts | Condition |
 |:--|:--|:--|
-| fin–comienzo | d(i) + l | ES(j) ≥ ES(i) + d(i) + l |
-| comienzo–comienzo | l | ES(j) ≥ ES(i) + l |
-| fin–fin | d(i) + l − d(j) | ES(j) ≥ ES(i) + d(i) + l − d(j) |
-| comienzo–fin | l − d(j) | ES(j) ≥ ES(i) + l − d(j) |
+| finish-to-start | d(i) + l | ES(j) ≥ ES(i) + d(i) + l |
+| start-to-start | l | ES(j) ≥ ES(i) + l |
+| finish-to-finish | d(i) + l − d(j) | ES(j) ≥ ES(i) + d(i) + l − d(j) |
+| start-to-finish | l − d(j) | ES(j) ≥ ES(i) + l − d(j) |
 
-: El peso de cada relación sobre los comienzos. {#tbl-desfases-pesos}
+: The weight of each relationship on the starts. {#tbl-desfases-pesos}
 
-Con la fin–fin y la comienzo–fin se resta la duración de j, porque la relación limita su fin, no su comienzo: si j tiene que acabar en 11 y dura 3, puede empezar en 8. Klastorin hace lo mismo con la fin–fin [@klastorin2004, pp. 103–106].
+With the finish-to-finish and the start-to-finish, the duration of j is subtracted, because the relationship limits its finish, not its start: if j has to finish at 11 and takes 3, it can start at 8. Klastorin does the same with the finish-to-finish [@klastorin2004, pp. 103–106].
 
-En Mecánicas, las tres actividades con desfase quedan así (las demás, con las fórmulas del capítulo [](#sec-tiempos){.capitulo}):
+In Mecánicas, the three activities with lags work out like this (the others, with the formulas from Chapter [](#sec-tiempos){.capitulo}):
 
-- **E** = máx(0; 0 + 2 + 2; 0 + 3) = **4**. La espera de A pide 4; B, 3. Manda la espera.
-- **J** = máx(0; 8 + 1; 8 + 2 + 1 − 3) = máx(0; 9; 8) = **9**. La comienzo–comienzo pide 9; la fin–fin, 8. Manda la comienzo–comienzo.
-- **K** = máx(0; 0 + 8 − 2; 8 + 1; 9 + 3) = **12**. El adelanto desde D pide 6, H pide 9 y J pide 12. Manda J.
+- **E** = max(0, 0 + 2 + 2, 0 + 3) = **4**. The wait after A requires 4; B, 3. The wait governs.
+- **J** = max(0, 8 + 1, 8 + 2 + 1 − 3) = max(0, 9, 8) = **9**. The start-to-start requires 9; the finish-to-finish, 8. The start-to-start governs.
+- **K** = max(0, 0 + 8 − 2, 8 + 1, 9 + 3) = **12**. The lead from D requires 6, H requires 9, and J requires 12. J governs.
 
-Las demás relaciones no tienen desfase, pero la espera se propaga: E acaba en 8, y no en 7, así que H e I empiezan en 8, y no en 7 como en el capítulo [](#sec-tiempos){.capitulo}. K acaba en 13: el proyecto dura **13 días**.
+The other relationships have no lag, but the wait propagates: E finishes at 8, not 7, so H and I start at 8, not at 7 as in Chapter [](#sec-tiempos){.capitulo}. K finishes at 13: the project takes **13 days**.
 
-**La pasada hacia atrás** es la misma, con el menor: el comienzo tardío de una actividad es el menor de T − d (lo más tarde que puede empezar para acabar con el proyecto) y de lo que le permite cada relación que sale, el comienzo tardío de la sucesora menos el peso. Para D: LS(D) = mín(13 − 8; LS(K) − (8 − 2)) = mín(5; 12 − 6) = **5**. Manda el fin del proyecto, no K: con el adelanto, D podría acabar en 14 sin molestar a K, pero el proyecto acaba en 13.
+**The backward pass** is the same, with the smallest: the late start of an activity is the smallest of T − d (the latest it can start and still finish with the project) and of what each outgoing relationship allows it, the late start of the successor minus the weight. For D: LS(D) = min(13 − 8, LS(K) − (8 − 2)) = min(5, 12 − 6) = **5**. The end of the project governs, not K: with the lead, D could finish at 14 without bothering K, but the project ends at 13.
 
-**Dos sorpresas.** Las dos vienen de que, con estas relaciones, una sucesora ya no tiene por qué empezar ni acabar después que su predecesora.
+**Two surprises.** Both come from the fact that, with these relationships, a successor no longer has to start or finish after its predecessor.
 
-1. **Una relación puede pedir un comienzo antes de 0.** Una fin–fin o una comienzo–fin restan la duración de la sucesora, y un adelanto resta el desfase: el resultado puede ser negativo. Entonces manda el inicio, porque una actividad no empieza antes que el proyecto. No pasa en Mecánicas; pasa en el ejemplo «Actividad crítica al revés» de la pestaña si B dura 12: la fin–fin desde A, que dura 10, pide para B un comienzo en 10 − 12 = −2, y B empieza en 0 ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rv&qn=roy&qg=1&qw=B%3A12){target="_blank"}).
-2. **El proyecto puede acabar en una actividad que no es final.** La duración del proyecto es el mayor fin temprano **de todas las actividades**, no solo de las que no tienen sucesoras. En Mecánicas, con el adelanto, si D durara 14 días acabaría en 14 y K, que puede empezar 2 días antes del fin de D, acabaría en 13: el proyecto duraría 14 días y lo marcaría D. El portal lo avisa.
+1. **A relationship can require a start before 0.** A finish-to-finish or a start-to-finish subtracts the duration of the successor, and a lead subtracts the lag: the result can be negative. Then the start of the project governs, because an activity does not start before the project. It does not happen in Mecánicas; it happens in the tab's “Reverse critical activity” example if B takes 12: the finish-to-finish from A, which takes 10, requires a start for B at 10 − 12 = −2, and B starts at 0 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rv&qn=roy&qg=1&qw=B%3A12){target="_blank"}).
+2. **The project can end with an activity that is not final.** The project duration is the largest early finish **of all the activities**, not only of those with no successors. In Mecánicas, with the lead, if D took 14 days it would finish at 14 and K, which can start 2 days before D finishes, would finish at 13: the project would take 14 days and D would set it. The portal warns about this.
 
-**Encadenar ya no es lo mismo.** El capítulo [](#sec-enunciado){.capitulo} dejó dicho que, con desfases, A → B → C no implica necesariamente lo mismo que A → C. Por ejemplo, si B empieza cuando empieza A (comienzo–comienzo) y C empieza cuando acaba B (fin–comienzo), C puede empezar antes de que acabe A, si A es larga. La regla completa está en la sección -@sec-desfases-fondo.
+**Chaining is no longer the same.** Chapter [](#sec-enunciado){.capitulo} noted that, with lags, A → B → C does not necessarily imply the same as A → C. For example, if B starts when A starts (start-to-start) and C starts when B finishes (finish-to-start), C can start before A finishes, if A is long. The full rule is in Section -@sec-desfases-fondo.
 
-::: {.callout-tip .ejemplo #ejemplo-desfases-paso title="Ejemplo reproducible · La pasada, paso a paso"}
-**Datos.** Mecánicas con desfases, paso a paso en modo predicción, en el paso de E. En cada paso, la tabla de términos da el inicio del proyecto y cada relación que llega, con su fórmula y su valor, y marca el que manda; el Gantt del paso dibuja una flecha por cada relación.
+::: {.callout-tip .ejemplo #ejemplo-desfases-paso title="Reproducible example · The pass, step by step"}
+**Data.** Mecánicas with lags, step by step in prediction mode, at the step for E. At each step, the table of terms gives the start of the project and each incoming relationship, with its formula and its value, and marks the one that governs; the step's Gantt chart draws an arrow for each relationship.
 
-**Predice.** ES(E), y después, avanzando con **→**, ES(J) y ES(K).
+**Predict.** ES(E), and then, moving on with **→**, ES(J) and ES(K).
 
-[Abrir: la pasada hacia delante en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=5&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){.abrir target="_blank"}
+[Open: the forward pass in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=5&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-4, 9 y 12, como en el texto. En J, la tabla de términos enseña las dos relaciones de I, la comienzo–comienzo con 9 y la fin–fin con 8, y marca la primera. Más adelante, el paso de D en la pasada hacia atrás ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=20&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){target="_blank"}) marca «el fin», con 5, frente a los 6 que permitiría K.
+4, 9, and 12, as in the text. At J, the table of terms shows the two relationships from I, the start-to-start with 9 and the finish-to-finish with 8, and marks the first. Later on, the step for D in the backward pass ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=20&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){target="_blank"}) marks “End”, with 5, against the 6 that K would allow.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-d14 title="Ejercicio · ¿Y si D dura 14 días?"}
-En Mecánicas con desfases, D pasa a durar 14 días. Calcula el comienzo temprano de K y la duración del proyecto. ¿Qué actividad la marca? ¿Cuáles son críticas?
+:::: {.callout-note .ejercicio #ejercicio-desfases-d14 title="Exercise · What if D takes 14 days?"}
+In Mecánicas with lags, D now takes 14 days. Calculate the early start of K and the project duration. Which activity sets it? Which ones are critical?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-ES(K) = máx(0; 0 + 14 − 2; 9; 12) = 12: K empieza en 12 y acaba en 13, como antes. Pero D acaba en 14, así que el proyecto dura **14 días**, y lo marca D, que no es una actividad final. La única crítica es D: Inicio → D → Fin. Las demás tienen al menos 1 día de holgura. Compruébalo con **¿Y si…?** ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qn=roy&qg=1&qw=D%3A14){target="_blank"}).
+ES(K) = max(0, 0 + 14 − 2, 9, 12) = 12: K starts at 12 and finishes at 13, as before. But D finishes at 14, so the project takes **14 days**, and it is set by D, which is not a final activity. The only critical activity is D: Start → D → End. The others have at least 1 day of float. Check it with **What if…?** ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qn=roy&qg=1&qw=D%3A14){target="_blank"}).
 </details>
 ::::
 
-## Holguras y camino crítico [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-holguras}
+## Floats and critical path [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-desfases-holguras}
 
-Las dos holguras del capítulo [](#sec-holguras){.capitulo} se generalizan sin cambiar su sentido:
+The two floats of Chapter [](#sec-holguras){.capitulo} are generalized without changing their meaning:
 
-- **Holgura total** = LS − ES: lo que una actividad puede retrasarse sin retrasar el proyecto.
-- **Holgura libre**: lo que puede retrasarse sin mover el comienzo temprano de ninguna sucesora ni el fin del proyecto. Es el menor de T − EF y de lo que le sobra a cada relación que sale: ES(j) − ES(i) − peso.
+- **Total float** = LS − ES: how long an activity can be delayed without delaying the project.
+- **Free float**: how long it can be delayed without moving the early start of any successor or the end of the project. It is the smallest of T − EF and of what each outgoing relationship has to spare: ES(j) − ES(i) − weight.
 
-Con desfases, la holgura total es lo que puede **retrasarse el comienzo** de la actividad, y ya no coincide con lo que la actividad puede **alargarse** sin retrasar el proyecto [@valls2001, p. 19]: lo segundo depende de por dónde le llega y le sale el camino, y es el tema de la sección avanzada -@sec-desfases-clases. La holgura independiente y la de seguridad no tienen una definición asentada con estas relaciones, y la pestaña no las calcula.
+With lags, the total float is how much the **start** of the activity can be **delayed**, and it no longer coincides with how much the activity can be **lengthened** without delaying the project [@valls2001, p. 19]: the latter depends on where the path enters and leaves it, and it is the subject of the advanced Section -@sec-desfases-clases. The independent and safety floats have no settled definition with these relationships, and the tab does not calculate them.
 
 | | A | B | C | D | E | F | G | H | I | J | K |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -214,244 +212,244 @@ Con desfases, la holgura total es lo que puede **retrasarse el comienzo** de la 
 | TF | 0 | 1 | 4 | 5 | 0 | 2 | 3 | 3 | 0 | 0 | 0 |
 | FF | 0 | 0 | 1 | 5 | 0 | 2 | 3 | 3 | 0 | 0 | 0 |
 
-: Fechas y holguras de Mecánicas con desfases, en días. {#tbl-desfases-fechas}
+: Dates and floats of Mecánicas with lags, in days. {#tbl-desfases-fechas}
 
-**Cómo se leen.** B tiene 1 día de holgura total y 0 de libre: si se retrasa, F y G empiezan tarde, aunque el proyecto no se retrase hasta el segundo día. D tiene 5 y 5: puede acabar en 13, con el proyecto, porque a K le basta con que D acabe, como muy tarde, 2 días después de que empiece K.
+**How to read them.** B has 1 day of total float and 0 of free float: if it is delayed, F and G start late, although the project is not delayed until the second day. D has 5 and 5: it can finish at 13, with the project, because K only needs D to finish, at the latest, 2 days after K starts.
 
-**El camino crítico** son las actividades con holgura total 0 unidas por las relaciones que mandan (las flechas críticas): A → E → I → J → K, con la espera entre A y E y la comienzo–comienzo entre I y J. La fin–fin de I a J no es crítica. Su duración ya no es la suma de las duraciones: es la **suma de los pesos** de sus relaciones más la duración de la última actividad. 2 + 2 (la espera) + 4 + 1 (la comienzo–comienzo) + 3 + 1 = 13. **La duración de I no cuenta**: J espera al comienzo de I, no a su fin. Valls y Lino definen el camino crítico así, como una sucesión de actividades y relaciones críticas que empieza en 0 y acaba en T, y avisan de que la longitud de un camino ya no es la suma de las duraciones de sus actividades [@valls2001, pp. 21–22]. En el capítulo [](#sec-holguras){.capitulo}, la holgura de una actividad se leía con los caminos que pasan por ella; con desfases se puede seguir haciendo, con caminos medidos en pesos.
+**The critical path** is made up of the activities with zero total float joined by the relationships that govern (the critical arrows): A → E → I → J → K, with the wait between A and E and the start-to-start between I and J. The finish-to-finish from I to J is not critical. Its length is no longer the sum of the durations: it is the **sum of the weights** of its relationships plus the duration of the last activity. 2 + 2 (the wait) + 4 + 1 (the start-to-start) + 3 + 1 = 13. **The duration of I does not count**: J waits for the start of I, not its finish. Valls and Lino define the critical path this way, as a sequence of critical activities and relationships that starts at 0 and ends at T, and warn that the length of a path is no longer the sum of the durations of its activities [@valls2001, pp. 21–22]. In Chapter [](#sec-holguras){.capitulo}, the float of an activity was read from the paths that go through it; with lags you can still do that, with paths measured in weights.
 
-![Gantt de Mecánicas con desfases a fechas tempranas, tal como lo dibuja la pestaña. Cada flecha sale de donde empieza la relación (el fin de la barra en una fin–comienzo o una fin–fin, el comienzo en una comienzo–comienzo) y llega a donde actúa; las críticas, en rojo; en trazos, la holgura total. Captura del portal, generada con `figuras/11-capturas.cjs`.](figuras/11-gantt.png){#fig-desfases-gantt fig-alt="Diagrama de Gantt con once barras y un eje de 0 a 13, en el orden A, B, C, D, F, G, E, H, I, J, K. En rojo, las críticas: A de 0 a 2, E de 4 a 8, I de 8 a 10, J de 9 a 12 y K de 12 a 13. En azul, con la holgura total en trazos: B de 0 a 3 (hasta 4), C de 0 a 2 (hasta 6), D de 0 a 8 (hasta 13), F de 3 a 6 (hasta 8), G de 3 a 5 (hasta 8) y H de 8 a 9 (hasta 12). Una flecha roja va del fin de A al comienzo de E, dejando 2 días de espera; otra va del comienzo de I al comienzo de J, un día después."}
+![Gantt chart of Mecánicas with lags at early dates, as drawn by the tab. Each arrow leaves from where the relationship starts (the end of the bar in a finish-to-start or a finish-to-finish, the start in a start-to-start) and arrives where it acts; the critical ones are in red; dashed, the total float. Portal screenshot, generated with `figuras/11-capturas.cjs`.](figuras/11-gantt.png){#fig-desfases-gantt fig-alt="Gantt chart with eleven bars and an axis from 0 to 13, in the order A, B, C, D, F, G, E, H, I, J, K. In red, the critical ones: A from 0 to 2, E from 4 to 8, I from 8 to 10, J from 9 to 12, and K from 12 to 13. In blue, with the total float dashed: B from 0 to 3 (up to 4), C from 0 to 2 (up to 6), D from 0 to 8 (up to 13), F from 3 to 6 (up to 8), G from 3 to 5 (up to 8), and H from 8 to 9 (up to 12). A red arrow goes from the end of A to the start of E, leaving 2 days of waiting; another goes from the start of I to the start of J, one day later."}
 
-**Lo que ha hecho cada desfase.** Ahora se puede hacer el balance que se anunció en la sección -@sec-desfases-mecanicas, añadiendo los desfases uno cada vez, como una serie de «¿Y si…?» sobre la tabla sin desfases:
+**What each lag has done.** Now we can draw up the balance announced in Section -@sec-desfases-mecanicas, adding the lags one at a time, as a series of “What if…?” on the table without lags:
 
-1. **La espera** (A → E, fin–comienzo +2): de 13 a **14 días**, no a 15. A tenía 1 día de holgura total, y la espera se come ese día antes de alargar el proyecto. El camino crítico pasa de B → E → I → J → K a A → E → I → J → K.
-2. **El solape** (I → J, comienzo–comienzo +1 y fin–fin +1): de 14 a **13 días**. J ya no espera a que acabe I; empieza un día después de que empiece. Manda la comienzo–comienzo (9); la fin–fin pediría 8.
-3. **El adelanto** (D → K, fin–comienzo −2): sigue en **13 días**, porque D no es crítica. Su holgura total pasa de 4 a 5, y no a 6, porque D no puede acabar después que el proyecto.
+1. **The wait** (A → E, finish-to-start +2): from 13 to **14 days**, not 15. A had 1 day of total float, and the wait eats up that day before lengthening the project. The critical path changes from B → E → I → J → K to A → E → I → J → K.
+2. **The overlap** (I → J, start-to-start +1 and finish-to-finish +1): from 14 to **13 days**. J no longer waits for I to finish; it starts one day after I starts. The start-to-start governs (9); the finish-to-finish would require 8.
+3. **The lead** (D → K, finish-to-start −2): still **13 days**, because D is not critical. Its total float goes from 4 to 5, and not to 6, because D cannot finish after the project.
 
-Con los mismos 13 días que sin desfases, el camino crítico es otro. Una duración igual no quiere decir un proyecto igual.
+With the same 13 days as without lags, the critical path is a different one. The same duration does not mean the same project.
 
-**Una advertencia: las críticas ya no se comportan siempre como críticas.** Con relaciones de fin a comienzo sin desfase, alargar una actividad crítica siempre alarga el proyecto. Con desfases, no. En Mecánicas, I es crítica, pero si dura 3 días en lugar de 2 el proyecto sigue en 13: J solo espera a que I lleve 1 día, no a que acabe, y la duración de I no está en el camino crítico. Hay incluso actividades críticas que, si se alargan, acortan el proyecto. Antes de acortar una actividad crítica para ganar tiempo, hay que mirar por dónde le llega y por dónde le sale el camino crítico. Las clases de actividades críticas se estudian en la sección avanzada -@sec-desfases-clases.
+**A warning: critical activities no longer always behave like critical activities.** With finish-to-start relationships and no lags, lengthening a critical activity always lengthens the project. With lags, it does not. In Mecánicas, I is critical, but if it takes 3 days instead of 2 the project stays at 13: J only waits until I has been going for 1 day, not until it finishes, and the duration of I is not on the critical path. There are even critical activities that, if lengthened, shorten the project. Before shortening a critical activity to gain time, you have to look at where the critical path enters it and where it leaves it. The classes of critical activities are studied in the advanced Section -@sec-desfases-clases.
 
-::: {.callout-tip .ejemplo #ejemplo-desfases-gantt title="Ejemplo reproducible · El Gantt con las relaciones"}
-**Datos.** Mecánicas con desfases en el Gantt, a fechas tempranas.
+::: {.callout-tip .ejemplo #ejemplo-desfases-gantt title="Reproducible example · The Gantt chart with the relationships"}
+**Data.** Mecánicas with lags in the Gantt chart, at early dates.
 
-**Predice.** ¿Qué flecha llega al comienzo de J, y de qué punto de I sale?
+**Predict.** Which arrow reaches the start of J, and from which point of I does it leave?
 
-[Abrir: el Gantt de Mecánicas con desfases](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qn=roy&qg=1){.abrir target="_blank"}
+[Open: the Gantt chart of Mecánicas with lags](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qn=roy&qg=1){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Dos flechas unen I con J: la de la comienzo–comienzo, en rojo, sale del comienzo de I (instante 8) y llega al comienzo de J (9); la de la fin–fin sale del fin de I (10) y llega al fin de J (12), con 1 día de margen: por eso no es crítica. Junto al dibujo, la pestaña explica qué manda en las actividades con desfase («J empieza en 9: manda I → J SS+1»). Con **Fechas tardías**, las barras pasan a su fecha más tardía.
+Two arrows join I with J: the start-to-start one, in red, leaves the start of I (time 8) and reaches the start of J (9); the finish-to-finish one leaves the finish of I (10) and reaches the finish of J (12), with 1 day of margin: that is why it is not critical. Next to the drawing, the tab explains what governs in the activities with lags (“Activity J starts at 9: I → J SS+1 governs”). With **Late dates**, the bars move to their latest date.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-holguras title="Ejercicio · Qué limita cada holgura"}
-1. Da la holgura total y la libre de C y de H, y di qué las limita.
-2. Mecánicas **sin** desfases, con solo el par comienzo–comienzo +1 y fin–fin +1 de I a J: ¿cuánto dura? ¿Y con la fin–fin sola?
+:::: {.callout-note .ejercicio #ejercicio-desfases-holguras title="Exercise · What limits each float"}
+1. Give the total and free float of C and of H, and say what limits them.
+2. Mecánicas **without** lags, with only the pair start-to-start +1 and finish-to-finish +1 from I to J: how long does it take? And with the finish-to-finish alone?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. C: total 4, libre 1. La libre la limita G: C acaba en 2 y G no empieza hasta 3. La total, el camino C → G → I → J → K. H: total 3 y libre 3, las dos por K: H acaba en 9 y K, su sucesora, empieza en 12.
-2. Con el par, 12 días: el crítico sigue siendo B → E → I → J → K, y J empieza en 8, un día después que I. Con la fin–fin sola, 11: J dura más que I, así que podría empezar a la vez que I (en 7) y acabar 1 día después. Cuál de las dos relaciones manda depende de las duraciones.
+1. C: total 4, free 1. The free float is limited by G: C finishes at 2 and G does not start until 3. The total, by the path C → G → I → J → K. H: total 3 and free 3, both because of K: H finishes at 9 and K, its successor, starts at 12.
+2. With the pair, 12 days: the critical path is still B → E → I → J → K, and J starts at 8, one day after I. With the finish-to-finish alone, 11: J takes longer than I, so it could start at the same time as I (at 7) and finish 1 day later. Which of the two relationships governs depends on the durations.
 </details>
 ::::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- Hay cuatro relaciones de precedencia: fin–comienzo, comienzo–comienzo, fin–fin y comienzo–fin. La primera palabra dice de dónde sale en la predecesora y la segunda dónde actúa en la sucesora.
-- Un desfase positivo es una espera; uno negativo, un adelanto. Son mínimos: «al menos».
-- La pasada hacia delante y la pasada hacia atrás son las de siempre, con un peso por relación; con fin–fin y comienzo–fin se resta la duración de la sucesora.
-- Dos sorpresas: si una relación pide un comienzo antes de 0, manda el inicio; y el proyecto acaba con el mayor fin de todas las actividades, que puede no ser una final.
-- La holgura total y la libre se generalizan; el camino crítico es una suma de pesos, y la duración de una actividad crítica puede no contar.
-- Con desfases, alargar una actividad crítica puede no alargar el proyecto: hay que mirar por dónde le llega y le sale el camino crítico.
-- La red ROY dibuja cualquier relación con una etiqueta; por eso los desfases se trabajan en ROY.
+- There are four precedence relationships: finish-to-start, start-to-start, finish-to-finish, and start-to-finish. The first word says where the relationship leaves the predecessor, and the second, where it acts on the successor.
+- A positive lag is a wait; a negative one, a lead. They are minimums: “at least”.
+- The forward and backward passes are the usual ones, with a weight per relationship; with finish-to-finish and start-to-finish, the duration of the successor is subtracted.
+- Two surprises: if a relationship requires a start before 0, the start of the project governs; and the project ends with the largest finish of all the activities, which may not be a final one.
+- The total and free floats are generalized; the critical path is a sum of weights, and the duration of a critical activity may not count.
+- With lags, lengthening a critical activity may not lengthen the project: you have to look at where the critical path enters and leaves it.
+- The AON network draws any relationship with a label; that is why lags are worked on in the AON network.
 
-**Puedes seguir cuando** sepas calcular las fechas de una red ROY con desfases y explicar por qué, con desfases, alargar una actividad crítica puede no alargar el proyecto.
+**You can move on when** you can calculate the dates of an AON network with lags and explain why, with lags, lengthening a critical activity may not lengthen the project.
 
-Para seguir el recorrido básico, continúa por el [capítulo «Coste–tiempo»](12-coste-tiempo.qmd), que empieza también con Mecánicas del Sureste.
+To follow the basic track, continue with [Chapter “Time–cost trade-off”](12-coste-tiempo.qmd), which also starts with Mecánicas del Sureste.
 
-## Críticas que no se comportan como siempre [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-clases}
+## Critical activities that do not behave as usual [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-clases}
 
-Con relaciones de fin a comienzo sin desfase, **alargar una actividad crítica siempre alarga el proyecto, y acortarla nunca lo alarga**: lo acorta lo mismo, menos o nada (capítulo [](#sec-holguras){.capitulo}). Con desfases, ni lo uno ni lo otro está garantizado. @wiest1981 lo señaló para el método de diagramación por precedencias: una actividad puede tener holgura 0 y no ser crítica en el sentido de que alargarla retrase el proyecto, y acortar una crítica puede alargarlo (pp. 124–125). @valls2001 completaron la clasificación para las actividades que no se pueden interrumpir, según lo que le pasa a la duración del proyecto si se alargan un poco y si se acortan un poco (pp. 23–25). Hay seis clases. Aquí van tres, más una que ya salía sin desfases; las otras dos, en la sección -@sec-desfases-fondo:
+With finish-to-start relationships and no lags, **lengthening a critical activity always lengthens the project, and shortening it never lengthens it**: it shortens it by the same amount, by less, or not at all (Chapter [](#sec-holguras){.capitulo}). With lags, neither is guaranteed. @wiest1981 pointed this out for the precedence diagramming method: an activity can have zero float and not be critical in the sense that lengthening it delays the project, and shortening a critical activity can lengthen it (pp. 124–125). @valls2001 completed the classification for activities that cannot be interrupted, according to what happens to the project duration if they are lengthened a little and if they are shortened a little (pp. 23–25). There are six classes. Here are three, plus one that already appeared without lags; the other two are in Section -@sec-desfases-fondo:
 
-- **Normal:** alargarla alarga el proyecto, y acortarla lo acorta. El camino crítico le llega por el comienzo y sale por el fin: su duración está en el camino.
-- **Neutra:** ni lo uno ni lo otro. El camino crítico le llega y le sale por el mismo extremo, y su duración no está en él.
-- **Al revés:** alargarla **acorta** el proyecto, y acortarla lo alarga. El camino crítico le llega por el fin y le sale por el comienzo: si dura más, empieza antes, y lo que va detrás también.
-- **Normal creciente:** alargarla alarga el proyecto, pero acortarla no lo cambia. Es lo que les pasa a dos actividades críticas en paralelo, como en el capítulo [](#sec-holguras){.capitulo}: acortar una no sirve de nada mientras la otra siga igual.
+- **Normal:** lengthening it lengthens the project, and shortening it shortens it. The critical path enters it at the start and leaves it at the finish: its duration is on the path.
+- **Neutral:** neither one nor the other. The critical path enters and leaves it at the same end, and its duration is not on it.
+- **Reverse:** lengthening it **shortens** the project, and shortening it lengthens it. The critical path enters it at the finish and leaves it at the start: if it takes longer, it starts earlier, and so does what comes after it.
+- **Increasing normal:** lengthening it lengthens the project, but shortening it does not change it. This is what happens to two critical activities in parallel, as in Chapter [](#sec-holguras){.capitulo}: shortening one does no good while the other stays the same.
 
-**En Mecánicas, I es neutra.** El camino crítico le llega por el comienzo (la fin–comienzo desde E) y le sale por el comienzo (la comienzo–comienzo hacia J). Si I dura 3 días en lugar de 2, J sigue empezando en 9, y el proyecto sigue en 13; si dura 1, también. Es crítica, pero ni alargarla ni acortarla un poco cambia nada. Ahora bien, las clases describen lo que pasa con cambios **pequeños**. Si I dura 4, la fin–fin pide para J un comienzo en 8 + 4 + 1 − 3 = 10, pasa a mandar ella, y el proyecto dura 14: con 4 días, I ya es normal. Las demás críticas de Mecánicas (A, E, J y K) son normales. Y si B dura 4 días, hay dos caminos críticos, A → E… y B → E…, y la pestaña marca A y B como normales crecientes.
+**In Mecánicas, I is neutral.** The critical path enters it at the start (the finish-to-start from E) and leaves it at the start (the start-to-start to J). If I takes 3 days instead of 2, J still starts at 9, and the project stays at 13; if it takes 1, the same. It is critical, but neither lengthening it nor shortening it a little changes anything. Note, however, that the classes describe what happens with **small** changes. If I takes 4, the finish-to-finish requires a start for J at 8 + 4 + 1 − 3 = 10, it takes over, and the project takes 14: with 4 days, I is now normal. The other critical activities of Mecánicas (A, E, J, and K) are normal. And if B takes 4 days, there are two critical paths, A → E… and B → E…, and the tab marks A and B as increasing normal.
 
-**Al revés, en un ejemplo de la pestaña.** El ejemplo «Actividad crítica al revés» tiene tres actividades: A dura 10; B dura 6 y no puede acabar antes que A (fin–fin); C dura 10 y puede empezar cuando empiece B (comienzo–comienzo). B empieza en 4 para acabar con A, C empieza también en 4 y el proyecto dura 14. Si B dura 7, tiene que empezar en 3 para acabar con A; C empieza también en 3, y el proyecto dura **13**: alargar B lo ha acortado. Con B de 5, dura 15. El camino crítico le llega a B por el fin (desde A) y le sale por el comienzo (hacia C).
+**Reverse, in an example from the tab.** The “Reverse critical activity” example has three activities: A takes 10; B takes 6 and cannot finish before A (finish-to-finish); C takes 10 and can start when B starts (start-to-start). B starts at 4 to finish with A, C also starts at 4, and the project takes 14. If B takes 7, it has to start at 3 to finish with A; C also starts at 3, and the project takes **13**: lengthening B has shortened it. With B at 5, it takes 15. The critical path enters B at the finish (from A) and leaves it at the start (toward C).
 
-La consecuencia práctica se verá en el capítulo [](#sec-coste){.capitulo}: con desfases, «para acortar el proyecto, acorta las críticas» deja de ser una regla segura. Antes de pagar por acortar una actividad crítica, hay que mirar por dónde le llega y por dónde le sale el camino crítico. Los desfases críticos, en cambio, se comportan como siempre: alargar el desfase de una relación crítica alarga siempre el proyecto [@wiest1981, p. 125; @moder1983, p. 100; @valls2001, p. 22].
+The practical consequence will be seen in Chapter [](#sec-coste){.capitulo}: with lags, “to shorten the project, shorten the critical activities” is no longer a safe rule. Before paying to shorten a critical activity, you have to look at where the critical path enters it and where it leaves it. Critical lags, on the other hand, behave as usual: lengthening the lag of a critical relationship always lengthens the project [@wiest1981, p. 125; @moder1983, p. 100; @valls2001, p. 22].
 
-::: {.callout-tip .ejemplo #ejemplo-desfases-neutra title="Ejemplo reproducible · Una crítica neutra"}
-**Datos.** Mecánicas con desfases con la herramienta **¿Y si…?**: I pasa de 2 a 3 días. Debajo, la tabla de clases, con la clase de cada crítica para predecir.
+::: {.callout-tip .ejemplo #ejemplo-desfases-neutra title="Reproducible example · A neutral critical activity"}
+**Data.** Mecánicas with lags with the **What if…?** tool: I goes from 2 to 3 days. Below, the table of classes, with the class of each critical activity to predict.
 
-**Predice.** ¿Cuánto dura el proyecto? ¿Y si I dura 4?
+**Predict.** How long does the project take? And if I takes 4?
 
-[Abrir: ¿y si I dura 3 días?](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qw=I%3A3){.abrir target="_blank"}
+[Open: what if I takes 3 days?](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qw=I%3A3){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Con 3 días, el proyecto sigue en 13. Con 4 ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qw=I%3A4){target="_blank"}), dura 14: la fin–fin entre I y J pasa a mandar. En la tabla de clases de este enlace, «Predice la clase de I» se corrige al elegir **normal creciente**, no neutra: con «¿Y si…?», toda la pestaña es la del proyecto con I de 3 días, en el que la comienzo–comienzo y la fin–fin hacia J empatan; acortar I a 2 no cambia nada, y alargarla a 4 lleva el proyecto a 14. Neutra es la clase con la duración original, 2 días: la de la tabla que sale al final del paso a paso ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=27&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){target="_blank"}).
+With 3 days, the project stays at 13. With 4 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qw=I%3A4){target="_blank"}), it takes 14: the finish-to-finish between I and J takes over. In the table of classes at this link, “Predict the class of I” is marked correct when you choose **increasing normal**, not neutral: with “What if…?”, the whole tab is that of the project with a 3-day I, in which the start-to-start and the finish-to-finish to J tie; shortening I to 2 changes nothing, and lengthening it to 4 takes the project to 14. Neutral is the class with the original duration, 2 days: the one in the table that appears at the end of the step-by-step walkthrough ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=27&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){target="_blank"}).
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-clase title="Ejercicio · La clase de A"}
-En el ejemplo «Demora comienzo–comienzo» (A de 8 días, B de 7, comienzo–comienzo +3 de A a B), A y B son críticas. ¿De qué clase es cada una? ¿Qué pasa si A dura 9 días?
+:::: {.callout-note .ejercicio #ejercicio-desfases-clase title="Exercise · The class of A"}
+In the “Start-to-start lag” example (A of 8 days, B of 7, start-to-start +3 from A to B), A and B are critical. What class is each one? What happens if A takes 9 days?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-A es **neutra**: el camino crítico le llega por el comienzo (el inicio del proyecto) y le sale por el comienzo (la comienzo–comienzo hacia B). Si A dura 9, B sigue empezando en 3 y acabando en 10: el proyecto sigue en 10. B es **normal**: le llega por el comienzo y el camino sale por su fin, hacia el fin del proyecto. Si A durara 11, acabaría después que B y el proyecto duraría 11: A sería entonces la que acaba el proyecto, y pasaría a ser normal.
+A is **neutral**: the critical path enters it at the start (the start of the project) and leaves it at the start (the start-to-start to B). If A takes 9, B still starts at 3 and finishes at 10: the project stays at 10. B is **normal**: the path enters it at the start and leaves at its finish, toward the end of the project. If A took 11, it would finish after B and the project would take 11: A would then be the one that ends the project, and it would become normal.
 </details>
 ::::
 
-## ¿Y la red PERT? [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-pert}
+## And the activity-on-arrow network? [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-pert}
 
-En la red PERT, cada suceso es el comienzo o el fin de alguna actividad, y nada más. Una relación que se engancha a mitad de una actividad no tiene suceso al que llegar. La solución es **partir la actividad en trozos** por el punto donde se engancha la relación (con subíndices: I₁, I₂…). Con eso, todas las relaciones pasan a ser de fin a comienzo sin desfase, y la red se dibuja con las reglas de los conjuntos del capítulo [](#sec-pert){.capitulo}. Hacen falta dos piezas más:
+In the AOA network, each event is the start or the finish of some activity, and nothing else. A relationship that hooks on halfway through an activity has no event to reach. The solution is to **split the activity into pieces** at the point where the relationship hooks on (with subscripts: I₁, I₂…). With that, all the relationships become finish-to-start with no lag, and the network is drawn with the set rules of Chapter [](#sec-pert){.capitulo}. Two more elements are needed:
 
-- un desfase que no cabe dentro de la actividad se dibuja como una **espera**, un arco con duración que no es ninguna actividad;
-- un fin que solo marca una fin–fin o una comienzo–fin se dibuja como un trozo de duración 0, con trazo discontinuo, como una ficticia.
+- a lag that does not fit inside the activity is drawn as a **wait**, an arrow with a duration that is not any activity;
+- a finish that only marks a finish-to-finish or a start-to-finish is drawn as a piece of duration 0, dashed, like a dummy.
 
-**En Mecánicas** (figura -@fig-desfases-pert):
+**In Mecánicas** (Figure -@fig-desfases-pert):
 
-- la espera de A no cabe en A: es un arco de 2 días entre el fin de A y el comienzo de E;
-- la comienzo–comienzo +1 parte I en I₁ (1 día) e I₂ (1 día): J empieza en el suceso que hay entre los dos;
-- la fin–fin +1 parte J en J₁ (2 días) y J₂ (1 día): J₂, el último día de J, espera al fin de I;
-- el adelanto parte D en D₁ (6 días) y D₂ (2 días): K puede empezar en el suceso que hay entre los dos.
+- the wait after A does not fit in A: it is a 2-day arrow between the finish of A and the start of E;
+- the start-to-start +1 splits I into I₁ (1 day) and I₂ (1 day): J starts at the event between the two;
+- the finish-to-finish +1 splits J into J₁ (2 days) and J₂ (1 day): J₂, the last day of J, waits for the finish of I;
+- the lead splits D into D₁ (6 days) and D₂ (2 days): K can start at the event between the two.
 
-La red tiene 14 trozos, una espera, 5 ficticias y 13 sucesos, y dura 13 días, como la ROY. La red ROY de la figura -@fig-desfases-roy dice lo mismo con 11 cajas y 4 etiquetas.
+The network has 14 pieces, one wait, 5 dummies, and 13 events, and it takes 13 days, like the AON network. The AON network in Figure -@fig-desfases-roy says the same thing with 11 boxes and 4 labels.
 
-![La red PERT de Mecánicas con desfases, con las actividades partidas (D₁ y D₂, I₁ e I₂, J₁ y J₂), la espera de 2 días después de A y cinco ficticias en trazo discontinuo. Captura del portal, generada con `figuras/11-capturas.cjs`.](figuras/11-pert.png){#fig-desfases-pert fig-alt="Red PERT con trece sucesos numerados. Del suceso 1 salen A 2 al 2, B 3 al 3, C 2 al 4 y D₁ 6 al 5. Del 2 sale la espera 2 al 6, y del 6, E 4 al 7. Del 3 salen F 3 al 7 y ficticias al 4 y al 6. Del 4 sale G 2 al 8. Del 7 salen H 1 al 12 y una ficticia al 8. Del 8 sale I₁ 1 al 9. Del 9 salen J₁ 2 al 10 e I₂ 1 al 11; del 10, una ficticia al 11; del 11, J₂ 1 al 12. Del 5 salen D₂ 2 al 13 y una ficticia al 12. Del 12 sale K 1 al 13."}
+![The AOA network of Mecánicas with lags, with the split activities (D₁ and D₂, I₁ and I₂, J₁ and J₂), the 2-day wait after A, and five dashed dummies. Portal screenshot, generated with `figuras/11-capturas.cjs`.](figuras/11-pert.png){#fig-desfases-pert fig-alt="AOA network with thirteen numbered events. From event 1, A 2 goes to 2, B 3 to 3, C 2 to 4, and D₁ 6 to 5. The wait 2 goes from 2 to 6, and E 4 from 6 to 7. From 3, F 3 goes to 7 and dummies go to 4 and to 6. G 2 goes from 4 to 8. From 7, H 1 goes to 12 and a dummy to 8. I₁ 1 goes from 8 to 9. From 9, J₁ 2 goes to 10 and I₂ 1 to 11; a dummy goes from 10 to 11; J₂ 1 goes from 11 to 12. From 5, D₂ 2 goes to 13 and a dummy to 12. K 1 goes from 12 to 13."}
 
-**Un nombre con cuidado.** El portal la llama «red PERT con actividades partidas», y no «equivalente», por lo que sigue. Aquí las dos redes dan la misma duración mínima, 13 días, pero no admiten los mismos calendarios, y en otros proyectos ni siquiera dan la misma duración. En el PERT, nada obliga a que el trozo I₂ empiece justo cuando acaba I₁: los trozos de una actividad pueden separarse, como si la actividad se pudiera interrumpir. En Mecánicas, el PERT permite retrasar I₂ del instante 9 al 10 sin mover el final; I tendría un hueco que el ROY, con actividades que no se interrumpen, no admite. Por eso el PERT dura lo mismo que el ROY o menos. En el ejemplo de la crítica al revés, el PERT dura 10 días y el ROY 14 ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rv){target="_blank"}): B se para 4 días entre sus trozos, cosa que en el ROY no puede hacer. Si las actividades no se pueden interrumpir, el que vale es el ROY. Además, un adelanto que no cabe en ninguna de las dos actividades (por ejemplo, una fin–comienzo −5 entre dos actividades de 3 días) necesitaría un arco de duración negativa, y el PERT lo deja fuera. Por eso, en el libro, lo llamamos **el PERT con actividades partidas**.
+**A careful name.** The portal calls it “AOA network with split activities”, and not “equivalent”, because of what follows. Here the two networks give the same minimum duration, 13 days, but they do not allow the same schedules, and in other projects they do not even give the same duration. In the AOA network, nothing forces piece I₂ to start just as I₁ finishes: the pieces of an activity can drift apart, as if the activity could be interrupted. In Mecánicas, the AOA network allows I₂ to be delayed from time 9 to 10 without moving the end; I would have a gap that the AON network, with activities that are not interrupted, does not allow. That is why the AOA network takes as long as the AON network or less. In the reverse critical example, the AOA network takes 10 days and the AON network 14 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rv){target="_blank"}): B stops for 4 days between its pieces, something it cannot do in the AON network. If the activities cannot be interrupted, the AON network is the one that holds. Moreover, a lead that does not fit in either of the two activities (for example, a finish-to-start −5 between two 3-day activities) would need an arrow with a negative duration, and the AOA network leaves it out. That is why, in this book, we call it **the AOA network with split activities**.
 
-**Las dos redes, otra vez.** Desde el capítulo [](#sec-redes){.capitulo}, el libro compara las dos maneras de dibujar un proyecto. Con desfases, el ROY dibuja cualquier relación con una etiqueta, y el PERT necesita trozos, esperas y ficticias. Wiest ya lo señalaba: el método de diagramación por precedencias se ahorra las ficticias, y en la red de flechas habría que partir actividades en trozos y añadir ficticias [@wiest1981, pp. 121–122]. Es una de las razones por las que hoy se considera superior la red de nodos: no necesita trucos como las ficticias y admite con facilidad restricciones nuevas [@bouyssou2019, p. 5].
+**The two networks, once again.** Since Chapter [](#sec-redes){.capitulo}, the book has been comparing the two ways of drawing a project. With lags, the AON network draws any relationship with a label, and the AOA network needs pieces, waits, and dummies. Wiest already pointed this out: the precedence diagramming method does without dummies, and in the arrow network activities would have to be split into pieces and dummies added [@wiest1981, pp. 121–122]. It is one of the reasons why the node network is considered superior today: it needs no tricks like dummies and easily accommodates new constraints [@bouyssou2019, p. 5].
 
-::: {.callout-tip .ejemplo #ejemplo-desfases-relacion title="Ejemplo reproducible · Una relación en las dos redes"}
-**Datos.** Mecánicas con desfases, con las dos redes y la relación comienzo–comienzo de I a J resaltada.
+::: {.callout-tip .ejemplo #ejemplo-desfases-relacion title="Reproducible example · One relationship in both networks"}
+**Data.** Mecánicas with lags, with both networks and the start-to-start relationship from I to J highlighted.
 
-**Predice.** ¿Qué trozos y qué sucesos del PERT representan esa relación?
+**Predict.** Which pieces and which events of the AOA network represent that relationship?
 
-[Abrir: la comienzo–comienzo de I a J en las dos redes](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qr=10){.abrir target="_blank"}
+[Open: the start-to-start from I to J in both networks](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qr=10){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-El trozo I₁, del suceso 8 al 9: J₁ empieza en el 9, el suceso donde acaba el primer día de I. La pestaña lo resalta en las dos redes y lo escribe debajo. Pulsar un arco de una red resalta su relación en la otra. La tabla **Las dos redes en cifras** resume las dos: 11 actividades y 15 relaciones; 14 trozos, 1 espera, 5 ficticias y 13 sucesos; 13 días en las dos.
+The piece I₁, from event 8 to 9: J₁ starts at 9, the event where the first day of I ends. The tab highlights it in both networks and writes it below. Clicking an arrow in one network highlights its relationship in the other. The **Both networks in figures** table sums up the two: 11 activities and 15 relations; 14 pieces, 1 wait, 5 dummies, and 13 events; 13 days in both.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-pert title="Ejercicio · El PERT de una comienzo–comienzo"}
-Dibuja a mano el PERT con actividades partidas de A (8 días) y B (7 días) con una comienzo–comienzo +3 de A a B. ¿Cuántos sucesos y ficticias tiene? ¿Cuánto dura?
+:::: {.callout-note .ejercicio #ejercicio-desfases-pert title="Exercise · The AOA network of a start-to-start"}
+Draw by hand the AOA network with split activities of A (8 days) and B (7 days) with a start-to-start +3 from A to B. How many events and dummies does it have? How long does it take?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-A se parte en A₁ (3 días) y A₂ (5 días). B sale del suceso que hay entre los dos. A₂ y B acaban en sucesos distintos, así que una ficticia une el fin de B con el fin del proyecto, donde acaba A₂. Son 4 sucesos y 1 ficticia, y dura 10 días: los 3 de A₁ y los 7 de B. Compruébalo con las dos redes del ejemplo en la pestaña ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=cc){target="_blank"}).
+A is split into A₁ (3 days) and A₂ (5 days). B leaves the event between the two. A₂ and B end at different events, so a dummy joins the finish of B to the end of the project, where A₂ ends. There are 4 events and 1 dummy, and it takes 10 days: the 3 of A₁ and the 7 of B. Check it with the two networks of the example in the tab ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=cc){target="_blank"}).
 </details>
 ::::
 
-## Los desfases a fondo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-fondo}
+## Lags in depth [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-fondo}
 
-**Interrumpir o no.** Nicholas y Steyn lo muestran con una comienzo–comienzo +5 y una fin–fin +10 entre A y B, de 15 días cada una [@nicholas2012, pp. 214–215]. Si B no se interrumpe, tiene que empezar en 10, y el proyecto dura 25. Si se puede interrumpir, B puede empezar en 5 y repartir sus 15 días de trabajo hasta 25, y entonces LS − ES = 5 y LF − EF = 0 dan holguras distintas. Con actividades que no se interrumpen, como en la pestaña, las dos coinciden siempre.
+**Interrupting or not.** Nicholas and Steyn show it with a start-to-start +5 and a finish-to-finish +10 between A and B, of 15 days each [@nicholas2012, pp. 214–215]. If B is not interrupted, it has to start at 10, and the project takes 25. If it can be interrupted, B can start at 5 and spread its 15 days of work up to 25, and then LS − ES = 5 and LF − EF = 0 give different floats. With activities that are not interrupted, as in the tab, the two always coincide.
 
-**Las seis clases.** Además de normal, neutra, al revés y normal creciente, @valls2001 distinguen la **bicrítica** (alargarla y acortarla alargan el proyecto, porque pasan por ella un camino crítico normal y otro al revés) y la **al revés decreciente** (alargarla no lo cambia y acortarla lo alarga) (pp. 23–25). @wiest1981 había propuesto cuatro clases: normal, neutra, al revés y «perversa», la que aquí se llama bicrítica. El nombre es de Moder, Phillips y Davis, que proponían marcar así cada crítica en los listados: *bi-critical* si el proyecto se alarga con cualquier cambio de su duración, y *start critical* o *finish critical*, de comienzo o de fin, las neutras, según el extremo por el que entra y sale el camino [@moder1983, p. 99; también @valls2001, p. 18]. La tabla -@tbl-desfases-clases las resume.
+**The six classes.** Besides normal, neutral, reverse, and increasing normal, @valls2001 distinguish the **bicritical** activity (lengthening it and shortening it both lengthen the project, because a normal critical path and a reverse one go through it) and the **decreasing reverse** one (lengthening it does not change it and shortening it lengthens it) (pp. 23–25). @wiest1981 had proposed four classes: normal, neutral, reverse, and “perverse”, the one called bicritical here. The name comes from Moder, Phillips, and Davis, who proposed labeling each critical activity in the listings: *bi-critical* if the project gets longer with any change in its duration, and *start critical* or *finish critical* for the neutral ones, according to the end at which the path enters and leaves [@moder1983, p. 99; also @valls2001, p. 18]. Table -@tbl-desfases-clases sums them up.
 
-**Otras clasificaciones.** Wiest combinaba además los caminos de una manera que Valls y Lino muestran incompleta: una crítica normal en un camino y neutra en otro no siempre es normal, sino normal creciente [@wiest1981, p. 126; @valls2001, p. 25]. Valls y Lino suponen desfases no negativos (p. 19); la pestaña admite adelantos y clasifica cada crítica probando a alargarla y a acortarla un poco. @elmaghraby1992 usan otra clasificación, según qué partes de la actividad están en un camino crítico (críticas hacia delante, hacia atrás, bicríticas, de comienzo y de fin; p. 1252), así que «bicrítica» no quiere decir exactamente lo mismo en todas las fuentes.
+**Other classifications.** Wiest also combined the paths in a way that Valls and Lino show to be incomplete: an activity that is normal critical on one path and neutral on another is not always normal, but increasing normal [@wiest1981, p. 126; @valls2001, p. 25]. Valls and Lino assume nonnegative lags (p. 19); the tab accepts leads and classifies each critical activity by trying to lengthen it and shorten it a little. @elmaghraby1992 use another classification, according to which parts of the activity are on a critical path (forward critical, backward critical, bicritical, start critical, and finish critical; p. 1252), so “bicritical” does not mean exactly the same thing in every source.
 
-**Un ejemplo con cuatro clases.** El ejemplo «Las seis clases de actividad crítica» de la pestaña reúne cuatro en un proyecto de 6 días: A dura 4; B dura 5 y no puede acabar hasta 2 días después de que acabe A; C dura 3, no puede acabar hasta 2 días después de que acabe A y no puede empezar hasta 2 días después de que empiece B; D dura 3 y empieza con C. A es normal, B al revés decreciente, C bicrítica y D normal creciente ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=cl&qn=roy){target="_blank"}).
+**An example with four classes.** The tab's “The six classes of critical activity” example brings four together in a 6-day project: A takes 4; B takes 5 and cannot finish until 2 days after A finishes; C takes 3, cannot finish until 2 days after A finishes, and cannot start until 2 days after B starts; D takes 3 and starts with C. A is normal, B decreasing reverse, C bicritical, and D increasing normal ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=cl&qn=roy){target="_blank"}).
 
-| Clase | Si se alarga un poco | Si se acorta un poco | En Wiest | En Moder y otros |
+| Class | If lengthened a little | If shortened a little | In Wiest | In Moder et al. |
 |:--|:-:|:-:|:--|:--|
-| Normal | Alarga el proyecto | Lo acorta | Normal | NC |
-| Neutra | No lo cambia | No lo cambia | Neutra | SC o FC |
-| Al revés | Lo acorta | Lo alarga | Al revés | RC |
-| Normal creciente | Lo alarga | No lo cambia | — | — |
-| Bicrítica | Lo alarga | Lo alarga | Perversa | BC |
-| Al revés decreciente | No lo cambia | Lo alarga | — | — |
+| Normal | Lengthens the project | Shortens it | Normal | NC |
+| Neutral | Does not change it | Does not change it | Neutral | SC or FC |
+| Reverse | Shortens it | Lengthens it | Reverse | RC |
+| Increasing normal | Lengthens it | Does not change it | — | — |
+| Bicritical | Lengthens it | Lengthens it | Perverse | BC |
+| Decreasing reverse | Does not change it | Lengthens it | — | — |
 
-: Las seis clases de actividad crítica con desfases, según lo que le pasa a la duración del proyecto [@valls2001, pp. 23–25], con los nombres de Wiest [-@wiest1981, pp. 124–126] y las siglas de Moder, Phillips y Davis [-@moder1983, p. 99]: NC, *normal critical*; SC y FC, *start critical* y *finish critical*; RC, *reverse critical*; BC, *bi-critical* (aquí FC no es la sigla española de fin–comienzo). {#tbl-desfases-clases}
+: The six classes of critical activity with lags, according to what happens to the project duration [@valls2001, pp. 23–25], with Wiest's names [-@wiest1981, pp. 124–126] and the abbreviations of Moder, Phillips, and Davis [-@moder1983, p. 99]: NC, *normal critical*; SC and FC, *start critical* and *finish critical*; RC, *reverse critical*; BC, *bi-critical* (here FC is not the Spanish abbreviation for finish-to-start). {#tbl-desfases-clases}
 
-**ROSEBUD.** En el ejemplo 6.1 de Nicholas y Steyn, el proyecto ROSEBUD dura 26 semanas solo con relaciones de fin a comienzo y 24 con las generalizadas [@nicholas2012, pp. 214–216]. El texto razona que acortar Y, que es crítica, alargaría el proyecto, y lo hace sobre un dibujo con las actividades partidas (su figura 6.21). Con actividades que no se interrumpen, como en la pestaña, Y es **neutra**: el camino crítico le llega por el fin (la fin–fin +6 desde V) y le sale por el fin (la fin–fin hacia W). Con Y de 6, 7, 9 o 10 semanas, el proyecto sigue en 24 ([abrir con Y de 9](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rb&qn=roy&qw=Y%3A9){target="_blank"}). La conclusión depende de si las actividades se pueden interrumpir.
+**ROSEBUD.** In Nicholas and Steyn's Example 6.1, the ROSEBUD project takes 26 weeks with finish-to-start relationships only and 24 with the generalized ones [@nicholas2012, pp. 214–216]. The text argues that shortening Y, which is critical, would lengthen the project, and does so on a drawing with the activities split (their Figure 6.21). With activities that are not interrupted, as in the tab, Y is **neutral**: the critical path enters it at the finish (the finish-to-finish +6 from V) and leaves it at the finish (the finish-to-finish to W). With Y at 6, 7, 9, or 10 weeks, the project stays at 24 ([open with Y at 9](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rb&qn=roy&qw=Y%3A9){target="_blank"}). The conclusion depends on whether the activities can be interrupted.
 
-**Encadenar relaciones.** Una cadena de relaciones de i a k implica entre los extremos una relación cuyo peso es la suma de los pesos (sección -@sec-desfases-fechas). Si esa relación es una fin–comienzo, o cualquier otra, depende de los desfases **y de las duraciones**. A → B fin–comienzo y B → C comienzo–comienzo implican A → C fin–comienzo si los desfases no son negativos (en general, una fin–comienzo con la suma de los desfases): C empieza después de que empiece B, que empieza después de que acabe A. Pero A → B comienzo–comienzo y B → C fin–comienzo no implican A → C fin–comienzo: con A de 10 días y B de 2, C puede empezar en 2. Por eso una tabla con desfases no se depura con la regla del capítulo [](#sec-enunciado){.capitulo}: para decidir si una relación sobra, hay que comparar pesos.
+**Chaining relationships.** A chain of relationships from i to k implies, between the two ends, a relationship whose weight is the sum of the weights (Section -@sec-desfases-fechas). Whether that relationship is a finish-to-start, or any other, depends on the lags **and on the durations**. A → B finish-to-start and B → C start-to-start imply A → C finish-to-start if the lags are not negative (in general, a finish-to-start with the sum of the lags): C starts after B starts, which starts after A finishes. But A → B start-to-start and B → C finish-to-start do not imply A → C finish-to-start: with A of 10 days and B of 2, C can start at 2. That is why a table with lags cannot be cleaned with the rule from Chapter [](#sec-enunciado){.capitulo}: to decide whether a relationship is redundant, you have to compare weights.
 
-**Ciclos.** El capítulo [](#sec-enunciado){.capitulo} decía que un ciclo hace imposible el proyecto. Con relaciones generalizadas no siempre: A comienzo–comienzo B y B comienzo–comienzo A quiere decir «empiezan a la vez», y es perfectamente posible. Un ciclo es imposible solo si la suma de sus pesos es positiva [@elmaghraby1992, p. 1252]. Wiest ya avisaba de que dos relaciones entre las mismas actividades, escritas sin cuidado, pueden cerrar un ciclo [@wiest1981, p. 123]. La pestaña, como la pasada hacia delante, no admite ciclos; la guía del PMI también los desaconseja [@pmi2025, guía, p. 186].
+**Cycles.** Chapter [](#sec-enunciado){.capitulo} said that a cycle makes the project impossible. With generalized relationships, not always: A start-to-start B and B start-to-start A means “they start at the same time”, and that is perfectly possible. A cycle is impossible only if the sum of its weights is positive [@elmaghraby1992, p. 1252]. Wiest already warned that two relationships between the same activities, written carelessly, can close a cycle [@wiest1981, p. 123]. The tab, like the forward pass, does not accept cycles; the PMI guide also advises against them [@pmi2025, guide, p. 186].
 
-**Por qué funciona la pasada: los potenciales.** Cada relación es una desigualdad de la forma ES(j) − ES(i) ≥ peso. Bernard Roy llamó a este tipo de condición, tⱼ − tᵢ ≥ aᵢⱼ, **restricción de potencial**, y sobre ellas construyó el método de los potenciales (capítulo [](#sec-redes){.capitulo}) [@bouyssou2019, p. 5]. El comienzo temprano de cada actividad es el camino más largo, medido en pesos, desde el inicio en un grafo dirigido con un arco por relación. Con desfases mínimos y sin ciclos, ese grafo es acíclico, y una pasada en orden topológico basta.
+**Why the pass works: potentials.** Each relationship is an inequality of the form ES(j) − ES(i) ≥ weight. Bernard Roy called this type of condition, tⱼ − tᵢ ≥ aᵢⱼ, a **potential constraint**, and built the potentials method on it (Chapter [](#sec-redes){.capitulo}) [@bouyssou2019, p. 5]. The early start of each activity is the longest path, measured in weights, from the start in a directed graph with one arc per relationship. With minimum lags and no cycles, that graph is acyclic, and one pass in topological order is enough.
 
-**Desfases máximos.** Un desfase **máximo** («j empieza como mucho 5 días después de i») es la desigualdad ES(i) − ES(j) ≥ −5: un arco de j a i con peso negativo [@elmaghraby1992, p. 1247]. Aparecen ciclos y hace falta otro algoritmo, el de los caminos más largos en un grafo con ciclos, que detecta además si las restricciones son incompatibles, porque hay un ciclo de peso positivo (p. 1252).
+**Maximum lags.** A **maximum** lag (“j starts at most 5 days after i”) is the inequality ES(i) − ES(j) ≥ −5: an arc from j to i with a negative weight [@elmaghraby1992, p. 1247]. Cycles appear and another algorithm is needed, the one for longest paths in a graph with cycles, which also detects whether the constraints are incompatible, because there is a cycle with positive weight (p. 1252).
 
-**Floyd–Warshall.** Un algoritmo clásico para esos caminos es el de Floyd–Warshall, con un tiempo del orden de n³ para n actividades: calcula la matriz de los caminos más largos entre cada par de actividades, que Demeulemeester y Herroelen llaman **matriz de distancias**. Si algún número de la diagonal sale positivo, hay un camino de una actividad a sí misma con longitud positiva, es decir, un ciclo positivo, y ningún calendario cumple todas las relaciones; si la diagonal es toda de ceros, el calendario existe, y la fila de la actividad ficticia de inicio da los comienzos tempranos [@demeulemeester2002, pp. 118–119]. Recorre las actividades una a una, como el algoritmo de Roy y Warshall del capítulo [](#sec-enunciado-transitiva){.capitulo}, pero con sumas y máximos en lugar de «llega» y «no llega». Si solo hacen falta los comienzos tempranos, un algoritmo de corrección de etiquetas es más rápido (p. 119).
+**Floyd–Warshall.** A classic algorithm for those paths is Floyd–Warshall's, with a time of the order of n³ for n activities: it calculates the matrix of the longest paths between each pair of activities, which Demeulemeester and Herroelen call the **distance matrix**. If any number on the diagonal comes out positive, there is a path from an activity to itself with positive length, that is, a positive cycle, and no schedule meets all the relationships; if the diagonal is all zeros, the schedule exists, and the row of the dummy start activity gives the early starts [@demeulemeester2002, pp. 118–119]. It goes through the activities one by one, like the Roy–Warshall algorithm of Chapter [](#sec-enunciado-transitiva){.capitulo}, but with sums and maximums instead of “reaches” and “does not reach”. If only the early starts are needed, a label-correcting algorithm is faster (p. 119).
 
-**Mínimos y máximos, al leer otros manuales.** No todos los textos usan la misma lectura. Alguno define la fin–fin como «j acaba como mucho n días después de i», que es un desfase máximo, y en el ejemplo siguiente la usa como «al menos» [@nicholas2012, pp. 213 y 215]. En este libro y en el portal, todos los desfases son mínimos. También conviene mirar en cada fuente cuál es la predecesora en una comienzo–fin: en la lectura de este libro, la predecesora es la actividad cuyo comienzo manda (el sistema nuevo) y la sucesora la que no puede acabar (el sistema viejo).
+**Minimums and maximums, when reading other textbooks.** Not all texts use the same reading. One defines the finish-to-finish as “j finishes at most n days after i”, which is a maximum lag, and in the next example uses it as “at least” [@nicholas2012, pp. 213 and 215]. In this book and in the portal, all lags are minimums. It is also worth checking in each source which activity is the predecessor in a start-to-finish: in this book's reading, the predecessor is the activity whose start governs (the new system) and the successor the one that cannot finish (the old system).
 
-**Las holguras que faltan.** La holgura independiente y la de seguridad del capítulo [](#sec-holguras){.capitulo} se definen con las fechas de las predecesoras y sucesoras en sus extremos (las predecesoras, lo más tarde posible; las sucesoras, lo más pronto posible). Con relaciones que salen del comienzo de una actividad y llegan al fin de otra, «lo más tarde que puede acabar la predecesora» ya no es lo que limita a la sucesora, y no hay una generalización aceptada.
+**The missing floats.** The independent and safety floats of Chapter [](#sec-holguras){.capitulo} are defined with the dates of the predecessors and successors at their extremes (the predecessors, as late as possible; the successors, as early as possible). With relationships that leave the start of one activity and reach the finish of another, “the latest the predecessor can finish” is no longer what limits the successor, and there is no accepted generalization.
 
-::: {.callout-tip .ejemplo #ejemplo-desfases-rosebud title="Ejemplo reproducible · ROSEBUD"}
-**Datos.** El ejemplo «Proyecto ROSEBUD con relaciones generalizadas» de la pestaña, con la red ROY.
+::: {.callout-tip .ejemplo #ejemplo-desfases-rosebud title="Reproducible example · ROSEBUD"}
+**Data.** The tab's “ROSEBUD project with generalized precedences” example, with the AON network.
 
-**Predice.** ¿Qué actividades son neutras?
+**Predict.** Which activities are neutral?
 
-[Abrir: ROSEBUD en la pestaña](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rb&qn=roy){.abrir target="_blank"}
+[Open: ROSEBUD in the tab](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=rb&qn=roy){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Y y W. El camino crítico es G → M → V → Y → W → X, de 24 semanas. A Y le llega por el fin (la fin–fin +6 desde V) y le sale por el fin (la fin–fin hacia W). A W también: le llega por el fin (la fin–fin desde Y: W no puede acabar antes que Y) y le sale por el fin (la fin–comienzo +1 hacia X). Con las dos redes, el PERT dura también 24, pero con huecos en L, Y y W.
+Y and W. The critical path is G → M → V → Y → W → X, of 24 weeks. It enters Y at the finish (the finish-to-finish +6 from V) and leaves it at the finish (the finish-to-finish to W). The same goes for W: the path enters it at the finish (the finish-to-finish from Y: W cannot finish before Y) and leaves it at the finish (the finish-to-start +1 to X). With both networks, the AOA network also takes 24, but with gaps in L, Y, and W.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-rosebud title="Ejercicio · ROSEBUD a mano"}
-ROSEBUD, en semanas: G (6) sin predecesoras; M (4) ← G; L (2) ← G comienzo–comienzo +3, G fin–fin; V (6) ← M; Q (8) ← L; Y (8) ← V comienzo–comienzo +2, V fin–fin +6; W (1) ← Y comienzo–comienzo +5, Y fin–fin, Q; X (1) ← W fin–comienzo +1. Haz la pasada hacia delante y da la duración.
+:::: {.callout-note .ejercicio #ejercicio-desfases-rosebud title="Exercise · ROSEBUD by hand"}
+ROSEBUD, in weeks: G (6) with no predecessors; M (4) ← G; L (2) ← G start-to-start +3, G finish-to-finish; V (6) ← M; Q (8) ← L; Y (8) ← V start-to-start +2, V finish-to-finish +6; W (1) ← Y start-to-start +5, Y finish-to-finish, Q; X (1) ← W finish-to-start +1. Do the forward pass and give the duration.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-G 0; M 6; L = máx(0 + 3; 0 + 6 − 2) = 4; V 10; Q 6; Y = máx(10 + 2; 10 + 6 + 6 − 8) = 14 (manda la fin–fin); W = máx(14 + 5; 14 + 8 − 1; 6 + 8) = 21 (manda la fin–fin con Y); X = 21 + 1 + 1 = 23. El proyecto dura **24 semanas**, y no 26 como solo con relaciones de fin a comienzo.
+G 0; M 6; L = max(0 + 3, 0 + 6 − 2) = 4; V 10; Q 6; Y = max(10 + 2, 10 + 6 + 6 − 8) = 14 (the finish-to-finish governs); W = max(14 + 5, 14 + 8 − 1, 6 + 8) = 21 (the finish-to-finish with Y governs); X = 21 + 1 + 1 = 23. The project takes **24 weeks**, not 26 as with finish-to-start relationships only.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-desfases-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-desfases-ampliaciones}
 
-**Dos orígenes.** El método de los potenciales de Roy trabajaba desde el principio con restricciones de potencial, que incluyen los desfases; en Estados Unidos, la red de nodos la propuso de forma independiente Fondahl en 1961, y de su trabajo deriva el método de diagramación por precedencias [@bouyssou2019, p. 5; @fondahl1962]. El primer tratamiento sistemático de las relaciones generalizadas, con desfases mínimos y máximos, se atribuye a @kerbosch1975, a partir del trabajo de Roy [citados por @elmaghraby1992, p. 1246]. Las dos tradiciones coinciden en lo esencial: las actividades en los nodos y las relaciones en las flechas, con su tipo y su desfase.
+**Two origins.** Roy's potentials method worked from the start with potential constraints, which include lags; in the United States, the node network was proposed independently by Fondahl in 1961, and the precedence diagramming method derives from his work [@bouyssou2019, p. 5; @fondahl1962]. The first systematic treatment of generalized relationships, with minimum and maximum lags, is attributed to @kerbosch1975, building on Roy's work [cited by @elmaghraby1992, p. 1246]. The two traditions agree on the essentials: activities on the nodes and relationships on the arrows, with their type and their lag.
 
-**Electrona con desfases.** El capítulo [](#sec-caso){.capitulo} dejó apuntado que el transporte de X podría empezar cuando sale la primera caja. El ejercicio [](#ejercicio-desfases-electrona) lo calcula.
+**Electrona with lags.** Chapter [](#sec-caso){.capitulo} noted that carrying X could start when the first box comes out. Exercise [](#ejercicio-desfases-electrona) calculates it.
 
-**Lo que la pestaña no hace.** Desfases máximos; calendarios con días no laborables; desfases expresados como un porcentaje de la duración de la predecesora, que ofrecen programas como Microsoft Project [@microsoft-retardo]; y desfases inciertos en la simulación del capítulo [](#sec-montecarlo){.capitulo}. También es un modelo con actividades que no se interrumpen: si se pudieran partir, la red que valdría sería la del PERT con actividades partidas.
+**What the tab does not do.** Maximum lags; calendars with nonworking days; lags expressed as a percentage of the predecessor's duration, which software such as Microsoft Project offers [@microsoft-lag]; and uncertain lags in the simulation of Chapter [](#sec-montecarlo){.capitulo}. It is also a model with activities that are not interrupted: if they could be split, the network that would hold is the AOA network with split activities.
 
-**Con desfases, todo se complica un poco.** El coste–tiempo (capítulo [](#sec-coste){.capitulo}) y los recursos (capítulo [](#sec-recursos){.capitulo}) se estudian en el portal con relaciones de fin a comienzo sin desfase. Con desfases, acortar una actividad al revés alarga el proyecto, y la elección de qué acortar ya no se puede hacer solo con el camino crítico.
+**With lags, everything gets a little more complicated.** The time–cost trade-off (Chapter [](#sec-coste){.capitulo}) and resources (Chapter [](#sec-recursos){.capitulo}) are studied in the portal with finish-to-start relationships and no lags. With lags, shortening a reverse activity lengthens the project, and the choice of what to shorten can no longer be made with the critical path alone.
 
-:::: {.callout-note .ejercicio #ejercicio-desfases-electrona title="Ejercicio · Electrona con desfases"}
-Electrona (capítulo [](#sec-caso){.capitulo}) dura 17 días, con el camino crítico A → D → H → I → J → K.
+:::: {.callout-note .ejercicio #ejercicio-desfases-electrona title="Exercise · Electrona with lags"}
+Electrona (Chapter [](#sec-caso){.capitulo}) takes 17 days, with the critical path A → D → H → I → J → K.
 
-1. El transporte de X (G, 1 día) empieza cuando salen las primeras piezas, 2 días después de que empiece la fabricación de X (F, 6 días), pero tiene que llevarlo todo, así que no puede acabar antes que F: `F SS+2, F FF`. ¿Empieza G en 5? ¿Cambia la duración del proyecto?
-2. El ensamblaje de Y y Z (H, 2 días) puede empezar 5 días después de que empiece la fabricación de Y (D, 7 días), pero no puede acabar hasta 1 día después de que acabe D: `D SS+5, D FF+1, E`. ¿Cuánto dura el proyecto? ¿De qué clase es H?
+1. Carrying X (G, 1 day) starts when the first parts come out, 2 days after making X (F, 6 days) starts, but it has to carry everything, so it cannot finish before F: `F SS+2, F FF`. Does G start at 5? Does the project duration change?
+2. Assembling Y and Z (H, 2 days) can start 5 days after making Y (D, 7 days) starts, but it cannot finish until 1 day after D finishes: `D SS+5, D FF+1, E`. How long does the project take? What class is H?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. No. La comienzo–comienzo pide 3 + 2 = 5, pero la fin–fin pide 3 + 6 − 1 = 8: G empieza en 8 y acaba con F, en 9. Con un transporte de 1 día, manda la fin–fin y el solape solo gana 1 día (antes, G empezaba en 9). Como F no es crítica, el proyecto sigue en 17 días; la holgura total de F y de G pasa de 3 a 4. ¿Es creíble que el último viaje acabe justo cuando sale la última pieza? Si no, haría falta una fin–fin +1, y entonces no se ganaría nada.
-2. 16 días. La comienzo–comienzo pide 3 + 5 = 8; la fin–fin, 3 + 7 + 1 − 2 = 9: H empieza en 9 y acaba en 11, un día antes que sin desfases. H sigue siendo crítica, pero es **neutra**: el camino le llega por el fin (la fin–fin desde D) y le sale por el fin (hacia I). Si H durara 3 días, empezaría en 8 y acabaría en 11, igual.
+1. No. The start-to-start requires 3 + 2 = 5, but the finish-to-finish requires 3 + 6 − 1 = 8: G starts at 8 and finishes with F, at 9. With a 1-day carrying time, the finish-to-finish governs and the overlap gains only 1 day (before, G started at 9). Since F is not critical, the project stays at 17 days; the total float of F and of G goes from 3 to 4. Is it believable that the last trip finishes just as the last part comes out? If not, a finish-to-finish +1 would be needed, and then nothing would be gained.
+2. 16 days. The start-to-start requires 3 + 5 = 8; the finish-to-finish, 3 + 7 + 1 − 2 = 9: H starts at 9 and finishes at 11, one day earlier than without lags. H is still critical, but it is **neutral**: the path enters it at the finish (the finish-to-finish from D) and leaves it at the finish (toward I). If H took 3 days, it would start at 8 and finish at 11, the same.
 </details>
 ::::
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Aprende más** de la pestaña: las cuatro relaciones y cómo se escriben, las fechas, ROY frente a PERT, las seis clases, ROSEBUD y por qué solo hay dos holguras.
-- **La tabla, en la dirección:** una tabla propia se comparte con un enlace; se puede pegar desde una hoja de cálculo («Pegar desde una hoja de cálculo») y partir de cualquier tabla del taller con **Partir del taller**.
-- **Para leer sin dibujo:** «El PERT como tabla» y, en el Gantt, «Ver como tabla», con las relaciones que llegan a cada actividad.
-- **Ejercicios de desfases:** en «Ejercicios», el tipo **Desfases** genera una tabla con relaciones y desfases y corrige los tiempos, las holguras total y libre, las actividades y relaciones críticas y la clase de cada crítica.
-- **Para evaluar:** la parte **Desfases** del examen imprimible (capítulo [](#sec-examen){.capitulo}) y las etapas 18 a 22 de los bancos de Moodle (capítulo [](#sec-moodle-etapas){.capitulo}).
-- **Llevar la red a otro sitio:** **Exportar a MS Project o ProjectLibre (.xml)** descarga la tabla con sus relaciones y desfases (capítulo [](#sec-taller-programas){.capitulo}). En el examen imprimible, «Exportar» da la red de la parte Desfases en SVG, PNG o TikZ.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Learn more** in the tab: the four relationships and how they are written, the dates, AON versus AOA, the six classes, ROSEBUD, and why there are only two floats.
+- **The table, in the address:** your own table is shared with a link; it can be pasted from a spreadsheet (“Paste from a spreadsheet”), and you can start from any workshop table with **Start from the workshop**.
+- **To read without the drawing:** “The AOA network as a table” and, in the Gantt chart, “Show as a table”, with the relationships that reach each activity.
+- **Lag exercises:** in “Exercises”, the **Lags** type generates a table with relationships and lags and marks the times, the total and free floats, the critical activities and relationships, and the class of each critical activity.
+- **For assessment:** the **Lags** part of the printable exam (Chapter [](#sec-examen){.capitulo}) and stages 18 to 22 of the Moodle banks (Chapter [](#sec-moodle-etapas){.capitulo}).
+- **Taking the network elsewhere:** **Export to MS Project or ProjectLibre (.xml)** downloads the table with its relationships and lags (Chapter [](#sec-taller-programas){.capitulo}). In the printable exam, “Export” gives the network of the Lags part in SVG, PNG, or TikZ.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

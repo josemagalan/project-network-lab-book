@@ -1,536 +1,534 @@
-# Montecarlo e índices {#sec-montecarlo}
+# Monte Carlo and indices {#sec-montecarlo}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestaña [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&nota=en), apartado «Montecarlo e índices (M7)», y pestaña [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&nota=en) («Montecarlo»).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [Uncertain durations](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&nota=en) tab, section “Monte Carlo and indices (M7)”, and [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&nota=en) tab (“Monte Carlo”).
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- explicar qué es simular una red y hacer unas cuantas réplicas a mano;
-- leer el histograma, la función de distribución y los percentiles de una simulación, y elegir un plazo para una probabilidad;
-- dar el error de una estimación y decidir cuántas réplicas hacen falta;
-- calcular e interpretar la criticidad de actividades y caminos y la crucialidad, y saber para qué sirve cada una;
-- comprobar que la curva que se elige para cada actividad cambia la respuesta.
+- explain what simulating a network means and carry out a few replications by hand;
+- read the histogram, the distribution function, and the percentiles of a simulation, and choose a deadline for a given probability;
+- give the error of an estimate and decide how many replications are needed;
+- calculate and interpret the criticality of activities and paths and the cruciality, and know what each one is for;
+- check that the curve chosen for each activity changes the answer.
 :::
 
-## Simular una red [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-simular}
+## Simulating a network [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-simular}
 
-### Un problema de examen
+### An exam problem
 
-<!-- EN: la Primitiva se queda (está explicada aquí); las figuras 09-boleto y 09-loteria, con rótulos en inglés -->
+For readers who do not know it: La Primitiva is a Spanish public lottery, with draws several days a week. In each draw, 6 different balls are drawn at random from a drum holding 49, numbered 1 to 49; a complementary number and a refund number (the *reintegro*) are also drawn, but they do not matter here. Players check 6 numbers in a block of the ticket and win a prize if they match at least three; matching all six is a 1 in C(49, 6) = 13,983,816 chance. In this chapter, the numbers in the block are laid out as in Figure -@fig-mc-boleto: a grid of ten rows and five columns.
 
-Para quien no la conozca: la Primitiva es una lotería pública española, con sorteos varios días a la semana. En cada sorteo se sacan de un bombo, al azar, 6 bolas distintas de las 49 que hay, numeradas del 1 al 49; aparte se sortean un número complementario y el reintegro, que aquí no cuentan. Quien juega marca 6 números en un bloque del boleto y gana un premio si acierta al menos tres; acertar los seis es una posibilidad entre C(49, 6) = 13 983 816. En este capítulo, los números del bloque están colocados como en la figura -@fig-mc-boleto: una cuadrícula de diez filas y cinco columnas.
+The first author of this book was given this problem, as a student, in a Statistics exam. What is the probability that three of the six numbers drawn form a diagonal of three cells, in one direction or the other, like 11, 22, and 33 or 27, 36, and 45?
 
-Al primer autor de este libro le pusieron este problema, cuando era estudiante, en un examen de Estadística. ¿Con qué probabilidad tres de los seis números que salen forman una diagonal de tres casillas, en un sentido o en el otro, como 11, 22 y 33 o 27, 36 y 45?
+![A block of a La Primitiva ticket, with a diagonal in each direction: 11, 22, and 33, and 27, 36, and 45. Original figure, generated with `figuras/09-loteria.py`.](figuras/09-boleto.svg){#fig-mc-boleto fig-alt="Grid of ten rows and five columns with the numbers 1 to 49: the first column, 1 to 9; the second, 10 to 19; and so on up to the fifth, 40 to 49; the top-left cell is empty. In blue, 11, 22, and 33, on a diagonal going down and to the right. In orange, 27, 36, and 45, on a diagonal going up and to the right." width=40%}
 
-![Un bloque del boleto de la Primitiva, con una diagonal en cada sentido: 11, 22 y 33, y 27, 36 y 45. Figura propia, generada con `figuras/09-loteria.py`.](figuras/09-boleto.svg){#fig-mc-boleto fig-alt="Cuadrícula de diez filas y cinco columnas con los números del 1 al 49: la primera columna, del 1 al 9; la segunda, del 10 al 19; y así hasta la quinta, del 40 al 49; la casilla de arriba a la izquierda está vacía. En azul, 11, 22 y 33, en diagonal hacia abajo y a la derecha. En naranja, 27, 36 y 45, en diagonal hacia arriba y a la derecha." width=40%}
-
-Él y casi todos sus compañeros empezaron a encadenar probabilidades condicionadas, y enseguida vieron que el problema era extremadamente difícil: hay 47 diagonales posibles, muchas comparten casillas, unas casillas están en más diagonales que otras y seis números pueden formar más de una. La respuesta que se esperaba no era una fórmula, sino una forma de aproximar el resultado: escribir un programa que sortee seis números, compruebe si forman una diagonal y lo repita muchas veces.
+He and almost all his classmates started chaining conditional probabilities, and they soon saw that the problem was extremely difficult: there are 47 possible diagonals, many share cells, some cells are on more diagonals than others, and six numbers can form more than one. The expected answer was not a formula but a way of approximating the result: write a program that draws six numbers, checks whether they form a diagonal, and repeats this many times.
 
 ```
-aciertos ← 0
-repetir n veces:
-    sacar 6 números distintos entre 1 y 49
-    si tres de ellos forman una diagonal del boleto:
-        aciertos ← aciertos + 1
-probabilidad ≈ aciertos / n
+hits ← 0
+repeat n times:
+    draw 6 different numbers between 1 and 49
+    if three of them form a diagonal of the ticket:
+        hits ← hits + 1
+probability ≈ hits / n
 ```
 
-Comprobar si hay una diagonal es fácil. El número n está en la fila de sus unidades y en la columna de sus decenas: 27 está en la fila 7 y la columna 2. Una diagonal hacia abajo y a la derecha es n, n + 11 y n + 22; una hacia arriba y a la derecha, n, n + 9 y n + 18, siempre que las tres casillas estén en la cuadrícula. Con un millón de sorteos simulados, la proporción de sorteos con diagonal es 0,0485. El valor exacto, que se puede calcular haciendo que un ordenador recorra las 13 983 816 combinaciones posibles, es 0,0487: casi 5 sorteos de cada 100. Lo que a mano era casi imposible se aproxima con unas pocas líneas de código.
+Checking for a diagonal is easy. The number n is in the row of its units digit and the column of its tens digit: 27 is in row 7 and column 2. A diagonal going down and to the right is n, n + 11, and n + 22; one going up and to the right, n, n + 9, and n + 18, provided the three cells are in the grid. With a million simulated draws, the proportion of draws with a diagonal is 0.0485. The exact value, which can be calculated by having a computer go through the 13,983,816 possible combinations, is 0.0487: almost 5 draws in every 100. What was nearly impossible by hand is approximated with a few lines of code.
 
-### El nombre: Montecarlo
+### The name: Monte Carlo
 
-Es lo mismo que le pasó a Stanislaw Ulam en 1946. Mientras se recuperaba de una enfermedad jugando a los solitarios, se preguntó con qué probabilidad sale un solitario. Después de mucho tiempo intentando calcularla con combinatoria, pensó que sería más práctico jugarlo, por ejemplo, cien veces y contar cuántas salían. Enseguida vio que los nuevos ordenadores electrónicos podían hacer eso con problemas de física, y se lo contó a John von Neumann [@eckhardt1987, p. 131]. El grupo de Los Álamos lo aplicó a la difusión de neutrones y lo programó en el ENIAC, uno de los primeros ordenadores electrónicos [@metropolis1987, pp. 125–128]. El nombre se lo puso Nicholas Metropolis: Ulam tenía un tío que pedía dinero prestado a la familia porque «tenía que ir a Montecarlo» [@metropolis1987, p. 127] (figura -@fig-mc-casino). El primer artículo con ese nombre lo explica con el mismo ejemplo: calcular la probabilidad de que salga un solitario es una tarea «completamente intratable», y lo práctico es producir muchos ejemplos y mirar la proporción de éxitos, sabiendo que la estimación nunca queda dentro de unos límites con seguridad, sino solo, si hay muchos intentos, con mucha probabilidad [@metropolis1949, p. 336]. Los tres aparecen en la figura -@fig-mc-pioneros.
+The same thing happened to Stanislaw Ulam in 1946. While recovering from an illness by playing solitaire, he wondered what the probability of a game of solitaire coming out was. After spending a long time trying to calculate it with combinatorics, he thought it would be more practical to play it, say, a hundred times and count how many came out. He soon saw that the new electronic computers could do that with problems in physics, and he told John von Neumann about it [@eckhardt1987, p. 131]. The Los Alamos group applied it to neutron diffusion and programmed it on the ENIAC, one of the first electronic computers [@metropolis1987, pp. 125–128]. The name was given by Nicholas Metropolis: Ulam had an uncle who would borrow money from the family because he just had to go to Monte Carlo [@metropolis1987, p. 127] (Figure -@fig-mc-casino). The first paper with that name explains it with the same example: calculating the probability that a game of solitaire comes out is a completely intractable task, and the practical approach is to produce many examples and look at the proportion of successes, knowing that the estimate is never certain to fall within given limits, but only, if there are many trials, very likely to [@metropolis1949, p. 336]. All three appear in Figure -@fig-mc-pioneros.
 
 :::: {#fig-mc-pioneros layout-ncol=3}
 
-![Stanislaw Ulam](figuras/09-ulam.jpg){fig-alt="Retrato de Stanislaw Ulam para su identificación en Los Álamos, con traje y corbata y una placa delante del pecho."}
+![Stanislaw Ulam](figuras/09-ulam.jpg){fig-alt="Identification portrait of Stanislaw Ulam at Los Alamos, in a suit and tie, with a badge in front of his chest."}
 
-![John von Neumann](figuras/09-von-neumann.gif){fig-alt="Retrato en blanco y negro de John von Neumann, con traje y corbata, mirando casi de frente."}
+![John von Neumann](figuras/09-von-neumann.gif){fig-alt="Black-and-white portrait of John von Neumann, in a suit and tie, looking almost straight ahead."}
 
-![Nicholas Metropolis](figuras/09-metropolis.jpg){fig-alt="Retrato de Nicholas Metropolis para su identificación en Los Álamos, con traje y corbata y una placa delante del pecho."}
+![Nicholas Metropolis](figuras/09-metropolis.jpg){fig-alt="Identification portrait of Nicholas Metropolis at Los Alamos, in a suit and tie, with a badge in front of his chest."}
 
-Stanislaw Ulam, John von Neumann y Nicholas Metropolis. Fotografías del Los Alamos National Laboratory, vía Wikimedia Commons; [procedencia y condiciones de uso](avisos.qmd#creditos-retratos-mc).
+Stanislaw Ulam, John von Neumann, and Nicholas Metropolis. Photographs from Los Alamos National Laboratory, via Wikimedia Commons; [source and terms of use](avisos.qmd#creditos-retratos-mc).
 ::::
 
-![La sala de juego nueva del casino de Montecarlo, hacia 1890–1900. Fotocromía de la Detroit Publishing Co., en la colección de la Biblioteca del Congreso de Estados Unidos (LCCN 2001699313), de dominio público.](figuras/09-casino.jpg){#fig-mc-casino fig-alt="Fotografía antigua coloreada de una gran sala del casino de Montecarlo, vacía: techos dorados con relieves, una cúpula de cristal, cuatro lámparas de araña, pinturas en las paredes y, abajo, varias mesas de juego cubiertas de tapete verde rodeadas de sillas de madera." width=85%}
+![The new gaming room of the Monte Carlo casino, around 1890–1900. Photochrom by the Detroit Publishing Co., in the collection of the U.S. Library of Congress (LCCN 2001699313), in the public domain.](figuras/09-casino.jpg){#fig-mc-casino fig-alt="Old colorized photograph of a large, empty hall of the Monte Carlo casino: gilded ceilings with reliefs, a glass dome, four chandeliers, paintings on the walls and, below, several gaming tables covered in green baize surrounded by wooden chairs." width=85%}
 
-La idea llegó a los proyectos pocos años después de nacer el PERT. Van Slyke la explicó así: «hacer Montecarlo» con una red PERT es aplicar el algoritmo del camino más largo a una serie larga de realizaciones, cada una con una duración sorteada para cada actividad según su distribución [@vanslyke1963, p. 843]. Ya entonces hacía 10 000 réplicas [@vanslyke1963, p. 849], las mismas que el portal, y señalaba la ventaja principal: la media del PERT clásico nunca sale larga y casi siempre sale corta, mientras que la de la simulación no tiene sesgo y no necesita el teorema central del límite [@vanslyke1963, p. 844].
+The idea reached projects a few years after PERT was born. Van Slyke explained it like this: doing Monte Carlo on an activity-on-arrow network means applying the longest-path algorithm to a long series of realizations, each with a duration drawn for each activity from its distribution [@vanslyke1963, p. 843]. Even then he ran 10,000 replications [@vanslyke1963, p. 849], the same number as the portal, and he pointed out the main advantage: the mean of classical PERT never comes out too long and almost always comes out too short, while the mean of the simulation has no bias and does not need the central limit theorem [@vanslyke1963, p. 844].
 
-Un proyecto tiene más en común con la Primitiva de lo que parece. En el capítulo [](#sec-tcl){.capitulo}, el taller de Mecánicas del Sureste cumplía el plazo de 16 días con una probabilidad de 0,91 según la normal del camino crítico, y de 0,81 «simulando». La segunda cifra sale de sortear duraciones en lugar de números, y de mirar caminos en lugar de diagonales. Este capítulo lo cuenta despacio y saca de la simulación todo lo que da, que es bastante más que una probabilidad.
+A project has more in common with La Primitiva than it seems. In Chapter [](#sec-tcl){.capitulo}, Mecánicas del Sureste met its 16-day deadline with a probability of 0.91 according to the normal of the critical path, and of 0.81 “by simulating.” The second figure comes from drawing durations instead of numbers, and from looking at paths instead of diagonals. This chapter tells the story slowly and gets everything a simulation gives, which is a good deal more than a probability.
 
-### La receta
+### The recipe
 
-Una simulación de Montecarlo de una red repite cuatro pasos [@klastorin2004, pp. 143–145; @nicholas2012, p. 252; @williams2002, p. 100; @hillier2001, pp. 1119–1121]:
+A Monte Carlo simulation of a network repeats four steps [@klastorin2004, pp. 143–145; @nicholas2012, p. 252; @williams2002, p. 100; @hillier2001, pp. 1119–1121]:
 
-1. **Sortear** una duración para cada actividad, según su curva.
-2. **Calcular** con esas duraciones las fechas tempranas y tardías y las holguras, como en los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}.
-3. **Anotar** la duración del proyecto y qué actividades tienen holgura total 0: las críticas de esa réplica.
-4. **Repetir** muchas veces y **contar**: en cuántas réplicas se cumple el plazo, cuánto dura el proyecto de media, cuántas veces es crítica cada actividad.
+1. **Draw** a duration for each activity, according to its curve.
+2. **Calculate** with those durations the early and late dates and the floats, as in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}.
+3. **Record** the project duration and which activities have a total float of 0: the critical ones in that replication.
+4. **Repeat** many times and **count**: in how many replications the deadline is met, how long the project takes on average, how many times each activity is critical.
 
-Cada repetición se llama **réplica**.
+Each repetition is called a **replication**.
 
-**Cómo se sortea.** Un ordenador genera números al azar entre 0 y 1, todos igual de probables, y cada uno se convierte en una duración con la función de distribución de la actividad. Con una actividad discreta se ve enseguida. Klastorin da a una actividad A de 7, 8 o 9 semanas, cada una con probabilidad 1/3, la duración 7 si el número al azar cae por debajo de 1/3, la 8 si cae entre 1/3 y 2/3, y la 9 si cae por encima [@klastorin2004, pp. 145–146]. Con una curva continua, como la beta-PERT, la idea es la misma, con muchos más tramos.
+**How the drawing is done.** A computer generates random numbers between 0 and 1, all equally likely, and each one is turned into a duration with the activity's distribution function. With a discrete activity this is easy to see. Klastorin gives an activity A of 7, 8, or 9 weeks, each with probability 1/3, the duration 7 if the random number falls below 1/3, 8 if it falls between 1/3 and 2/3, and 9 if it falls above [@klastorin2004, pp. 145–146]. With a continuous curve, such as the beta-PERT, the idea is the same, with many more segments.
 
-Los números «al azar» del ordenador salen de una fórmula que arranca de un número inicial, la **semilla**. La misma semilla da siempre la misma secuencia y, por tanto, la misma simulación. Por eso las cifras de este capítulo se pueden reproducir exactamente en el portal, que usa la semilla 2026 si no se le dice otra, y con el código en Python que se descarga desde el propio portal.
+The computer's “random” numbers come from a formula that starts from an initial number, the **seed**. The same seed always gives the same sequence and, therefore, the same simulation. That is why the figures in this chapter can be reproduced exactly in the portal, which uses seed 2026 unless told otherwise, and with the Python code that can be downloaded from the portal itself.
 
-### Cinco réplicas de Mecánicas
+### Five replications of Mecánicas
 
-Mecánicas tiene once actividades, nueve de ellas inciertas (H y K duran siempre 1 día). Estas son las cinco primeras réplicas del portal, con la beta-PERT de cada actividad y la semilla 2026; T es la duración del proyecto en la réplica:
+Mecánicas has eleven activities, nine of them uncertain (H and K always take 1 day). These are the first five replications in the portal, with the beta-PERT of each activity and seed 2026; T is the project duration in the replication:
 
-| Réplica | A | B | C | D | E | F | G | I | J | T | Crítico |
+| Replication | A | B | C | D | E | F | G | I | J | T | Critical |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | 1,56 | 2,97 | 4,36 | 9,44 | 4,49 | 2,68 | 2,12 | 1,69 | 3,55 | 13,70 | B E I J K |
-| 2 | 2,53 | 3,52 | 6,11 | 8,08 | 3,98 | 2,60 | 1,89 | 3,44 | 3,13 | 15,57 | C G I J K |
-| 3 | 1,86 | 3,93 | 2,51 | 14,04 | 4,16 | 2,46 | 2,25 | 2,86 | 3,74 | 15,68 | B E I J K |
-| 4 | 1,47 | 4,13 | 5,37 | 8,21 | 3,92 | 3,35 | 1,94 | 1,16 | 3,53 | 13,73 | B E I J K |
-| 5 | 2,25 | 3,77 | 2,07 | 8,11 | 4,51 | 4,93 | 2,38 | 1,46 | 2,49 | 13,64 | B F I J K |
+| 1 | 1.56 | 2.97 | 4.36 | 9.44 | 4.49 | 2.68 | 2.12 | 1.69 | 3.55 | 13.70 | B E I J K |
+| 2 | 2.53 | 3.52 | 6.11 | 8.08 | 3.98 | 2.60 | 1.89 | 3.44 | 3.13 | 15.57 | C G I J K |
+| 3 | 1.86 | 3.93 | 2.51 | 14.04 | 4.16 | 2.46 | 2.25 | 2.86 | 3.74 | 15.68 | B E I J K |
+| 4 | 1.47 | 4.13 | 5.37 | 8.21 | 3.92 | 3.35 | 1.94 | 1.16 | 3.53 | 13.73 | B E I J K |
+| 5 | 2.25 | 3.77 | 2.07 | 8.11 | 4.51 | 4.93 | 2.38 | 1.46 | 2.49 | 13.64 | B F I J K |
 
-Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimales, y la del proyecto se calcula sin redondear: al sumar las celdas puede salir una centésima de diferencia). En la primera, el camino crítico es el de las medias, B → E → I → J → K: 2,97 + 4,49 + 1,69 + 3,55 + 1 = 13,70 días. En la segunda, C se alarga hasta 6,11 días y el crítico es C → G → I → J → K, un camino que en la red de las medias tiene 2,67 días de holgura (14,17 − 11,50). En la quinta, F dura 4,93 y manda B → F → I → J → K, el casi crítico de los capítulos [](#sec-tres){.capitulo} y [](#sec-tcl){.capitulo} (en el [](#sec-holguras){.capitulo}, el camino con 1 día de holgura). En cada réplica hay al menos un camino crítico; cuál es, cambia de una a otra.
+Each row is a possible project (the durations are rounded to two decimals, and the project duration is calculated without rounding: adding up the cells may give a difference of one hundredth). In the first, the critical path is that of the means, B → E → I → J → K: 2.97 + 4.49 + 1.69 + 3.55 + 1 = 13.70 days. In the second, C stretches to 6.11 days and the critical path is C → G → I → J → K, a path that has 2.67 days of float in the network of the means (14.17 − 11.50). In the fifth, F takes 4.93 and B → F → I → J → K governs, the near-critical path of Chapters [](#sec-tres){.capitulo} and [](#sec-tcl){.capitulo} (in Chapter [](#sec-holguras){.capitulo}, the path with 1 day of float). In each replication there is at least one critical path; which one it is changes from one to the next.
 
-**Los empates.** Si en una réplica dos caminos duran lo mismo y son los más largos, los dos son críticos, y todas sus actividades tienen holgura total 0. Con duraciones continuas casi no pasa; con duraciones enteras o discretas pasa a menudo. El portal cuenta como críticas, en cada réplica, todas las actividades con holgura total 0.
+**Ties.** If in a replication two paths take the same time and are the longest, both are critical, and all their activities have a total float of 0. With continuous durations this hardly ever happens; with whole-number or discrete durations it happens often. In each replication, the portal counts as critical all the activities with a total float of 0.
 
-### Con discretas, se puede contar todo
+### With discrete durations, you can count everything
 
-Si cada actividad tiene unos pocos valores posibles, no hace falta sortear: se pueden enumerar todas las combinaciones. Klastorin lo hace con un ejemplo de cuatro tareas [@klastorin2004, pp. 140–143]: A dura 7, 8 o 9 semanas (1/3 cada una); B, 2 o 12 (0,2 y 0,8); C, 5, 15 o 25 (0,2, 0,2 y 0,6), y D, que va detrás de A y de B, 3 o 12 (0,3 y 0,7). Hay 3 · 2 · 3 · 2 = 36 combinaciones.
+If each activity has only a few possible values, there is no need to draw: all the combinations can be listed. Klastorin does this with a four-task example [@klastorin2004, pp. 140–143]: A takes 7, 8, or 9 weeks (1/3 each); B, 2 or 12 (0.2 and 0.8); C, 5, 15, or 25 (0.2, 0.2, and 0.6); and D, which comes after A and B, 3 or 12 (0.3 and 0.7). There are 3 · 2 · 3 · 2 = 36 combinations.
 
-Con las medias, el camino crítico es B → D, de 19,3 semanas; el PERT clásico le daría a un plazo de 20 semanas una probabilidad de 0,548. Contando las 36 combinaciones, la duración media es de 23,25 semanas (Klastorin, con 0,333 en lugar de 1/3, da 23,22), y el plazo de 20 semanas solo se cumple con probabilidad 0,157. Para tener al menos un 50 % hacen falta 25 semanas [@klastorin2004, pp. 141–142].
+With the means, the critical path is B → D, of 19.3 weeks; classical PERT would give a 20-week deadline a probability of 0.548. Counting the 36 combinations, the mean duration is 23.25 weeks (Klastorin, with 0.333 instead of 1/3, gets 23.22), and the 20-week deadline is met with a probability of only 0.157. To have at least 50%, 25 weeks are needed [@klastorin2004, pp. 141–142].
 
-Con más actividades, las combinaciones se disparan. Si cada una de las nueve actividades inciertas de Mecánicas tuviera solo tres valores, ya serían 3⁹ = 19 683; con curvas continuas, infinitas. Entonces se simula [@klastorin2004, p. 145].
+With more activities, the combinations explode. If each of the nine uncertain activities of Mecánicas had only three values, there would already be 3⁹ = 19,683; with continuous curves, infinitely many. Then you simulate [@klastorin2004, p. 145].
 
-::: {.callout-tip .ejemplo #ejemplo-mc-simular title="Ejemplo reproducible · Réplica a réplica"}
-**Datos.** Mecánicas del Sureste con los tres tiempos del capítulo [](#sec-tres){.capitulo}, el ejemplo «Mecánicas con tres tiempos» del apartado «Montecarlo e índices». La vista **Réplica a réplica** enseña las 20 primeras réplicas de la simulación: en cada caja, la duración sorteada de la actividad.
+::: {.callout-tip .ejemplo #ejemplo-mc-simular title="Reproducible example · Replication by replication"}
+**Data.** Mecánicas del Sureste with the three-point estimates of Chapter [](#sec-tres){.capitulo}, the example “Mecánicas with three-point estimates” in the section “Monte Carlo and indices”. The **Replication by replication** view shows the first 20 replications of the simulation: in each box, the duration drawn for the activity.
 
-**Predice.** Con **Predecir: la duración**, calcula a mano cuánto dura el proyecto en la réplica 1 y escríbelo; **Comprobar** pinta los tiempos y el camino crítico, y la réplica entra en el histograma de la derecha. Sigue con las demás. Después, cambia a **Predecir: el camino crítico**.
+**Predict.** With **Predict: the duration**, calculate by hand how long the project takes in replication 1 and write it down; **Check** shows the times and the critical path, and the replication goes into the histogram on the right. Carry on with the others. Then switch to **Predict: the critical path**.
 
-[Abrir: Mecánicas, réplica a réplica, en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uy=rep&pred=1&nota=en){.abrir target="_blank"}
+[Open: Mecánicas, replication by replication, in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uy=rep&pred=1&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Las cinco primeras son las de la tabla de arriba: 13,70, 15,57, 15,68, 13,73 y 13,64 días. Si en la réplica 2 escribes 15,07, la suma de B, E, I, J y K con las duraciones de esa réplica, el portal avisa de que eso es lo que dura el camino crítico de las medias, y de que en esa réplica manda C → G → I → J → K. De las 20 primeras réplicas, 18 terminan en 16 días o antes: con tan pocas, 0,9 es todavía una estimación muy gruesa (sección -@sec-mc-replicas).
+The first five are the ones in the table above: 13.70, 15.57, 15.68, 13.73, and 13.64 days. If in replication 2 you write 15.07, the sum of B, E, I, J, and K with the durations of that replication, the portal warns you that this is the duration of the critical path of the means, and that in that replication C → G → I → J → K governs. Of the first 20 replications, 18 finish in 16 days or less: with so few, 0.9 is still a very rough estimate (Section -@sec-mc-replicas).
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-mc-simular title="Ejercicio · Réplicas y combinaciones a mano"}
-1. **Réplicas a mano** (Montecarlo, nivel fácil, semilla 7). El portal da cinco réplicas de un proyecto de seis actividades, con las duraciones ya sorteadas y redondeadas. Calcula la duración del proyecto en cada una, marca las actividades críticas y estima P(T ≤ 23).
-2. **Discretas a mano** (Montecarlo, nivel fácil, semilla 1). Dos actividades son discretas y el resto, fijas: hay cuatro combinaciones. Calcula la duración y la probabilidad de cada una, la duración esperada y P(T ≤ 27). Deja la criticidad para la sección -@sec-mc-criticidad.
-3. **Otra pregunta de la Primitiva.** Antes de simular, apuesta: ¿con qué probabilidad trae un sorteo al menos dos números consecutivos, como 17 y 18? Después escribe el pseudocódigo para estimarla, o hazlo en una hoja de cálculo.
+:::: {.callout-note .ejercicio #ejercicio-mc-simular title="Exercise · Replications and combinations by hand"}
+1. **Replications by hand** (Monte Carlo, easy level, seed 7). The portal gives five replications of a six-activity project, with the durations already drawn and rounded. Calculate the project duration in each one, mark the critical activities, and estimate P(T ≤ 23).
+2. **Discrete by hand** (Monte Carlo, easy level, seed 1). Two activities are discrete and the rest are fixed: there are four combinations. Calculate the duration and the probability of each one, the expected duration, and P(T ≤ 27). Leave the criticality for Section -@sec-mc-criticidad.
+3. **Another La Primitiva question.** Before simulating, place your bet: what is the probability that a draw includes at least two consecutive numbers, like 17 and 18? Then write the pseudocode to estimate it, or do it in a spreadsheet.
 
-[Abrir: Réplicas a mano, nivel fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&mv=rep&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
-[Abrir: Discretas a mano, nivel fácil, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&mv=disc&lv=easy&sd=1&nota=en&gv=1){.abrir target="_blank"}
+[Open: Replications by hand, easy level, seed 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&mv=rep&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
+[Open: Discrete by hand, easy level, seed 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&mv=disc&lv=easy&sd=1&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. C va detrás de A y de B, D detrás de C y F detrás de D; E, detrás de A, no lleva a ninguna parte larga. Las duraciones son 21, 22, 23, 26 y 21 semanas, así que P(T ≤ 23) = 4/5. En la réplica 5, A y B duran 7: empatan y las dos son críticas.
-2. Con E = 6 y F = 6, T = 27 (probabilidad 0,8 · 0,75 = 0,6); con E = 6 y F = 12, T = 27 (0,2), con dos caminos empatados; con E = 15 y F = 6, T = 30 (0,15); con E = 15 y F = 12, T = 36 (0,05). E[T] = 27 · 0,8 + 30 · 0,15 + 36 · 0,05 = 27,9 semanas, y P(T ≤ 27) = 0,8.
-3. Casi la mitad de las veces: 0,4952. Casi todo el mundo apuesta por mucho menos. Basta con ordenar los seis números y comprobar si dos seguidos se diferencian en 1. Este sí se puede calcular a mano con un truco: elegir 6 números sin consecutivos entre 49 equivale a elegir 6 cualesquiera entre 44 (a cada número se le resta cuántos van antes que él), así que P = 1 − C(44, 6)/C(49, 6) ≈ 0,4952. La simulación de la figura -@fig-mc-loteria, con un millón de sorteos, da 0,4959.
+1. C comes after A and B, D after C, and F after D; E, after A, does not lead anywhere long. The durations are 21, 22, 23, 26, and 21 weeks, so P(T ≤ 23) = 4/5. In replication 5, A and B take 7: they tie and both are critical.
+2. With E = 6 and F = 6, T = 27 (probability 0.8 · 0.75 = 0.6); with E = 6 and F = 12, T = 27 (0.2), with two tied paths; with E = 15 and F = 6, T = 30 (0.15); with E = 15 and F = 12, T = 36 (0.05). E[T] = 27 · 0.8 + 30 · 0.15 + 36 · 0.05 = 27.9 weeks, and P(T ≤ 27) = 0.8.
+3. Almost half the time: 0.4952. Almost everyone bets on much less. It is enough to sort the six numbers and check whether two in a row differ by 1. This one can be calculated by hand with a trick: choosing 6 numbers with no consecutive ones out of 49 is equivalent to choosing any 6 out of 44 (from each number, subtract how many come before it), so P = 1 − C(44, 6)/C(49, 6) ≈ 0.4952. The simulation in Figure -@fig-mc-loteria, with a million draws, gives 0.4959.
 </details>
 ::::
 
-## Leer una simulación [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-leer}
+## Reading a simulation [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-leer}
 
-Una simulación de 10 000 réplicas da 10 000 duraciones del proyecto. Para leerlas se usan dos gráficos y unas pocas cifras.
+A simulation of 10,000 replications gives 10,000 project durations. To read them, two charts and a few figures are used.
 
-- El **histograma** reparte las duraciones en tramos y dibuja cuántas caen en cada uno. Enseña la forma: dónde se concentran y hacia dónde se alarga la cola.
-- La **función de distribución** dice, para cada duración t, qué proporción de réplicas terminan en t o antes. Sube de 0 a 1 en forma de S. La guía del PMI ilustra con una curva así el resultado de una simulación del cronograma, y lee en ella la fecha que se cumple con un 10 % y con un 90 % de probabilidad [@pmi2025, guía, pp. 198–199].
+- The **histogram** sorts the durations into classes and shows how many fall into each one. It shows the shape: where they cluster and which way the tail stretches.
+- The **distribution function** gives, for each duration t, the proportion of replications that finish at t or earlier. It rises from 0 to 1 in an S shape. The PMI guide illustrates the result of a schedule simulation with a curve like this, and reads on it the date that is met with a 10% and with a 90% probability [@pmi2025, guide, pp. 198–199].
 
-![Mecánicas del Sureste en el apartado «Montecarlo e índices» del portal, vista «Duración del proyecto»: el histograma de 10 000 réplicas con la beta-PERT (semilla 2026) frente a la normal del camino crítico de las medias, la función de distribución con los percentiles y la tabla de resultados, con el plazo de 16 días. Captura del portal, generada con `figuras/09-capturas.cjs`.](figuras/09-duracion.png){#fig-mc-duracion fig-alt="Tres paneles. A la izquierda, un histograma de barras azul claro entre 11 y 21 días, con el máximo hacia 14,5 y la cola más larga a la derecha; encima, una normal roja más estrecha y desplazada a la izquierda, centrada en 14,17; una línea vertical marca el plazo de 16 días y otra de trazos la media simulada, 14,66. Arriba a la derecha, la función de distribución: una curva azul en forma de S y otra roja de trazos a su izquierda, con los puntos P50, P80, P90 y P95. Abajo a la derecha, la tabla de resultados: media 14,66 ± 0,03 frente a 14,17; desviación 1,54 frente a 1,38; P(duración ≤ 16) 0,813 ± 0,008 frente a 0,907; P50 14,54 frente a 14,17; P80 15,93 frente a 15,33; P90 16,69 frente a 15,94; P95 17,37 frente a 16,44."}
+![Mecánicas del Sureste in the portal's “Monte Carlo and indices” section, “Project duration” view: the histogram of 10,000 replications with the beta-PERT (seed 2026) against the normal of the critical path of the means, the distribution function with the percentiles, and the table of results, with the 16-day deadline. Portal screenshot, generated with `figuras/09-capturas.cjs`.](figuras/09-duracion.png){#fig-mc-duracion fig-alt="Three panels. On the left, a histogram of light blue bars between 11 and 21 days, peaking around 14.5 and with the longer tail on the right; on top of it, a narrower red normal shifted to the left, centered on 14.17; a vertical line marks the 16-day deadline and a dashed one the simulated mean, 14.66. Top right, the distribution function: a blue S-shaped curve and a dashed red one to its left, with the points P50, P80, P90, and P95. Bottom right, the table of results: mean 14.66 ± 0.03 against 14.17; standard deviation 1.54 against 1.38; P(duration ≤ 16) 0.813 ± 0.008 against 0.907; P50 14.54 against 14.17; P80 15.93 against 15.33; P90 16.69 against 15.94; P95 17.37 against 16.44."}
 
-En Mecánicas (figura -@fig-mc-duracion), el proyecto dura de media 14,66 días, medio día más que los 14,17 del camino crítico de las medias, con una desviación típica de 1,54 días. En las 10 000 réplicas, la duración va de 10,75 a 21,85 días. El plazo de 16 días se cumple en el 81,3 % de las réplicas, frente al 90,7 % de la normal.
+In Mecánicas (Figure -@fig-mc-duracion), the project takes 14.66 days on average, half a day more than the 14.17 of the critical path of the means, with a standard deviation of 1.54 days. Over the 10,000 replications, the duration ranges from 10.75 to 21.85 days. The 16-day deadline is met in 81.3% of the replications, against 90.7% with the normal.
 
-Una cifra sorprende: un plazo de 14,17 días, la duración media del camino crítico, solo se cumple en el 40 % de las réplicas. Si el taller promete la fecha que sale del PERT con las medias, la incumple seis veces de cada diez.
+One figure is surprising: a deadline of 14.17 days, the mean duration of the critical path, is met in only 40% of the replications. If the company promises the date that comes out of PERT with the means, it misses it six times out of ten.
 
-### Percentiles: el plazo para una probabilidad
+### Percentiles: the deadline for a probability
 
-El **percentil** p es la menor duración t que se cumple en una proporción p de las réplicas o más; con 10 000 réplicas, dicho de forma sencilla, la duración que no se supera en el p % de ellas [@hillier2001, p. 1122]. Es la respuesta directa a la pregunta del capítulo [](#sec-tcl){.capitulo} al revés: ¿qué plazo prometo si quiero cumplirlo el 90 % de las veces?
+The **percentile** p is the smallest duration t that is met in a proportion p of the replications or more; with 10,000 replications, put simply, the duration that is not exceeded in p% of them [@hillier2001, p. 1122]. It is the direct answer to the question of Chapter [](#sec-tcl){.capitulo} turned around: what deadline do I promise if I want to meet it 90% of the time?
 
 | | P50 | P80 | P90 | P95 |
 |:-|:-:|:-:|:-:|:-:|
-| Simulación | 14,54 | 15,93 | 16,69 | 17,37 |
-| Normal del camino crítico | 14,17 | 15,33 | 15,94 | 16,44 |
+| Simulation | 14.54 | 15.93 | 16.69 | 17.37 |
+| Normal of the critical path | 14.17 | 15.33 | 15.94 | 16.44 |
 
-Para cumplir el 90 % de las veces, el taller tiene que prometer 16,7 días, o 17 si trabaja con días enteros, y no los 15,94 que daba la normal en el capítulo [](#sec-tcl){.capitulo}. El P50, la **mediana**, es 14,54: queda algo por debajo de la media, 14,66, porque la cola de la derecha es más larga que la de la izquierda.
+To meet it 90% of the time, the company has to promise 16.7 days, or 17 if it works in whole days, and not the 15.94 that the normal gave in Chapter [](#sec-tcl){.capitulo}. The P50, the **median**, is 14.54: it is somewhat below the mean, 14.66, because the right tail is longer than the left one.
 
-**La suma de los más probables.** Nicholas y Steyn simulan un camino de ocho actividades cuya suma de duraciones más probables es de 130 días, y encuentran que esa duración solo se cumple un 15 % de las veces: cada m es realista, pero su suma no lo es [@nicholas2012, p. 254]. En Mecánicas pasa lo mismo. La suma de las m del camino crítico es 3 + 4 + 2 + 3 + 1 = 13 días, y solo se cumple en el 14 % de las réplicas.
+**The sum of the most likely durations.** Nicholas and Steyn simulate a path of eight activities whose most likely durations add up to 130 days, and find that this duration is met only 15% of the time: each m is realistic, but their sum is not [@nicholas2012, p. 254]. The same happens in Mecánicas. The sum of the m values on the critical path is 3 + 4 + 2 + 3 + 1 = 13 days, and it is met in only 14% of the replications.
 
-### Dónde se pierde el medio día
+### Where the half day is lost
 
-El capítulo [](#sec-roy){.capitulo} anunció que la **convergencia** de caminos volvería con las duraciones inciertas. Aquí está. En la red de Mecánicas, I es convergente: empieza cuando terminan E, F y G. En la red de las medias empieza en el instante 7,67; en la simulación, su comienzo medio es 8,13. Cada réplica espera a la última de sus tres predecesoras, y la media de la última es mayor que la última de las medias. Lo mismo pasa en K, que espera a D, H y J: empieza de media en 13,66, frente al 13,17 de la red de las medias. Casi todo el medio día de retraso esperado se pierde en la convergencia de I. Es la fusión de caminos del capítulo [](#sec-tcl){.capitulo}, ahora dentro de la red.
+Chapter [](#sec-roy){.capitulo} announced that path **convergence** would come back with uncertain durations. Here it is. In the Mecánicas network, I is convergent: it starts when E, F, and G finish. In the network of the means it starts at time 7.67; in the simulation, its mean start is 8.13. Each replication waits for the last of its three predecessors, and the mean of the last one is greater than the last of the means. The same happens at K, which waits for D, H, and J: it starts on average at 13.66, against 13.17 in the network of the means. Almost all of the expected half-day delay is lost at the convergence of I. It is the merging of paths of Chapter [](#sec-tcl){.capitulo}, now inside the network.
 
-**Con discretas, la curva va a saltos.** En el ejemplo de Klastorin, el 60 % de las veces el proyecto dura exactamente 25 semanas, la duración máxima. Por eso el P50, el P80 y el P90 valen los tres 25: la función de distribución salta de 0,4 a 1 justo ahí.
+**With discrete durations, the curve jumps.** In Klastorin's example, 60% of the time the project takes exactly 25 weeks, the maximum duration. That is why the P50, the P80, and the P90 are all 25: the distribution function jumps from 0.4 to 1 right there.
 
-::: {.callout-tip .ejemplo #ejemplo-mc-leer title="Ejemplo reproducible · La duración de Mecánicas"}
-**Datos.** Mecánicas del Sureste en «Montecarlo e índices», vista **Duración del proyecto**, con el plazo de 16 días y el **Percentil P** en 90.
+::: {.callout-tip .ejemplo #ejemplo-mc-leer title="Reproducible example · The duration of Mecánicas"}
+**Data.** Mecánicas del Sureste in “Monte Carlo and indices”, **Project duration** view, with the 16-day deadline and **Percentile P** at 90.
 
-**Predice.** Antes de abrirlo: ¿la media simulada quedará por encima o por debajo de 14,17? ¿Y el percentil 90, por encima o por debajo de 15,94?
+**Predict.** Before opening it: will the simulated mean be above or below 14.17? And the 90th percentile, above or below 15.94?
 
-[Abrir: Mecánicas, duración del proyecto, percentil 90](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uv=90&nota=en){.abrir target="_blank"}
+[Open: Mecánicas, project duration, 90th percentile](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uv=90&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Por encima en los dos casos: media 14,66 ± 0,03 y percentil 90 de 16,69 días. Debajo de la tabla, el portal lo dice con palabras: «Con un 90 % de probabilidad se termina en 16,69 días o menos». **Ver como tabla**, bajo el histograma, da las frecuencias de cada tramo.
+Above in both cases: mean 14.66 ± 0.03 and a 90th percentile of 16.69 days. Below the table, the portal puts it into words: “With a 90 % probability the project finishes in 16.69 days or less”. **Show as a table**, under the histogram, gives the frequencies of each class.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-mc-leer title="Ejercicio · Prometer un plazo"}
-1. En el ejemplo [](#ejemplo-mc-leer), escribe 80 en **Percentil P**. ¿Qué plazo prometerías para cumplir 4 veces de cada 5? ¿Cuánto se equivoca la normal?
-2. Cambia el **Plazo** a 17 y después a 18. ¿Con qué probabilidad se cumple cada uno?
-3. Abre el ejemplo discreto de Klastorin («Cuatro tareas con tiempos discretos») en el mismo apartado. ¿Por qué el percentil 50 y el 90 son iguales?
+:::: {.callout-note .ejercicio #ejercicio-mc-leer title="Exercise · Promising a deadline"}
+1. In Example [](#ejemplo-mc-leer), type 80 in **Percentile P**. What deadline would you promise to meet it 4 times out of 5? How far off is the normal?
+2. Change the **Deadline** to 17 and then to 18. With what probability is each one met?
+3. Open Klastorin's discrete example (“Four tasks with discrete durations”) in the same section. Why are the 50th and the 90th percentiles equal?
 
-[Abrir: el ejemplo discreto de Klastorin](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=kd&nota=en){.abrir target="_blank"}
+[Open: Klastorin's discrete example](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=kd&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. El percentil 80 es 15,93 días, unos 16; la normal daba 15,33, más de medio día menos.
-2. P(≤ 17) = 0,924 y P(≤ 18) = 0,976.
-3. Porque la duración 25 se da con probabilidad 0,6 y es la máxima: la función de distribución vale 0,4 con 24 semanas y salta a 1 en 25. La menor duración que alcanza el 50 %, el 80 % o el 90 % es la misma, 25 semanas. Como el proyecto tiene solo discretas, el portal añade la **cuenta exacta**: media 23,25 y P(≤ 20) = 0,157.
+1. The 80th percentile is 15.93 days, about 16; the normal gave 15.33, more than half a day less.
+2. P(≤ 17) = 0.924 and P(≤ 18) = 0.976.
+3. Because the duration 25 occurs with probability 0.6 and is the maximum: the distribution function is 0.4 at 24 weeks and jumps to 1 at 25. The smallest duration that reaches 50%, 80%, or 90% is the same, 25 weeks. As the project has only discrete durations, the portal adds the **exact count**: mean 23.25 and P(≤ 20) = 0.157.
 </details>
 ::::
 
-## ¿Cuántas réplicas? [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-replicas}
+## How many replications? [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-replicas}
 
-Una simulación no da valores exactos, sino **estimaciones**: con otra semilla, las cifras cambian un poco. Cuánto, se puede calcular.
+A simulation does not give exact values, but **estimates**: with another seed, the figures change a little. How much can be calculated.
 
-- **Una media.** El intervalo al 95 % es la media ± 1,96·s/√n, donde s es la desviación típica de las réplicas y n su número [@klastorin2004, p. 145].
-- **Una proporción**, como una probabilidad o una criticidad, p: el intervalo es p ± 1,96·√(p(1 − p)/n). Lo más ancho es con p = 0,5; con 10 000 réplicas, ± 0,0098 como mucho. Williams usa una regla más prudente y fácil de recordar, ± 2/√n, el doble de lo necesario: con 400 réplicas, ± 0,1 [@williams2002, p. 101].
+- **A mean.** The 95% interval is the mean ± 1.96·s/√n, where s is the standard deviation of the replications and n their number [@klastorin2004, p. 145].
+- **A proportion**, such as a probability or a criticality, p: the interval is p ± 1.96·√(p(1 − p)/n). It is widest at p = 0.5; with 10,000 replications, ± 0.0098 at most. Williams uses a more cautious rule that is easy to remember, ± 2/√n, twice what is needed: with 400 replications, ± 0.1 [@williams2002, p. 101].
 
-En los dos casos, el error baja como 1/√n: **con 100 veces más réplicas, el intervalo es 10 veces más estrecho**.
+In both cases, the error falls as 1/√n: **with 100 times as many replications, the interval is 10 times narrower**.
 
-**Cerca de 0 o de 1.** El intervalo de la proporción es una aproximación (la de Wald) que va bien cuando hay al menos unos 10 casos de cada clase: n·p y n·(1 − p). Con un suceso raro falla, y si el suceso no ha salido nunca da un intervalo de anchura cero: si ninguna de 1 000 réplicas pasa del plazo, p = 0 ± 0, como si el retraso fuera imposible. Para esos casos, el portal da el **intervalo de Wilson** [@wilson1927], que no se queda en anchura cero: con 0 retrasos en 1 000 réplicas va de 0 a 0,0038 (es un intervalo bilateral al 95 %; la fórmula, en la sección -@sec-mc-indices). Para hacerlo de cabeza está la **regla del tres**: si un suceso no ha salido en n réplicas independientes, el límite superior unilateral de confianza al 95 % de su probabilidad es aproximadamente 3/n, porque (1 − 3/n)ⁿ ≈ e⁻³ ≈ 0,05. Con 1 000 réplicas, un 0,3 %; el 0,38 % de Wilson es mayor porque es el extremo de un intervalo bilateral.
+**Near 0 or 1.** The interval for the proportion is an approximation (Wald's) that works well when there are at least about 10 cases of each class: n·p and n·(1 − p). With a rare event it fails, and if the event has never occurred it gives an interval of zero width: if none of 1,000 replications goes past the deadline, p = 0 ± 0, as if the delay were impossible. For those cases, the portal gives the **Wilson interval** [@wilson1927], which does not shrink to zero width: with 0 delays in 1,000 replications it goes from 0 to 0.0038 (it is a two-sided 95% interval; the formula is in Section -@sec-mc-indices). To do it in your head there is the **rule of three**: if an event has not occurred in n independent replications, the one-sided upper 95% confidence limit for its probability is approximately 3/n, because (1 − 3/n)ⁿ ≈ e⁻³ ≈ 0.05. With 1,000 replications, 0.3%; Wilson's 0.38% is larger because it is the end of a two-sided interval.
 
-**Lo que el intervalo no mide.** Todos estos intervalos miden el error de **muestreo**: cuánto cambiaría la cifra con otra semilla. No dicen nada de los **supuestos**. Con un millón de réplicas se conoce muy bien la probabilidad del modelo, pero si las curvas o la independencia no son las buenas, el modelo puede estar lejos del proyecto: en el capítulo [](#sec-caso){.capitulo}, la probabilidad de cumplir 20 días es 0,91 con la beta-PERT y 0,605 con la triangular.
+**What the interval does not measure.** All these intervals measure the **sampling** error: how much the figure would change with another seed. They say nothing about the **assumptions**. With a million replications the probability of the model is very well known, but if the curves or the independence are not the right ones, the model may be far from the project: in Chapter [](#sec-caso){.capitulo}, the probability of meeting 20 days is 0.91 with the beta-PERT and 0.605 with the triangular.
 
-La figura -@fig-mc-loteria lo enseña con la Primitiva: la diagonal y, como contraste, los números consecutivos del ejercicio [](#ejercicio-mc-simular). Con 100 sorteos, la diagonal sale 3 veces: 0,03, poco más de la mitad del valor exacto. Con 10 000, 0,047, y con un millón, 0,0485. El error absoluto es menor para el suceso raro (con 10 000 sorteos, ± 0,004 frente a ± 0,010), pero en proporción es mucho mayor: un 9 % del valor frente a un 2 %. Para estimar bien algo que pasa poco hacen falta muchas más réplicas.
+Figure -@fig-mc-loteria shows this with La Primitiva: the diagonal and, by contrast, the consecutive numbers of Exercise [](#ejercicio-mc-simular). With 100 draws, the diagonal comes up 3 times: 0.03, a little more than half the exact value. With 10,000, 0.047, and with a million, 0.0485. The absolute error is smaller for the rare event (with 10,000 draws, ± 0.004 against ± 0.010), but in proportion it is much larger: 9% of the value against 2%. To estimate well something that seldom happens, many more replications are needed.
 
-![La estimación por Montecarlo de dos probabilidades de la Primitiva a medida que se añaden sorteos (escala logarítmica): tres números en diagonal (exacta, 0,0487) y al menos dos números consecutivos (exacta, 0,4952). La banda marca dónde debería caer la estimación 19 veces de cada 20: el valor exacto ± 1,96 desviaciones típicas de la estimación (con pocos sorteos, solo orientativa). Figura propia, generada con `figuras/09-loteria.py` (semilla 2026).](figuras/09-loteria.svg){#fig-mc-loteria fig-alt="Dos gráficos con el número de sorteos simulados en el eje horizontal, de 10 a un millón en escala logarítmica. A la izquierda, tres números en diagonal: la estimación empieza en 0,10, baja hasta 0,01 hacia los 80 sorteos, sube a 0,055 y se va pegando a la línea de trazos del valor exacto, 0,0487, dentro de una banda azul claro que se estrecha. A la derecha, dos números consecutivos: la estimación empieza en 0,60, oscila entre 0,46 y 0,52 hasta unos mil sorteos y se pega a la línea del valor exacto, 0,4952."}
+![The Monte Carlo estimate of two La Primitiva probabilities as draws are added (logarithmic scale): three numbers on a diagonal (exact, 0.0487) and at least two consecutive numbers (exact, 0.4952). The band marks where the estimate should fall 19 times out of 20: the exact value ± 1.96 standard deviations of the estimate (with few draws, only a guide). Original figure, generated with `figuras/09-loteria.py` (seed 2026).](figuras/09-loteria.svg){#fig-mc-loteria fig-alt="Two charts with the number of simulated draws on the horizontal axis, from 10 to a million on a logarithmic scale. On the left, three numbers on a diagonal: the estimate starts at 0.10, falls to 0.01 at around 80 draws, rises to 0.055, and gradually settles onto the dashed line of the exact value, 0.0487, inside a light blue band that narrows. On the right, two consecutive numbers: the estimate starts at 0.60, swings between 0.46 and 0.52 up to about a thousand draws, and settles onto the line of the exact value, 0.4952."}
 
-En Mecánicas:
+In Mecánicas:
 
-| Réplicas | Duración media | P(duración ≤ 16) |
+| Replications | Mean duration | P(duration ≤ 16) |
 |:-:|:-:|:-:|
-| 100 | 14,50 ± 0,28 | 0,89 ± 0,06 |
-| 1 000 | 14,58 ± 0,09 | 0,83 ± 0,02 |
-| 10 000 | 14,66 ± 0,03 | 0,813 ± 0,008 |
-| 100 000 | 14,664 ± 0,010 | 0,810 ± 0,002 |
+| 100 | 14.50 ± 0.28 | 0.89 ± 0.06 |
+| 1,000 | 14.58 ± 0.09 | 0.83 ± 0.02 |
+| 10,000 | 14.66 ± 0.03 | 0.813 ± 0.008 |
+| 100,000 | 14.664 ± 0.010 | 0.810 ± 0.002 |
 
-Con 100 réplicas, la probabilidad podría estar entre 0,83 y 0,95: no sirve para decidir nada. Con 10 000, entre 0,805 y 0,821. **Otra simulación** lo confirma: con las semillas 1 a 5, P(≤ 16) va de 0,806 a 0,816, y el percentil 90, de 16,68 a 16,77.
+With 100 replications, the probability could be anywhere between 0.83 and 0.95: it is no use for deciding anything. With 10,000, between 0.805 and 0.821. **Simulate again** confirms it: with seeds 1 to 5, P(≤ 16) ranges from 0.806 to 0.816, and the 90th percentile, from 16.68 to 16.77.
 
-**Cuántas réplicas para una precisión dada.** Basta con despejar n. Para estimar la duración media de Mecánicas con ± 0,1 días: n = (1,96 · 1,54/0,1)² = 911,1, así que 912 réplicas (un tamaño mínimo se redondea siempre hacia arriba). Para una probabilidad cercana a 0,8 con ± 0,01: n = 1,96² · 0,8 · 0,2/0,01² = 6 146,6, así que 6 147.
+**How many replications for a given precision.** Just solve for n. To estimate the mean duration of Mecánicas to within ± 0.1 days: n = (1.96 · 1.54/0.1)² = 911.1, so 912 replications (a minimum size is always rounded up). For a probability close to 0.8 to within ± 0.01: n = 1.96² · 0.8 · 0.2/0.01² = 6,146.6, so 6,147.
 
-Klastorin simula su ejemplo discreto con 100 réplicas y obtiene P(≤ 20) = 0,12, frente al 0,16 de la cuenta exacta [@klastorin2004, p. 146]. Con 100 réplicas, el intervalo de esa probabilidad es de ± 0,07: la diferencia es justo la que cabe esperar, y desaparece al aumentar las réplicas, como dice el propio Klastorin.
+Klastorin simulates his discrete example with 100 replications and gets P(≤ 20) = 0.12, against 0.16 from the exact count [@klastorin2004, p. 146]. With 100 replications, the interval for that probability is ± 0.07: the difference is just what is to be expected, and it disappears as the replications increase, as Klastorin himself says.
 
-::: {.callout-tip .ejemplo #ejemplo-mc-replicas title="Ejemplo reproducible · De 100 a 100 000 réplicas"}
-**Datos.** Mecánicas en «Montecarlo e índices», primero con 100 **Réplicas** y después con 10 000. Con la misma semilla, la simulación corta es el principio de la larga: las 100 primeras réplicas de las 10 000 son las de la simulación de 100.
+::: {.callout-tip .ejemplo #ejemplo-mc-replicas title="Reproducible example · From 100 to 100,000 replications"}
+**Data.** Mecánicas in “Monte Carlo and indices”, first with 100 **Replications** and then with 10,000. With the same seed, the short simulation is the beginning of the long one: the first 100 replications of the 10,000 are those of the simulation of 100.
 
-**Predice.** ¿Cuánto se estrechará el ± de la media al pasar de 100 a 10 000 réplicas?
+**Predict.** How much will the ± of the mean narrow when going from 100 to 10,000 replications?
 
-[Abrir: Mecánicas con 100 réplicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&ur=2&nota=en){.abrir target="_blank"}
-[Abrir: Mecánicas, vista «Convergencia» con 100 000 réplicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uy=conv&ur=5&uv=90&ua=F&nota=en){.abrir target="_blank"}
+[Open: Mecánicas with 100 replications](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&ur=2&nota=en){.abrir target="_blank"}
+[Open: Mecánicas, “Convergence” view with 100,000 replications](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uy=conv&ur=5&uv=90&ua=F&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Diez veces: de ± 0,28 a ± 0,03. La vista **Convergencia** dibuja la media, P(duración ≤ 16), el percentil elegido (aquí, el 90) y la criticidad de una actividad (aquí, F) a medida que se añaden réplicas, en escala logarítmica y con 10, 100, 1 000… entre sus puntos, con la banda del intervalo al 95 %. Al principio las curvas bailan; a partir de unos miles de réplicas, apenas se mueven. El percentil no lleva banda en el portal: se ve cómo se asienta (la sección -@sec-mc-indices da un intervalo para él).
+Tenfold: from ± 0.28 to ± 0.03. The **Convergence** view plots the mean, P(duration ≤ 16), the chosen percentile (here, the 90th), and the criticality of one activity (here, F) as replications are added, on a logarithmic scale with 10, 100, 1,000… among its points, with the band of the 95% interval. At first the curves jump around; from a few thousand replications on, they barely move. In the portal the percentile has no band: you can see how it settles (Section -@sec-mc-indices gives an interval for it).
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-mc-replicas title="Ejercicio · El error de la simulación"}
-1. Con 1 000 réplicas, la simulación de Mecánicas da una desviación típica de 1,54 y P(≤ 16) = 0,83. Calcula el intervalo al 95 % de la media y el de la probabilidad.
-2. ¿Cuántas réplicas harían falta para conocer P(≤ 16) con ± 0,005? Usa la estimación de 10 000 réplicas, 0,81.
-3. Con 400 réplicas, ¿qué intervalo da la fórmula al 95 % para una probabilidad de 0,5? Compáralo con la regla de Williams.
+:::: {.callout-note .ejercicio #ejercicio-mc-replicas title="Exercise · The error of the simulation"}
+1. With 1,000 replications, the simulation of Mecánicas gives a standard deviation of 1.54 and P(≤ 16) = 0.83. Calculate the 95% interval of the mean and that of the probability.
+2. How many replications would be needed to know P(≤ 16) to within ± 0.005? Use the estimate from 10,000 replications, 0.81.
+3. With 400 replications, what interval does the 95% formula give for a probability of 0.5? Compare it with Williams's rule.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Media: ± 1,96 · 1,54/√1 000 ≈ ± 0,095. Probabilidad: ± 1,96 · √(0,83 · 0,17/1 000) ≈ ± 0,023.
-2. n = 1,96² · 0,81 · 0,19/0,005² ≈ 23 649 réplicas: unas 25 000, o directamente 100 000. Con 0,83, la de 1 000 réplicas, saldrían 21 682: cerca de 0,8, el resultado cambia poco con p.
-3. ± 1,96 · √(0,25/400) ≈ ± 0,049. La regla de Williams da ± 0,1, el doble: es una cota prudente, fácil de calcular de cabeza.
+1. Mean: ± 1.96 · 1.54/√1,000 ≈ ± 0.095. Probability: ± 1.96 · √(0.83 · 0.17/1,000) ≈ ± 0.023.
+2. n = 1.96² · 0.81 · 0.19/0.005² ≈ 23,649 replications: about 25,000, or simply 100,000. With 0.83, the one from 1,000 replications, it would come to 21,682: near 0.8, the result changes little with p.
+3. ± 1.96 · √(0.25/400) ≈ ± 0.049. Williams's rule gives ± 0.1, twice as much: it is a cautious bound, easy to work out in your head.
 </details>
 ::::
 
-## La criticidad [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-criticidad}
+## Criticality [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-criticidad}
 
-Con duraciones fijas, una actividad es crítica o no lo es. Con duraciones inciertas, cada réplica tiene su camino crítico, y la pregunta cambia: **¿con qué probabilidad es crítica?**
+With fixed durations, an activity is either critical or it is not. With uncertain durations, each replication has its own critical path, and the question changes: **what is the probability that it is critical?**
 
-Van Slyke definió el **índice de criticidad** de una actividad como la probabilidad de que esté en el camino crítico, y lo presentó como la respuesta a lo más engañoso del PERT de su tiempo: dar a entender que hay un único camino crítico, cuando puede serlo cualquiera de varios según cómo salgan las duraciones [@vanslyke1963, pp. 839 y 843]. Dodin y Elmaghraby lo formalizaron así: la criticidad de un **camino** es la probabilidad de que sea el más largo, y la de una **actividad**, la suma de las criticidades de los caminos que pasan por ella [@dodin1985, p. 209; @williams2002, p. 105]. Las dos definiciones coinciden si no hay empates. Se estima contando: la proporción de réplicas en las que la actividad tiene holgura total 0 [@klastorin2004, pp. 143–144].
+Van Slyke defined the **criticality index** of an activity as the probability that it is on the critical path, and presented it as the answer to the most misleading feature of the PERT of his time: implying that there is a single critical path, when any of several may be critical depending on how the durations turn out [@vanslyke1963, pp. 839 and 843]. Dodin and Elmaghraby formalized it like this: the criticality of a **path** is the probability that it is the longest, and that of an **activity**, the sum of the criticalities of the paths that go through it [@dodin1985, p. 209; @williams2002, p. 105]. The two definitions coincide if there are no ties. It is estimated by counting: the proportion of replications in which the activity has a total float of 0 [@klastorin2004, pp. 143–144].
 
-![Mecánicas del Sureste en el apartado «Montecarlo e índices» del portal, vista «Índices»: el tornado en espejo, con la criticidad de cada actividad a la izquierda y su crucialidad a la derecha, y la red ROY coloreada por criticidad. 10 000 réplicas con la beta-PERT, semilla 2026. Captura del portal, generada con `figuras/09-capturas.cjs`.](figuras/09-indices.png){#fig-mc-indices fig-alt="Dos paneles. A la izquierda, un tornado en espejo: once filas, de K a H, con barras azules hacia la izquierda para la criticidad (K 1,00; I 0,97; J 0,97; B 0,90; E 0,55; F 0,38; C 0,05; G 0,05; D 0,03; A 0,02; H 0,00) y barras naranjas hacia la derecha para la crucialidad (K 0,00; I 0,54; J 0,24; B 0,62; E 0,13; F 0,41; las demás casi 0). A la derecha, la red ROY de Mecánicas de Inicio a Fin, con cada caja en un tono de azul según su criticidad y el valor escrito: B 0,90, E 0,55, F 0,38, I 0,97, J 0,97 y K 1,00 en tonos oscuros; A, C, D, G y H casi blancas."}
+![Mecánicas del Sureste in the portal's “Monte Carlo and indices” section, “Indices” view: the mirror tornado, with the criticality of each activity on the left and its cruciality on the right, and the activity-on-node network shaded by criticality. 10,000 replications with the beta-PERT, seed 2026. Portal screenshot, generated with `figuras/09-capturas.cjs`.](figuras/09-indices.png){#fig-mc-indices fig-alt="Two panels. On the left, a mirror tornado: eleven rows, from K to H, with blue bars to the left for criticality (K 1.00; I 0.97; J 0.97; B 0.90; E 0.55; F 0.38; C 0.05; G 0.05; D 0.03; A 0.02; H 0.00) and orange bars to the right for cruciality (K 0.00; I 0.54; J 0.24; B 0.62; E 0.13; F 0.41; the others almost 0). On the right, the AON network of Mecánicas from Start to End, with each box in a shade of blue according to its criticality and the value written in it: B 0.90, E 0.55, F 0.38, I 0.97, J 0.97, and K 1.00 in dark shades; A, C, D, G, and H almost white."}
 
-En Mecánicas (figura -@fig-mc-indices):
+In Mecánicas (Figure -@fig-mc-indices):
 
-| Actividad | K | I, J | B | E | F | C, G | D | A | H |
+| Activity | K | I, J | B | E | F | C, G | D | A | H |
 |:-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Criticidad | 1 | 0,974 | 0,905 | 0,546 | 0,376 | 0,052 | 0,026 | 0,017 | 0 |
+| Criticality | 1 | 0.974 | 0.905 | 0.546 | 0.376 | 0.052 | 0.026 | 0.017 | 0 |
 
-Y por caminos: B → E → I → J → K es crítico en el 52,9 % de las réplicas; B → F → I → J → K, en el 37,6 %; C → G → I → J → K, en el 5,2 %; D → K, en el 2,6 %, y A → E → I → J → K, en el 1,7 %. Los demás, nunca.
+And by path: B → E → I → J → K is critical in 52.9% of the replications; B → F → I → J → K, in 37.6%; C → G → I → J → K, in 5.2%; D → K, in 2.6%; and A → E → I → J → K, in 1.7%. The others, never.
 
-La lectura cambia la idea de «camino crítico». El de las medias solo lo es la mitad de las veces. B → F → I → J → K, con 1/6 de día de holgura en la red de las medias, lo es más de un tercio de las veces: es el camino casi crítico y muy incierto que los capítulos [](#sec-tres){.capitulo} y [](#sec-tcl){.capitulo} pedían vigilar. Sin empates, la criticidad de una actividad es la suma de la de sus caminos: E está en B → E → I → J → K y en A → E → I → J → K, y 0,529 + 0,017 = 0,546.
+This reading changes the idea of a “critical path.” The one of the means is critical only half the time. B → F → I → J → K, with 1/6 of a day of float in the network of the means, is critical more than a third of the time: it is the near-critical and very uncertain path that Chapters [](#sec-tres){.capitulo} and [](#sec-tcl){.capitulo} asked us to watch. Without ties, the criticality of an activity is the sum of that of its paths: E is on B → E → I → J → K and on A → E → I → J → K, and 0.529 + 0.017 = 0.546.
 
-**Los empates, otra vez.** En el ejemplo discreto de Klastorin, la cuenta exacta da a A, B, C y D criticidades de 0,068, 0,320, 0,660 y 0,388. El PERT señalaba B y D, pero la actividad con más probabilidad de ser crítica es C [@klastorin2004, p. 143]: el 60 % de las veces dura 25 semanas, más que cualquier otro camino. Como hay empates, la criticidad de los tres caminos suma 1,048 y no 1. La sección -@sec-mc-indices lo explica.
+**Ties, again.** In Klastorin's discrete example, the exact count gives A, B, C, and D criticalities of 0.068, 0.320, 0.660, and 0.388. PERT pointed to B and D, but the activity most likely to be critical is C [@klastorin2004, p. 143]: 60% of the time it takes 25 weeks, longer than any other path. Because there are ties, the criticality of the three paths adds up to 1.048 and not 1. Section -@sec-mc-indices explains why.
 
-### Para qué sirve la criticidad
+### What criticality is for
 
-Si una actividad de criticidad c se acorta un poco, δ, la duración esperada del proyecto baja más o menos c·δ, siempre que las duraciones sean continuas y δ pequeño [@williams2002, p. 110]. Dodin y Elmaghraby ya decían que la criticidad señala los cuellos de botella, las actividades que hay que acelerar si se quiere acelerar el proyecto [@dodin1985, p. 209]. En Mecánicas, acortando 0,1 días cada actividad:
+If an activity with criticality c is shortened a little, by δ, the expected project duration falls by roughly c·δ, provided the durations are continuous and δ is small [@williams2002, p. 110]. Dodin and Elmaghraby already said that criticality points to the bottlenecks, the activities that must be sped up if the project is to be sped up [@dodin1985, p. 209]. In Mecánicas, shortening each activity by 0.1 days:
 
-| Actividad acortada | K | I | B | E | F | C | D |
+| Activity shortened | K | I | B | E | F | C | D |
 |:-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Baja la duración media | 0,100 | 0,097 | 0,090 | 0,053 | 0,037 | 0,005 | 0,003 |
+| Fall in the mean duration | 0.100 | 0.097 | 0.090 | 0.053 | 0.037 | 0.005 | 0.003 |
 
-Son prácticamente las criticidades multiplicadas por 0,1. Acortar K rinde lo mismo que en un proyecto sin incertidumbre; acortar D casi no sirve, aunque sea la actividad más larga. La criticidad dice dónde compensa acortar, siempre que se pueda y al coste que sea. Van Slyke sugirió elegir la actividad de mayor criticidad para comprimir un proyecto incierto [citado por @klastorin2004, p. 157]; el coste entra en el capítulo [](#sec-coste){.capitulo}.
+They are practically the criticalities multiplied by 0.1. Shortening K pays off just as in a project without uncertainty; shortening D is almost useless, even though it is the longest activity. Criticality tells you where shortening pays off, as long as it can be done and whatever it costs. Van Slyke suggested choosing the activity with the highest criticality to compress an uncertain project [as cited in @klastorin2004, p. 157]; cost comes in in Chapter [](#sec-coste){.capitulo}.
 
-::: {.callout-tip .ejemplo #ejemplo-mc-criticidad title="Ejemplo reproducible · Los índices de Mecánicas"}
-**Datos.** Mecánicas en «Montecarlo e índices», vista **Índices**: la tabla de índices de cada actividad, el tornado en espejo, la tabla de caminos con su criticidad y la red ROY coloreada por criticidad.
+::: {.callout-tip .ejemplo #ejemplo-mc-criticidad title="Reproducible example · The indices of Mecánicas"}
+**Data.** Mecánicas in “Monte Carlo and indices”, **Indices** view: the table of indices of each activity, the mirror tornado, the table of paths with their criticality, and the AON network shaded by criticality.
 
-**Predice.** Antes de abrirlo: ordena las actividades de más a menos crítica. ¿Qué criticidad tendrá K? ¿Y H?
+**Predict.** Before opening it: rank the activities from most to least critical. What criticality will K have? And H?
 
-[Abrir: Mecánicas, vista «Índices»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uy=idx&ui=cr&nota=en){.abrir target="_blank"}
+[Open: Mecánicas, “Indices” view](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&uy=idx&ui=cr&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-K, I y J, B, E, F, C y G, D, A y H, con los valores de la tabla de arriba. K tiene criticidad 1: está en todos los caminos que terminan el proyecto. H, 0: los caminos que pasan por ella (B → E → H → K y similares) son tan cortos que nunca mandan. Bajo la tabla de caminos, el portal añade: «B–F–I–J–K no es el camino crítico de las medias (B–E–I–J–K), pero es crítico en el 38 % de las réplicas».
+K; I and J; B; E; F; C and G; D; A; and H, with the values in the table above. K has a criticality of 1: it is on every path that finishes the project. H, 0: the paths through it (B → E → H → K and similar ones) are so short that they never govern. Below the table of paths, the portal adds: “B–F–I–J–K is not the critical path of the means (B–E–I–J–K), but it is critical in 38 % of the replications”.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-mc-criticidad title="Ejercicio · Contar críticas"}
-1. Vuelve a los dos ejercicios de la sección -@sec-mc-simular. En **Réplicas a mano** (semilla 7), estima la criticidad de cada actividad con tus cinco réplicas. En **Discretas a mano** (semilla 1), calcula la criticidad exacta de E y de F. Los empates cuentan.
-2. Ejemplo (a) de Williams [-@williams2002, pp. 105–106]: A dura 0,1 o 0,2 días, al 50 %; B, en paralelo, dura 0 días con probabilidad 0,99 y 100 días con 0,01. Calcula la criticidad de A y de B. ¿Dónde está el riesgo del proyecto?
+:::: {.callout-note .ejercicio #ejercicio-mc-criticidad title="Exercise · Counting critical activities"}
+1. Go back to the two exercises of Section -@sec-mc-simular. In **Replications by hand** (seed 7), estimate the criticality of each activity with your five replications. In **Discrete by hand** (seed 1), calculate the exact criticality of E and F. Ties count.
+2. Williams's example (a) [-@williams2002, pp. 105–106]: A takes 0.1 or 0.2 days, at 50%; B, in parallel, takes 0 days with probability 0.99 and 100 days with 0.01. Calculate the criticality of A and of B. Where is the project's risk?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Réplicas: A es crítica en 2 de 5 (réplicas 2 y 5), B en 4 de 5 (todas menos la 2), C, D y F en las 5 y E en ninguna. Discretas: E y F están en el camino crítico con E = 15 (0,15 + 0,05) y en el empate de E = 6 y F = 12 (0,2): 0,4 cada una. B y D, en las combinaciones con T = 27: 0,8.
-2. A es crítica salvo cuando B dura 100: 0,99. B, 0,01. Según la criticidad, A es la actividad importante; pero el riesgo de que el proyecto dure 100 días está entero en B. La sección siguiente busca un índice que lo vea.
+1. Replications: A is critical in 2 of 5 (replications 2 and 5), B in 4 of 5 (all but 2), C, D, and F in all 5, and E in none. Discrete: E and F are on the critical path with E = 15 (0.15 + 0.05) and in the tie of E = 6 and F = 12 (0.2): 0.4 each. B and D, in the combinations with T = 27: 0.8.
+2. A is critical except when B takes 100: 0.99. B, 0.01. According to criticality, A is the important activity; but the risk of the project taking 100 days lies entirely in B. The next section looks for an index that sees it.
 </details>
 ::::
 
-## La crucialidad [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-crucialidad}
+## Cruciality [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-crucialidad}
 
-El ejemplo (a) de Williams del ejercicio anterior enseña el primer límite de la criticidad: solo mira **probabilidades**, no cuánto alarga el proyecto cada actividad. A es crítica el 99 % de las veces, pero el riesgo está en B. Y hay un segundo límite: si A pasa a durar 10 o 20 días (ejemplo b), o 2 o 99 (ejemplo c), su peso en el proyecto cambia por completo, y la criticidad sigue en 99 % y 1 %. Engaña y no distingue situaciones muy distintas [@williams2002, pp. 105–107]. Hay un tercero: con recursos limitados, el camino crítico deja de estar bien definido, y con él la criticidad [@williams2002, p. 107]; el capítulo [](#sec-recursos){.capitulo} vuelve sobre ello (sección -@sec-recursos-limitados).
+Williams's example (a) from the previous exercise shows the first limitation of criticality: it looks only at **probabilities**, not at how much each activity lengthens the project. A is critical 99% of the time, but the risk is in B. And there is a second limitation: if A changes to 10 or 20 days (example b), or 2 or 99 (example c), its weight in the project changes completely, and the criticality stays at 99% and 1%. It is misleading and does not distinguish very different situations [@williams2002, pp. 105–107]. There is a third: with limited resources, the critical path is no longer well defined, and neither is criticality [@williams2002, p. 107]; Chapter [](#sec-recursos){.capitulo} returns to this (Section -@sec-recursos-limitados).
 
-Por eso Williams propuso otro índice, que Bowers llamó **crucialidad**: la correlación entre la duración de la actividad y la del proyecto [@williams1992; citado por @williams2002, p. 107]. Si el proyecto se alarga cuando se alarga la actividad y se acorta cuando se acorta, la actividad explica buena parte de la incertidumbre del proyecto. Con los ejemplos de Williams, la cuenta exacta del portal da:
+That is why Williams proposed another index, which Bowers called **cruciality**: the correlation between the duration of the activity and that of the project [@williams1992; as cited in @williams2002, p. 107]. If the project gets longer when the activity gets longer, and shorter when it gets shorter, the activity explains a good part of the project's uncertainty. With Williams's examples, the portal's exact count gives:
 
-| Ejemplo | Criticidad de A | Criticidad de B | Crucialidad de A | Crucialidad de B |
+| Example | Criticality of A | Criticality of B | Cruciality of A | Cruciality of B |
 |:-|:-:|:-:|:-:|:-:|
-| (a) A de 0,1 o 0,2 | 0,99 | 0,01 | 0,005 | 1,000 |
-| (b) A de 10 o 20 | 0,99 | 0,01 | 0,504 | 0,862 |
-| (c) A de 2 o 99 | 0,99 | 0,01 | 0,990 | 0,102 |
+| (a) A of 0.1 or 0.2 | 0.99 | 0.01 | 0.005 | 1.000 |
+| (b) A of 10 or 20 | 0.99 | 0.01 | 0.504 | 0.862 |
+| (c) A of 2 or 99 | 0.99 | 0.01 | 0.990 | 0.102 |
 
-Son las cifras de Williams: 0,5 %, 50 % y 99 % para A, y 99,999 %, 86 % y 10 % para B [@williams2002, p. 108]. La crucialidad sí sigue al riesgo: en (a) está en B; en (c), en A.
+These are Williams's figures: 0.5%, 50%, and 99% for A, and 99.999%, 86%, and 10% for B [@williams2002, p. 108]. Cruciality does follow the risk: in (a) it is in B; in (c), in A.
 
-### Hacen falta las dos
+### You need both
 
-La crucialidad tampoco basta. En el ejemplo (d), A dura 100 días, fija, y B, detrás, 0,1 o 0,2 días. Las dos son críticas siempre. La crucialidad de A es 0 (en rigor, la correlación no está definida, porque A no varía, y el portal pone 0 por convenio); la de B, 1. Pero si hay que acortar el proyecto, hay que mirar A [@williams2002, pp. 109–110]. Los dos índices miden cosas distintas [@williams2002, pp. 110–111]:
+Cruciality is not enough either. In example (d), A takes 100 days, fixed, and B, after it, 0.1 or 0.2 days. Both are always critical. The cruciality of A is 0 (strictly, the correlation is not defined, because A does not vary, and the portal puts 0 by convention); that of B, 1. But if the project has to be shortened, A is the one to look at [@williams2002, pp. 109–110]. The two indices measure different things [@williams2002, pp. 110–111]:
 
-- la **criticidad** dice dónde compensa **acortar**: es probable que la actividad sea un cuello de botella;
-- la **crucialidad** dice dónde compensa **reducir la incertidumbre**: si la actividad se va a la cola de su distribución, arrastra al proyecto.
+- **criticality** tells you where it pays to **shorten**: the activity is likely to be a bottleneck;
+- **cruciality** tells you where it pays to **reduce uncertainty**: if the activity goes into the tail of its distribution, it drags the project along.
 
-Williams lo cuenta con un programa de defensa con tres líneas de trabajo: construir el primer buque de una clase nueva, crítico pero poco incierto; desarrollar su sistema informático, que casi nunca era crítico pero tenía una cola larga de retrasos posibles y era el más crucial; y construir la base, con muchas alternativas si algo fallaba [@williams2002, pp. 111–112]. El buque había que gestionarlo para que no se retrasara; el sistema informático, para que no se fuera a la cola.
+Williams illustrates this with a defense program with three lines of work: building the first ship of a new class, critical but not very uncertain; developing its computer system, which was hardly ever critical but had a long tail of possible delays and was the most crucial; and building the base, with many alternatives if something went wrong [@williams2002, pp. 111–112]. The ship had to be managed so that it would not be late; the computer system, so that it would not go into the tail.
 
-**Mecánicas** (figura -@fig-mc-indices). La crucialidad, con la correlación de Pearson, es de 0,62 para B, 0,54 para I, 0,41 para F, 0,24 para J y 0,13 para E; las demás, casi 0. Juntando los dos índices:
+**Mecánicas** (Figure -@fig-mc-indices). The cruciality, with Pearson's correlation, is 0.62 for B, 0.54 for I, 0.41 for F, 0.24 for J, and 0.13 for E; the others, almost 0. Putting the two indices together:
 
-- **B** es muy crítica (0,90) y la más crucial: hay que vigilar su duración y su incertidumbre.
-- **E** es crítica la mitad de las veces, pero poco crucial: su varianza es pequeña (0,14 con la beta-PERT; 0,11 con la fórmula del PERT). Acortarla sirve; reducir su incertidumbre, poco.
-- **F**, crítica solo el 38 % de las veces, es más crucial que J (crítica el 97 %) y que E. Su incertidumbre importa.
-- **K**, crítica siempre, tiene crucialidad 0: dura siempre 1 día. Es el ejemplo (d) dentro de Mecánicas.
+- **B** is highly critical (0.90) and the most crucial: both its duration and its uncertainty need watching.
+- **E** is critical half the time, but not very crucial: its variance is small (0.14 with the beta-PERT; 0.11 with the PERT formula). Shortening it helps; reducing its uncertainty, little.
+- **F**, critical only 38% of the time, is more crucial than J (critical 97% of the time) and than E. Its uncertainty matters.
+- **K**, always critical, has a cruciality of 0: it always takes 1 day. It is example (d) inside Mecánicas.
 
-Para verlos juntos, el portal usa un **diagrama de tornado**. Es un gráfico de barras horizontales, una por elemento (aquí, una por actividad), ordenadas de la más larga, arriba, a la más corta, abajo: la silueta se estrecha hacia abajo como un embudo, y de ahí el nombre. Se lee de un vistazo qué pocos elementos mueven el resultado y cuáles casi no importan. La guía del PMI lo recoge entre las herramientas del análisis cuantitativo de riesgos, con los elementos ordenados por su correlación con el resultado [@pmi2025, guía, pp. 197–198]: la mitad derecha del gráfico del portal, la de la crucialidad, es exactamente eso. El portal lo hace **en espejo**: dos tornados espalda con espalda, con la criticidad hacia la izquierda y la crucialidad hacia la derecha, y las actividades ordenadas por uno de los dos índices (figura -@fig-mc-indices). Las actividades con barras largas a los dos lados, como B, piden las dos clases de atención; las que solo la tienen a un lado, como K (crítica siempre, crucialidad 0), solo una.
+To see them together, the portal uses a **tornado diagram**. It is a horizontal bar chart, one bar per item (here, one per activity), sorted from the longest, at the top, to the shortest, at the bottom: the outline narrows downward like a funnel, hence the name. It shows at a glance which few items move the result and which hardly matter. The PMI guide includes it among the tools of quantitative risk analysis, with the items sorted by their correlation with the result [@pmi2025, guide, pp. 197–198]: the right half of the portal's chart, the cruciality half, is exactly that. The portal draws it as a **mirror**: two tornadoes back to back, with criticality to the left and cruciality to the right, and the activities sorted by one of the two indices (Figure -@fig-mc-indices). Activities with long bars on both sides, like B, call for both kinds of attention; those with a long bar on only one side, like K (always critical, cruciality 0), for only one.
 
-**Más incertidumbre, más retraso.** Schonberger sostuvo que, con caminos en paralelo, más variabilidad en las duraciones alarga la duración esperada del proyecto [@schonberger1981, pp. 66–67]; el capítulo [](#sec-tcl){.capitulo} lo vio con un ejemplo de Klastorin. Acebes et al. [-@acebes2015, p. 26] lo comprueban por simulación y añaden que, al hacer más incierta una actividad, su criticidad apenas cambia y su crucialidad crece. En Mecánicas se ve haciendo F más incierta sin tocar su media, 3,83:
+**More uncertainty, more delay.** Schonberger argued that, with parallel paths, more variability in the durations lengthens the expected project duration [@schonberger1981, pp. 66–67]; Chapter [](#sec-tcl){.capitulo} saw this with an example from Klastorin. Acebes et al. [-@acebes2015, p. 26] confirm it by simulation and add that, when an activity is made more uncertain, its criticality barely changes and its cruciality grows. In Mecánicas you can see this by making F more uncertain without touching its mean, 3.83:
 
-| F (a, m, b) | Duración media | P(≤ 16) | Criticidad de F | Crucialidad de F |
+| F (a, m, b) | Mean duration | P(≤ 16) | Criticality of F | Cruciality of F |
 |:-:|:-:|:-:|:-:|:-:|
-| (2, 3, 9) | 14,66 | 0,813 | 0,38 | 0,41 |
-| (1, 3, 10) | 14,84 | 0,774 | 0,40 | 0,48 |
-| (0, 3, 11) | 14,99 | 0,736 | 0,42 | 0,57 |
+| (2, 3, 9) | 14.66 | 0.813 | 0.38 | 0.41 |
+| (1, 3, 10) | 14.84 | 0.774 | 0.40 | 0.48 |
+| (0, 3, 11) | 14.99 | 0.736 | 0.42 | 0.57 |
 
-Con (0, 3, 11), F pasa a ser la actividad más crucial, por delante de B (0,53), aunque sigue siendo crítica menos de la mitad de las veces. La normal del camino crítico no se entera de nada: sigue dando 0,907.
+With (0, 3, 11), F becomes the most crucial activity, ahead of B (0.53), although it is still critical less than half the time. The normal of the critical path notices none of this: it still gives 0.907.
 
-Hay formas más recientes de hacer esta misma pregunta, con aprendizaje automático y valores de Shapley; la sección -@sec-mc-ampliaciones da una.
+There are more recent ways of asking this same question, with machine learning and Shapley values; Section -@sec-mc-ampliaciones gives one.
 
-**Una correlación no es una causa.** Si varias actividades dependen de una misma causa (el mismo equipo, el mismo proveedor, una definición del proyecto mal hecha), todas pueden salir cruciales aunque solo una mueva el proyecto [@williams2002, p. 109]. En el portal, las duraciones de las actividades son independientes y esto no pasa.
+**A correlation is not a cause.** If several activities depend on the same cause (the same team, the same supplier, a badly done project definition), all of them may turn out crucial even though only one moves the project [@williams2002, p. 109]. In the portal, the activity durations are independent and this does not happen.
 
-::: {.callout-note .en-app title="En el portal · Duraciones inciertas, «Montecarlo e índices», F más incierta"}
-Las dos variantes de la tabla de arriba son tablas propias: Mecánicas con F (1, 3, 10) y con F (0, 3, 11). En la vista **Índices**, ordena el tornado por **crucialidad** y compara con la tabla original.
+::: {.callout-note .en-app title="In the portal · Uncertain durations, “Monte Carlo and indices”, a more uncertain F"}
+The two variants in the table above are your own tables: Mecánicas with F (1, 3, 10) and with F (0, 3, 11). In the **Indices** view, sort the tornado by **cruciality** and compare with the original table.
 
-[Abrir: Mecánicas con F (1, 3, 10)](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0mncQGEPoktnBHpEopJCoUlosMJFRiFaItCo9XERJrUpEU1nNeoVQsBKjkDis8h9isBLrUnrcDIlCJFCtk3LpdgA&uy=idx&uz=u&nota=en){.abrir target="_blank"}
-[Abrir: Mecánicas con F (0, 3, 11)](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0PGE7iEnjUXjJHk0cgcVgZCoUlosMJFRgdMphFoVHrIiJNcEUpEU1nNhoVQsZKqQiqginsDstjJdmr0PIlCJFCuE3LpdgA&uy=idx&uz=u&nota=en){.abrir target="_blank"}
+[Open: Mecánicas with F (1, 3, 10)](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0mncQGEPoktnBHpEopJCoUlosMJFRiFaItCo9XERJrUpEU1nNeoVQsBKjkDis8h9isBLrUnrcDIlCJFCtk3LpdgA&uy=idx&uz=u&nota=en){.abrir target="_blank"}
+[Open: Mecánicas with F (0, 3, 11)](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0PGE7iEnjUXjJHk0cgcVgZCoUlosMJFRgdMphFoVHrIiJNcEUpEU1nNhoVQsZKqQiqginsDstjJdmr0PIlCJFCuE3LpdgA&uy=idx&uz=u&nota=en){.abrir target="_blank"}
 :::
 
-::: {.callout-tip .ejemplo #ejemplo-mc-crucialidad title="Ejemplo reproducible · Los cuatro ejemplos de Williams"}
-**Datos.** Los ejemplos (a), (b), (c) y (d) de Williams están en el selector **Proyecto** de «Montecarlo e índices». Como sus duraciones son discretas, el portal da junto a la simulación la cuenta exacta.
+::: {.callout-tip .ejemplo #ejemplo-mc-crucialidad title="Reproducible example · Williams's four examples"}
+**Data.** Williams's examples (a), (b), (c), and (d) are in the **Project** selector of “Monte Carlo and indices”. As their durations are discrete, the portal gives the exact count alongside the simulation.
 
-**Predice.** Antes de abrir cada uno, di qué actividad tendrá más crucialidad.
+**Predict.** Before opening each one, say which activity will have the higher cruciality.
 
-[Abrir: Williams (a), vista «Índices»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=wa&uy=idx&nota=en){.abrir target="_blank"}
-[Abrir: Williams (d), vista «Índices»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=wd&uy=idx&nota=en){.abrir target="_blank"}
+[Open: Williams (a), “Indices” view](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=wa&uy=idx&nota=en){.abrir target="_blank"}
+[Open: Williams (d), “Indices” view](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=wd&uy=idx&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-En (a), B (1,000 en la cuenta exacta); en (b), B todavía (0,862 frente a 0,504); en (c), A (0,990); en (d), B (1), aunque A dure 100 días y las dos sean críticas siempre. El portal lo explica bajo la tabla: «Una actividad de duración fija tiene crucialidad 0: no varía, así que no puede explicar la duración del proyecto».
+In (a), B (1.000 in the exact count); in (b), still B (0.862 against 0.504); in (c), A (0.990); in (d), B (1), even though A takes 100 days and both are always critical. The portal explains it below the table: “An activity with a fixed duration has cruciality 0: it does not vary, so it cannot explain the project duration”.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-mc-crucialidad title="Ejercicio · Leer los índices"}
-1. Con el tornado de Mecánicas (figura -@fig-mc-indices): ¿dónde rinde más acortar un poco una actividad? ¿Y dónde reducir la incertidumbre?
-2. **Leer una simulación** (Montecarlo, nivel fácil, semilla 1). El portal da el histograma, la función de distribución y el tornado de un proyecto de siete actividades. Lee el percentil 90, P(T ≤ 33) y la criticidad de F, y contesta las tres preguntas de interpretación.
+:::: {.callout-note .ejercicio #ejercicio-mc-crucialidad title="Exercise · Reading the indices"}
+1. With the tornado of Mecánicas (Figure -@fig-mc-indices): where does shortening an activity a little pay off most? And where does reducing uncertainty?
+2. **Read a simulation** (Monte Carlo, easy level, seed 1). The portal gives the histogram, the distribution function, and the tornado of a seven-activity project. Read the 90th percentile, P(T ≤ 33), and the criticality of F, and answer the three interpretation questions.
 
-[Abrir: Leer una simulación, nivel fácil, semilla 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&mv=read&lv=easy&sd=1&nota=en&gv=1){.abrir target="_blank"}
+[Open: Read a simulation, easy level, seed 1](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=mc&mv=read&lv=easy&sd=1&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Para acortar, por criticidad: K (1), y después I y J (0,97) y B (0,90), si se pueden acortar. El coste se ve en el capítulo [](#sec-coste){.capitulo}. Para reducir la incertidumbre, por crucialidad: B, y después I y F.
-2. Percentil 90, unas 32,8 semanas; P(T ≤ 33) ≈ 0,91 (la normal del camino crítico daría 0,94); criticidad de F ≈ 0,41. El portal acepta los tiempos con ± una clase del histograma y las probabilidades con ± 0,05. La actividad crítica en más réplicas y la más crucial es A, que está al principio de todos los caminos. Para prometer un plazo que, según el modelo, se cumpla con un 90 % de probabilidad, 32,8 semanas: el percentil 90, no la media (29,6). No es lo mismo que un 90 % de confianza, que mide lo bien estimado que está ese percentil (sección -@sec-mc-indices).
+1. For shortening, by criticality: K (1), and then I and J (0.97) and B (0.90), if they can be shortened. Cost is covered in Chapter [](#sec-coste){.capitulo}. For reducing uncertainty, by cruciality: B, and then I and F.
+2. 90th percentile, about 32.8 weeks; P(T ≤ 33) ≈ 0.91 (the normal of the critical path would give 0.94); criticality of F ≈ 0.41. The portal accepts times within ± one histogram class and probabilities within ± 0.05. The activity that is critical in the most replications and the most crucial one is A, which is at the start of every path. To promise a deadline that, according to the model, is met with a 90% probability, 32.8 weeks: the 90th percentile, not the mean (29.6). This is not the same as 90% confidence, which measures how well that percentile is estimated (Section -@sec-mc-indices).
 </details>
 ::::
 
-## La curva importa [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-curva}
+## The curve matters [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-curva}
 
-Hasta aquí, cada actividad se ha sorteado con la beta-PERT de sus tres tiempos. Van Slyke ya señalaba que una de las ventajas de la simulación es que admite cualquier curva (beta, normal, triangular, uniforme, discreta o una mezcla) y permite probar varias para ver cuánto pesan las suposiciones arbitrarias sobre su forma [@vanslyke1963, p. 844]. El portal ofrece siete. Con los mismos a, m y b de cada actividad, Mecánicas da proyectos distintos (10 000 réplicas, semilla 2026):
+Up to now, each activity has been drawn from the beta-PERT of its three estimates. Van Slyke already pointed out that one of the advantages of simulation is that it accepts any curve (beta, normal, triangular, uniform, discrete, or a mixture) and lets you try several to see how much the arbitrary assumptions about its shape weigh [@vanslyke1963, p. 844]. The portal offers seven. With the same a, m, and b for each activity, Mecánicas gives different projects (10,000 replications, seed 2026):
 
-| Curva | Media | Desviación | P(≤ 16) | P90 | Camino más crítico |
+| Curve | Mean | Std. deviation | P(≤ 16) | P90 | Most critical path |
 |:-|:-:|:-:|:-:|:-:|:-|
-| beta-PERT | 14,66 | 1,54 | 0,813 | 16,69 | B → E → I → J → K (0,53) |
-| beta clásica | 14,59 | 1,51 | 0,827 | 16,61 | B → E → I → J → K (0,53) |
-| normal truncada en 0 | 14,64 | 1,44 | 0,825 | 16,53 | B → E → I → J → K (0,49) |
-| lognormal | 14,66 | 1,54 | 0,824 | 16,68 | B → E → I → J → K (0,54) |
-| triangular | 16,49 | 2,04 | 0,439 | 19,20 | B → F → I → J → K (0,55) |
-| uniforme | 18,57 | 2,60 | 0,163 | 22,04 | B → F → I → J → K (0,63) |
-| discreta (a, m, b con 1/6, 4/6, 1/6), exacta | 15,87 | 3,15 | 0,472 | 19 | B → E → I → J → K (0,61) |
+| beta-PERT | 14.66 | 1.54 | 0.813 | 16.69 | B → E → I → J → K (0.53) |
+| classic beta | 14.59 | 1.51 | 0.827 | 16.61 | B → E → I → J → K (0.53) |
+| normal truncated at 0 | 14.64 | 1.44 | 0.825 | 16.53 | B → E → I → J → K (0.49) |
+| lognormal | 14.66 | 1.54 | 0.824 | 16.68 | B → E → I → J → K (0.54) |
+| triangular | 16.49 | 2.04 | 0.439 | 19.20 | B → F → I → J → K (0.55) |
+| uniform | 18.57 | 2.60 | 0.163 | 22.04 | B → F → I → J → K (0.63) |
+| discrete (a, m, b with 1/6, 4/6, 1/6), exact | 15.87 | 3.15 | 0.472 | 19 | B → E → I → J → K (0.61) |
 
-Las cuatro primeras dan casi lo mismo, y las tres últimas, proyectos muy distintos. Van Slyke hizo la misma prueba con uniformes y triangulares: las medias cambiaban, pero las actividades más críticas eran las mismas, y concluyó que, para planificar, el resultado era esencialmente el mismo [@vanslyke1963, pp. 849–850]. En Mecánicas no pasa: con la triangular y la uniforme cambia hasta el camino más crítico. La razón está en la media y la varianza de cada curva:
+The first four give almost the same thing, and the last three, very different projects. Van Slyke ran the same test with uniform and triangular curves: the means changed, but the most critical activities were the same, and he concluded that, for planning purposes, the result was essentially the same [@vanslyke1963, pp. 849–850]. In Mecánicas that is not the case: with the triangular and the uniform, even the most critical path changes. The reason lies in the mean and variance of each curve:
 
-- La **normal truncada** y la **lognormal** se construyen con la media y la varianza de las fórmulas del PERT, y la **beta clásica** es casi la beta-PERT (capítulo [](#sec-tres){.capitulo}). Cambia la forma; el centro y la anchura apenas cambian (truncar en 0 solo los mueve si una actividad puede acercarse a 0).
-- La **triangular** tiene media (a + m + b)/3, y la **uniforme**, (a + b)/2: no usa m. Con actividades sesgadas a la derecha, como B (2, 3, 8) o F (2, 3, 9), las medias crecen. La de F pasa de 3,83 con la beta-PERT a 4,67 con la triangular y a 5,5 con la uniforme, y B → F → I → J → K se convierte en el camino más largo.
-- La **discreta** de tres puntos conserva la media de la beta-PERT, pero con el 1/6 de probabilidad en cada extremo tiene mucha más varianza: la de B es 3,89, frente a 1,03. Más varianza en caminos paralelos, más retraso esperado: la media del proyecto sube a 15,87 sin que haya cambiado ninguna media. Como todas sus actividades son discretas, el portal da la cuenta exacta de las 19 683 combinaciones.
+- The **truncated normal** and the **lognormal** are built with the mean and variance from the PERT formulas, and the **classic beta** is almost the beta-PERT (Chapter [](#sec-tres){.capitulo}). The shape changes; the center and the width hardly change (truncating at 0 moves them only if an activity can come close to 0).
+- The **triangular** has mean (a + m + b)/3, and the **uniform**, (a + b)/2: it does not use m. With right-skewed activities, like B (2, 3, 8) or F (2, 3, 9), the means grow. That of F goes from 3.83 with the beta-PERT to 4.67 with the triangular and to 5.5 with the uniform, and B → F → I → J → K becomes the longest path.
+- The three-point **discrete** curve keeps the mean of the beta-PERT, but with a probability of 1/6 at each end it has much more variance: that of B is 3.89, against 1.03. More variance on parallel paths, more expected delay: the mean of the project rises to 15.87 without any mean having changed. As all its activities are discrete, the portal gives the exact count of the 19,683 combinations.
 
-**El proyecto de Hillier y Lieberman.** Hillier y Lieberman simulan su proyecto con triangulares y 1 000 réplicas, y obtienen una probabilidad de cumplir el plazo de 47 semanas de 0,591, frente a 0,84 de la normal [@hillier2001, pp. 1120–1121]. El portal da 0,600 con triangulares y 0,814 con la beta-PERT (capítulo [](#sec-tcl){.capitulo}). La diferencia entre 0,59 y 0,81 no es un error de la simulación, que con 1 000 réplicas es de ± 0,03: es la curva.
+**Hillier and Lieberman's project.** Hillier and Lieberman simulate their project with triangular curves and 1,000 replications, and obtain a probability of meeting the 47-week deadline of 0.591, against 0.84 with the normal [@hillier2001, pp. 1120–1121]. The portal gives 0.600 with triangular curves and 0.814 with the beta-PERT (Chapter [](#sec-tcl){.capitulo}). The difference between 0.59 and 0.81 is not a simulation error, which with 1,000 replications is ± 0.03: it is the curve.
 
-**¿Qué curva elegir?** Williams [-@williams2002, pp. 129–130] repasa las candidatas: la uniforme solo sirve en casos especiales; la normal puede dar duraciones negativas; quedan la beta, la triangular y la gamma. La beta cuesta de entender a quien planifica; la triangular se entiende bien, aunque tiene límites absolutos; la gamma sirve cuando no se quiere un límite superior. Nicholas y Steyn añaden las distribuciones sacadas de datos de proyectos anteriores [@nicholas2012, p. 252]. Lo importante es la coherencia: a, m y b no significan lo mismo para cualquier curva. Si quien estimó tenía en mente la beta-PERT, simular con la triangular de los mismos tres números es usar otra estimación, más pesimista. La pregunta útil no es qué curva es la verdadera, sino qué quería decir quien dio los tres números.
+**Which curve to choose?** Williams [-@williams2002, pp. 129–130] reviews the candidates: the uniform is useful only in special cases; the normal can give negative durations; that leaves the beta, the triangular, and the gamma. The beta is hard for planners to understand; the triangular is easy to understand, although it has absolute limits; the gamma is useful when no upper limit is wanted. Nicholas and Steyn add distributions taken from data on past projects [@nicholas2012, p. 252]. What matters is consistency: a, m, and b do not mean the same thing for every curve. If whoever made the estimate had the beta-PERT in mind, simulating with the triangular of the same three numbers is using a different, more pessimistic estimate. The useful question is not which curve is the true one, but what whoever gave the three numbers meant.
 
-::: {.callout-tip .ejemplo #ejemplo-mc-curva title="Ejemplo reproducible · Mecánicas con triangulares"}
-**Datos.** Mecánicas en «Montecarlo e índices», con la **Distribución** triangular en todas las actividades. **Distribuciones por actividad** enseña la media y la varianza de la curva elegida para cada una.
+::: {.callout-tip .ejemplo #ejemplo-mc-curva title="Reproducible example · Mecánicas with triangular curves"}
+**Data.** Mecánicas in “Monte Carlo and indices”, with the triangular **Distribution** on every activity. **Distributions by activity** shows the mean and variance of the curve chosen for each one.
 
-**Predice.** ¿La media simulada subirá o bajará respecto a la de la beta-PERT? ¿Qué camino será el más crítico?
+**Predict.** Will the simulated mean go up or down compared with that of the beta-PERT? Which path will be the most critical?
 
-[Abrir: Mecánicas con triangulares](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&ug=tri&nota=en){.abrir target="_blank"}
+[Open: Mecánicas with triangular curves](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=mec&ug=tri&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más crítico es B → F → I → J → K (0,548), por delante del de las medias (0,315). La normal del portal, en cambio, sigue en N(14,17; 1,92), porque se calcula con las fórmulas del PERT de a, m y b. En **Distribuciones por actividad** se puede elegir la curva de cada actividad por separado, y con **discreta**, editar sus valores y probabilidades.
+It goes up to 16.49 days, and P(≤ 16) falls to 0.439. In **Indices**, the most critical path is B → F → I → J → K (0.548), ahead of that of the means (0.315). The portal's normal, on the other hand, stays at N(14.17; 1.92), because it is calculated with the PERT formulas from a, m, and b. In **Distributions by activity** you can choose the curve for each activity separately and, with **discrete**, edit its values and probabilities.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-mc-curva title="Ejercicio · Otras curvas"}
-1. Abre el proyecto de Hillier y Lieberman en «Montecarlo e índices», primero con la beta-PERT y después con la triangular. ¿Cuánto vale P(≤ 47) en cada caso? ¿Por qué sube la duración media de 44,36 a 46,17 semanas?
-2. En el capítulo [](#sec-tres){.capitulo}, una actividad de 3, 5 y 13 días tenía media 6 y, con la beta-PERT, un 55 % de probabilidad de durar 6 días o menos. Compruébalo con una tabla propia de una sola actividad y el plazo en 6.
+:::: {.callout-note .ejercicio #ejercicio-mc-curva title="Exercise · Other curves"}
+1. Open Hillier and Lieberman's project in “Monte Carlo and indices”, first with the beta-PERT and then with the triangular. What is P(≤ 47) in each case? Why does the mean duration rise from 44.36 to 46.17 weeks?
+2. In Chapter [](#sec-tres){.capitulo}, an activity of 3, 5, and 13 days had a mean of 6 and, with the beta-PERT, a 55% probability of taking 6 days or less. Check it with your own table of a single activity and the deadline at 6.
 
-[Abrir: Hillier y Lieberman con triangulares](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=hl&ug=tri&nota=en){.abrir target="_blank"}
-[Abrir: una actividad de 3, 5 y 13 días, plazo 6](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGcPGsPGMRgcPERdjUA&ud=6&nota=en){.abrir target="_blank"}
+[Open: Hillier and Lieberman with triangular curves](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=hl&ug=tri&nota=en){.abrir target="_blank"}
+[Open: one activity of 3, 5, and 13 days, deadline 6](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=own&ut=LYxFgiOByMpkEQsLZbERBhIiGcPGsPGMRgcPERdjUA&ud=6&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Con la beta-PERT, 0,814; con la triangular, 0,600. La media sube porque la triangular tiene media (a + m + b)/3, mayor que (a + 4m + b)/6 en las actividades con la cola a la derecha, que son la mitad, 7 de 14, y solo 4 la tienen a la izquierda (C, de 6, 9 y 18 semanas, pasa de 10 a 11).
-2. La simulación da P(≤ 6) = 0,547 ± 0,010 (exacta, 0,548), y la normal, 0,5. La media de una actividad asimétrica no es su mediana: la mediana simulada es 5,79.
+1. With the beta-PERT, 0.814; with the triangular, 0.600. The mean goes up because the triangular has mean (a + m + b)/3, greater than (a + 4m + b)/6 for the activities with the tail on the right, which are half of them, 7 of 14, and only 4 have it on the left (C, of 6, 9, and 18 weeks, goes from 10 to 11).
+2. The simulation gives P(≤ 6) = 0.547 ± 0.010 (exact, 0.548), and the normal, 0.5. The mean of an asymmetric activity is not its median: the simulated median is 5.79.
 </details>
 ::::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- Simular una red es sortear una duración para cada actividad, calcular las fechas, las holguras y la duración del proyecto, y repetirlo muchas veces. La misma semilla da siempre la misma simulación.
-- De la simulación se leen el histograma, la función de distribución y los **percentiles**: el percentil 90 es el plazo que se cumple el 90 % de las veces. En Mecánicas, 16,7 días, frente a los 15,94 de la normal.
-- Las cifras de una simulación son estimaciones: su error baja como 1/√n. Con 10 000 réplicas, una probabilidad se conoce con ± 0,01 como mucho (al 95 %). Cerca de 0 o de 1, el intervalo de Wilson; con 0 casos en n réplicas independientes, el límite superior unilateral al 95 % es aproximadamente 3/n (la regla del tres). Ese error es el de la simulación, no el de los supuestos del modelo.
-- La **criticidad** de una actividad es la probabilidad de que esté en un camino crítico. Dice dónde compensa acortar: acortar un poco δ una actividad de criticidad c baja la duración esperada en torno a c·δ, con duraciones continuas (con empates frecuentes, como en las discretas, la cuenta cambia).
-- La **crucialidad** es la correlación entre la duración de la actividad y la del proyecto. Señala dónde puede compensar reducir la incertidumbre; para saber cuánto, se simula el escenario con la incertidumbre reducida. Hacen falta las dos: una actividad fija puede ser crítica siempre y tener crucialidad 0.
-- La curva que se elige para cada actividad cambia la respuesta, a veces mucho más que la fusión de caminos. Los tres tiempos tienen que interpretarse con la curva que tenía en mente quien los dio.
+- Simulating a network means drawing a duration for each activity, calculating the dates, the floats, and the project duration, and repeating this many times. The same seed always gives the same simulation.
+- From the simulation you read the histogram, the distribution function, and the **percentiles**: the 90th percentile is the deadline that is met 90% of the time. In Mecánicas, 16.7 days, against the 15.94 of the normal.
+- The figures of a simulation are estimates: their error falls as 1/√n. With 10,000 replications, a probability is known to within ± 0.01 at most (at 95%). Near 0 or 1, the Wilson interval; with 0 cases in n independent replications, the one-sided upper 95% limit is approximately 3/n (the rule of three). That error is the simulation's, not that of the model's assumptions.
+- The **criticality** of an activity is the probability that it is on a critical path. It tells you where shortening pays off: shortening an activity with criticality c by a small δ lowers the expected duration by about c·δ, with continuous durations (with frequent ties, as with discrete durations, the calculation changes).
+- **Cruciality** is the correlation between the duration of the activity and that of the project. It points to where reducing uncertainty may pay off; to know by how much, you simulate the scenario with the reduced uncertainty. You need both: a fixed activity can always be critical and have a cruciality of 0.
+- The curve chosen for each activity changes the answer, sometimes much more than the merging of paths does. The three estimates have to be interpreted with the curve that whoever gave them had in mind.
 
-**Puedes seguir cuando** sepas leer en una simulación el percentil 90 y la probabilidad de cumplir un plazo, y explicar qué dicen la criticidad y la crucialidad de una actividad.
+**You can move on when** you can read the 90th percentile and the probability of meeting a deadline from a simulation, and explain what the criticality and the cruciality of an activity tell you.
 
-Para seguir el recorrido básico, continúa por el [capítulo «Un caso completo: Electrona»](10-caso.qmd), donde un proyecto se lleva de principio a fin con todo lo visto hasta aquí.
+To follow the basic track, continue with [Chapter “A complete case: Electrona”](10-caso.qmd), where a project is taken from start to finish with everything seen so far.
 
-## Más sobre los índices y los intervalos [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-mc-indices}
+## More on indices and intervals [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-mc-indices}
 
-**La criticidad como derivada.** La duración del proyecto es el máximo de las duraciones de sus caminos. Si una actividad se acorta δ, todos los caminos que pasan por ella se acortan δ, y los demás no cambian. Con duraciones continuas, el camino más largo es único casi siempre, y para δ pequeño el proyecto se acorta δ en las réplicas en que ese camino pasa por la actividad, y nada en las demás: la duración esperada baja c·δ. Para que la comparación de la sección -@sec-mc-criticidad no dependa del azar, las dos simulaciones (con y sin acortar) usan la misma semilla y 100 000 réplicas: son **números aleatorios comunes**, y la diferencia sale mucho más precisa que con semillas distintas. Con discretas, la derivada no es c: acortar rinde la probabilidad de estar en **todos** los caminos críticos de la réplica, y alargar cuesta la de estar en **alguno**. Y c es la derivada de la duración **esperada**, no de la probabilidad de cumplir un plazo ni de un percentil.
+**Criticality as a derivative.** The project duration is the maximum of the durations of its paths. If an activity is shortened by δ, all the paths through it are shortened by δ, and the others do not change. With continuous durations, the longest path is almost always unique, and for a small δ the project is shortened by δ in the replications in which that path goes through the activity, and not at all in the others: the expected duration falls by c·δ. So that the comparison in Section -@sec-mc-criticidad does not depend on chance, the two simulations (with and without shortening) use the same seed and 100,000 replications: these are **common random numbers**, and the difference comes out much more precise than with different seeds. With discrete durations, the derivative is not c: shortening yields the probability of being on **all** the critical paths of the replication, and lengthening costs the probability of being on **any** of them. And c is the derivative of the **expected** duration, not of the probability of meeting a deadline or of a percentile.
 
-**Empates y suma de criticidades.** Con curvas continuas, la criticidad de los caminos suma 1. Con discretas, más: en el ejemplo de Klastorin, 1,048; en Mecánicas con discretas de tres puntos, 1,266. Klastorin da cada empate a un solo camino, y así obtiene para C una criticidad de 0,611; si se cuentan como críticas todas las actividades con holgura total 0, C es crítica también en los empates con B → D, que tienen probabilidad 0,048, y su criticidad es 0,660 [@klastorin2004, p. 143]. Las dos cuentas son correctas; miden cosas distintas.
+**Ties and the sum of criticalities.** With continuous curves, the criticality of the paths adds up to 1. With discrete ones, to more: in Klastorin's example, 1.048; in Mecánicas with three-point discrete curves, 1.266. Klastorin gives each tie to a single path, and thus obtains a criticality of 0.611 for C; if all the activities with a total float of 0 are counted as critical, C is also critical in the ties with B → D, which have probability 0.048, and its criticality is 0.660 [@klastorin2004, p. 143]. Both calculations are correct; they measure different things.
 
-**Pearson o Spearman.** La correlación de Pearson mide la relación lineal, y la dominan los valores extremos. La de Spearman usa los rangos (el puesto de cada valor en la lista ordenada) y no cambia si una duración se transforma de forma estrictamente creciente. En Mecánicas casi coinciden: la crucialidad de B es 0,62 con Pearson y 0,59 con Spearman. En el ejemplo (a) de Williams, en cambio, el orden se invierte: con Pearson, A 0,01 y B 1,00; con Spearman, A 0,97 y B 0,21. Casi siempre, el orden de la duración del proyecto lo marca A (0,1 o 0,2 días); pero la varianza la explica casi entera B, con su 1 % de 100 días. Con duraciones muy asimétricas o con pocos valores distintos conviene mirar las dos. La cuenta exacta del portal es solo de Pearson.
+**Pearson or Spearman.** Pearson's correlation measures the linear relationship, and it is dominated by extreme values. Spearman's uses ranks (the position of each value in the sorted list) and does not change if a duration is transformed in a strictly increasing way. In Mecánicas they almost coincide: the cruciality of B is 0.62 with Pearson and 0.59 with Spearman. In Williams's example (a), on the other hand, the order is reversed: with Pearson, A 0.01 and B 1.00; with Spearman, A 0.97 and B 0.21. Almost always, the order of the project duration is set by A (0.1 or 0.2 days); but the variance is explained almost entirely by B, with its 1% of 100 days. With very asymmetric durations or with few distinct values, it is worth looking at both. The portal's exact count is for Pearson only.
 
-**El índice de significación.** Williams propuso también un índice que pesa cada actividad por lo que dura frente a lo que podría durar sin retrasar el proyecto. Con la fórmula que recogen Acebes et al. [-@acebes2021, ec. 6], que es la del portal [@williams1992; citado por @acebes2021]:
+**The significance index.** Williams also proposed an index that weights each activity by how long it takes compared with how long it could take without delaying the project. With the formula given by Acebes et al. [-@acebes2021, eq. 6], which is the one in the portal [@williams1992; as cited in @acebes2021]:
 
 $$
 \mathrm{SI} = E\!\left[\frac{d}{d + \mathrm{TF}} \cdot \frac{T}{E[T]}\right]
 $$
 
-donde d es la duración de la actividad en la réplica, TF su holgura total y T la duración del proyecto. En una réplica en que la actividad es crítica, el primer factor vale 1 (también si d = 0: con holgura total 0, el portal toma 1); con mucha holgura, casi 0; y el factor T/E[T] da más peso a las réplicas en que el proyecto se alarga. En Mecánicas, K vale 1; J, I y B, más de 0,98; E, 0,91; F, 0,85; D, 0,66; G, A y C, en torno a 0,5; H, 0,18. Ordena casi como la criticidad, pero no deja a ninguna actividad en 0: H, que nunca es crítica, todavía cuenta algo.
+where d is the duration of the activity in the replication, TF its total float, and T the project duration. In a replication in which the activity is critical, the first factor is 1 (also if d = 0: with a total float of 0, the portal takes 1); with a lot of float, almost 0; and the factor T/E[T] gives more weight to the replications in which the project runs long. In Mecánicas, K scores 1; J, I, and B, more than 0.98; E, 0.91; F, 0.85; D, 0.66; G, A, and C, around 0.5; H, 0.18. It ranks almost like criticality, but it leaves no activity at 0: H, which is never critical, still counts for something.
 
-**El intervalo de Wilson.** Su centro es (p + z²/2n)/(1 + z²/n) y su semianchura, z/(1 + z²/n)·√(p(1 − p)/n + z²/4n²), con z = 1,96 [@wilson1927]. Con 0 retrasos en 1 000 réplicas va de 0 a 0,0038; con 10 000, de 0 a 0,00038 (intervalos bilaterales al 95 %). La regla del tres (sección -@sec-mc-replicas) es una cota unilateral, que deja el 5 % en un solo lado; por eso queda algo por debajo del extremo de Wilson, que deja un 2,5 % a cada lado. Lejos de 0 y de 1, el intervalo de Wilson y el de la sección -@sec-mc-replicas casi coinciden: para la probabilidad de Mecánicas con 10 000 réplicas, los dos dan de 0,805 a 0,821.
+**The Wilson interval.** Its center is (p + z²/2n)/(1 + z²/n) and its half-width, z/(1 + z²/n)·√(p(1 − p)/n + z²/4n²), with z = 1.96 [@wilson1927]. With 0 delays in 1,000 replications it goes from 0 to 0.0038; with 10,000, from 0 to 0.00038 (two-sided 95% intervals). The rule of three (Section -@sec-mc-replicas) is a one-sided bound, which leaves the 5% on one side only; that is why it is somewhat below Wilson's upper end, which leaves 2.5% on each side. Away from 0 and 1, the Wilson interval and the one in Section -@sec-mc-replicas almost coincide: for the probability of Mecánicas with 10,000 replications, both give 0.805 to 0.821.
 
-**Un intervalo para el percentil.** El portal no da intervalo para los percentiles, pero se puede calcular con los estadísticos de orden: con n réplicas ordenadas, el percentil p está, con un 95 % de confianza, entre las que ocupan los puestos n·p ± 1,96·√(n·p(1 − p)). Con 10 000 réplicas y p = 0,9, entre la 8 941 y la 9 059. En Mecánicas, el percentil 90 (16,69) está entre 16,65 y 16,76, y el 95 (17,37), entre 17,29 y 17,45. El «16,7 días» del plazo del 90 % está bien dicho.
+**An interval for the percentile.** The portal gives no interval for percentiles, but one can be calculated with order statistics: with n sorted replications, the percentile p lies, with 95% confidence, between those in positions n·p ± 1.96·√(n·p(1 − p)). With 10,000 replications and p = 0.9, between the 8,941st and the 9,059th. In Mecánicas, the 90th percentile (16.69) is between 16.65 and 16.76, and the 95th (17.37), between 17.29 and 17.45. The “16.7 days” for the 90% deadline is well stated.
 
-**La cuenta exacta.** Mecánicas con discretas de tres puntos en todas sus actividades inciertas tiene 19 683 combinaciones. El portal las cuenta todas: P(≤ 16) = 0,471864. La simulación da 0,4820, con un intervalo del 95 % que va de 0,4722 a 0,4918: el valor exacto se queda fuera, por muy poco. No es un error de la simulación. Un intervalo del 95 % deja fuera el valor verdadero una de cada veinte veces, y aquí ha tocado; con otra semilla, lo normal es que quede dentro. Con tres decimales (0,472 frente a 0,482 ± 0,010) no se ve.
+**The exact count.** Mecánicas with three-point discrete curves on all its uncertain activities has 19,683 combinations. The portal counts them all: P(≤ 16) = 0.471864. The simulation gives 0.4820, with a 95% interval from 0.4722 to 0.4918: the exact value falls outside it, by a very small margin. It is not a simulation error. A 95% interval leaves out the true value one time in twenty, and this is one of those times; with another seed, it will normally fall inside. With three decimals (0.472 against 0.482 ± 0.010) it does not show.
 
-::: {.callout-tip .ejemplo #ejemplo-mc-indices title="Ejemplo reproducible · Pearson y Spearman"}
-**Datos.** El ejemplo (a) de Williams en «Montecarlo e índices», vista **Índices**, con la **Crucialidad** de Spearman.
+::: {.callout-tip .ejemplo #ejemplo-mc-indices title="Reproducible example · Pearson and Spearman"}
+**Data.** Williams's example (a) in “Monte Carlo and indices”, **Indices** view, with Spearman **Cruciality**.
 
-**Predice.** ¿Qué actividad tendrá más crucialidad con Spearman?
+**Predict.** Which activity will have the higher cruciality with Spearman?
 
-[Abrir: Williams (a) con Spearman](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=wa&uy=idx&uo=s&nota=en){.abrir target="_blank"}
+[Open: Williams (a) with Spearman](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m7&ue=wa&uy=idx&uo=s&nota=en){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-A, con 0,97, frente a 0,21 de B. Con Pearson, al revés: 0,01 y 1,00. El tornado ordenado por crucialidad cambia de orden al cambiar de correlación.
+A, with 0.97, against 0.21 for B. With Pearson, the other way around: 0.01 and 1.00. The tornado sorted by cruciality changes order when the correlation changes.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-mc-indices title="Ejercicio · Caminos, empates y significación"}
-1. En Mecánicas, comprueba que la criticidad de I es la suma de las de los caminos que pasan por ella.
-2. En el ejemplo discreto de Klastorin, ¿en qué combinaciones empatan B → D y C? ¿Con qué probabilidad? Explica por qué la criticidad de los caminos suma 1,048.
-3. ¿Por qué la significación de H en Mecánicas no es 0, si H nunca es crítica?
+:::: {.callout-note .ejercicio #ejercicio-mc-indices title="Exercise · Paths, ties, and significance"}
+1. In Mecánicas, check that the criticality of I is the sum of those of the paths that go through it.
+2. In Klastorin's discrete example, in which combinations do B → D and C tie? With what probability? Explain why the criticality of the paths adds up to 1.048.
+3. Why is the significance of H in Mecánicas not 0, if H is never critical?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. I está en B → E → I → J → K (0,529), B → F → I → J → K (0,376), A → E → I → J → K (0,017), C → G → I → J → K (0,052) y B → G → I → J → K (0): 0,974.
-2. Cuando B + D = C: B = 12, D = 3 y C = 15, con probabilidad 0,8 · 0,3 · 0,2 = 0,048. En esas combinaciones, los dos caminos son críticos y se cuentan los dos: 0,32 + 0,66 + 0,068 = 1,048.
-3. Porque d/(d + TF) solo vale 0 si la actividad no dura nada. H dura 1 día y su holgura es de unos 4 o 5: aporta alrededor de 1/5 en cada réplica.
+1. I is on B → E → I → J → K (0.529), B → F → I → J → K (0.376), A → E → I → J → K (0.017), C → G → I → J → K (0.052), and B → G → I → J → K (0): 0.974.
+2. When B + D = C: B = 12, D = 3, and C = 15, with probability 0.8 · 0.3 · 0.2 = 0.048. In those combinations, both paths are critical and both are counted: 0.32 + 0.66 + 0.068 = 1.048.
+3. Because d/(d + TF) is 0 only if the activity takes no time at all. H takes 1 day and its float is about 4 or 5: it contributes around 1/5 in each replication.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-mc-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-mc-ampliaciones}
 
-**Otros índices.** Acebes et al. [-@acebes2021] repasan los índices habituales (la criticidad, la crucialidad con Pearson, Spearman o Kendall, la significación y el índice de sensibilidad del calendario) y proponen uno propio, el índice de riesgo de la actividad. Acebes et al. [-@acebes2015, pp. 23–24] observan además que alargar las actividades de un camino muy crítico puede reducir la variabilidad de la duración del proyecto: el camino se hace dominante y los demás dejan de competir.
+**Other indices.** Acebes et al. [-@acebes2021] review the usual indices (criticality, cruciality with Pearson, Spearman, or Kendall, significance, and the schedule sensitivity index) and propose one of their own, the activity risk index. Acebes et al. [-@acebes2015, pp. 23–24] also observe that lengthening the activities of a highly critical path can reduce the variability of the project duration: the path becomes dominant and the others stop competing.
 
-**Ramas probabilísticas y ciclos.** A veces la incertidumbre no está en cuánto dura una actividad, sino en si hay que hacerla. Si una prueba del prototipo falla con probabilidad 0,25 y obliga a repetir el diseño, la red tendría un ciclo, y el cálculo del camino crítico no admite ciclos. Klastorin lo resuelve con una actividad de rediseño que dura 0 con probabilidad 0,75 y lo que haga falta con 0,25 [@klastorin2004, pp. 146–147]. Las redes de tipo GERT generalizan la idea y, en la práctica, se simulan [@williams2002, p. 99].
+**Probabilistic branches and cycles.** Sometimes the uncertainty is not in how long an activity takes, but in whether it has to be done at all. If a prototype test fails with probability 0.25 and forces the design to be redone, the network would have a cycle, and the critical path calculation does not allow cycles. Klastorin solves this with a redesign activity that takes 0 with probability 0.75 and whatever is needed with 0.25 [@klastorin2004, pp. 146–147]. GERT-type networks generalize the idea and, in practice, are simulated [@williams2002, p. 99].
 
-**Las decisiones de la dirección.** Una simulación como la del portal sigue cada réplica hasta el final sin que nadie haga nada. En la realidad, si el proyecto se tuerce, la dirección reacciona. Por eso las simulaciones dan a veces intervalos tan anchos que nadie se los cree [@williams2002, pp. 103–104].
+**Management decisions.** A simulation like the portal's follows each replication to the end without anyone doing anything. In reality, if the project goes off track, management reacts. That is why simulations sometimes give intervals so wide that nobody believes them [@williams2002, pp. 103–104].
 
-**Varios hitos.** Si el proyecto tiene varias fechas comprometidas, la crucialidad hay que medirla respecto a cada una, no solo respecto al final [@williams2002, p. 113].
+**Several milestones.** If the project has several committed dates, cruciality has to be measured against each of them, not just against the end [@williams2002, p. 113].
 
-**Reservas.** La crucialidad y la holgura sirven también para repartir las reservas de tiempo entre las actividades [@williams2002, p. 114]. El capítulo [](#sec-recursos){.capitulo} vuelve sobre los colchones (o amortiguadores) de la cadena crítica (sección -@sec-recursos-colchones).
+**Reserves.** Cruciality and float are also useful for allocating time reserves among the activities [@williams2002, p. 114]. Chapter [](#sec-recursos){.capitulo} returns to the buffers of critical chain (Section -@sec-recursos-colchones).
 
-**Simulación, aprendizaje automático y explicabilidad.** Los índices de este capítulo resumen cada actividad en un solo número. Santos et al. [-@santos2023] proponen ir más allá. Con las réplicas de una simulación de Montecarlo ajustan un modelo de aprendizaje automático que predice el resultado del proyecto (su duración, o si cumplirá el plazo) a partir de las duraciones de las actividades, y lo explican con los **valores de Shapley** (SHAP), que reparten la predicción de cada réplica entre las actividades de forma justa, como se reparte el pago de un juego cooperativo entre sus jugadores. Lo hacen dentro del control del proyecto con el valor ganado, y en dos sentidos. El **análisis hacia delante**, desde un punto del avance, señala qué actividades, y con qué duraciones, deciden que el proyecto llegue bien a un punto posterior: sirve para decidir y replanificar. El **análisis hacia atrás**, en un punto de control, reparte entre las actividades la responsabilidad de la situación actual [@santos2023, p. 10]. Frente a la criticidad y la crucialidad, combina la importancia de cada actividad con su incertidumbre, recoge las interacciones entre actividades y da información de cada réplica, que después se puede agregar [@santos2023, p. 12]. Además, no depende del tipo de modelo ni de las distribuciones de las duraciones.
+**Simulation, machine learning, and explainability.** The indices in this chapter sum up each activity in a single number. Santos et al. [-@santos2023] propose going further. With the replications of a Monte Carlo simulation they fit a machine learning model that predicts the project outcome (its duration, or whether it will meet the deadline) from the activity durations, and they explain it with **Shapley values** (SHAP), which share out the prediction of each replication among the activities in a fair way, as the payoff of a cooperative game is shared out among its players. They do this within project control with earned value, and in two directions. The **forward analysis**, from a point in the progress of the project, points out which activities, and with what durations, decide whether the project reaches a later point in good shape: it is useful for deciding and replanning. The **backward analysis**, at a control point, shares out among the activities the responsibility for the current situation [@santos2023, p. 10]. Compared with criticality and cruciality, it combines the importance of each activity with its uncertainty, captures the interactions between activities, and gives information for each replication, which can then be aggregated [@santos2023, p. 12]. Moreover, it does not depend on the type of model or on the distributions of the durations.
 
-**Fuera del portal.** El botón **Código en Python** descarga un programa sin dependencias que repite la simulación con la misma semilla y da los mismos números; **Proyecto en JSON** descarga los datos. Las herramientas comerciales de simulación se instalan sobre el programa de planificación y hacen lo mismo con proyectos grandes [@klastorin2004, p. 146; @williams2002, pp. 100–101; @nicholas2012, p. 254].
+**Outside the portal.** The **Python code** button downloads a program with no dependencies that repeats the simulation with the same seed and gives the same numbers; **Project as JSON** downloads the data. Commercial simulation tools are installed on top of the scheduling software and do the same with large projects [@klastorin2004, p. 146; @williams2002, pp. 100–101; @nicholas2012, p. 254].
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Montecarlo e índices (M7)**, en la pestaña Duraciones inciertas: cuatro vistas (**Duración del proyecto**, **Índices**, **Réplica a réplica** y **Convergencia**); siete curvas, una para todas o una por actividad, con la discreta editable; de 100 a 100 000 réplicas; semilla y **Otra simulación**; el plazo y el percentil; la crucialidad con Pearson o con Spearman; el tornado en espejo; la red ROY coloreada por criticidad, crucialidad o significación; y la cuenta exacta cuando todas las duraciones son discretas.
-- **Los ejemplos:** Mecánicas con tres tiempos, el de Klastorin, el de Hillier y Lieberman, el discreto de Klastorin, los cuatro de Williams y cualquier tabla propia.
-- **Descargas:** el código en Python y el proyecto en JSON (`python3 pnl_montecarlo.py proyecto.json`, con `--reps`, `--seed` y `--json`).
-- **Aprende más**, en el apartado «Montecarlo e índices»: la criticidad y sus límites, los empates, la crucialidad, los dos índices a la vez, la significación, las curvas, el error de la simulación, la hipótesis de Schonberger y el código en Python.
-- **Montecarlo**, en la pestaña Ejercicios: **Leer una simulación**, **Discretas a mano** y **Réplicas a mano**, con error consecuente en las dos a mano. **Ver la solución en M7** abre el mismo proyecto en este apartado.
-- Las ediciones de Klastorin y de Hillier y Lieberman que citan el portal y el libro: ver el capítulo [](#sec-tres){.capitulo}.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Monte Carlo and indices (M7)**, in the Uncertain durations tab: four views (**Project duration**, **Indices**, **Replication by replication**, and **Convergence**); seven curves, one for all or one per activity, with an editable discrete curve; from 100 to 100,000 replications; seed and **Simulate again**; the deadline and the percentile; cruciality with Pearson or with Spearman; the mirror tornado; the AON network shaded by criticality, cruciality, or significance; and the exact count when all the durations are discrete.
+- **The examples:** Mecánicas with three-point estimates, Klastorin's, Hillier and Lieberman's, Klastorin's discrete example, Williams's four, and any table of your own.
+- **Downloads:** the Python code and the project as JSON (`python3 pnl_montecarlo.py proyecto.json`, with `--reps`, `--seed`, and `--json`).
+- **Learn more**, in the “Monte Carlo and indices” section: criticality and its limitations, ties, cruciality, the two indices together, significance, the curves, the error of the simulation, Schonberger's hypothesis, and the Python code.
+- **Monte Carlo**, in the Exercises tab: **Read a simulation**, **Discrete by hand**, and **Replications by hand**, with errors carried forward in the two by-hand variants. **See the solution in M7** opens the same project in this section.
+- The editions of Klastorin and of Hillier and Lieberman that the portal and the book cite: see Chapter [](#sec-tres){.capitulo}.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

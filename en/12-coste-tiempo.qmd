@@ -1,40 +1,40 @@
-# Coste–tiempo {#sec-coste}
+# Time–cost trade-off {#sec-coste}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestaña [Extensiones](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en){target="_blank"}, extensión «Coste–tiempo».
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [Extensions](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en){target="_blank"} tab, “Time–cost” extension.
 
-::: {.callout-warning .objetivos title="Objetivos del capítulo"}
-Al terminar el recorrido básico de este capítulo podrás:
+::: {.callout-warning .objetivos title="Chapter objectives"}
+By the end of the basic track of this chapter, you will be able to:
 
-- describir cada actividad con un punto normal y un punto urgente, y calcular cuánto cuesta acortarla un día;
-- decidir qué actividades acortar: solo críticas, y todos los caminos críticos a la vez, con el conjunto más barato;
-- acortar un proyecto día a día con la regla paso a paso y leer la curva del coste directo;
-- añadir los costes indirectos y encontrar la duración de coste total mínimo.
+- describe each activity with a normal point and a crash point, and calculate how much it costs to shorten it by one day;
+- decide which activities to shorten: only critical ones, and all the critical paths at once, with the cheapest set;
+- shorten a project day by day with the step-by-step rule and read the direct cost curve;
+- add the indirect costs and find the duration with the minimum total cost.
 :::
 
-El cliente de Mecánicas del Sureste quiere la máquina antes de los 13 días del plan. Se puede acortar, pagando: horas extra, un segundo turno, un proveedor que sirve en el día. La pregunta ya no es cuánto dura el proyecto, sino **qué acortar, cuánto y hasta dónde compensa**.
+The customer of Mecánicas del Sureste wants the machine before the 13 days of the plan. It can be shortened, at a price: overtime, a second shift, a supplier that delivers the same day. The question is no longer how long the project takes, but **what to shorten, by how much, and how far it is worth it**.
 
-La guía del PMI llama a esto **compresión del cronograma** y distingue dos técnicas [@pmi2025, guía, pp. 196–197]. La **intensificación** (*crashing*) acorta añadiendo recursos al menor coste incremental: horas extra, más personas, entregas urgentes; solo sirve en las actividades críticas y no siempre da un resultado viable. La **ejecución rápida** (*fast tracking*) hace a la vez, al menos en parte, lo que iba en secuencia, como empezar los cimientos antes de terminar los planos, con riesgo de retrabajo. La ejecución rápida es solapar, el tema del capítulo [](#sec-desfases){.capitulo}; este capítulo trata la intensificación.
+The PMI guide calls this **schedule compression** and distinguishes two techniques [@pmi2025, guide, pp. 196–197]. **Crashing** shortens the schedule by adding resources at the lowest incremental cost: overtime, more people, express deliveries; it only works on critical activities and does not always produce a viable result. **Fast tracking** does at the same time, at least in part, what was planned in sequence, such as starting the foundations before the drawings are finished, at the risk of rework. Fast tracking is overlapping, the subject of Chapter [](#sec-desfases){.capitulo}; this chapter deals with crashing.
 
-Es, además, el problema con el que nació el CPM. Kelley y Walker asociaban a cada trabajo una recta entre su coste y su duración y buscaban los calendarios de coste mínimo [@kelley1959]. Kelley lo planteó después como un programa lineal [@kelley1961, pp. 296–297], y Fulkerson lo resolvió con flujos en redes para todas las duraciones a la vez [@fulkerson1961, p. 167].
+It is also the problem that CPM was born with. Kelley and Walker associated each job with a straight line between its cost and its duration and looked for minimum-cost schedules [@kelley1959]. Kelley later stated it as a linear program [@kelley1961, pp. 296–297], and Fulkerson solved it with network flows for all durations at once [@fulkerson1961, p. 167].
 
-## Dos puntos por actividad [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-puntos}
+## Two points per activity [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-puntos}
 
-Cada actividad se describe con dos puntos [@klastorin2004, p. 117; @nicholas2012, p. 239; @hillier2001, pp. 493–494]:
+Each activity is described with two points [@klastorin2004, p. 117; @nicholas2012, p. 239; @hillier2001, pp. 493–494]:
 
-- el **punto normal**: la duración normal, con el coste directo más bajo;
-- el **punto urgente**: la duración más corta posible, con su coste, el más alto.
+- the **normal point**: the normal duration, with the lowest direct cost;
+- the **crash point**: the shortest possible duration, with its cost, the highest.
 
-Entre los dos se supone una recta: cada día que se quita cuesta lo mismo. Ese coste por día es la **pendiente**:
+A straight line is assumed between the two: each day taken off costs the same. That cost per day is the **slope**:
 
-$$\text{pendiente} = \frac{\text{coste urgente} - \text{coste normal}}{\text{duración normal} - \text{duración urgente}}.$$
+$$\text{slope} = \frac{\text{crash cost} - \text{normal cost}}{\text{normal duration} - \text{crash duration}}.$$
 
-Por debajo del punto urgente no se puede bajar, por mucho que se gaste. Una actividad cuya duración urgente es igual a la normal **no se puede acortar**: no tiene pendiente. Otra cosa sería una actividad que se acorta sin coste (los dos costes iguales y la duración urgente menor): su pendiente sería 0, y se acortaría la primera. Algunos manuales en español llaman al punto urgente **punto récord**, con su duración récord y su coste récord [@machuca1995, p. 345]<!-- EN: reescribir: la observación es sobre los nombres en español; en inglés, «crash point», «crash time» y «crash cost» -->.
+You cannot go below the crash point, however much you spend. An activity whose crash duration equals its normal duration **cannot be shortened**: it has no slope. Something else would be an activity that can be shortened at no cost (the two costs equal and the crash duration smaller): its slope would be 0, and it would be shortened first. The duration at the crash point is also called the **crash time**, and its cost is the **crash cost**.
 
-![La recta coste–duración de la actividad I de Mecánicas, entre su punto urgente (1 día, 13 000 euros) y su punto normal (2 días, 6 000 euros): cada día que se le quita cuesta 7 000 euros. El triángulo de trazos lo enseña: 1 día menos, 7 000 euros más. Figura propia, generada con `figuras/12-recta.py`.](figuras/12-recta.svg){#fig-coste-recta fig-alt="Gráfico con la duración de I en días en el eje horizontal y su coste directo en miles de euros en el vertical. Una recta une el punto urgente, en 1 día y 13, con el punto normal, en 2 días y 6. Un rótulo dice: pendiente igual a 13 menos 6 entre 2 menos 1, 7 por día. Bajo la recta, un triángulo de trazos: una flecha horizontal de 2 a 1 día, «1 día menos», y otra vertical de 6 a 13, «7 000 € más». La zona a la izquierda de 1 día está sombreada: no se puede bajar de ahí."}
+![The cost–duration line of activity I of Mecánicas, between its crash point (1 day, €13,000) and its normal point (2 days, €6,000): each day taken off costs €7,000. The dashed triangle shows it: 1 day less, €7,000 more. Original figure, generated with `figuras/12-recta.py`.](figuras/12-recta.svg){#fig-coste-recta fig-alt="Chart with the duration of I in days on the horizontal axis and its direct cost in thousands of euros on the vertical axis. A straight line joins the crash point, at 1 day and 13, with the normal point, at 2 days and 6. A label says: slope equals 13 minus 6 over 2 minus 1, 7 per day. Below the line, a dashed triangle: a horizontal arrow from 2 to 1 day, “1 day less”, and a vertical one from 6 to 13, “€7,000 more”. The area to the left of 1 day is shaded: you cannot go below it."}
 
-Para Mecánicas, el libro propone estos puntos, en miles de euros. La planta tiene costes indirectos altos, como se verá, y unas actividades se aceleran mejor que otras: B, un trabajo que se reparte entre varios equipos, se puede bajar de 3 días a 1; I, una prueba con un equipo especializado, solo de 2 a 1, y cara; G, H y K no se pueden acortar.
+For Mecánicas, the book proposes these points, in thousands of euros. The plant has high indirect costs, as we will see, and some activities can be sped up more easily than others: B, a job that is spread across several teams, can be brought down from 3 days to 1; I, a test with specialized equipment, only from 2 to 1, and at a high price; G, H, and K cannot be shortened.
 
-| Actividad | Predecesoras | Normal (días) | Urgente (días) | Coste normal | Coste urgente | Pendiente (por día) |
+| Activity | Predecessors | Normal (days) | Crash (days) | Normal cost | Crash cost | Slope (per day) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | A | — | 2 | 1 | 4 | 8 | 4 |
 | B | — | 3 | 1 | 6 | 10 | 2 |
@@ -48,228 +48,228 @@ Para Mecánicas, el libro propone estos puntos, en miles de euros. La planta tie
 | J | I | 3 | 2 | 7 | 10 | 3 |
 | K | D, H, J | 1 | 1 | 3 | 3 | — |
 
-: Mecánicas del Sureste con puntos normales y urgentes. Costes en miles de euros. {#tbl-coste-mecanicas}
+: Mecánicas del Sureste with normal and crash points. Costs in thousands of euros. {#tbl-coste-mecanicas}
 
-Con todas las actividades en su punto normal, el proyecto dura 13 días y su coste directo es la suma de los costes normales: **58**.
+With all the activities at their normal point, the project takes 13 days and its direct cost is the sum of the normal costs: **58**.
 
-::: {.callout-tip .ejemplo #ejemplo-coste-tabla title="Ejemplo reproducible · Mecánicas con costes"}
-**Datos.** La tabla -@tbl-coste-mecanicas como tabla propia de la pestaña. La tabla propia se puede editar y no enseña la pendiente (los ejemplos de la pestaña, que no se editan, sí); debajo, la compresión ya está calculada.
+::: {.callout-tip .ejemplo #ejemplo-coste-tabla title="Reproducible example · Mecánicas with costs"}
+**Data.** Table -@tbl-coste-mecanicas as the tab's own table. Your own table can be edited and does not show the slope (the tab's examples, which cannot be edited, do); below it, the crashing has already been calculated.
 
-**Predice.** ¿Qué actividad tiene la pendiente más baja? ¿Es crítica?
+**Predict.** Which activity has the lowest slope? Is it critical?
 
-[Abrir: Mecánicas con costes](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA){.abrir target="_blank"}
+[Open: Mecánicas with costs](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-C y D, con 1 por día. Ninguna de las dos es crítica: el camino crítico sigue siendo B → E → I → J → K, y por eso la compresión no toca D hasta el último paso, y C, nunca. Para llegar a esta tabla desde el taller se pulsa **Partir del taller**: la pestaña copia las actividades, las predecesoras y las duraciones (como normales), y faltan la duración urgente y los dos costes de cada actividad.
+C and D, with 1 per day. Neither of them is critical: the critical path is still B → E → I → J → K, and that is why the crashing does not touch D until the last step, and C, never. To get to this table from the workshop, press **Start from the workshop**: the tab copies the activities, the predecessors, and the durations (as normal durations), and what is missing is the crash duration and the two costs of each activity.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-coste-pendientes title="Ejercicio · Pendientes"}
-Calcula la pendiente de A, C, D, I y J. ¿Cuál es la más barata? ¿Sirve de algo acortarla al principio?
+:::: {.callout-note .ejercicio #ejercicio-coste-pendientes title="Exercise · Slopes"}
+Calculate the slope of A, C, D, I, and J. Which is the cheapest? Is there any point in shortening it at the beginning?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-A, (8 − 4)/(2 − 1) = 4; C, (4 − 3)/(2 − 1) = 1; D, (12 − 10)/(8 − 6) = 1; I, (13 − 6)/(2 − 1) = 7; J, (10 − 7)/(3 − 2) = 3. Las más baratas son C y D, y acortarlas no sirve de nada al principio: no son críticas (sección siguiente).
+A, (8 − 4)/(2 − 1) = 4; C, (4 − 3)/(2 − 1) = 1; D, (12 − 10)/(8 − 6) = 1; I, (13 − 6)/(2 − 1) = 7; J, (10 − 7)/(3 − 2) = 3. The cheapest are C and D, and shortening them is no use at the beginning: they are not critical (next section).
 </details>
 ::::
 
-## Qué acortar [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-que}
+## What to shorten [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-que}
 
-**Solo las críticas.** Acortar una actividad que no es crítica no acorta el proyecto: le sobra holgura (capítulo [](#sec-holguras){.capitulo}). D y C son las más baratas, y D tiene 4 días de holgura total; C, 3. Kelley lo advertía con datos: en los proyectos reales que había estudiado, menos del 10 % de las actividades eran críticas, incluso en los calendarios más cortos, y acelerarlo todo a la vez era un error [@kelley1961, p. 319].
+**Only the critical ones.** Shortening an activity that is not critical does not shorten the project: it has float to spare (Chapter [](#sec-holguras){.capitulo}). D and C are the cheapest, and D has 4 days of total float; C, 3. Kelley warned about this with data: in the real projects he had studied, less than 10% of the activities were critical, even in the shortest schedules, and speeding everything up at once was a mistake [@kelley1961, p. 319].
 
-**El primer día.** De 13 a 12 días hay que acortar alguna de las críticas B, E, I, J o K. K no se puede acortar; la más barata es **B**, con 2. Al acortarla, aparece un segundo camino crítico: A → E → I → J → K, que antes tenía 1 día de holgura, dura ahora lo mismo que B → E → I → J → K.
+**The first day.** To go from 13 to 12 days, one of the critical activities B, E, I, J, or K has to be shortened. K cannot be shortened; the cheapest is **B**, at 2. When it is shortened, a second critical path appears: A → E → I → J → K, which used to have 1 day of float, now takes as long as B → E → I → J → K.
 
-**Todos los caminos críticos a la vez.** De 12 a 11 días hay dos caminos críticos, y hay que acortar los dos: si uno se queda igual, el proyecto dura lo mismo. Sin gastar de más, hay cuatro maneras de hacerlo:
+**All the critical paths at once.** From 12 to 11 days there are two critical paths, and both have to be shortened: if one stays the same, the project takes just as long. Without spending more than necessary, there are four ways to do it:
 
-| Se acorta | Corta A → E → I → J → K | Corta B → E → I → J → K | Coste del día |
+| Shortened | Cuts A → E → I → J → K | Cuts B → E → I → J → K | Cost of the day |
 |:--|:-:|:-:|:-:|
-| A y B | A | B | 4 + 2 = 6 |
+| A and B | A | B | 4 + 2 = 6 |
 | E | E | E | 4 |
 | J | J | J | 3 |
 | I | I | I | 7 |
 
-: Las cuatro maneras de pasar de 12 a 11 días. {#tbl-coste-12-11}
+: The four ways to go from 12 to 11 days. {#tbl-coste-12-11}
 
-Se acorta **J**, por 3: una actividad que está en los dos caminos sale más barata que una en cada uno. Klastorin hace lo mismo en su ejemplo, donde acortar C, común a los dos caminos, cuesta 10 frente a los 13 de acortar A y B [@klastorin2004, pp. 116–117]. El conjunto más barato que corta todos los caminos críticos se llama un **corte mínimo** de la red de las actividades críticas, y así lo calcula la pestaña [@phillips1977, pp. 393–396].
+**J** is shortened, for 3: an activity that is on both paths comes out cheaper than one on each. Klastorin does the same in his example, where shortening C, common to both paths, costs 10 versus the 13 of shortening A and B [@klastorin2004, pp. 116–117]. The cheapest set that cuts all the critical paths is called a **minimum cut** of the network of critical activities, and that is how the tab calculates it [@phillips1977, pp. 393–396].
 
-**Dos avisos de capítulos anteriores.** El capítulo [](#sec-montecarlo){.capitulo} decía que, por criticidad, convenía acortar K, y después I y J. Con costes, K no se puede acortar, I es la más cara y la primera que se acorta es B: la criticidad dice dónde sirve acortar; el coste, dónde compensa. Y el capítulo [](#sec-desfases){.capitulo} avisaba de que, con desfases, acortar una actividad crítica puede no servir de nada. Este capítulo trabaja, como la pestaña, con relaciones de fin a comienzo sin desfase; lo demás, en la sección -@sec-coste-mas.
+**Two warnings from earlier chapters.** Chapter [](#sec-montecarlo){.capitulo} said that, by criticality, it was best to shorten K, and then I and J. With costs, K cannot be shortened, I is the most expensive, and the first one to be shortened is B: criticality says where shortening helps; cost, where it pays off. And Chapter [](#sec-desfases){.capitulo} warned that, with lags, shortening a critical activity may do no good at all. This chapter works, like the tab, with finish-to-start relationships and no lags; the rest is in Section -@sec-coste-mas.
 
-::: {.callout-tip .ejemplo #ejemplo-coste-paso title="Ejemplo reproducible · Elige el conjunto"}
-**Datos.** Mecánicas con costes, paso a paso en modo predicción, en el paso de 12 a 11 días. Se marcan las actividades que se acortarían, se escribe el coste del día y se comprueba.
+::: {.callout-tip .ejemplo #ejemplo-coste-paso title="Reproducible example · Choose the set"}
+**Data.** Mecánicas with costs, step by step in prediction mode, at the step from 12 to 11 days. You check the activities you would shorten, write the cost of the day, and check your answer.
 
-**Predice.** El conjunto y su coste.
+**Predict.** The set and its cost.
 
-[Abrir: el paso de 12 a 11 en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=2&nota=en&pred=1&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA){.abrir target="_blank"}
+[Open: the step from 12 to 11 in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=2&nota=en&pred=1&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-J, por 3. Si eliges una actividad que no es crítica, una que ya está en su duración urgente, un conjunto que deja un camino sin cortar o uno más caro que el mínimo, la pestaña te dice cuál de las cuatro cosas ha pasado.
+J, for 3. If you choose an activity that is not critical, one that is already at its crash duration, a set that leaves a path uncut, or one that is more expensive than the minimum, the tab tells you which of the four things has happened.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-coste-10-9 title="Ejercicio · De 10 a 9 días"}
-A 10 días, los caminos críticos son A → E → I → J → K, B → E → I → J → K y B → F → I → J → K; E y J ya están en su duración urgente. ¿Qué conjuntos cortan los tres caminos? ¿Cuál es el más barato?
+:::: {.callout-note .ejercicio #ejercicio-coste-10-9 title="Exercise · From 10 to 9 days"}
+At 10 days, the critical paths are A → E → I → J → K, B → E → I → J → K, and B → F → I → J → K; E and J are already at their crash duration. Which sets cut all three paths? Which is the cheapest?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-I sola, que está en los tres, por 7; o A y B, por 4 + 2 = 6 (A corta el primero; B, los otros dos). F no sirve sola: solo está en el tercero. El más barato es **A y B**, por 6.
+I alone, which is on all three, for 7; or A and B, for 4 + 2 = 6 (A cuts the first; B, the other two). F alone will not do: it is only on the third. The cheapest is **A and B**, for 6.
 </details>
 ::::
 
-## La regla paso a paso [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-regla}
+## The step-by-step rule [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-regla}
 
-La **regla paso a paso** acorta el proyecto un día cada vez, con el conjunto más barato que corta todos los caminos críticos, hasta que algún camino crítico tiene todas sus actividades en su duración urgente: entonces el proyecto ya no se puede acortar más [@klastorin2004, pp. 116–117; @nicholas2012, pp. 240–241]. En Mecánicas:
+The **step-by-step rule** shortens the project one day at a time, with the cheapest set that cuts all the critical paths, until some critical path has all its activities at their crash duration: then the project cannot be shortened any further [@klastorin2004, pp. 116–117; @nicholas2012, pp. 240–241]. In Mecánicas:
 
-| Duración | Se acorta | Coste del día | Coste directo | Caminos críticos nuevos |
+| Duration | Shortened | Cost of the day | Direct cost | New critical paths |
 |:-:|:-:|:-:|:-:|:--|
 | 13 | — | — | 58 | (B → E → I → J → K) |
 | 12 | B | 2 | 60 | A → E → I → J → K |
 | 11 | J | 3 | 63 | — |
 | 10 | E | 4 | 67 | B → F → I → J → K |
-| 9 | A y B | 6 | 73 | C → G → I → J → K y D → K |
-| 8 | D e I | 1 + 7 = 8 | 81 | — |
+| 9 | A and B | 6 | 73 | C → G → I → J → K and D → K |
+| 8 | D and I | 1 + 7 = 8 | 81 | — |
 
-: La regla paso a paso en Mecánicas. Costes en miles de euros. {#tbl-coste-regla}
+: The step-by-step rule in Mecánicas. Costs in thousands of euros. {#tbl-coste-regla}
 
-A 8 días, A → E → I → J → K y B → E → I → J → K tienen todas sus actividades en su duración urgente: es la **duración mínima**. Acortar 5 días ha costado 23 000 euros. La regla suele dar, para cada duración, el menor coste posible, y en Mecánicas lo da; pero no siempre: la sección -@sec-coste-optimo enseña un caso en que, a 8 periodos, la regla cuesta 85 y el mínimo es 83.
+At 8 days, A → E → I → J → K and B → E → I → J → K have all their activities at their crash duration: it is the **minimum duration**. Shortening by 5 days has cost €23,000. The rule usually gives, for each duration, the lowest possible cost, and in Mecánicas it does; but not always: Section -@sec-coste-optimo shows a case in which, at 8 periods, the rule costs 85 and the minimum is 83.
 
-![La tabla de la compresión de Mecánicas en la pestaña, con indirectos de 5 por día: para cada duración, los caminos críticos, lo que se acorta, el coste del paso, el coste directo de la regla y el óptimo, y los costes indirectos. Captura del portal, generada con `figuras/12-capturas.cjs`.](figuras/12-compresion.png){#fig-coste-compresion fig-alt="Tabla con una fila por duración, de 13 a 8 días. Columnas: duración, caminos críticos, se acorta, coste del paso, coste directo, óptimo e indirecto. 13: B-E-I-J-K, coste directo 58, indirecto 65. 12: dos caminos, se acorta B, 2, 60. 11: se acorta J, 3, 63. 10: tres caminos, se acorta E, 4, 67, fila marcada. 9: cinco caminos, se acortan A y B, 6, 73. 8: se acortan D e I, 8, 81. Debajo: coste total mínimo a 10, 117; duración mínima 8."}
+![The crashing table of Mecánicas in the tab, with indirect costs of 5 per day: for each duration, the critical paths, what is shortened, the cost of the step, the direct cost of the rule and the optimum, and the indirect costs. Portal screenshot, generated with `figuras/12-capturas.cjs`.](figuras/12-compresion.png){#fig-coste-compresion fig-alt="Table with one row per duration, from 13 to 8 days. Columns: duration, critical paths, shortened, step cost, direct cost, optimum, and indirect. 13: B-E-I-J-K, direct cost 58, indirect 65. 12: two paths, B shortened, 2, 60. 11: J shortened, 3, 63. 10: three paths, E shortened, 4, 67, row highlighted. 9: five paths, A and B shortened, 6, 73. 8: D and I shortened, 8, 81. Below: minimum total cost at 10, 117; minimum duration 8."}
 
-**En Mecánicas, cada día cuesta más que el anterior:** 2, 3, 4, 6 y 8. La curva del coste directo frente a la duración se va empinando a medida que se acorta: se dice que es **convexa**. En general, con el coste mínimo de cada duración, un día cuesta lo mismo que el anterior o más, nunca menos: Klastorin lo observa en su ejemplo (8, 10, 10 y 13), aunque la pendiente de cada actividad sea constante [@klastorin2004, p. 117]. D, la más barata, que al principio no servía de nada, entra en el último paso, cuando D → K se vuelve crítico.
+**In Mecánicas, each day costs more than the previous one:** 2, 3, 4, 6, and 8. The curve of the direct cost against the duration gets steeper as the project is shortened: it is said to be **convex**. In general, with the minimum cost for each duration, a day costs the same as the previous one or more, never less: Klastorin observes this in his example (8, 10, 10, and 13), even though the slope of each activity is constant [@klastorin2004, p. 117]. D, the cheapest, which at first was no use, comes in at the last step, when D → K becomes critical.
 
-**Acortar gasta las holguras.** A 9 días, todas las actividades son críticas menos H, que conserva 3 días de holgura total, y hay cinco caminos críticos (figura -@fig-coste-gantt). El plan es más corto, pero también más frágil: si las duraciones son inciertas, cuantos más caminos críticos, más probable es que alguno se retrase (capítulos [](#sec-tcl){.capitulo} y [](#sec-montecarlo){.capitulo}). Es la otra cara de la reserva del capítulo [](#sec-caso){.capitulo}: acortar el plan o guardar margen.
+**Shortening uses up the floats.** At 9 days, all the activities are critical except H, which keeps 3 days of total float, and there are five critical paths (Figure -@fig-coste-gantt). The plan is shorter, but also more fragile: if the durations are uncertain, the more critical paths there are, the more likely it is that one of them will be delayed (Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}). It is the other side of the reserve in Chapter [](#sec-caso){.capitulo}: shorten the plan or keep a margin.
 
-![Gantt de Mecánicas acortada a 9 días, tal como lo dibuja la pestaña: todas las barras son críticas (en rojo) salvo H, con 3 días de holgura en trazos. Captura del portal, generada con `figuras/12-capturas.cjs`.](figuras/12-gantt.png){#fig-coste-gantt fig-alt="Diagrama de Gantt con once barras y un eje de 0 a 9 días. En rojo: A y B de 0 a 1, C de 0 a 2, D de 0 a 8, E y F de 1 a 4, G de 2 a 4, I de 4 a 6, J de 6 a 8 y K de 8 a 9. En azul, H de 4 a 5, con una línea de trazos hasta 8."}
+![Gantt chart of Mecánicas shortened to 9 days, as drawn by the tab: all the bars are critical (in red) except H, with 3 days of float dashed. Portal screenshot, generated with `figuras/12-capturas.cjs`.](figuras/12-gantt.png){#fig-coste-gantt fig-alt="Gantt chart with eleven bars and an axis from 0 to 9 days. In red: A and B from 0 to 1, C from 0 to 2, D from 0 to 8, E and F from 1 to 4, G from 2 to 4, I from 4 to 6, J from 6 to 8, and K from 8 to 9. In blue, H from 4 to 5, with a dashed line up to 8."}
 
-::: {.callout-tip .ejemplo #ejemplo-coste-gantt title="Ejemplo reproducible · Mecánicas a 9 días"}
-**Datos.** Mecánicas con costes, con la fila de 9 días elegida, la red ROY y el Gantt.
+::: {.callout-tip .ejemplo #ejemplo-coste-gantt title="Reproducible example · Mecánicas at 9 days"}
+**Data.** Mecánicas with costs, with the 9-day row selected, the AON network, and the Gantt chart.
 
-**Predice.** ¿Qué actividades están acortadas a 9 días? ¿Cuál conserva holgura?
+**Predict.** Which activities are shortened at 9 days? Which one keeps some float?
 
-[Abrir: Mecánicas a 9 días](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kd=9&kn=roy&kg=1){.abrir target="_blank"}
+[Open: Mecánicas at 9 days](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kd=9&kn=roy&kg=1){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-A, B, E y J están acortadas (B, 2 días; las otras, 1), y las cuatro están ya en su duración urgente: la red las marca con «mín.». Solo H tiene holgura: 3 días. En la tabla de la compresión, al elegir otra fila, las redes y el Gantt cambian a esa duración.
+A, B, E, and J are shortened (B, by 2 days; the others, by 1), and all four are already at their crash duration: the network marks them with “min”. Only H has float: 3 days. In the crashing table, when you choose another row, the networks and the Gantt chart change to that duration.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-coste-11 title="Ejercicio · Mecánicas a 11 días"}
-¿Cuál es el coste directo de Mecánicas a 11 días? ¿Qué actividades están acortadas, y cuánto?
+:::: {.callout-note .ejercicio #ejercicio-coste-11 title="Exercise · Mecánicas at 11 days"}
+What is the direct cost of Mecánicas at 11 days? Which activities are shortened, and by how much?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-63 000 euros: B, de 3 a 2 días (2), y J, de 3 a 2 (3), sobre los 58 000 del punto normal.
+€63,000: B, from 3 to 2 days (2), and J, from 3 to 2 (3), on top of the €58,000 of the normal point.
 </details>
 ::::
 
-## Costes indirectos [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-indirectos}
+## Indirect costs [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-indirectos}
 
-Acortar sube el coste directo, pero baja el **indirecto**: supervisión, alquileres, gastos generales, todo lo que se paga por cada día que el proyecto sigue abierto [@nicholas2012, p. 243]. El coste total es la suma de los dos, y su mínimo es la duración más barata. Kelley ya lo planteaba así: se suman la curva del coste directo y la de los indirectos, que pueden incluir penalizaciones, y se elige el mínimo [@kelley1961, pp. 314–315].
+Shortening raises the direct cost, but lowers the **indirect** cost: supervision, rentals, overheads, everything that is paid for each day the project remains open [@nicholas2012, p. 243]. The total cost is the sum of the two, and its minimum is the cheapest duration. Kelley already set it up this way: the direct cost curve and the indirect cost curve, which may include penalties, are added, and the minimum is chosen [@kelley1961, pp. 314–315].
 
-En Mecánicas, la planta tiene unos indirectos de **5 000 euros por día**:
+In Mecánicas, the plant has indirect costs of **€5,000 per day**:
 
-| Duración | 13 | 12 | 11 | 10 | 9 | 8 |
+| Duration | 13 | 12 | 11 | 10 | 9 | 8 |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
-| Coste directo | 58 | 60 | 63 | 67 | 73 | 81 |
-| Indirectos (5 por día) | 65 | 60 | 55 | 50 | 45 | 40 |
-| **Coste total** | 123 | 120 | 118 | **117** | 118 | 121 |
+| Direct cost | 58 | 60 | 63 | 67 | 73 | 81 |
+| Indirect costs (5 per day) | 65 | 60 | 55 | 50 | 45 | 40 |
+| **Total cost** | 123 | 120 | 118 | **117** | 118 | 121 |
 
-: Coste total de Mecánicas con indirectos de 5 por día, en miles de euros. {#tbl-coste-total}
+: Total cost of Mecánicas with indirect costs of 5 per day, in thousands of euros. {#tbl-coste-total}
 
-La duración de coste total mínimo es **10 días**, con 117. La regla para verlo sin sumar: **compensa acortar un día mientras cueste menos que lo que se ahorra**. Cada día menos ahorra 5 de indirectos. Los tres primeros días cuestan 2, 3 y 4: compensan. El cuarto cuesta 6: ya no. Funciona porque cada día cuesta lo mismo o más que el anterior: una vez que un día no compensa, los siguientes tampoco.
+The duration with the minimum total cost is **10 days**, with 117. The rule for seeing it without adding up: **shortening by one more day pays off as long as it costs less than it saves**. Each day less saves 5 in indirect costs. The first three days cost 2, 3, and 4: they pay off. The fourth costs 6: it no longer does. This works because each day costs the same as the previous one or more: once a day does not pay off, the following ones do not either.
 
-Si el contrato añade una **penalización** por cada día de retraso sobre un plazo, o una **prima** por cada día de adelanto, se suman de la misma manera [@nicholas2012, pp. 243–244; @klastorin2004, pp. 119–120]. Por ejemplo, si el cliente exige 9 días con una penalización de 3 por día de retraso, pasar de 10 a 9 ahorra 5 + 3 = 8 y cuesta 6: compensa, y el mínimo pasa a 9 días (118, frente a los 120 de 10 días).
+If the contract adds a **penalty** for each day of delay beyond a deadline, or a **bonus** for each day ahead of it, they are added in the same way [@nicholas2012, pp. 243–244; @klastorin2004, pp. 119–120]. For example, if the customer demands 9 days with a penalty of 3 per day of delay, going from 10 to 9 saves 5 + 3 = 8 and costs 6: it pays off, and the minimum moves to 9 days (118, versus 120 at 10 days).
 
-![La curva de costes de Mecánicas en la pestaña: el coste directo (óptimo), los indirectos y el coste total, con su mínimo de 117 a 10 días. Captura del portal, generada con `figuras/12-capturas.cjs`.](figuras/12-curva.png){#fig-coste-curva fig-alt="Gráfico con la duración del proyecto, de 8 a 13 días, en el eje horizontal. La línea del coste total va de 121 a 8 días a 117 a 10 días, marcado con un punto verde, y sube hasta 123 a 13 días. El coste directo baja de 81 a 58; los indirectos suben de 40 a 65, en trazos."}
+![The cost curve of Mecánicas in the tab: the direct cost (optimum), the indirect costs, and the total cost, with its minimum of 117 at 10 days. Portal screenshot, generated with `figuras/12-capturas.cjs`.](figuras/12-curva.png){#fig-coste-curva fig-alt="Chart with the project duration, from 8 to 13 days, on the horizontal axis. The total cost line goes from 121 at 8 days to 117 at 10 days, marked with a green dot, and rises to 123 at 13 days. The direct cost falls from 81 to 58; the indirect costs rise from 40 to 65, dashed."}
 
-Domínguez Machuca y sus coautores señalan un uso práctico de estas curvas: discutir con la dirección o con los clientes cuando piden menos plazo sin ver lo que cuesta [@machuca1995, p. 346]<!-- EN: añadir @meredith2009, p. 390 -->.
+Domínguez Machuca and his coauthors point out a practical use of these curves: discussing with management or with customers when they ask for a shorter deadline without seeing what it costs [@machuca1995, p. 346; @meredith2009, p. 390].
 
-::: {.callout-tip .ejemplo #ejemplo-coste-total title="Ejemplo reproducible · La duración más barata"}
-**Datos.** Mecánicas con costes y unos indirectos de 5 por día, con la tabla de la compresión y la curva de costes.
+::: {.callout-tip .ejemplo #ejemplo-coste-total title="Reproducible example · The cheapest duration"}
+**Data.** Mecánicas with costs and indirect costs of 5 per day, with the crashing table and the cost curve.
 
-**Predice.** La duración de coste total mínimo y su coste.
+**Predict.** The duration with the minimum total cost, and its cost.
 
-[Abrir: Mecánicas con indirectos de 5 por día](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C5%2C%2C%2C){.abrir target="_blank"}
+[Open: Mecánicas with indirect costs of 5 per day](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C5%2C%2C%2C){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-10 días, 117 000 euros: la pestaña lo marca en la tabla y en la curva. Con el plazo de 9 días y la penalización de 3 ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C5%2C9%2C3%2C){target="_blank"}), el mínimo pasa a 9 días, con 118 000. El ejemplo de Klastorin de la pestaña hace lo mismo con 7 dólares por semana de indirectos y 5 de penalización desde la semana 19: el mínimo, 481, está a 19 semanas ([abrir](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en){target="_blank"}).
+10 days, €117,000: the tab marks it in the table and on the curve. With the 9-day deadline and the penalty of 3 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C5%2C9%2C3%2C){target="_blank"}), the minimum moves to 9 days, with €118,000. The tab's Klastorin example does the same with $7 per week of indirect costs and a $5 penalty from week 19 on: the minimum, 481, is at 19 weeks ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en){target="_blank"}).
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-coste-7 title="Ejercicio · Indirectos de 7 por día"}
-Si los indirectos de Mecánicas fueran de 7 000 euros por día, ¿cuál sería la duración de coste total mínimo? ¿Y con 6 000?
+:::: {.callout-note .ejercicio #ejercicio-coste-7 title="Exercise · Indirect costs of 7 per day"}
+If the indirect costs of Mecánicas were €7,000 per day, what would be the duration with the minimum total cost? And with €6,000?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-Con 7 000, **9 días** (136): compensan los pasos de 2, 3, 4 y 6, pero no el de 8. Los totales son 149, 144, 140, 137, 136 y 137, de 13 a 8 días. Con 6 000, empatan 9 y 10 días: el paso de 10 a 9 cuesta 6, justo lo que ahorra. Compruébalo con los costes del proyecto de la pestaña ([abrir con 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C7%2C%2C%2C){target="_blank"}).
+With €7,000, **9 days** (136): the steps of 2, 3, 4, and 6 pay off, but not the one of 8. The totals are 149, 144, 140, 137, 136, and 137, from 13 to 8 days. With €6,000, 9 and 10 days tie: the step from 10 to 9 costs 6, exactly what it saves. Check it with the tab's project costs ([open with 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C7%2C%2C%2C){target="_blank"}).
 </details>
 ::::
 
-::: {.callout-note .en-app title="En el portal · Extensiones, «Coste–tiempo»"}
-[Explorar Mecánicas con costes](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA){.explorar target="_blank"}
+::: {.callout-note .en-app title="In the portal · Extensions, “Time–cost”"}
+[Explore Mecánicas with costs](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA){.explorar target="_blank"}
 
-- Elige una fila de la tabla de compresión, o un punto de la curva: las redes y el Gantt pasan a esa duración, y lo que se ha acortado lleva un −1.
-- Escribe un **Indirecto por periodo** y mira dónde queda el **Coste total mínimo**. Si lo subes, ¿la duración más barata se acorta o se alarga?
-- Con **Paso a paso** y el modo predicción, decide en cada paso qué acortar antes de ver lo que hace la regla.
+- Choose a row of the crashing table, or a point on the curve: the networks and the Gantt chart change to that duration, and what has been shortened carries a −1.
+- Type an **Indirect cost per period** and see where the **Minimum total cost** ends up. If you raise it, does the cheapest duration get shorter or longer?
+- With **Step by step** and prediction mode, decide at each step what to shorten before seeing what the rule does.
 :::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- Cada actividad tiene un punto normal y un punto urgente; entre los dos, una recta. La pendiente es lo que cuesta cada día que se le quita.
-- Solo sirve acortar actividades críticas, y hay que acortar todos los caminos críticos a la vez, con el conjunto más barato. Una actividad común a varios caminos suele salir a cuenta.
-- La regla paso a paso acorta un día cada vez hasta que un camino crítico ya no se puede acortar. Casi siempre da el coste mínimo de cada duración, pero no siempre. Con el coste mínimo, cada día cuesta lo mismo que el anterior o más.
-- Acortar gasta las holguras: el plan corto tiene más caminos críticos y es más frágil.
-- Con costes indirectos, compensa acortar mientras el día cueste menos de lo que ahorra; el mínimo del coste total es la duración más barata.
+- Each activity has a normal point and a crash point; between the two, a straight line. The slope is what each day taken off costs.
+- Shortening only helps on critical activities, and all the critical paths have to be shortened at once, with the cheapest set. An activity common to several paths is usually worth it.
+- The step-by-step rule shortens one day at a time until a critical path can no longer be shortened. It almost always gives the minimum cost for each duration, but not always. With the minimum cost, each day costs the same as the previous one or more.
+- Shortening uses up the floats: the short plan has more critical paths and is more fragile.
+- With indirect costs, shortening pays off as long as the day costs less than it saves; the minimum of the total cost is the cheapest duration.
 
-**Puedes seguir cuando** sepas aplicar la regla paso a paso a una red pequeña y encontrar, con costes indirectos, la duración de coste total mínimo.
+**You can move on when** you can apply the step-by-step rule to a small network and find, with indirect costs, the duration with the minimum total cost.
 
-Para seguir el recorrido básico, continúa por el [capítulo «Recursos»](13-recursos.qmd), que empieza también con Mecánicas del Sureste.
+To follow the basic track, continue with [Chapter “Resources”](13-recursos.qmd), which also starts with Mecánicas del Sureste.
 
-## Cuando la regla no da el mínimo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-optimo}
+## When the rule misses the minimum [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-optimo}
 
-**La regla puede fallar.** La regla paso a paso nunca vuelve a alargar lo que ya acortó. Casi siempre llega al mínimo, como en Mecánicas, pero no siempre: un procedimiento que acorta paso a paso no da necesariamente la solución óptima [@klastorin2004, p. 157]. El ejemplo «Cuando la regla no da el mínimo» de la pestaña lo enseña con cinco actividades: A (5 → 3 periodos, pendiente 4), B (4 → 2, pendiente 6), C, después de B (2 → 1, pendiente 2), D, después de B (8 → 5, pendiente 3), y E, después de A y C (5 → 3, pendiente 4). De 11 a 10 periodos, la regla acorta C y D por 5: C era lo más barato para el camino B → C → E. De 9 a 8 hay tres caminos críticos, A → E, B → C → E y B → D, y la regla acorta A y B (o B y E) por 10: a 8 periodos, 85. El mínimo es 83: acortar B y E, que ya acortan B → C → E dos veces, y **volver a alargar C** la unidad que se le quitó: 6 + 4 − 2 = 8. La unidad de C solo hacía falta mientras B no se acortaba. La tabla -@tbl-coste-falla sigue la regla paso a paso.
+**The rule can fail.** The step-by-step rule never lengthens again what it has already shortened. It almost always reaches the minimum, as in Mecánicas, but not always: a procedure that shortens step by step does not necessarily give the optimal solution [@klastorin2004, p. 157]. The tab's “When the rule misses the minimum” example shows it with five activities: A (5 → 3 periods, slope 4), B (4 → 2, slope 6), C, after B (2 → 1, slope 2), D, after B (8 → 5, slope 3), and E, after A and C (5 → 3, slope 4). From 11 to 10 periods, the rule shortens C and D for 5: C was the cheapest for the path B → C → E. From 9 to 8 there are three critical paths, A → E, B → C → E, and B → D, and the rule shortens A and B (or B and E) for 10: at 8 periods, 85. The minimum is 83: shorten B and E, which already shorten B → C → E twice, and **lengthen C again** by the unit that was taken off it: 6 + 4 − 2 = 8. The unit off C was only needed as long as B was not shortened. Table -@tbl-coste-falla follows the step-by-step rule.
 
-| Duración | La regla acorta | Coste del paso | Coste directo | A, B, C, D, E | Mínimo |
+| Duration | The rule shortens | Cost of the step | Direct cost | A, B, C, D, E | Minimum |
 |:-:|:--|:-:|:-:|:-:|:-:|
 | 12 | — | — | 60 | 5, 4, 2, 8, 5 | 60 |
 | 11 | D | 3 | 63 | 5, 4, 2, 7, 5 | 63 |
-| 10 | C y D | 5 | 68 | 5, 4, 1, 6, 5 | 68 |
-| 9 | D y E | 7 | 75 | 5, 4, 1, 5, 4 | 75 |
-| 8 | A y B | 10 | 85 | 4, 3, 1, 5, 4 | 83 (5, 3, 2, 5, 3) |
-| 7 | A y B | 10 | 95 | 3, 2, 1, 5, 4 | 93 (4, 2, 2, 5, 3) |
+| 10 | C and D | 5 | 68 | 5, 4, 1, 6, 5 | 68 |
+| 9 | D and E | 7 | 75 | 5, 4, 1, 5, 4 | 75 |
+| 8 | A and B | 10 | 85 | 4, 3, 1, 5, 4 | 83 (5, 3, 2, 5, 3) |
+| 7 | A and B | 10 | 95 | 3, 2, 1, 5, 4 | 93 (4, 2, 2, 5, 3) |
 
-: La regla paso a paso en el ejemplo «Cuando la regla no da el mínimo»: lo que acorta en cada paso, su coste, el coste directo y las duraciones de A a E, frente al mínimo de cada duración (entre paréntesis, sus duraciones cuando no son las de la regla). {#tbl-coste-falla}
+: The step-by-step rule in the “When the rule misses the minimum” example: what it shortens at each step, its cost, the direct cost, and the durations of A to E, versus the minimum for each duration (in parentheses, its durations when they are not the rule's). {#tbl-coste-falla}
 
-**El modelo lineal.** El mínimo para cada duración sale de un programa lineal [@kelley1961, pp. 296–297; @hillier2001, pp. 497–498]. Es el de la sección -@sec-tiempos-pl con las duraciones como variables. Para cada actividad X, s(X) es su comienzo y f(X) su fin; su duración, f(X) − s(X), tiene que estar entre la urgente, dᵤ(X), y la normal, dₙ(X); cada actividad empieza después de que acabe cada predecesora; todas empiezan en 0 o después (sin esa condición, el modelo podría adelantar todo el calendario y cumplir cualquier T sin acortar nada); y el proyecto acaba no más tarde que la duración T que se pide. Se minimiza el coste directo: la suma de los costes normales, Cₙ(X), más, por cada actividad, la pendiente p(X) por los días que se le quitan:
+**The linear model.** The minimum for each duration comes from a linear program [@kelley1961, pp. 296–297; @hillier2001, pp. 497–498]. It is the one from Section -@sec-tiempos-pl with the durations as variables. For each activity X, s(X) is its start and f(X) its finish; its duration, f(X) − s(X), has to be between the crash duration, dᵤ(X), and the normal one, dₙ(X); each activity starts after each predecessor finishes; all of them start at 0 or later (without that condition, the model could bring the whole schedule forward and meet any T without shortening anything); and the project finishes no later than the required duration T. The direct cost is minimized: the sum of the normal costs, Cₙ(X), plus, for each activity, the slope p(X) times the days taken off it:
 
 $$
 \begin{aligned}
-\text{minimizar}\quad & \sum_X \Big[\, C_n(X) + p(X)\,\big(d_n(X) - f(X) + s(X)\big) \Big]\\
-\text{sujeto a}\quad & d_u(X) \le f(X) - s(X) \le d_n(X) \quad \text{para cada actividad } X,\\
-& s(Y) \ge f(X) \quad \text{para cada precedencia de } X \text{ a } Y,\\
-& s(X) \ge 0, \quad f(X) \le T \quad \text{para cada actividad } X.
+\text{minimize}\quad & \sum_X \Big[\, C_n(X) + p(X)\,\big(d_n(X) - f(X) + s(X)\big) \Big]\\
+\text{subject to}\quad & d_u(X) \le f(X) - s(X) \le d_n(X) \quad \text{for each activity } X,\\
+& s(Y) \ge f(X) \quad \text{for each precedence from } X \text{ to } Y,\\
+& s(X) \ge 0, \quad f(X) \le T \quad \text{for each activity } X.
 \end{aligned}
 $$
 
-Klastorin lo resuelve con una hoja de cálculo [@klastorin2004, pp. 117–119]. Si las duraciones normales y urgentes y el plazo T son enteros, hay un óptimo con duraciones enteras [@kelley1961, p. 312]; si empatan en coste, puede haber otros con fracciones. Resuelto para cada T, da la curva del coste directo mínimo, que es convexa y lineal a trozos [@kelley1961, p. 314; @fulkerson1961, p. 170]: por eso los pasos no decrecen; pueden repetirse, como en el ejemplo de Klastorin. La pestaña resuelve este modelo para cada duración (la columna «Óptimo») y avisa cuando la regla se queda por encima.
+Klastorin solves it with a spreadsheet [@klastorin2004, pp. 117–119]. If the normal and crash durations and the deadline T are integers, there is an optimum with integer durations [@kelley1961, p. 312]; if there are ties in cost, there may be others with fractions. Solved for each T, it gives the curve of the minimum direct cost, which is convex and piecewise linear [@kelley1961, p. 314; @fulkerson1961, p. 170]: that is why the steps do not decrease; they can repeat, as in Klastorin's example. The tab solves this model for each duration (the “Optimum” column) and warns when the rule stays above it.
 
-**El corte mínimo y los métodos exactos.** Fulkerson y Kelley dieron la primera solución exacta, con flujos en redes [@phillips1977, p. 394]. Phillips y Dessouky la plantean como un corte mínimo en una red de flujo construida a partir del proyecto, en la que un arco del corte puede ser una actividad que se acorta o una que se vuelve a alargar (pp. 394 y 396): es lo que hace el óptimo con C en el ejemplo. El corte mínimo puede no ser único (p. 396); la pestaña da entonces la alternativa entre paréntesis («A y B (o B y E)»).
+**The minimum cut and the exact methods.** Fulkerson and Kelley gave the first exact solution, with network flows [@phillips1977, p. 394]. Phillips and Dessouky set it up as a minimum cut in a flow network built from the project, in which an arc of the cut can be an activity that is shortened or one that is lengthened again (pp. 394 and 396): that is what the optimum does with C in the example. The minimum cut may not be unique (p. 396); the tab then gives the alternative in parentheses (“A and B (or B and E)”).
 
-::: {.callout-tip .ejemplo #ejemplo-coste-rf title="Ejemplo reproducible · La regla se queda por encima"}
-**Datos.** El ejemplo «Cuando la regla no da el mínimo» de la pestaña, con la fila de 8 periodos elegida. Es el más pequeño que se encontró al azar en que la regla paso a paso no da el mínimo. Los caminos son A → E, de 10 periodos; B → C → E, de 11; y B → D, de 12, que es la duración normal, con un coste directo de 60.
+::: {.callout-tip .ejemplo #ejemplo-coste-rf title="Reproducible example · The rule stays above"}
+**Data.** The tab's “When the rule misses the minimum” example, with the 8-period row selected. It is the smallest example found at random in which the step-by-step rule does not give the minimum. The paths are A → E, of 10 periods; B → C → E, of 11; and B → D, of 12, which is the normal duration, with a direct cost of 60.
 
-| Actividad | Predecesoras | Normal (periodos) | Urgente (periodos) | Coste normal | Coste urgente | Pendiente (por periodo) |
+| Activity | Predecessors | Normal (periods) | Crash (periods) | Normal cost | Crash cost | Slope (per period) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | A | — | 5 | 3 | 10 | 18 | 4 |
 | B | — | 4 | 2 | 20 | 32 | 6 |
@@ -277,94 +277,94 @@ Klastorin lo resuelve con una hoja de cálculo [@klastorin2004, pp. 117–119]. 
 | D | B | 8 | 5 | 15 | 24 | 3 |
 | E | A, C | 5 | 3 | 10 | 18 | 4 |
 
-**Predice.** ¿Qué conjunto elige la regla de 9 a 8 periodos, y cuánto cuesta? ¿Y el óptimo?
+**Predict.** Which set does the rule choose from 9 to 8 periods, and how much does it cost? And the optimum?
 
-[Abrir: la regla y el óptimo a 8 periodos](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=rf&kd=8){.abrir target="_blank"}
+[Open: the rule and the optimum at 8 periods](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=rf&kd=8){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-La regla, A y B (o B y E), por 10: 85. El óptimo cuesta 83: la pestaña lo explica debajo de la tabla («A 8 periodos, la regla no da el mínimo») y marca la fila. A 7 periodos la regla sigue por encima (95 frente a 93), pero ya no parte de un óptimo.
+The rule, A and B (or B and E), for 10: 85. The optimum costs 83: the tab explains it below the table (“At 8 periods, the rule misses the minimum”) and marks the row. At 7 periods the rule is still above (95 versus 93), but it no longer starts from an optimum.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-coste-rf title="Ejercicio · Por qué sobra la unidad de C"}
-En el ejemplo de la pestaña, ¿por qué la unidad que se quitó a C de 11 a 10 periodos deja de hacer falta cuando se acortan B y E?
+:::: {.callout-note .ejercicio #ejercicio-coste-rf title="Exercise · Why the unit off C is not needed"}
+In the tab's example, why is the unit taken off C from 11 to 10 periods no longer needed when B and E are shortened?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-C solo está en el camino B → C → E. Al acortar B y E un periodo cada una, ese camino baja dos periodos, uno más de los que hacen falta; C puede volver a su duración normal sin que B → C → E se alargue por encima de los demás, y se recuperan los 2 de su pendiente.
+C is only on the path B → C → E. When B and E are shortened by one period each, that path drops by two periods, one more than needed; C can go back to its normal duration without B → C → E becoming longer than the others, and the 2 of its slope are recovered.
 </details>
 ::::
 
-## Más sobre coste–tiempo [[Avanzado]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-mas}
+## More on the time–cost trade-off [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-mas}
 
-**El atajo de Nicholas.** Para llegar directamente a la duración mínima, Nicholas y Steyn proponen poner todas las actividades en su punto urgente y alargar después, empezando por la de mayor pendiente, las que no alargan el proyecto [@nicholas2012, pp. 241–243]. En Mecánicas, todo urgente cuesta 86; alargando F, C y D un día cada una (por este orden) se baja a 81, el óptimo. El atajo solo da el coste a la duración mínima, no la curva. Y empezar «todo urgente» para deshacer después es lo contrario de lo que aconsejaba Kelley, porque casi todo lo que se acelera hay que volver a alargarlo. Tampoco es exacto: alargar primero la de mayor pendiente puede impedir alargar otras que, juntas, ahorran más (ejercicio [](#ejercicio-coste-atajo)).
+**Nicholas's shortcut.** To get straight to the minimum duration, Nicholas and Steyn propose putting all the activities at their crash point and then lengthening, starting with the one with the highest slope, those that do not lengthen the project [@nicholas2012, pp. 241–243]. In Mecánicas, everything crashed costs 86; lengthening F, C, and D by one day each (in this order) brings it down to 81, the optimum. The shortcut only gives the cost at the minimum duration, not the curve. And starting with “everything crashed” to undo it afterward is the opposite of what Kelley advised, because almost everything that is sped up has to be lengthened again. Nor is it exact: lengthening the one with the highest slope first can prevent lengthening others that, together, save more (Exercise [](#ejercicio-coste-atajo)).
 
-**Primas y penalizaciones.** En el ejemplo de Nicholas y Steyn, con una prima de 2 000 dólares por semana antes de la semana 18 y una penalización de 1 000 por semana después, las duraciones de 19 y 20 semanas empatan: la prima no basta para que terminar en 18 sea lo mejor [@nicholas2012, pp. 243–244]. En Mecánicas, con una prima de 2 por día de adelanto sobre 10 días, el mínimo pasa a 9 días (116): de 10 a 9, el paso cuesta 6 y ahorra 5 + 2; de 9 a 8, cuesta 8 y ahorra 7. Con una prima de 3, 8 y 9 días empatan en 115, porque el último paso cuesta exactamente lo que ahorra. En general, se compara cada paso con el indirecto del día más la penalización (por encima del plazo) o más la prima (por debajo). Kelley añadía otro coste más: el de llegar tarde al mercado [@kelley1961, p. 315].
+**Bonuses and penalties.** In Nicholas and Steyn's example, with a bonus of $2,000 per week before week 18 and a penalty of $1,000 per week after it, the durations of 19 and 20 weeks tie: the bonus is not enough to make finishing in 18 the best option [@nicholas2012, pp. 243–244]. In Mecánicas, with a bonus of 2 per day ahead of 10 days, the minimum moves to 9 days (116): from 10 to 9, the step costs 6 and saves 5 + 2; from 9 to 8, it costs 8 and saves 7. With a bonus of 3, 8 and 9 days tie at 115, because the last step costs exactly what it saves. In general, each step is compared with the indirect cost of the day plus the penalty (above the deadline) or plus the bonus (below it). Kelley added yet another cost: that of reaching the market late [@kelley1961, p. 315].
 
-**Costes que no son una recta.** Si cada día que se quita cuesta más que el anterior, la curva de la actividad se aproxima con varios tramos rectos, cada uno como una subtarea con su punto normal y su punto urgente [@klastorin2004, p. 121]; el modelo lineal sigue valiendo si los tramos son cada vez más caros [@kelley1961, p. 312]. Con opciones discretas (un turno más o dos, no medio), el problema deja de ser lineal (Klastorin, pp. 123–125). La pestaña trabaja con la recta y con días enteros.
+**Costs that are not a straight line.** If each day taken off costs more than the previous one, the activity's curve is approximated with several straight segments, each one like a subtask with its own normal point and crash point [@klastorin2004, p. 121]; the linear model still holds if the segments are increasingly expensive [@kelley1961, p. 312]. With discrete options (one more shift or two, not half), the problem is no longer linear (Klastorin, pp. 123–125). The tab works with the straight line and with whole days.
 
-**Con desfases.** Con los desfases del capítulo [](#sec-desfases){.capitulo}, I es neutra en Mecánicas: pagar 7 por acortarla no ganaría nada. Y una actividad crítica al revés se acorta y el proyecto se alarga. La regla de este capítulo, y la pestaña, suponen relaciones de fin a comienzo sin desfase.
+**With lags.** With the lags of Chapter [](#sec-desfases){.capitulo}, I is neutral in Mecánicas: paying 7 to shorten it would gain nothing. And when a reverse critical activity is shortened, the project gets longer. The rule in this chapter, and the tab, assume finish-to-start relationships with no lags.
 
-**Con duraciones inciertas.** @johnson1990 proponen tres reglas para acortar un proyecto con duraciones inciertas: acortar la actividad del camino crítico esperado con menor pendiente, la de mayor índice de criticidad, o la de menor coste marginal esperado por periodo [citados por @klastorin2004, p. 157]. La segunda usa la criticidad del capítulo [](#sec-montecarlo){.capitulo}.
+**With uncertain durations.** @johnson1990 propose three rules for shortening a project with uncertain durations: shorten the activity on the expected critical path with the lowest slope, the one with the highest criticality index, or the one with the lowest expected marginal cost per period [cited by @klastorin2004, p. 157]. The second uses the criticality of Chapter [](#sec-montecarlo){.capitulo}.
 
-::: {.callout-tip .ejemplo #ejemplo-coste-atajo title="Ejemplo reproducible · El atajo en Mecánicas"}
-**Datos.** Mecánicas con costes y el **Atajo** de Nicholas en lugar de la compresión.
+::: {.callout-tip .ejemplo #ejemplo-coste-atajo title="Reproducible example · The shortcut in Mecánicas"}
+**Data.** Mecánicas with costs and Nicholas's **Shortcut** instead of the crashing.
 
-**Predice.** ¿Qué actividades se alargan desde «todo urgente», y en qué orden?
+**Predict.** Which activities are lengthened from “everything crashed”, and in what order?
 
-[Abrir: el atajo de Nicholas en Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&ka=1){.abrir target="_blank"}
+[Open: Nicholas's shortcut in Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&ka=1){.abrir target="_blank"}
 
 <details>
-<summary>**Ver el resultado**</summary>
+<summary>**Show the result**</summary>
 
-F, C y D, un día cada una: de 86 a 81, el mismo coste que el óptimo a 8 días. I, con la pendiente más alta, no se puede alargar sin alargar el proyecto, y lo mismo pasa con A, B, E y J.
+F, C, and D, one day each: from 86 to 81, the same cost as the optimum at 8 days. I, with the highest slope, cannot be lengthened without lengthening the project, and the same goes for A, B, E, and J.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-coste-atajo title="Ejercicio · Un atajo que falla"}
-Proyecto: A (4 → 2 días, de 12 a 20); B, después de A (2 → 1, de 16 a 19); C (5 días, fija, coste 5); D, después de A (3 → 2, de 12 a 14); E, después de B y C (1 día, fija, coste 2). La duración mínima es 6 días. Aplica el atajo de Nicholas y compáralo con el óptimo a 6 días.
+:::: {.callout-note .ejercicio #ejercicio-coste-atajo title="Exercise · A shortcut that fails"}
+Project: A (4 → 2 days, from 12 to 20); B, after A (2 → 1, from 16 to 19); C (5 days, fixed, cost 5); D, after A (3 → 2, from 12 to 14); E, after B and C (1 day, fixed, cost 2). The minimum duration is 6 days. Apply Nicholas's shortcut and compare it with the optimum at 6 days.
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-Todo urgente: 6 días y 20 + 19 + 5 + 14 + 2 = 60. El atajo alarga primero A, la de mayor pendiente (4; B tiene 3 y D, 2): A puede pasar de 2 a 4 días sin alargar el proyecto (A → B → E dura 4 + 1 + 1 = 6), y se queda en 60 − 8 = 52. Pero entonces B y D ya no se pueden alargar. El óptimo alarga A, B y D un día cada una: A → B → E dura 3 + 2 + 1 = 6 y A → D, 3 + 3 = 6, con 60 − 4 − 3 − 2 = 51. El segundo día de A ahorra 4, pero impide alargar B y D, que juntas ahorran 5.
+Everything crashed: 6 days and 20 + 19 + 5 + 14 + 2 = 60. The shortcut first lengthens A, the one with the highest slope (4; B has 3 and D, 2): A can go from 2 to 4 days without lengthening the project (A → B → E takes 4 + 1 + 1 = 6), and the cost drops to 60 − 8 = 52. But then B and D can no longer be lengthened. The optimum lengthens A, B, and D by one day each: A → B → E takes 3 + 2 + 1 = 6 and A → D, 3 + 3 = 6, with 60 − 4 − 3 − 2 = 51. The second day of A saves 4, but it prevents lengthening B and D, which together save 5.
 </details>
 ::::
 
-## Ampliaciones [[Para saber más]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-coste-ampliaciones}
+## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-coste-ampliaciones}
 
-**Electrona con costes.** El capítulo [](#sec-caso){.capitulo} recomendaba a la dirección acortar, si se podía y compensaba, los materiales de X e Y (A), el ensamblaje final (J) y el envasado (K). El ejercicio [](#ejercicio-coste-electrona) le pone precio.
+**Electrona with costs.** Chapter [](#sec-caso){.capitulo} recommended to management shortening, if possible and worth it, the materials for X and Y (A), the final assembly (J), and packaging (K). Exercise [](#ejercicio-coste-electrona) puts a price on it.
 
-**Un problema que se sigue estudiando.** El coste–tiempo de este capítulo, con rectas y días enteros, es el punto de partida de una literatura muy amplia: opciones discretas para cada actividad, la calidad como tercer objetivo, duraciones y costes inciertos, y métodos exactos, heurísticos y metaheurísticos (algoritmos genéticos, colonias de hormigas). Dos revisiones sirven de entrada. @zhou2013 clasifican los métodos en matemáticos, heurísticos y metaheurísticos (p. 1091) y tratan el paso a un problema de tiempo, coste y calidad (p. 1092), con ejemplos de construcción. @hosseinpour2023 repasan los algoritmos de los últimos quince años y las formas de tratar la incertidumbre, borrosa, probabilística, por intervalos o robusta (p. 141), y la extensión con la calidad (p. 144).
+**A problem that is still being studied.** The time–cost trade-off of this chapter, with straight lines and whole days, is the starting point of a very large literature: discrete options for each activity, quality as a third objective, uncertain durations and costs, and exact, heuristic, and metaheuristic methods (genetic algorithms, ant colonies). Two reviews serve as an entry point. @zhou2013 classify the methods into mathematical, heuristic, and metaheuristic (p. 1091) and discuss the move to a time–cost–quality problem (p. 1092), with examples from construction. @hosseinpour2023 review the algorithms of the last fifteen years and the ways of handling uncertainty, fuzzy, probabilistic, interval-based, or robust (p. 141), and the extension with quality (p. 144).
 
-**Acortar con recursos.** La intensificación supone que los recursos que se añaden existen: otro turno necesita personas, y un proveedor urgente, que lo haya. Cuando los recursos son limitados, el problema cambia: es el capítulo [](#sec-recursos){.capitulo}.
+**Shortening with resources.** Crashing assumes that the resources that are added exist: another shift needs people, and an express supplier needs to be available. When resources are limited, the problem changes: that is Chapter [](#sec-recursos){.capitulo}.
 
-**Intensificar o solapar.** La guía del PMI compara las dos técnicas de compresión: la intensificación cuesta dinero y puede aumentar el riesgo; la ejecución rápida, solapar, puede obligar a rehacer trabajo y exige más coordinación [@pmi2025, guía, pp. 196–197]. Las dos acortan el camino crítico; ninguna sirve fuera de él.
+**Crashing or overlapping.** The PMI guide compares the two compression techniques: crashing costs money and can increase risk; fast tracking, overlapping, may lead to rework and requires more coordination [@pmi2025, guide, pp. 196–197]. Both shorten the critical path; neither helps outside it.
 
-:::: {.callout-note .ejercicio #ejercicio-coste-electrona title="Ejercicio · Electrona con costes"}
-Electrona dura 17 días, con el camino crítico A → D → H → I → J → K (capítulo [](#sec-caso){.capitulo}). Se pueden acortar tres actividades, en miles de euros: A, de 3 a 2 días (de 5 a 7), con un transporte urgente de los materiales; D, de 7 a 5 días (de 12 a 18), con un turno más; y J, de 3 a 2 días (de 6 a 10). Las demás no se pueden acortar; sus costes normales son B 2, C 3, E 9, F 10, G 2, H 4, I 2 y K 1. El envasado (K) no se acelera: la línea de envasado tiene su ritmo.
+:::: {.callout-note .ejercicio #ejercicio-coste-electrona title="Exercise · Electrona with costs"}
+Electrona takes 17 days, with the critical path A → D → H → I → J → K (Chapter [](#sec-caso){.capitulo}). Three activities can be shortened, in thousands of euros: A, from 3 to 2 days (from 5 to 7), with express transport of the materials; D, from 7 to 5 days (from 12 to 18), with one more shift; and J, from 3 to 2 days (from 6 to 10). The others cannot be shortened; their normal costs are B 2, C 3, E 9, F 10, G 2, H 4, I 2, and K 1. Packaging (K) is not sped up: the packaging line has its own pace.
 
-1. Aplica la regla paso a paso hasta la duración mínima. ¿Cuánto cuesta cada día?
-2. El informe del capítulo [](#sec-caso){.capitulo} proponía prometer 20 días con una reserva de 3 sobre los 17 del plan. ¿Cuánto costaría, en coste directo, que el plan durara 15 días?
+1. Apply the step-by-step rule down to the minimum duration. How much does each day cost?
+2. The report in Chapter [](#sec-caso){.capitulo} proposed promising 20 days with a reserve of 3 over the 17 of the plan. How much would it cost, in direct cost, for the plan to take 15 days?
 
 <details>
-<summary>**Ver la solución**</summary>
+<summary>**Show the solution**</summary>
 
-1. Coste directo normal, 56. De 17 a 16, A (2): 58. De 16 a 15, D (3): 61. De 15 a 14, D otra vez (3): 64; C → E → H → I → J → K se vuelve crítico. De 14 a 13, J (4), que está en los dos caminos: 68. A 13 días, A → D → H → I → J → K tiene todas sus actividades en su duración urgente: es la mínima.
-2. 5 000 euros más (61 frente a 56). Con el plan a 15 días y la misma reserva, 18 días sería un plazo candidato, no un compromiso con el mismo riesgo que el de 20; pero el plan corto tiene menos holgura, y la probabilidad de cumplir habría que volver a simularla (capítulo [](#sec-montecarlo){.capitulo}).
+1. Normal direct cost, 56. From 17 to 16, A (2): 58. From 16 to 15, D (3): 61. From 15 to 14, D again (3): 64; C → E → H → I → J → K becomes critical. From 14 to 13, J (4), which is on both paths: 68. At 13 days, A → D → H → I → J → K has all its activities at their crash duration: it is the minimum.
+2. €5,000 more (61 versus 56). With the plan at 15 days and the same reserve, 18 days would be a candidate deadline, not a commitment with the same risk as the 20-day one; but the short plan has less float, and the probability of meeting the deadline would have to be simulated again (Chapter [](#sec-montecarlo){.capitulo}).
 </details>
 ::::
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Aprende más** de la pestaña: la recta, qué se acorta, por qué falla la regla, el modelo lineal, los costes indirectos, las penalizaciones y las primas, el atajo y otros métodos.
-- **La tabla y la curva:** al elegir una fila de la compresión o un punto de la curva, las redes ROY y PERT y el Gantt pasan a esa duración, con las duraciones de la regla o las del óptimo.
-- **Costes del proyecto:** indirecto fijo y por periodo, plazo, penalización y prima, todo en la dirección.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Learn more** in the tab: the straight line, what is shortened, why the rule fails, the linear model, indirect costs, penalties and bonuses, the shortcut, and other methods.
+- **The table and the curve:** when you choose a row of the crashing table or a point on the curve, the AON and AOA networks and the Gantt chart change to that duration, with the durations of the rule or those of the optimum.
+- **Project costs:** fixed and per-period indirect cost, deadline, penalty, and bonus, all in the address.
 :::
 
-## Referencias del capítulo {.unnumbered #referencias}
+## Chapter references {.unnumbered #referencias}
 
 ::: {.referencias-capitulo #refs}
 :::

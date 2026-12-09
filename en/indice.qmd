@@ -16,12 +16,12 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 | [4. The activity-on-arrow network and dummies](04-pert.qmd) | 5 | 4 | 1 | 7 | 0 | 9 |
 | [5. Calculating the times](05-tiempos.qmd) | 5 | 3 | 1 | 5 | 2 | 8 |
 | [6. Float and critical paths](06-holguras.qmd) | 4 | 2 | 1 | 6 | 1 | 6 |
-| [7. Duraciones inciertas: tres tiempos](07-tres-tiempos.qmd) | 5 | 2 | 1 | 5 | 0 | 6 |
-| [8. El TCL y sus trampas](08-tcl.qmd) | 5 | 1 | 1 | 6 | 1 | 6 |
-| [9. Montecarlo e índices](09-montecarlo.qmd) | 6 | 1 | 1 | 7 | 1 | 7 |
-| [10. Un caso completo: Electrona](10-caso.qmd) | 8 | 1 | 1 | 7 | 0 | 9 |
-| [11. Precedencias con desfases](11-desfases.qmd) | 4 | 3 | 1 | 7 | 0 | 8 |
-| [12. Coste–tiempo](12-coste-tiempo.qmd) | 4 | 2 | 1 | 6 | 1 | 7 |
+| [7. Uncertain durations: three estimates](07-tres-tiempos.qmd) | 5 | 2 | 1 | 5 | 0 | 6 |
+| [8. The CLT and its pitfalls](08-tcl.qmd) | 5 | 1 | 1 | 6 | 1 | 6 |
+| [9. Monte Carlo and indices](09-montecarlo.qmd) | 6 | 1 | 1 | 7 | 1 | 7 |
+| [10. A complete case: Electrona](10-caso.qmd) | 8 | 1 | 1 | 7 | 0 | 9 |
+| [11. Precedences with lags](11-desfases.qmd) | 4 | 3 | 1 | 7 | 0 | 8 |
+| [12. Time–cost trade-off](12-coste-tiempo.qmd) | 4 | 2 | 1 | 6 | 1 | 7 |
 | [13. Recursos](13-recursos.qmd) | 4 | 3 | 1 | 6 | 1 | 7 |
 | [14. Recapitulación](14-recapitulacion.qmd) | 5 | 1 | 1 | 0 | 0 | 5 |
 | [15. Un recorrido por el portal](15-portal.qmd) | — | — | — | 0 | 2 | 0 |
@@ -93,71 +93,71 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 - [6.6 Floats calculated on the events](06-holguras.qmd#sec-holguras-sucesos) [[A]{.corto}]{.nivel .avanzado .solo-corto}
 - [6.7 Further topics](06-holguras.qmd#sec-holguras-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 7. Duraciones inciertas: tres tiempos {.unnumbered #cap-7}
+## 7. Uncertain durations: three estimates {.unnumbered #cap-7}
 
-- [7.1 Una duración, tres estimaciones](07-tres-tiempos.qmd#sec-tres-estimaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [7.2 La media y la varianza de una actividad](07-tres-tiempos.qmd#sec-tres-media) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [7.3 El proyecto con las medias](07-tres-tiempos.qmd#sec-tres-proyecto) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [7.4 Media y varianza de un camino](07-tres-tiempos.qmd#sec-tres-camino) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [7.5 Lo que suponen las fórmulas](07-tres-tiempos.qmd#sec-tres-supuestos) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [7.6 De dónde salen las fórmulas: dos betas](07-tres-tiempos.qmd#sec-tres-betas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [7.7 La triangular y las estimaciones con percentiles](07-tres-tiempos.qmd#sec-tres-triangular) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [7.8 Ampliaciones](07-tres-tiempos.qmd#sec-tres-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [7.1 One duration, three estimates](07-tres-tiempos.qmd#sec-tres-estimaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [7.2 The mean and variance of an activity](07-tres-tiempos.qmd#sec-tres-media) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [7.3 The project with the means](07-tres-tiempos.qmd#sec-tres-proyecto) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [7.4 Mean and variance of a path](07-tres-tiempos.qmd#sec-tres-camino) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [7.5 What the formulas assume](07-tres-tiempos.qmd#sec-tres-supuestos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [7.6 Where the formulas come from: two betas](07-tres-tiempos.qmd#sec-tres-betas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [7.7 The triangular and percentile estimates](07-tres-tiempos.qmd#sec-tres-triangular) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [7.8 Further topics](07-tres-tiempos.qmd#sec-tres-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 8. El TCL y sus trampas {.unnumbered #cap-8}
+## 8. The CLT and its pitfalls {.unnumbered #cap-8}
 
-- [8.1 La probabilidad de cumplir un plazo](08-tcl.qmd#sec-tcl-plazo) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [8.2 Las tres aproximaciones del cálculo](08-tcl.qmd#sec-tcl-aproximaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [8.3 La fusión de caminos](08-tcl.qmd#sec-tcl-fusion) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [8.4 Pocas actividades, asimetría y correlación](08-tcl.qmd#sec-tcl-limites) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [8.5 Cuánto se equivoca la normal](08-tcl.qmd#sec-tcl-cuanto) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [8.6 El máximo de varios caminos](08-tcl.qmd#sec-tcl-maximo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [8.7 Ampliaciones](08-tcl.qmd#sec-tcl-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [8.1 The probability of meeting a deadline](08-tcl.qmd#sec-tcl-plazo) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [8.2 The three approximations of the calculation](08-tcl.qmd#sec-tcl-aproximaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [8.3 Merging paths](08-tcl.qmd#sec-tcl-fusion) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [8.4 Few activities, skewness, and correlation](08-tcl.qmd#sec-tcl-limites) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [8.5 How wrong the normal is](08-tcl.qmd#sec-tcl-cuanto) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [8.6 The maximum of several paths](08-tcl.qmd#sec-tcl-maximo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [8.7 Further topics](08-tcl.qmd#sec-tcl-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 9. Montecarlo e índices {.unnumbered #cap-9}
+## 9. Monte Carlo and indices {.unnumbered #cap-9}
 
-- [9.1 Simular una red](09-montecarlo.qmd#sec-mc-simular) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [9.2 Leer una simulación](09-montecarlo.qmd#sec-mc-leer) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [9.3 ¿Cuántas réplicas?](09-montecarlo.qmd#sec-mc-replicas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [9.4 La criticidad](09-montecarlo.qmd#sec-mc-criticidad) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [9.5 La crucialidad](09-montecarlo.qmd#sec-mc-crucialidad) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [9.6 La curva importa](09-montecarlo.qmd#sec-mc-curva) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [9.7 Más sobre los índices y los intervalos](09-montecarlo.qmd#sec-mc-indices) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [9.8 Ampliaciones](09-montecarlo.qmd#sec-mc-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [9.1 Simulating a network](09-montecarlo.qmd#sec-mc-simular) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [9.2 Reading a simulation](09-montecarlo.qmd#sec-mc-leer) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [9.3 How many replications?](09-montecarlo.qmd#sec-mc-replicas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [9.4 Criticality](09-montecarlo.qmd#sec-mc-criticidad) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [9.5 Cruciality](09-montecarlo.qmd#sec-mc-crucialidad) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [9.6 The curve matters](09-montecarlo.qmd#sec-mc-curva) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [9.7 More on indices and intervals](09-montecarlo.qmd#sec-mc-indices) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [9.8 Further topics](09-montecarlo.qmd#sec-mc-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 10. Un caso completo: Electrona {.unnumbered #cap-10}
+## 10. A complete case: Electrona {.unnumbered #cap-10}
 
-- [10.1 Del enunciado a la tabla](10-caso.qmd#sec-caso-tabla) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.2 Las dos redes](10-caso.qmd#sec-caso-redes) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.3 Fechas, holguras y camino crítico](10-caso.qmd#sec-caso-fechas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.4 Tres tiempos](10-caso.qmd#sec-caso-tres) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.5 ¿Se pueden prometer 19 días? La normal](10-caso.qmd#sec-caso-normal) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.6 La simulación](10-caso.qmd#sec-caso-simulacion) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.7 El informe para la dirección](10-caso.qmd#sec-caso-informe) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.8 Un caso para practicar](10-caso.qmd#sec-caso-practica) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.9 El caso a fondo](10-caso.qmd#sec-caso-fondo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [10.10 Ampliaciones](10-caso.qmd#sec-caso-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [10.1 From statement to table](10-caso.qmd#sec-caso-tabla) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.2 The two networks](10-caso.qmd#sec-caso-redes) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.3 Dates, floats, and critical path](10-caso.qmd#sec-caso-fechas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.4 Three estimates](10-caso.qmd#sec-caso-tres) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.5 Can we promise 19 days? The normal](10-caso.qmd#sec-caso-normal) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.6 The simulation](10-caso.qmd#sec-caso-simulacion) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.7 The report for management](10-caso.qmd#sec-caso-informe) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.8 A case for practice](10-caso.qmd#sec-caso-practica) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.9 The case in depth](10-caso.qmd#sec-caso-fondo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [10.10 Further topics](10-caso.qmd#sec-caso-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 11. Precedencias con desfases {.unnumbered #cap-11}
+## 11. Precedences with lags {.unnumbered #cap-11}
 
-- [11.1 Cuatro relaciones y un desfase](11-desfases.qmd#sec-desfases-relaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [11.2 Mecánicas con desfases](11-desfases.qmd#sec-desfases-mecanicas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [11.3 Las fechas con desfases](11-desfases.qmd#sec-desfases-fechas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [11.4 Holguras y camino crítico](11-desfases.qmd#sec-desfases-holguras) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [11.5 Críticas que no se comportan como siempre](11-desfases.qmd#sec-desfases-clases) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [11.6 ¿Y la red PERT?](11-desfases.qmd#sec-desfases-pert) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [11.7 Los desfases a fondo](11-desfases.qmd#sec-desfases-fondo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [11.8 Ampliaciones](11-desfases.qmd#sec-desfases-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [11.1 Four relationships and a lag](11-desfases.qmd#sec-desfases-relaciones) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [11.2 Mecánicas with lags](11-desfases.qmd#sec-desfases-mecanicas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [11.3 The dates with lags](11-desfases.qmd#sec-desfases-fechas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [11.4 Floats and critical path](11-desfases.qmd#sec-desfases-holguras) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [11.5 Critical activities that do not behave as usual](11-desfases.qmd#sec-desfases-clases) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [11.6 And the activity-on-arrow network?](11-desfases.qmd#sec-desfases-pert) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [11.7 Lags in depth](11-desfases.qmd#sec-desfases-fondo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [11.8 Further topics](11-desfases.qmd#sec-desfases-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 12. Coste–tiempo {.unnumbered #cap-12}
+## 12. Time–cost trade-off {.unnumbered #cap-12}
 
-- [12.1 Dos puntos por actividad](12-coste-tiempo.qmd#sec-coste-puntos) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [12.2 Qué acortar](12-coste-tiempo.qmd#sec-coste-que) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [12.3 La regla paso a paso](12-coste-tiempo.qmd#sec-coste-regla) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [12.4 Costes indirectos](12-coste-tiempo.qmd#sec-coste-indirectos) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [12.5 Cuando la regla no da el mínimo](12-coste-tiempo.qmd#sec-coste-optimo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [12.6 Más sobre coste–tiempo](12-coste-tiempo.qmd#sec-coste-mas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [12.7 Ampliaciones](12-coste-tiempo.qmd#sec-coste-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [12.1 Two points per activity](12-coste-tiempo.qmd#sec-coste-puntos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.2 What to shorten](12-coste-tiempo.qmd#sec-coste-que) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.3 The step-by-step rule](12-coste-tiempo.qmd#sec-coste-regla) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.4 Indirect costs](12-coste-tiempo.qmd#sec-coste-indirectos) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [12.5 When the rule misses the minimum](12-coste-tiempo.qmd#sec-coste-optimo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [12.6 More on the time–cost trade-off](12-coste-tiempo.qmd#sec-coste-mas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [12.7 Further topics](12-coste-tiempo.qmd#sec-coste-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
 ## 13. Recursos {.unnumbered #cap-13}
 
