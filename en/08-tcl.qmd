@@ -178,13 +178,13 @@ The PERT calculation looks at a single path, so it does not see the merge, and t
 
 - Two paths with 50% each give 25%; five, 3% [@nicholas2012, p. 246].
 - Two independent tasks in parallel, each with a 50% probability of finishing in 30 days (for example, normals with mean 30), and a 30-day deadline: the project meets it one time in four. The probability of a delay is 0.75; with seven tasks in parallel, 99.2% [@klastorin2004, p. 153].
-- Klastorin's example with two routes: B → D, with mean 15 and variance 5, and A → C, with mean 14 and variance 7, with a deadline of 17. The PERT calculation looks only at B → D: P = 0.81. But A → C arrives on time with P = 0.872, and the probability that both arrive is 0.81 × 0.872 ≈ 0.706 (0.710 without rounding) [@klastorin2004, pp. 139–140].
+- Klastorin's example with two paths: B → D, with mean 15 and variance 5, and A → C, with mean 14 and variance 7, with a deadline of 17. The PERT calculation looks only at B → D: P = 0.81. But A → C arrives on time with P = 0.872, and the probability that both arrive is 0.81 × 0.872 ≈ 0.706 (0.710 without rounding) [@klastorin2004, pp. 139–140].
 
 **The expected duration grows too.** Two tasks in parallel take 6 or 10 weeks at 50%. Each has a mean of 8, but the project takes 6 only if both take 6, one time in four; the other three times it takes 10. Its mean is 9, not 8; with three tasks, 9.5 [@klastorin2004, pp. 200–201]. This is what Malcolm et al. warned about: the expected times that PERT gives are too small [@malcolm1959, p. 654]; never too large.
 
-Figure -@fig-tcl-fusion makes both ideas visible. At the top, Klastorin's two routes and the curve of the project, which is that of the longer of the two: it lies to the right of both routes and is narrower, and it leaves less area before the deadline than either of them. At the bottom, what happens when identical paths are added: the normal of the critical path does not notice.
+Figure -@fig-tcl-fusion makes both ideas visible. At the top, Klastorin's two paths and the curve of the project, which is that of the longer of the two: it lies to the right of both paths and is narrower, and it leaves less area before the deadline than either of them. At the bottom, what happens when identical paths are added: the normal of the critical path does not notice.
 
-![Merge bias. At the top, Klastorin's two routes, B → D, N(15; 5), and A → C, N(14; 7), and the project duration, the maximum of the two (in blue), with the 17-day deadline: the shaded area is the probability that both arrive, 0.71. At the bottom, the portal's **Merging paths** case with slack 0: independent paths N(20; 4) and a 22-day deadline. Original figure, generated with `figuras/08-fusion.py`; the numbers are exact, without simulating.](figuras/08-fusion.svg){#fig-tcl-fusion fig-alt="Two plots. At the top, three curves on an axis from 6 to 24 days: A → C, dashed gray, centered at 14 and wide; B → D, dotted red, centered at 15; and the project, a taller and narrower blue curve centered near 16, with its mean at 15.94 versus 15. A vertical line marks the 17-day deadline; the blue area to its left is the probability of the project. Legend: B → D, P = 0.81, what PERT looks at; A → C, P = 0.87; the project, P = 0.71. At the bottom, eight bars for 1 to 8 identical paths: 0.84, 0.71, 0.60, 0.50, 0.42, 0.35, 0.30, and 0.25, and a horizontal red line at 0.841, the normal of the critical path, the same with any number of paths."}
+![Merge bias. At the top, Klastorin's two paths, B → D, N(15; 5), and A → C, N(14; 7), and the project duration, the maximum of the two (in blue), with the 17-day deadline: the shaded area is the probability that both arrive, 0.71. At the bottom, the portal's **Merging paths** case with slack 0: independent paths N(20; 4) and a 22-day deadline. Original figure, generated with `figuras/08-fusion.py`; the numbers are exact, without simulating.](figuras/08-fusion.svg){#fig-tcl-fusion fig-alt="Two plots. At the top, three curves on an axis from 6 to 24 days: A → C, dashed gray, centered at 14 and wide; B → D, dotted red, centered at 15; and the project, a taller and narrower blue curve centered near 16, with its mean at 15.94 versus 15. A vertical line marks the 17-day deadline; the blue area to its left is the probability of the project. Legend: B → D, P = 0.81, what PERT looks at; A → C, P = 0.87; the project, P = 0.71. At the bottom, eight bars for 1 to 8 identical paths: 0.84, 0.71, 0.60, 0.50, 0.42, 0.35, 0.30, and 0.25, and a horizontal red line at 0.841, the normal of the critical path, the same with any number of paths."}
 
 **Mecánicas.** The first step of the PERT calculation already gave a warning: “Near-critical: B–F–I–J–K (14)”. On its own, that path meets the 16-day deadline with P = 0.87, **less** than the critical path of the means (0.91), because it has considerably more variance (3.17 versus 1.92). The rule of taking the critical path of the means has not even chosen the riskiest path. Should we then multiply 0.91 and 0.87? Not that either: the two paths share B, I, J, and K, and if B is delayed, both are delayed. They are not independent, and multiplying as if they were gives a **lower bound**, 0.79, not the probability. The probability that both arrive on time lies between that bound and the probability of the path with the lower probability, 0.87 (Section -@sec-tcl-maximo).
 
@@ -197,11 +197,11 @@ Figure -@fig-tcl-fusion makes both ideas visible. At the top, Klastorin's two ro
 **Common mistake.** Multiplying the probabilities of paths that share activities as if they were independent. The product is the probability only when the paths have no activity in common; if they do, it is a lower bound.
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-fusion title="Reproducible example · A single critical path?"}
-**Data.** Klastorin's example with two routes in parallel, “A single critical path?”, with a 17-day deadline. Its activities are normal, so the product calculation is exact.
+**Data.** Klastorin's example with two paths in parallel, “A single critical path?”, with a 17-day deadline. Its activities are normal, so the product calculation is exact.
 
 **Predict.** What probability does the PERT calculation give? And the simulation of the whole project? Then open the **Merging paths** case: with 4 paths 1 day shorter than the critical one, how much does the probability drop? And with 8 paths with the same mean?
 
-[Open: the two-routes example in “The CLT and its pitfalls”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m6&ue=tr&nota=en){.abrir target="_blank"}
+[Open: the two-paths example in “The CLT and its pitfalls”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m6&ue=tr&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Show the result**</summary>
@@ -212,15 +212,15 @@ PERT calculation: B → D, z = 0.89 and P = 0.8133 (0.8145 without rounding). In
 
 :::: {.callout-note .ejercicio #ejercicio-tcl-fusion title="Exercise · Paths in parallel"}
 1. A project has ten independent activities in parallel, which take 10 or 31 days at 50%, and one more, also in parallel, which always takes 21 days [@williams2002, pp. 97–98]. What duration does classic PERT give? With what probability does it actually take 31 days?
-2. In the Exercises tab, the “Probability (CLT)” type, medium level, seed 20, with **The other route** checked, gives a project with ten activities. Calculate the probability of meeting the deadline with the critical path of the means, that of the other route, and that of both arriving on time.
+2. In the Exercises tab, the “Probability (CLT)” type, medium level, seed 20, with **The other path** checked, gives a project with ten activities. Calculate the probability of meeting the deadline with the critical path of the means, that of the other path, and that of both arriving on time.
 
-[Open: Probability (CLT), medium level, seed 20, with the other route](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&lv=medium&sd=20&xo=1&nota=en&gv=1){.abrir target="_blank"}
+[Open: Probability (CLT), medium level, seed 20, with the other path](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&lv=medium&sd=20&xo=1&nota=en&gv=1){.abrir target="_blank"}
 
 <details>
 <summary>**Show the solution**</summary>
 
 1. With the means, each of the ten takes 20.5 days and the fixed one, 21: the critical path of the means is the fixed one, and PERT says 21 days with no uncertainty at all. But the project takes 21 days only if all ten take 10, and that happens with probability 0.5^10^ ≈ 0.001. With probability 0.999 it takes 31 days [@williams2002, p. 98].
-2. The critical path of the means is B → G → I → J, with μ = 17.50 and σ² = 25/12 ≈ 2.08. With the 18-week deadline, z = 0.35 and P = 0.6368. The other route, A → C → E, has μ = 17.17 and σ² = 85/36 ≈ 2.36: z = 0.54 and P = 0.7054. The two routes share no activities, so the probability that both arrive on time is the product: 0.6368 × 0.7054 ≈ 0.4492. The other paths of the project take 10 weeks or less, so that is almost the probability of the project: the simulation gives 0.44.
+2. The critical path of the means is B → G → I → J, with μ = 17.50 and σ² = 25/12 ≈ 2.08. With the 18-week deadline, z = 0.35 and P = 0.6368. The other path, A → C → E, has μ = 17.17 and σ² = 85/36 ≈ 2.36: z = 0.54 and P = 0.7054. The two paths share no activities, so the probability that both arrive on time is the product: 0.6368 × 0.7054 ≈ 0.4492. The other paths of the project take 10 weeks or less, so that is almost the probability of the project: the simulation gives 0.44.
 </details>
 ::::
 
@@ -280,15 +280,15 @@ Table -@tbl-tcl-cuanto compares, in the chapter's four projects, the probability
 | Mecánicas | 16 days | 0.907 | 0.83 | 0.813 |
 | Klastorin, six tasks | 25 weeks | 0.658 | 0.58 | 0.554 |
 | Hillier and Lieberman | 47 weeks | 0.841 | 0.83 | 0.814 |
-| Klastorin, two routes | 17 days | 0.815 | 0.71 | 0.713 |
+| Klastorin, two paths | 17 days | 0.815 | 0.71 | 0.713 |
 
-: Probability of meeting the deadline according to the normal of the critical path (exact, without rounding z) and according to 10,000 replications simulated with the portal's core (seed 2026). In the two-routes example, the activities are already normal and the two simulations are the same; the exact count gives 0.710. {#tbl-tcl-cuanto}
+: Probability of meeting the deadline according to the normal of the critical path (exact, without rounding z) and according to 10,000 replications simulated with the portal's core (seed 2026). In the two-paths example, the activities are already normal and the two simulations are the same; the exact count gives 0.710. {#tbl-tcl-cuanto}
 
 Three readings:
 
 - **Always on the same side.** In all four, the normal gives a higher probability than the simulation: 3 to 10 percentage points higher.
 - **It is almost all merge.** Most of the drop already appears when simulating with normals, without changing the shape of the curves.
-- **Sharing activities cushions the merge.** Hillier and Lieberman's paths share A, B, and C, and move together: the project loses little. Klastorin's two routes share nothing, and the project loses a lot.
+- **Sharing activities cushions the merge.** Hillier and Lieberman's paths share A, B, and C, and move together: the project loses little. Klastorin's two paths share nothing, and the project loses a lot.
 
 The answer also depends on the curve assumed. Hillier and Lieberman simulate their project with triangular distributions and obtain 0.591 [@hillier2001, p. 1121]; with the beta-PERT, the portal gives 0.81. With the triangular, the mean rises in the activities with a right tail, which are the majority (Chapter [](#sec-tres){.capitulo}): the mean project duration goes from 44.4 to 46.2 weeks. Chapter [](#sec-montecarlo){.capitulo} lets you choose the curve of each activity.
 
@@ -411,9 +411,9 @@ With cov = 0, a = √8 ≈ 2.83 and α = 0: E[max] = 20 + 2.83 · 0.399 ≈ 21.1
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **The CLT and its pitfalls (M6)**, in the Uncertain durations tab: the PERT calculation, with the probability for a deadline or the deadline for a probability, and the step-by-step mode with prediction, which recognizes the common mistakes; merging paths, few activities, skewness, and correlation, with their sliders; and the whole project, with the simulation, the histogram, “Show as a table”, the KS distance, and the table of paths.
-- **The examples:** Mecánicas with three-point estimates, Klastorin's, Hillier and Lieberman's, the two routes, the two tasks in parallel, and any table of your own.
+- **The examples:** Mecánicas with three-point estimates, Klastorin's, Hillier and Lieberman's, the two paths, the two tasks in parallel, and any table of your own.
 - **Learn more**, in the “The CLT and its pitfalls” section: why a normal, the three approximations, merging paths, the other limits, and the simulation.
-- **Probability (CLT)**, in the Exercises tab: z, probability, and deadline, with errors carried forward, and **The other route**, with the probability that two routes arrive on time. **See the solution in M6** opens the same project in this section.
+- **Probability (CLT)**, in the Exercises tab: z, probability, and deadline, with errors carried forward, and **The other path**, with the probability that two paths finish on time. **See the solution in M6** opens the same project in this section.
 - The editions of Klastorin and of Hillier and Lieberman cited by the portal and the book: see Chapter [](#sec-tres){.capitulo}.
 :::
 

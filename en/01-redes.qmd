@@ -15,7 +15,7 @@ By the end of the basic track of this chapter, you will be able to:
 
 ## Project, activities, and precedences [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-redes-proyecto}
 
-What do building a custom machine, refitting a kitchen, organizing the final stage of a soccer World Cup, and preparing an Olympic Games have in common?
+What do building a custom machine, remodeling a kitchen, organizing the final stage of a soccer World Cup, and preparing an Olympic Games have in common?
 
 All four are **projects**. The guide of the Project Management Institute (PMI), one of the profession's main references, defines a project as a temporary initiative in a unique context undertaken to create value [@pmi2025, standard, p. 5]. *Temporary* means that it has a beginning and an end. *Unique* means that it is not repeated in the same way: each custom machine, each refit, each World Cup, and each Olympic Games has its own conditions.
 

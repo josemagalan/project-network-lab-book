@@ -31,7 +31,7 @@ The bank goes by **stages**, one for each step of the course. Each stage is a ca
 | 11 · Means and variances | tₑ and σ² of each activity, with a, m, and b (±0.01) | Cloze | 7 |
 | 12 · Critical path of the means | The path (multiple choice inside the question), μ, and σ² | Cloze | 8 |
 | 13 · Probability of a deadline | z and P(T ≤ deadline); the z and the deadline for a probability | Cloze | 8 |
-| 14 · The other route | The mean, the variance, the z, and the probability of a route with no activities in common with the critical path, and the probability of both | Cloze | 8 |
+| 14 · The other path | The mean, the variance, the z, and the probability of a path with no activities in common with the critical path, and the probability of both | Cloze | 8 |
 | 15 · Read a simulation | A percentile, P(T ≤ deadline), an index, and an interpretation question, with the charts as images | Cloze | 9 |
 | 16 · Discrete by hand | E[T], P(T ≤ deadline), and the criticality of the discrete activities | Cloze | 9 |
 | 17 · Replications by hand | The duration of each replication, P(T ≤ deadline), and the criticalities | Cloze | 9 |
@@ -68,7 +68,7 @@ The page does not keep what you check in the address. The link opens the page in
 
 Two things worth knowing before downloading:
 
-- **There may be fewer instances than requested.** Some stages need tables with a particular shape (stage 14, a route with no activities in common with the critical path) and take longer to generate. If it does not find enough distinct instances, the page says so: “Not enough distinct instances were found for…”.
+- **There may be fewer instances than requested.** Some stages need tables with a particular shape (stage 14, a path with no activities in common with the critical path) and take longer to generate. If it does not find enough distinct instances, the page says so: “Not enough distinct instances were found for…”.
 - **Each download is a new bank.** Each one uses a different seed, so the same bank cannot be generated again from the page. Keep the file you import.
 
 ## Importing and setting up the quiz {#sec-moodle-importar}

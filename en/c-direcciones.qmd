@@ -64,7 +64,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 | `xt`, `sv` | `1`; number | In Calculation, the project as a statement and the version of the statement |
 | `dg`, `dk` | `aon`, `aoa`; `net`, `calc`, `all` | In the detective, the network and the type of errors |
 | `mv` | `read`, `disc`, `rep` | In Monte Carlo: read a simulation, discrete by hand, or replications by hand |
-| `xo` | `1` | In Probability, with “The other route” |
+| `xo` | `1` | In Probability, with “The other path” |
 
 What the student types (their answers and, in the detective, the errors they have flagged) also goes in the address; the portal stores it on its own.
 
@@ -122,7 +122,7 @@ The exam, `examen.html`, has its own parameters, after `#`:
 | `lang`, `nota` | as in the lab | The language and the notation |
 | `ep` | parts separated by `-`: `stmt`, `roy`, `pert`, `det`, `times`, `floats`, `minDummy`, `succ`, `tcl`, `read`, `disc`, `rep`, `lag` | The parts of the exam (by default, `times-floats`) |
 | `lv`, `sd`, `em` | level; number; number | The level, the seed, and how many forms |
-| `eq` | `part.item`, separated by `-` | The items that change with respect to the proposal: they are removed (`floats.sf`) or, in “The other route”, added (`tcl.route`) |
+| `eq` | `part.item`, separated by `-` | The items that change with respect to the proposal: they are removed (`floats.sf`) or, in “The other path”, added (`tcl.route`) |
 | `ee`, `et` | one of the portal's examples, `own`; packed | The project of Form A: an example or your own table |
 | `dv` | `s`, `o`, `r` | The document on screen: statement, solution, or marking guide |
 | `ed` | `aon`, `aoa` | In the detective part, the network: AON (by default) or AOA |

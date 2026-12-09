@@ -84,7 +84,7 @@ book:
           city: Burgos
           country: Spain
   page-footer:
-    center: "Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code: [MIT](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE) · [Comments and contact](https://josemagalan.github.io/project-network-lab-book/en/avisos.html#contacto)"
+    center: "Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code: [MIT](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE) · [Comments and contact](https://josemagalan.github.io/project-network-lab-book/en/avisos.html#contacto) · [Edición en español](https://josemagalan.github.io/project-network-lab-book/)"
   language: en
   chapters:
     - index.qmd
@@ -125,7 +125,7 @@ lang: en
 libro-version: "0.1"                          # borrador de la traducción; las dos ediciones pasan a 1.0 en T6
 libro-revision: "December 9, 2026"            # fecha de la última revisión; cambiarla con cada versión
 portal-url: https://josemagalan.github.io/project-network-lab/
-edicion-publicada: false                      # false: .github/workflows/publish.yml la genera y la comprueba, pero no la publica en /en/ (T6)
+edicion-publicada: true                       # true: .github/workflows/publish.yml la publica en /en/ (T6); false: la genera y la comprueba, sin publicarla
 libro-textos:                                 # textos de ../plantillas/title-metadata.html
   filiacion: "Affiliation"
   correspondencia: "Corresponding author"

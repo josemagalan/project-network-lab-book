@@ -64,4 +64,4 @@ PNL_LANG=en NODE_PATH=… PLAYWRIGHT_BROWSERS_PATH=… node 05-capturas.cjs   # 
 python3 ../filtros/figuras-en.py en --lista   # las que siguen siendo copias del español
 ```
 
-Siguen siendo copias, a propósito, las seis imágenes de archivo (Clark, Polaris, Priestley, el casino, Metropolis, Ulam y von Neumann), `09-boleto.svg` y `11-gantt.png`, que no tienen texto. `15-portada.png` muestra hoy «Read the book (in Spanish)»: se repite en T6, cuando el portal enlace la edición inglesa.
+Siguen siendo copias, a propósito, las seis imágenes de archivo (Clark, Polaris, Priestley, el casino, Metropolis, Ulam y von Neumann), `09-boleto.svg` y `11-gantt.png`, que no tienen texto. Las capturas se repiten contra una copia local del portal con `PNL_PORTAL_URL=http://localhost:<puerto>/` cuando el portal cambia antes de publicarse (T6: `09-duracion`, `10-duracion`, `13-burgess`, `13-temprano`, `15-portada`, `18-examen`, `18-rubrica` y `19-banco`).

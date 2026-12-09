@@ -2,7 +2,7 @@
 
 <!-- Generado por traduccion/en-citas.cjs; se reescribe en cada ejecución. -->
 
-674 citas entre “ ”: 499 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 165 que no están en el portal (3458 textos del portal en «en»).
+674 citas entre “ ”: 499 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 165 que no están en el portal (3459 textos del portal en «en»).
 
 ## Con otras mayúsculas
 
@@ -82,7 +82,7 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/09-montecarlo.qmd:55` “‘Monte Carlo’ a PERT network”
 - `en/09-montecarlo.qmd:57` “by simulating.”
 - `en/09-montecarlo.qmd:99` “Mecánicas with three-point estimates”
-- `en/09-montecarlo.qmd:171` “With a 90 % probability the project finishes in 16.69 days or less”
+- `en/09-montecarlo.qmd:171` “With a 90% probability the project finishes in 16.69 days or less”
 - `en/09-montecarlo.qmd:454` “A complete case: Electrona”
 - `en/09-montecarlo.qmd:474` “16.7 days”
 - `en/10-caso.qmd:73` “carrying X cannot start before the set-up.”

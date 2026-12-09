@@ -36,6 +36,8 @@ module.exports = function comprobarLibroEnPortal(raiz, dir, anotar, idioma = 'es
     return info;
   };
   let bien = 0; let total = 0;
+  // El portal escribe el apóstrofo tipográfico (’), como lo muestra el libro generado.
+  const tipo = (s) => s.replace(/'/g, '’');
   if (idioma === 'en') {
     const E = B.EDITIONS && B.EDITIONS.en;
     if (!E) { anotar('notice', 'enlaces del portal al libro: el portal aún no enlaza la edición inglesa (EDITIONS.en = null en js/core/booklinks.js; se rellena en T6)'); return; }
@@ -45,7 +47,7 @@ module.exports = function comprobarLibroEnPortal(raiz, dir, anotar, idioma = 'es
       const info = leer(base);
       if (!info) { anotar('error', `enlaces del portal: el capítulo ${n} apunta a ${base}.qmd, que no existe en en/`); continue; }
       if (!E.ch || !E.ch[n]) { anotar('warning', `enlaces del portal: el capítulo ${n} no tiene título inglés en EDITIONS.en (sale «${B.CH[n][1]}»)`); continue; }
-      if (info.capitulo !== E.ch[n]) { anotar('error', `enlaces del portal: el capítulo ${n} se llama «${info.capitulo}», no «${E.ch[n]}»`, `${base}.qmd`); continue; }
+      if (tipo(info.capitulo) !== E.ch[n]) { anotar('error', `enlaces del portal: el capítulo ${n} se llama «${info.capitulo}», no «${E.ch[n]}»`, `${base}.qmd`); continue; }
       bien++;
     }
     for (const [k, [n, ancla]] of Object.entries(B.S)) {
@@ -55,7 +57,7 @@ module.exports = function comprobarLibroEnPortal(raiz, dir, anotar, idioma = 'es
       const real = info && info.anclas.get(ancla);
       if (!real) { anotar('error', `enlaces del portal: la sección «${k}» apunta a #${ancla}, que no está en en/${base}.qmd`); continue; }
       if (!E.s || !E.s[k]) { anotar('warning', `enlaces del portal: la sección «${k}» no tiene título inglés en EDITIONS.en (sale «${B.S[k][2]}»)`); continue; }
-      if (real !== E.s[k]) { anotar('error', `enlaces del portal: #${ancla} se llama «${real}», no «${E.s[k]}»`, `${base}.qmd`); continue; }
+      if (tipo(real) !== E.s[k]) { anotar('error', `enlaces del portal: #${ancla} se llama «${real}», no «${E.s[k]}»`, `${base}.qmd`); continue; }
       bien++;
     }
     anotar(bien === total ? 'notice' : 'warning', `enlaces del portal a la edición inglesa: ${bien} de ${total} capítulos y secciones coinciden con en/`);

@@ -88,7 +88,7 @@ Because the same precedence can be said in many ways. All these phrases give **A
 
 Watch the **direction**. “B follows A” names B first, but B goes second: read in a hurry, it gives B → A, exactly the opposite. The passive swaps the letters every time: “B is preceded by A” names B first too, while “A is followed by B” names A first, and A does go first. So neither the order of the letters nor the verb alone settles it; ask which activity has to wait. “Until” and “before” are traps too: “B cannot start until A has finished” and “A must be done before B” are the same precedence, although one names B first and the other A. A reversed precedence is not always noticeable in the table, but it changes the project and, sometimes, creates a cycle that no schedule can satisfy (Section -@sec-enunciado-validar).
 
-Other precedences are not stated in a dependency phrase but deduced from what each activity does. In the kitchen refit, “Once the kitchen is empty, the electrician can rewire the kitchen” says that the rewiring waits for stripping out the old kitchen, although not in those words. The fewer explicit phrases a statement has, the more you have to reason about the work.
+Other precedences are not stated in a dependency phrase but deduced from what each activity does. In the kitchen remodel, “Once the kitchen is empty, the electrician can rewire the kitchen” says that the rewiring waits for stripping out the old kitchen, although not in those words. The fewer explicit phrases a statement has, the more you have to reason about the work.
 
 And some phrases look like dependency phrases but **give no precedence**:
 
@@ -105,7 +105,7 @@ Write the precedences that each phrase gives, or “none.” The first four are 
 5. “Once the kitchen is empty, the electrician can rewire the kitchen (3 days) and the plumber can replace the pipes (2 days).”
 6. “The electrician and the painter share the same ladder, but they manage without any trouble.”
 7. “As soon as the kitchen has been stripped out, the painter can paint the ceiling in 1 day.”
-8. “The units are fitted when the walls are tiled and the ceiling is painted.”
+8. “The cabinets are installed when the walls are tiled and the ceiling is painted.”
 
 <details>
 <summary>**Show the solution**</summary>
@@ -125,7 +125,7 @@ Write the precedences that each phrase gives, or “none.” The first four are 
 [Explore the product launch step by step](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=lanzamiento&mm=route&pred=1&nota=en){.explorar target="_blank"}
 
 - Go through the whole product launch statement in prediction mode. Notice the last two phrases, “the launch is the last task” and “market research comes first”: you will see them in the next section.
-- Switch statements in the **Statement** selector and repeat with the kitchen refit, which uses no letters.
+- Switch statements in the **Statement** selector and repeat with the kitchen remodel, which uses no letters.
 :::
 
 ## Predecessors, successors, and matrix [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-formas}

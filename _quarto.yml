@@ -80,7 +80,7 @@ book:
           city: Burgos
           country: España
   page-footer:
-    center: "Texto: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) · Código: [MIT](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE) · [Comentarios y contacto](https://josemagalan.github.io/project-network-lab-book/avisos.html#contacto)"
+    center: "Texto: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) · Código: [MIT](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE) · [Comentarios y contacto](https://josemagalan.github.io/project-network-lab-book/avisos.html#contacto) · [English edition](https://josemagalan.github.io/project-network-lab-book/en/)"
   language: es
   chapters:
     - index.qmd

@@ -168,7 +168,7 @@ Chapter [](#sec-roy){.capitulo} announced that path **convergence** would come b
 <details>
 <summary>**Show the result**</summary>
 
-Above in both cases: mean 14.66 ± 0.03 and a 90th percentile of 16.69 days. Below the table, the portal puts it into words: “With a 90 % probability the project finishes in 16.69 days or less”. **Show as a table**, under the histogram, gives the frequencies of each class.
+Above in both cases: mean 14.66 ± 0.03 and a 90th percentile of 16.69 days. Below the table, the portal puts it into words: “With a 90% probability the project finishes in 16.69 days or less”. **Show as a table**, under the histogram, gives the frequencies of each class.
 </details>
 :::
 
@@ -289,7 +289,7 @@ They are practically the criticalities multiplied by 0.1. Shortening K pays off 
 <details>
 <summary>**Show the result**</summary>
 
-K; I and J; B; E; F; C and G; D; A; and H, with the values in the table above. K has a criticality of 1: it is on every path that finishes the project. H, 0: the paths through it (B → E → H → K and similar ones) are so short that they never govern. Below the table of paths, the portal adds: “B–F–I–J–K is not the critical path of the means (B–E–I–J–K), but it is critical in 38 % of the replications”.
+K; I and J; B; E; F; C and G; D; A; and H, with the values in the table above. K has a criticality of 1: it is on every path that finishes the project. H, 0: the paths through it (B → E → H → K and similar ones) are so short that they never govern. Below the table of paths, the portal adds: “B–F–I–J–K is not the critical path of the means (B–E–I–J–K), but it is critical in 38% of the replications”.
 </details>
 :::
 
