@@ -92,7 +92,7 @@ El portal comprueba que el subrayado y la tabla digan lo mismo. Unas cosas son a
 
 | Situación | Qué hace el portal |
 |---|---|
-| Una precedencia redundante en la tabla (por ejemplo, A también antes que F) | Avisa: «A → F es redundante (A → E → F): es un aviso, el ejercicio se puede compartir igual.» |
+| Una precedencia redundante en la tabla (por ejemplo, A también antes que F) | Avisa: «A → F es redundante (A → E → F): es un aviso, el ejercicio se puede compartir igual» |
 | Una precedencia de la tabla que no sale de ninguna frase subrayada | Avisa: vale para corregir, pero no aparece en la ruta paso a paso |
 | Un ciclo o un error en la tabla | No deja compartir |
 | Un subrayado que nombra una actividad que no está en la tabla, que da una duración distinta o una precedencia que la tabla no tiene, ni siquiera por un camino | No deja compartir, y dice qué subrayado es |

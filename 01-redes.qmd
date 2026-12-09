@@ -8,7 +8,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 - describir un proyecto con sus actividades, sus duraciones y sus precedencias;
 - situar la gestión del plazo dentro de la dirección de proyectos;
 - explicar qué información le falta a un diagrama de Gantt de barras para saber cuánto puede retrasarse una actividad;
-- localizar una actividad y sus precedentes en la red ROY y en la red PERT;
+- localizar una actividad y sus predecesoras en la red ROY y en la red PERT;
 - distinguir qué designan en este libro *red ROY*, *red PERT*, *PERT* y *CPM*;
 - enumerar las preguntas que responde una red de proyecto.
 :::
@@ -58,7 +58,7 @@ Pueden empezar el primer día A, B, C y D: ninguna aparece como sucesora de otra
 
 La forma más habitual de mostrar un plan es el **diagrama de Gantt**: una barra por actividad sobre un eje de tiempo. Cada barra empieza el día en que empieza la actividad y es tan larga como su duración. La figura -@fig-redes-gantt es el Gantt de Mecánicas del Sureste, con cada actividad empezando lo antes posible.
 
-![Diagrama de Gantt de barras de Mecánicas del Sureste. Cada actividad empieza lo antes posible; el proyecto termina a los 13 días. Figura propia, generada con `figuras/01-gantt.py`.](figuras/01-gantt.svg){#fig-redes-gantt fig-alt="Diagrama de Gantt con once barras horizontales, de A a K, sobre un eje de días de 0 a 13. A, B, C y D empiezan en 0 y duran 2, 3, 2 y 8 días. E, F y G empiezan en 3 y duran 4, 3 y 2. H e I empiezan en 7 y duran 1 y 2. J empieza en 9 y dura 3. K empieza en 12 y dura 1, hasta el día 13."}
+![Diagrama de Gantt de barras de Mecánicas del Sureste. Cada actividad empieza lo antes posible; el proyecto termina a los 13 días. Figura propia, generada con `figuras/01-gantt.py`.](figuras/01-gantt.svg){#fig-redes-gantt fig-alt="Diagrama de Gantt con once barras horizontales, de A a K, sobre un eje de días de 0 a 13. A, B, C y D empiezan en 0 y duran 2, 3, 2 y 8 días. E, F y G empiezan en 3 y duran 4, 3 y 2. H e I empiezan en 7 y duran 1 y 2. J empieza en 9 y dura 3. K empieza en 12 y dura 1, hasta 13."}
 
 El Gantt responde bien a la pregunta *¿cuándo?*: qué se hace cada día y cuándo termina todo. Pero un Gantt de barras, sin flechas entre ellas, no dice *quién espera a quién*. Y para saber si una actividad puede retrasarse hace falta saberlo.
 
@@ -172,7 +172,7 @@ B → E → I → J → K dura 3 + 4 + 2 + 3 + 1 = 13 días, y D → K, 8 + 1 = 
 ## Resumen {.unnumbered #resumen}
 
 - Un proyecto es una iniciativa temporal y única. Para planificarlo se describe con actividades, duraciones y precedencias, que se recogen en una tabla.
-- Este libro trata de la gestión del plazo, uno de los siete dominios de desempeño de la guía del PMI. Quien dirige un proyecto gestiona también la gobernanza, el alcance, las finanzas, los interesados, los recursos y el riesgo.
+- Este libro trata del cronograma (la gestión del plazo), uno de los siete dominios de desempeño de la guía del PMI. Quien dirige un proyecto gestiona también la gobernanza, el alcance, las finanzas, los interesados, los recursos y el riesgo.
 - El diagrama de Gantt dice cuándo se hace cada actividad, pero no quién espera a quién. Sin eso no se puede saber cuánto puede retrasarse una actividad.
 - La misma tabla se dibuja de dos maneras: en la red ROY, las actividades son nodos; en la red PERT, son flechas entre sucesos, a veces con ficticias.
 - *Red ROY* y *red PERT* son dibujos; *PERT* es también un método de estimación con tres tiempos, y *CPM*, el cálculo del camino crítico.
@@ -190,7 +190,7 @@ La figura -@fig-redes-historia ordena las fechas de esta sección, de las primer
 
 **CPM: de la «cadena principal» al camino crítico.** A finales de 1956, un grupo de ingeniería de DuPont empezó a estudiar si un ordenador podía preparar el programa de sus proyectos de ingeniería y revisarlo cuando cambiaran las condiciones [@kelley1959, p. 160]. Morgan R. Walker, de DuPont, y James E. Kelley, de Remington Rand UNIVAC, trabajaron en ello entre diciembre de 1956 y febrero de 1959 [@kelley1989]. Representaron cada trabajo con una flecha, y llamaron sucesos a los puntos donde se encuentran las flechas [@kelley1959, p. 161]. Las ficticias aparecieron al dibujar su primera red de prueba: Kelley recuerda que las descubrieron en una pizarra el 3 de julio de 1957 [@kelley1989]. A la cadena de actividades más larga la llamaban «cadena principal»; el nombre de *camino crítico* lo pusieron los creadores del PERT [@kelley1989].
 
-**PERT y el programa Polaris.** El PERT nació en la Oficina de Proyectos Especiales de la Marina de los Estados Unidos, con la consultora Booz, Allen and Hamilton, para seguir el desarrollo del misil balístico Polaris, lanzado desde submarinos. Al principio, sus siglas significaban *Program Evaluation Research Task*; después pasaron a ser *Program Evaluation and Review Technique*. Representaba el programa como una red de sucesos y expresaba los plazos en términos de probabilidad, y la Marina lo implantó en 1958 [@malcolm1959, pp. 646–647]. Su fama de herramienta milagrosa se ha discutido: el estudio de @sapolsky1972 sobre Polaris, citado por Söderlund, concluye que el PERT tuvo un papel mucho menor en el éxito del programa de lo que suele contarse [@soderlund2012, p. 570].
+**PERT y el programa Polaris.** El PERT nació en la Oficina de Proyectos Especiales de la Marina de los Estados Unidos, con la consultora Booz, Allen and Hamilton, para seguir el desarrollo del misil balístico Polaris, lanzado desde submarinos. Al principio, sus siglas significaban *Program Evaluation Research Task*; después pasaron a ser *Program Evaluation and Review Technique*. Representaba el programa como una red de sucesos y expresaba los plazos en términos de probabilidad, y la Marina lo implantó en 1958 [@malcolm1959, pp. 646–647]. Su fama de herramienta milagrosa se ha discutido: el estudio de @sapolsky1972 sobre Polaris, citado por Söderlund y Geraldi, concluye que el PERT tuvo un papel mucho menor en el éxito del programa de lo que suele contarse [@soderlund2012, p. 570].
 
 ![Lanzamiento de prueba de un misil Polaris A1 desde la rampa LC-25A de Cabo Cañaveral, el 9 de marzo de 1960. Fotografía de la Marina de los Estados Unidos, del National Museum of the U.S. Navy, de dominio público, en Wikimedia Commons.](figuras/01-polaris.jpg){#fig-redes-polaris fig-alt="Fotografía en blanco y negro de un misil blanco y estrecho que despega de una rampa, entre grandes nubes de humo blanco, delante de una torre de servicio metálica y un cielo oscuro." width=45%}
 
@@ -207,7 +207,7 @@ El libro de Wallace Clark de 1922, *The Gantt Chart*, explica los diagramas que 
 ![Un diagrama de progreso de Gantt para una fábrica que trabaja por pedidos: siete pedidos de manivelas, de enero a marzo, revisados el 3 de marzo (la V). Figura 24 de Clark (1922, p. 86), girada y recortada. Libro de dominio público, digitalizado por la Biblioteca de la Universidad Cornell en Internet Archive.](figuras/01-clark.png){#fig-redes-clark fig-alt="Diagrama dibujado a mano en una cuadrícula. A la izquierda, siete filas con el tipo de manivela, la cantidad y el número de pedido, como No. 14-F-Spec., 90, 59031. Arriba, los días de enero, febrero y marzo, y una V grande sobre el 3 de marzo. En cada fila, un ángulo marca el comienzo, una serie de números las operaciones (1, 2, 3…), una S con un ángulo el envío, y una barra gruesa lo hecho. Unas barras acaban antes de la V, con una letra debajo (T, R, H), y otra pasa de largo."}
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
-- En la pestaña **Taller**, el selector **Cargar un ejemplo** carga otras redes, y también puedes escribir o pegar una tabla tuya. El portal la dibuja como red ROY y como red PERT y la recorre paso a paso, como la ruta guiada. La usaremos en los capítulos [](#sec-roy){.capitulo} y [](#sec-pert){.capitulo}.
+- En la pestaña **Taller**, el selector **Cargar un ejemplo** carga otras redes, y también puedes escribir o pegar una tabla tuya. El portal la dibuja como red ROY y como red PERT y la recorre paso a paso, como la ruta guiada. La usaremos a partir del capítulo [](#sec-roy){.capitulo}.
 - El portal está en español y en inglés: el idioma se cambia en **Ajustes**.
 :::
 

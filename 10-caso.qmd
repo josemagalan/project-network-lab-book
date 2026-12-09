@@ -1,6 +1,6 @@
 # Un caso completo: Electrona {#sec-caso}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), todas las pestañas del recorrido básico con la misma red: [Del enunciado a la tabla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=m0&st=ej5&nota=en){target="_blank"}, el [taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CMateriales%2520de%2520X%2520e%2520Y%3BB%2C1%2C%2CPuesta%2520a%2520punto%3BC%2C2%2C%2CMateriales%2520de%2520Z%3BD%2C7%2CA%252C%2520B%2CFabricar%2520Y%3BE%2C5%2CB%252C%2520C%2CFabricar%2520Z%3BF%2C6%2CA%252C%2520B%2CFabricar%2520X%3BG%2C1%2CF%2CTransportar%2520X%3BH%2C2%2CD%252C%2520E%2CEnsamblar%2520YZ%3BI%2C1%2CH%2CTransportar%2520YZ%3BJ%2C3%2CG%252C%2520I%2CEnsamblar%2520XYZ%3BK%2C1%2CJ%2CEnvasar&step=0&rl=1&nota=en){target="_blank"} y [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m5&ue=elec&nota=en){target="_blank"}; y la página del [examen imprimible](https://josemagalan.github.io/project-network-lab/examen.html){target="_blank"}.<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), todas las pestañas del recorrido básico con la misma red: [Del enunciado a la tabla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=m0&st=ej5&nota=en){target="_blank"}, el [taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=work&t=A%2C3%2C%2CMateriales%2520de%2520X%2520e%2520Y%3BB%2C1%2C%2CPuesta%2520a%2520punto%3BC%2C2%2C%2CMateriales%2520de%2520Z%3BD%2C7%2CA%252C%2520B%2CFabricar%2520Y%3BE%2C5%2CB%252C%2520C%2CFabricar%2520Z%3BF%2C6%2CA%252C%2520B%2CFabricar%2520X%3BG%2C1%2CF%2CTransportar%2520X%3BH%2C2%2CD%252C%2520E%2CEnsamblar%2520YZ%3BI%2C1%2CH%2CTransportar%2520YZ%3BJ%2C3%2CG%252C%2520I%2CEnsamblar%2520XYZ%3BK%2C1%2CJ%2CEnvasar&step=0&rl=1&nota=en){target="_blank"} y [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m5&ue=elec&nota=en){target="_blank"}; y la página del [examen imprimible](https://josemagalan.github.io/project-network-lab/examen.html#lang=es&nota=en){target="_blank"}.<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
@@ -266,8 +266,8 @@ Pero 0,771 sale de otro modelo, y las cotas no valen para él. Para separar lo q
 
 | Modelo | P(T ≤ 19) | Con 100 000 réplicas |
 |:--|:-:|:-:|
-| Normal del PERT, solo el camino crítico | 0,882 | |
-| Normal del PERT, cotas con todos los caminos | 0,756 a 0,875 | |
+| Normal del PERT, solo el camino crítico | 0,882 | — |
+| Normal del PERT, cotas con todos los caminos | 0,756 a 0,875 | — |
 | Simulación de la red con normales truncadas en 0 (10 000 réplicas) | 0,782 | 0,787 |
 | Simulación de la red con la beta-PERT (10 000 réplicas) | 0,771 | 0,764 |
 

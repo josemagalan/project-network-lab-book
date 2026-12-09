@@ -4,8 +4,8 @@
 |:--|:--|:--|:-:|
 | actividad | *activity* | — | 1 |
 | actividad crítica | *critical activity* | — | 6 |
-| actividad final | *end activity* | — | 1 |
-| actividad inicial | *start activity* | — | 1 |
+| actividad final | *end activity* | — | 2, 3 |
+| actividad inicial | *start activity* | — | 2, 3 |
 | adelanto | *lead (negative lag)* | — | 11 |
 | beta-PERT | *beta-PERT* | — | 7, 9 |
 | bicrítica (actividad) | *bicritical activity* | — | 11 |
@@ -34,7 +34,7 @@
 | cronograma | *schedule* | — | 1 |
 | cronograma ganado (ES) | *earned schedule (ES)* [@lipke2003] | — | 14 |
 | crucialidad | *cruciality index* | — | 9 |
-| desfase | *lag* | retardo, posposición [@microsoft-retardo] | 11 |
+| desfase | *lag* | retardo, posposición [@microsoft-retardo] | 1, 11 |
 | diagrama de Gantt | *Gantt chart* | — | 1 |
 | dibujo progresivo | *progressive drawing* | — | 4 |
 | duración | *duration* | — | 1 |
@@ -58,7 +58,7 @@
 | fin temprano (EF) | *early finish* | — | 5 |
 | fusión de caminos | *merging paths* | — | 8 |
 | grafo dirigido acíclico (DAG) | *directed acyclic graph (DAG)* | — | 2 |
-| hito | *milestone* | — | 3, 11 |
+| hito | *milestone* | — | 3, 16 |
 | holgura | *float, slack* | margen [@taha2012, p. 256] | 1, 6 |
 | holgura de seguridad (SF) | *safety float* | — | 6 |
 | holgura de un suceso | *event slack* | — | 6 |
@@ -77,7 +77,7 @@
 | método de los potenciales (MPM) | *Metra potential method (MPM)* | — | 1 |
 | método del camino crítico (CPM) | *critical path method (CPM)* | — | 1 |
 | nivel | *level* | — | 3 |
-| nivelar | *resource smoothing (resource leveling en otros textos)* | — | 13 |
+| nivelar | *resource smoothing* | — | 13 |
 | nodo | *node* | — | 1, 3 |
 | orden topológico | *topological order* | — | 3 |
 | paquete de trabajo | *work package* [@demeulemeester2002, p. 15] | — | 14 |
@@ -89,9 +89,9 @@
 | PERT (método) | *program evaluation and review technique (PERT)* | — | 1, 7 |
 | pico | *peak* | — | 13 |
 | plazo | *deadline* | — | 5, 8 |
-| precedencia | *precedence* | prelación (capítulo 3) | 1, 2 |
+| precedencia | *precedence* | prelación (capítulos 2 y 3) | 1, 2 |
 | precedencia redundante | *redundant precedence* | — | 2 |
-| predecesora | *predecessor* | precedente (capítulos 2 y 4) | 2 |
+| predecesora | *predecessor* | precedente (capítulos 2 y 4) | 1, 2 |
 | programar con recursos limitados | *resource-constrained scheduling* | — | 13 |
 | proyecto | *project* | — | 1 |
 | RCPSP estocástico | *stochastic resource-constrained project scheduling problem (stochastic RCPSP)* [@demeulemeester2002, p. 559] | — | 14 |
@@ -107,7 +107,7 @@
 | sesgo de la fusión | *merge bias* | — | 8 |
 | simulación de Montecarlo | *Monte Carlo simulation* | — | 9 |
 | suceso | *event* | evento [@taha2012, p. 253] | 1, 4 |
-| sucesora | *successor* | posterior (capítulos 2 y 4) | 2 |
+| sucesora | *successor* | posterior (capítulos 2 y 4) | 1, 2 |
 | suma de cuadrados | *sum of squares* | — | 13 |
 | tabla de precedencias | *precedence table* | — | 1, 2 |
 | tabla depurada | *cleaned table* | — | 2 |

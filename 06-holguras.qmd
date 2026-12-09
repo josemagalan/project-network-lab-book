@@ -210,7 +210,7 @@ Dos avisos. Los tramos valen para **un** retraso: si se retrasan dos actividades
 
 Si el aumento pasa de la holgura total, el proyecto se alarga, y sin un plazo fijado la holgura se queda en 0, no en negativo: en Mecánicas, con C de 6 días, el proyecto dura 14 y la holgura de C pasa de 3 a 0. Si se pregunta por la nueva holgura de la actividad, no vale la antigua.
 
-**Al revés: acortar.** Retrasar y acortar no son simétricos. Si una actividad crítica se retrasa, el proyecto se retrasa lo mismo, porque está en un camino que dura lo que el proyecto. Pero una actividad crítica que se acorta puede acortar el proyecto lo mismo, menos o nada:
+**Al revés: acortar.** Retrasar y acortar no son simétricos. Si una actividad crítica se retrasa, el proyecto se retrasa lo mismo, porque la actividad está en un camino que dura lo que el proyecto. Pero una actividad crítica que se acorta puede acortar el proyecto lo mismo, menos o nada:
 
 - **Lo mismo**, si su camino sigue siendo el más largo. En Mecánicas, si J pasa de 3 días a 1, el proyecto pasa de 13 a 11.
 - **Menos**, si otro camino que no pasa por ella toma el relevo. Si B pasa de 3 días a 1, B → E → I → J → K se queda en 11, pero A → E → I → J → K sigue durando 12, y el proyecto solo baja a 12.

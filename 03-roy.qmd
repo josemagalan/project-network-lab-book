@@ -61,7 +61,7 @@ Mirada de cerca, una red ROY está hecha de unas pocas piezas que se repiten. Lo
 - **Divergente:** varias actividades pueden empezar al terminar una. A → B y A → C.
 - **Convergente-divergente:** varias actividades empiezan al terminar varias otras. A y B preceden a C y a D.
 
-Aplicados a un nodo, los tipos dicen cuántas flechas le llegan y cuántas salen: es lineal con una y una, convergente si le llegan varias, divergente si salen varias y convergente-divergente si pasan las dos cosas. La figura -@fig-roy-prelaciones dibuja los cuatro en una red ROY.
+Aplicados a un nodo, los tipos dicen cuántas flechas le llegan y cuántas salen: es lineal con una y una, convergente si le llegan varias, divergente si salen varias y convergente-divergente si pasan las dos cosas. La figura -@fig-roy-prelaciones dibuja los cuatro en una red ROY. En el cuarto panel, el tipo lo forman las cuatro actividades juntas: un nodo solo es convergente-divergente si le llegan y le salen varias flechas, como E en Mecánicas.
 
 ![Los cuatro tipos de prelación en una red ROY. Figura propia, generada con `figuras/03-prelaciones.py`.](figuras/03-prelaciones.svg){#fig-roy-prelaciones fig-alt="Cuatro paneles con cajas y flechas de izquierda a derecha. Lineal: A va a B. Convergente: A y B van a C. Divergente: A va a B y a C. Convergente-divergente: A va a C y a D, y B también va a C y a D, con dos flechas que se cruzan."}
 
@@ -136,7 +136,7 @@ Calcula el nivel de cada actividad de Mecánicas del Sureste (tabla de predeceso
 
 Una red dibujada a mano puede tener errores que no se ven a simple vista. Comprobarla es comparar lo que dice el dibujo con lo que dice la tabla.
 
-La comparación se hace, como en el capítulo [](#sec-enunciado){.capitulo}, por lo que **implican** el dibujo y la tabla, y no flecha a flecha. Estos son los problemas que detecta el corrector del portal, con los mensajes que muestra:
+La comparación se hace, como en el capítulo [](#sec-enunciado){.capitulo}, por lo que **implican** el dibujo y la tabla, y no flecha a flecha. Estos son los problemas que detecta el corrector del portal, con los mensajes que muestra (el portal, como la teoría de grafos, llama **arcos** a las flechas):
 
 - **Arco al revés:** «la tabla pide A antes que B, y tu arco va de B a A».
 - **Precedencia falsa:** «el arco A → B hace esperar a B por A, y la tabla no lo pide». Es una flecha que sobra.
@@ -163,7 +163,7 @@ Cuando esté, pulsa **Colocar por niveles** para ver la estructura y, después, 
 <details>
 <summary>**Ver el resultado**</summary>
 
-Si la red está bien, el corrector dice «Tu red es correcta». Si cambias B → E por E → B, avisa de un **arco al revés** (el portal y la teoría de grafos llaman **arcos** a las flechas). Y, de paso, de dos redundancias: E → H y E → I sobran, porque ahora E llega a H y a I a través de B y F. Un solo error puede cambiar lo que implica el resto de la red. Si dejas las dos flechas, B → E y E → B, señala además un **ciclo** entre B y E. Si quitas D → K, dice que **falta una precedencia**: D va antes que K y ningún camino los une; y si unes D a Fin, añade que D tiene posteriores y no llega a Fin. **Ver la red correcta** muestra la de la ruta guiada.
+Si la red está bien, el corrector dice «Tu red es correcta». Si cambias B → E por E → B, avisa de un **arco al revés**. Y, de paso, de dos redundancias: E → H y E → I sobran, porque ahora E llega a H y a I a través de B y F. Un solo error puede cambiar lo que implica el resto de la red. Si dejas las dos flechas, B → E y E → B, señala además un **ciclo** entre B y E. Si quitas D → K, dice que **falta una precedencia**: D va antes que K y ningún camino las une; y si unes D a Fin, añade: «D tiene posteriores: no llega a Fin». **Ver la red correcta** muestra la de la ruta guiada.
 </details>
 :::
 

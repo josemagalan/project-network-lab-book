@@ -57,7 +57,7 @@ El portal sigue el tema claro u oscuro del sistema operativo.
 
 <!-- EN: reescribir: en inglés, un enlace sin notación ya abre la anglosajona; lo de «en español, la española» se dice como aviso para quien comparta enlaces en español -->
 
-**Los ajustes viajan en el enlace,** no se guardan en el navegador (la portada y la página del profesorado recuerdan el idioma; el laboratorio, si el enlace no lo dice, toma el del navegador). Un enlace sin notación abre la del idioma: en español, la española; en inglés, la anglosajona. Cambiar el idioma en **Ajustes** no cambia la notación. Este libro usa la anglosajona, y por eso sus enlaces llevan la notación, casi siempre `nota=en`. Los botones de la portada y de la página del profesorado no la llevan: quien entre por ellos en español verá tᵢ, fᵢ…, no las siglas de las figuras del libro. La caja, si el enlace no dice nada, es la de 7 campos.
+**Los ajustes viajan en el enlace,** no se guardan en el navegador (la portada y la página del profesorado recuerdan el idioma; el laboratorio, si el enlace no lo dice, toma el del navegador). Un enlace sin notación abre la del idioma: en español, la española; en inglés, la anglosajona. Cambiar el idioma en **Ajustes** no cambia la notación. Este libro usa la anglosajona, y por eso sus enlaces llevan la notación, casi siempre `nota=en`. Los botones de la portada y de la página del profesorado no la llevan: quien entre por ellos en español verá tᵢ, fᵢ…, no las siglas de las figuras del libro. La primera vez, el laboratorio lo avisa y ofrece **Usar la anglosajona**; el aviso no vuelve a salir en ese navegador. La caja, si el enlace no dice nada, es la de 7 campos.
 
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Las dos notaciones»"}
 [Explorar: el paso 30 con la caja de 4 campos y la notación española](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=29&box=4&nota=es&rl=1){.explorar target="_blank"}
@@ -86,7 +86,7 @@ Cada paso trae su explicación y su fórmula con las cifras, y resalta en la red
 ::: {.callout-note .en-app title="En el portal · Ruta guiada, «Un error a propósito»"}
 [Abrir: el comienzo temprano de E en modo predicción](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=route&ex=ej6&step=11&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
-E espera a A, que acaba en 2, y a B, que acaba en 3. Escribe ES(E) = 2 y EF(E) = 6 y pulsa **Comprobar**. El portal responde, casilla a casilla: «Has tomado la que termina antes. ¿Puede empezar antes de que terminen todas?» y «La suma está bien; revisa el comienzo». Debajo: «Te queda un intento. Corrige y vuelve a comprobar, o pulsa «Mostrar la solución»».
+E espera a A, que acaba en 2, y a B, que acaba en 3. Escribe ES(E) = 2 y EF(E) = 6 y pulsa **Comprobar**. El portal responde, casilla a casilla: «Has tomado la que termina antes. ¿Puede empezar antes de que terminen todas?» y «La suma está bien; revisa el comienzo». Debajo: «Te queda un intento. Corrige y vuelve a comprobar, o pulsa “Mostrar la solución”».
 :::
 
 Hay modo predicción, con un solo intento, en la ruta de «Del enunciado a la tabla», en el cálculo del PERT de «El TCL y sus trampas» y, tras pulsar **Paso a paso**, en «Tres tiempos» y en las tres extensiones. En «Réplica a réplica» de M7 se elige qué predecir: nada, la duración o el camino crítico. Los capítulos de la primera parte lo usan en casi todos sus ejemplos reproducibles.

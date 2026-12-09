@@ -1,6 +1,6 @@
 # Montecarlo e índices {#sec-montecarlo}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestaña [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m7&nota=en), apartado «Montecarlo e índices (M7)», y pestaña [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&nota=en) (Montecarlo).
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/), pestaña [Duraciones inciertas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m7&nota=en), apartado «Montecarlo e índices (M7)», y pestaña [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=ex&xk=mc&nota=en) («Montecarlo»).
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Al terminar el recorrido básico de este capítulo podrás:
@@ -18,7 +18,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 <!-- EN: la Primitiva se queda (está explicada aquí); las figuras 09-boleto y 09-loteria, con rótulos en inglés -->
 
-Para quien no la conozca: la Primitiva es una lotería pública española, con sorteos varios días a la semana. En cada sorteo se sacan de un bombo, al azar, 6 bolas distintas de las 49 que hay, numeradas del 1 al 49; aparte se sortean un número complementario y el reintegro, que aquí no cuentan. Quien juega marca 6 números en un bloque del boleto y gana un premio si acierta al menos tres; acertar los seis es una posibilidad entre C(49, 6) = 13 983 816. En el bloque, los números están colocados en una cuadrícula de diez filas y cinco columnas; en este capítulo, como en la figura -@fig-mc-boleto.
+Para quien no la conozca: la Primitiva es una lotería pública española, con sorteos varios días a la semana. En cada sorteo se sacan de un bombo, al azar, 6 bolas distintas de las 49 que hay, numeradas del 1 al 49; aparte se sortean un número complementario y el reintegro, que aquí no cuentan. Quien juega marca 6 números en un bloque del boleto y gana un premio si acierta al menos tres; acertar los seis es una posibilidad entre C(49, 6) = 13 983 816. En este capítulo, los números del bloque están colocados como en la figura -@fig-mc-boleto: una cuadrícula de diez filas y cinco columnas.
 
 Al primer autor de este libro le pusieron este problema, cuando era estudiante, en un examen de Estadística. ¿Con qué probabilidad tres de los seis números que salen forman una diagonal de tres casillas, en un sentido o en el otro, como 11, 22 y 33 o 27, 36 y 45?
 
@@ -170,7 +170,7 @@ El capítulo [](#sec-roy){.capitulo} anunció que la **convergencia** de caminos
 <details>
 <summary>**Ver el resultado**</summary>
 
-Por encima en los dos casos: media 14,66 ± 0,03 y percentil 90 de 16,69 días. Debajo de la tabla, el portal lo dice con palabras: «Con un 90 % de probabilidad se termina en 16,69 o menos». **Ver como tabla**, bajo el histograma, da las frecuencias de cada tramo.
+Por encima en los dos casos: media 14,66 ± 0,03 y percentil 90 de 16,69 días. Debajo de la tabla, el portal lo dice con palabras: «Con un 90 % de probabilidad se termina en 16,69 días o menos». **Ver como tabla**, bajo el histograma, da las frecuencias de cada tramo.
 </details>
 :::
 
@@ -345,7 +345,7 @@ Para verlos juntos, el portal usa un **diagrama de tornado**. Es un gráfico de 
 |:-:|:-:|:-:|:-:|:-:|
 | (2, 3, 9) | 14,66 | 0,813 | 0,38 | 0,41 |
 | (1, 3, 10) | 14,84 | 0,774 | 0,40 | 0,48 |
-| (0, 3, 11) | 15,00 | 0,736 | 0,42 | 0,57 |
+| (0, 3, 11) | 14,99 | 0,736 | 0,42 | 0,57 |
 
 Con (0, 3, 11), F pasa a ser la actividad más crucial, por delante de B (0,53), aunque sigue siendo crítica menos de la mitad de las veces. La normal del camino crítico no se entera de nada: sigue dando 0,907.
 
@@ -397,7 +397,7 @@ Hasta aquí, cada actividad se ha sorteado con la beta-PERT de sus tres tiempos.
 |:-|:-:|:-:|:-:|:-:|:-|
 | beta-PERT | 14,66 | 1,54 | 0,813 | 16,69 | B → E → I → J → K (0,53) |
 | beta clásica | 14,59 | 1,51 | 0,827 | 16,61 | B → E → I → J → K (0,53) |
-| normal truncada en 0 | 14,65 | 1,44 | 0,825 | 16,53 | B → E → I → J → K (0,49) |
+| normal truncada en 0 | 14,64 | 1,44 | 0,825 | 16,53 | B → E → I → J → K (0,49) |
 | lognormal | 14,66 | 1,54 | 0,824 | 16,68 | B → E → I → J → K (0,54) |
 | triangular | 16,49 | 2,04 | 0,439 | 19,20 | B → F → I → J → K (0,55) |
 | uniforme | 18,57 | 2,60 | 0,163 | 22,04 | B → F → I → J → K (0,63) |
@@ -446,7 +446,7 @@ Sube a 16,49 días, y P(≤ 16) baja a 0,439. En **Índices**, el camino más cr
 
 - Simular una red es sortear una duración para cada actividad, calcular las fechas, las holguras y la duración del proyecto, y repetirlo muchas veces. La misma semilla da siempre la misma simulación.
 - De la simulación se leen el histograma, la función de distribución y los **percentiles**: el percentil 90 es el plazo que se cumple el 90 % de las veces. En Mecánicas, 16,7 días, frente a los 15,94 de la normal.
-- Las cifras de una simulación son estimaciones: su error baja como 1/√n. Con 10 000 réplicas, una probabilidad se conoce con ± 0,01 como mucho. Cerca de 0 o de 1, el intervalo de Wilson; con 0 casos en n réplicas independientes, el límite superior unilateral al 95 % es aproximadamente 3/n (la regla del tres). Ese error es el de la simulación, no el de los supuestos del modelo.
+- Las cifras de una simulación son estimaciones: su error baja como 1/√n. Con 10 000 réplicas, una probabilidad se conoce con ± 0,01 como mucho (al 95 %). Cerca de 0 o de 1, el intervalo de Wilson; con 0 casos en n réplicas independientes, el límite superior unilateral al 95 % es aproximadamente 3/n (la regla del tres). Ese error es el de la simulación, no el de los supuestos del modelo.
 - La **criticidad** de una actividad es la probabilidad de que esté en un camino crítico. Dice dónde compensa acortar: acortar un poco δ una actividad de criticidad c baja la duración esperada en torno a c·δ, con duraciones continuas (con empates frecuentes, como en las discretas, la cuenta cambia).
 - La **crucialidad** es la correlación entre la duración de la actividad y la del proyecto. Señala dónde puede compensar reducir la incertidumbre; para saber cuánto, se simula el escenario con la incertidumbre reducida. Hacen falta las dos: una actividad fija puede ser crítica siempre y tener crucialidad 0.
 - La curva que se elige para cada actividad cambia la respuesta, a veces mucho más que la fusión de caminos. Los tres tiempos tienen que interpretarse con la curva que tenía en mente quien los dio.

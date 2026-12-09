@@ -8,7 +8,7 @@ A book for learning to plan projects with networks, with activities on the [Proj
 
 **Read it:** https://josemagalan.github.io/project-network-lab-book/
 
-> **En español.** *Proyectos a la vista* es un libro para aprender a planificar proyectos con redes PERT, CPM y ROY, con actividades sobre el portal Project Network Lab. Está pensado para el grado en ingeniería, y sus secciones avanzadas sirven también para el máster. Es un borrador completo (versión 0.8) en revisión. La primera parte va de la tabla de precedencias al Montecarlo, con un caso de principio a fin y las extensiones; la segunda es una guía del portal para el profesorado. Se escribe con Quarto (`quarto render`), y `comprobaciones/` contrasta cada enlace y cada cifra con el portal. La edición inglesa vendrá después: los comentarios `<!-- EN: … -->` de los capítulos marcan lo que allí se reescribe o se cita de otra forma. Este README sigue en inglés.
+> **En español.** *Proyectos a la vista* es un libro para aprender a planificar proyectos con redes PERT, CPM y ROY, con actividades sobre el portal Project Network Lab. Está pensado para el grado en ingeniería, y sus secciones avanzadas sirven también para el máster. Es un borrador completo (versión 0.8) en revisión. La primera parte va de la tabla de precedencias al Montecarlo, con un caso de principio a fin y las extensiones; la segunda es una guía del portal para el profesorado. Se escribe con Quarto (`quarto render`), y `comprobaciones/` contrasta cada enlace y unas cifras de referencia con el portal. La edición inglesa vendrá después: los comentarios `<!-- EN: … -->` de los capítulos marcan lo que allí se reescribe o se cita de otra forma. Este README sigue en inglés.
 
 ## Structure
 
@@ -40,7 +40,7 @@ node comprobaciones/html.cjs
 node comprobaciones/comprobar.cjs
 ```
 
-The PDF edition is built from the same sources by `pdf/generar.py`, the generator of *Evolución a la vista* adapted to this book. It prints the web version in Chromium with a print style sheet that puts the solutions at the end of each chapter, adds the cover, credits and an index with page numbers, and checks the result. While the book is under review, the PDF comes out as a draft and without a DOI. Requirements and instructions are in [`pdf/LEEME.md`](pdf/LEEME.md) (in Spanish).
+The PDF edition is built from the same sources by `pdf/generar.py`, the generator of *Evolución a la vista* adapted to this book. It prints the web version in Chromium with a print style sheet that puts the solutions at the end of each chapter, adds the cover, credits and a table of contents with page numbers, and checks the result. While the book is under review, the PDF comes out as a draft and without a DOI. Requirements and instructions are in [`pdf/LEEME.md`](pdf/LEEME.md) (in Spanish).
 
 The book’s own figures are in `figuras/`, next to the script that generates each one. The SVG and PNG files are versioned, so building the book does not require running the scripts. The [vector cover](figuras/portada.svg) appears on the book’s home page. Its [editable script](figuras/portada.py) also generates a [landscape version](figuras/portada-horizontal.svg); the [cover notes](figuras/portada.md) explain how to regenerate it and its license.
 

@@ -14,6 +14,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 - `step` cuenta **desde 0**: `step=11` es el «Paso 12» del contador.
 - Los textos (una tabla propia, un enunciado propio, los costes o los recursos) van **empaquetados**: no se escriben a mano, sino que se copian del portal.
 - **Límites.** La dirección admite unos 8000 caracteres. En una tabla propia del taller, cada nombre admite hasta 80 caracteres, cada duración 12 y cada lista de precedencias 200; un enunciado propio, 3000. Lo que pase de ahí se corta, sin aviso, al recargar o compartir.
+- Las tablas recogen los parámetros que usan los enlaces del libro y los que conviene conocer para escribir uno; el portal guarda otros (posiciones del dibujo, estados intermedios) que escribe solo y no se listan.
 - Los enlaces de este libro llevan siempre `nota=en`, porque el libro usa la notación anglosajona (la comprobación del libro lo exige).<!-- EN: reescribir: en inglés es el valor por defecto; los enlaces lo llevan igual, para no depender de él -->
 
 ## Parámetros comunes {#sec-direcciones-comunes}
@@ -54,7 +55,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 | Parámetro | Valores | Qué hace |
 |:--|:--|:--|
 | `xk` | `calc`, `roy`, `pert`, `det`, `tcl`, `mc`, `lag` | El tipo: Cálculo, Construir el ROY, Construir el PERT, Detective, Probabilidad (TCL), Montecarlo o Desfases |
-| `lv` | `easy`, `medium`, `hard`, `custom` | El nivel |
+| `lv` | `easy`, `medium`, `hard`, `custom` | El nivel (`custom`, el nivel a medida, lleva sus parámetros empaquetados en `gp`, que escribe el portal) |
 | `sd` | número | La semilla |
 | `gv` | número | La versión del generador con la que se hizo el enlace (sección -@sec-portal-enlace) |
 | `lgv` | número | En Desfases, la versión de su propio generador |
@@ -121,7 +122,7 @@ El examen, `examen.html`, tiene sus propios parámetros, detrás de `#`:
 | `lang`, `nota` | como en el laboratorio | El idioma y la notación |
 | `ep` | partes separadas por `-`: `stmt`, `roy`, `pert`, `det`, `times`, `floats`, `minDummy`, `succ`, `tcl`, `read`, `disc`, `rep`, `lag` | Las partes del examen (por defecto, `times-floats`) |
 | `lv`, `sd`, `em` | nivel; número; número | El nivel, la semilla y cuántos modelos |
-| `eq` | `parte.apartado`, separados por `-` | Los apartados que se quitan, como `floats.sf` |
+| `eq` | `parte.apartado`, separados por `-` | Los apartados que cambian respecto a la propuesta: se quitan (`floats.sf`) o, en «La otra ruta», se ponen (`tcl.route`) |
 | `ee`, `et` | un ejemplo del portal, `own`; empaquetado | El proyecto del modelo A: un ejemplo o una tabla propia |
 | `dv` | `s`, `o`, `r` | El documento a la vista: enunciado, solución o rúbrica |
 | `ed` | `aon`, `aoa` | En la parte del detective, la red: ROY (por defecto) o PERT |

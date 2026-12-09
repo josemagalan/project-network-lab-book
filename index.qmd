@@ -6,7 +6,7 @@
 
 Este libro enseña a planificar proyectos con redes: a pasar de un enunciado a una tabla de precedencias, a dibujar la red de dos maneras, la red ROY (actividad en nodo) y la red PERT (actividad en arco), a calcular fechas y holguras, y a estimar el riesgo de no cumplir un plazo cuando las duraciones son inciertas. Está pensado para estudiantes de grado en ingeniería que cursan organización o dirección de proyectos, y sus secciones avanzadas sirven también para el máster.
 
-**Empieza por el [capítulo «Proyectos, actividades y redes»](01-redes.qmd).** Sigue las secciones de nivel Básico (etiqueta [B]): al final de cada recorrido básico encontrarás su resumen y el enlace al capítulo siguiente.
+**Empieza por el [capítulo «Proyectos, actividades y redes»](01-redes.qmd).** Sigue las secciones con la etiqueta «Básico» («B» en el índice lateral): al final de cada recorrido básico encontrarás su resumen y el enlace al capítulo siguiente.
 
 **Qué hace falta saber.** Para los capítulos [](#sec-redes){.capitulo} a [](#sec-holguras){.capitulo} basta con sumar, restar y tomar máximos y mínimos. Los capítulos [](#sec-tres){.capitulo} a [](#sec-caso){.capitulo} usan probabilidad básica: media, varianza, la distribución normal y su tabla. Algunas secciones avanzadas (capítulos [](#sec-tiempos){.capitulo} y [](#sec-coste){.capitulo}) usan programación lineal.
 
@@ -21,7 +21,7 @@ Las actividades del libro se hacen con [Project Network Lab](https://josemagalan
 - **El laboratorio** (`cpm.html`) reúne las pestañas de trabajo: del enunciado a la tabla, la ruta guiada por las redes ROY y PERT, el taller para trabajar con una red propia, las extensiones, las duraciones inciertas y los ejercicios autocorregidos.
 - **El examen imprimible** (`examen.html`) y **los bancos de preguntas para Moodle** (`moodle.html`) son para el profesorado, y también **la página del profesorado** (`profesorado.html`): diez cosas que se pueden hacer con el portal, un guion de dos clases con el laboratorio y los errores frecuentes de los módulos M0 a M4.
 
-La ruta guiada se organiza en módulos, de M0 (del enunciado a la tabla) a M7 (Montecarlo e índices), que el capítulo [](#sec-portal){.capitulo} recorre uno a uno. Todas las pestañas guardan su estado en la dirección. Por eso cada ejemplo del libro abre el portal exactamente en la red y el paso que se están explicando.
+El laboratorio se organiza en ocho módulos, de M0 (del enunciado a la tabla) a M7 (Montecarlo e índices); el capítulo [](#sec-portal){.capitulo} dice en qué pestaña se trabaja cada uno. Todas las pestañas guardan su estado en la dirección. Por eso cada ejemplo del libro abre el portal exactamente en la red y el paso que se están explicando.
 
 ## Una red, dos lenguajes {.unnumbered #notacion}
 

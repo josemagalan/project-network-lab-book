@@ -6,7 +6,8 @@ como «post-render» del proyecto y solo toca el texto entre etiquetas, nunca at
 las páginas con <html lang="es">: en inglés, «y» es una variable («where y is…»).
 No cambia «y» ante diptongo (hie-, hia-, io-…: «y hierro», «y Iowa») ni ante siglas que empiezan
 por H, que se leen «hache» («y HI», holgura independiente), ni ante los nombres extranjeros con h
-aspirada de H_ASPIRADA («y Hillier»).
+aspirada de H_ASPIRADA («y Hillier») ni ante números romanos que no se leen «i» («I y II»). No toca una «y»
+seguida de una etiqueta («y <em>Interfaces</em>») ni las siglas con diptongo («y IA»): hoy no hay ninguna en el libro.
 """
 import os
 import re
@@ -14,7 +15,7 @@ import sys
 
 # Apellidos y nombres extranjeros con h aspirada, que piden «y» («Klastorin y Hillier»).
 H_ASPIRADA = ('Hillier', 'Hill', 'Higgins', 'Hing', 'Hironori', 'Hitchcock')
-PATRON = re.compile(r'(?<![\w-])y(\s+)(?!H[IÍ](?![a-záéíóúñ]))(?!(?:' + '|'.join(H_ASPIRADA) + r')\b)'
+PATRON = re.compile(r'(?<![\w-])y(\s+)(?!H[IÍ](?![a-záéíóúñ]))(?!(?:' + '|'.join(H_ASPIRADA) + r')\b)(?!(?:II|III|IV|IX)\b)'
                     r'(?=(?:[Hh])?[IiÍí](?![aeoáéóAEOÁÉÓ]))')
 TROZO = re.compile(r'(<(script|style|pre|code)\b.*?</\2>)|(<[^>]*>)|([^<]+)', re.S | re.I)
 

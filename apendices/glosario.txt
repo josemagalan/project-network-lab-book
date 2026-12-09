@@ -26,7 +26,7 @@ crítica neutra|neutral critical activity|\bneutral\b|||11
 criticidad|criticality index|criticality index|||9
 cronograma|schedule|\bschedule\b|||1
 crucialidad|cruciality index|cruciality|||9
-desfase|lag|\blag\b||retardo, posposición [@microsoft-retardo]|11
+desfase|lag|\blag\b||retardo, posposición [@microsoft-retardo]|1, 11
 diagrama de Gantt|Gantt chart|Gantt chart|||1
 dibujo progresivo|progressive drawing|progressive drawing|||4
 duración|duration|\bduration\b|||1
@@ -54,7 +54,7 @@ holgura de un suceso|event slack|event slack|||6
 holgura independiente (IF)|independent float|independent float|||6
 holgura libre (FF)|free float|free float|||6
 holgura total (TF)|total float, total slack|total float|||6
-hito|milestone|\bmilestone\b|||3, 11
+hito|milestone|\bmilestone\b|||3, 16
 índice de significación|significance index|significance index|||9
 intensificación|crashing|crashing|||12
 línea base del cronograma|schedule baseline||[@pmi2025, guía, p. 47]||10
@@ -62,7 +62,7 @@ matriz de encadenamiento|chain matrix|chain matrix|||5
 matriz de precedencias|precedence matrix|precedence matrix|||2
 media (tₑ)|mean|\bmean\b|||7
 nivel|level|\blevel\b|||3
-nivelar|resource smoothing (resource leveling en otros textos)|[Rr]esource smoothing|||13
+nivelar|resource smoothing|[Rr]esource smoothing|||13
 nodo|node|\bnode\b|||1, 3
 orden topológico|topological order|topological order|||3
 pasada hacia atrás|backward pass|backward pass|||5
@@ -72,9 +72,9 @@ percentil|percentile|percentile|||9
 perfil de un recurso|resource profile|resource profile||diagrama de cargas [@machuca1995, p. 349]|13
 pico|peak|\bpeak\b|||13
 plazo|deadline|deadline|||5, 8
-precedencia|precedence|\bprecedence\b||prelación (capítulo 3)|1, 2
+precedencia|precedence|\bprecedence\b||prelación (capítulos 2 y 3)|1, 2
 precedencia redundante|redundant precedence|redundant|||2
-predecesora|predecessor|predecessor||precedente (capítulos 2 y 4)|2
+predecesora|predecessor|predecessor||precedente (capítulos 2 y 4)|1, 2
 programar con recursos limitados|resource-constrained scheduling|resource-constrained|||13
 proyecto|project|\bproject\b|||1
 red|network|\bnetwork\b|||1
@@ -86,7 +86,7 @@ réplica|replication|\breplications?\b|||9
 reserva para contingencias|contingency reserve||[@pmi2025, guía, p. 60]||10
 semilla|seed|\bseed\b|||9
 simulación de Montecarlo|Monte Carlo simulation|Monte Carlo simulation|||9
-sucesora|successor|successor||posterior (capítulos 2 y 4)|2
+sucesora|successor|successor||posterior (capítulos 2 y 4)|1, 2
 suceso|event|\bevent\b||evento [@taha2012, p. 253]|1, 4
 suma de cuadrados|sum of squares|sum of squares|||13
 tabla de precedencias|precedence table|precedence table|||1, 2
@@ -106,12 +106,12 @@ paquete de trabajo|work package||[@demeulemeester2002, p. 15]||14
 valor ganado (EV)|earned value (EV)||[@pmi2025, guía, pp. 169 y 207]||14
 cronograma ganado (ES)|earned schedule (ES)||[@lipke2003]||14
 RCPSP estocástico|stochastic resource-constrained project scheduling problem (stochastic RCPSP)||[@demeulemeester2002, p. 559]||14
-actividad final|end activity|end activit|||1
-actividad inicial|start activity|start activit|||1
+actividad final|end activity|end activit|||2, 3
+actividad inicial|start activity|start activit|||2, 3
 cierre transitivo|transitive closure|transitive closure|||2
 reducción transitiva|transitive reduction|transitive reduction|||2
 tabla depurada|cleaned table|cleaned table|||2
 método del camino crítico (CPM)|critical path method (CPM)|\bCPM\b|||1
-PERT (método)|program evaluation and review technique (PERT)|program evaluation|||1, 7
+PERT (método)|program evaluation and review technique (PERT)|\bPERT\b|||1, 7
 método de los potenciales (MPM)|Metra potential method (MPM)|Metra|||1
 tipos de prelación (convergente, divergente)|path convergence, path divergence||[@pmi2025, guía, p. 127]||3

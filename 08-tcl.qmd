@@ -8,7 +8,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 - calcular la probabilidad de cumplir un plazo con la normal del camino crítico de las medias, y el plazo que corresponde a una probabilidad;
 - explicar por qué se usa una normal y qué tres aproximaciones hace el cálculo;
 - explicar la fusión de caminos y por qué baja la probabilidad de cumplir el plazo, y calcularla con dos caminos independientes;
-- reconocer los otros límites del método (pocas actividades, asimetría y correlación) y distinguir la cota exacta del sesgo.
+- reconocer los otros límites del método (pocas actividades, asimetría y correlación) y distinguir la cota, que es exacta, del sesgo, que es una tendencia.
 :::
 
 ## La probabilidad de cumplir un plazo [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-tcl-plazo}
@@ -290,7 +290,7 @@ Tres lecturas:
 - **Casi todo es fusión.** La mayor parte de la caída aparece ya simulando con normales, sin cambiar la forma de las curvas.
 - **Compartir actividades amortigua la fusión.** Los caminos de Hillier y Lieberman comparten A, B y C, y se mueven juntos: el proyecto pierde poco. Las dos rutas de Klastorin no comparten nada, y pierde mucho.
 
-La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, las medias de las actividades son mayores (capítulo [](#sec-tres){.capitulo}): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo [](#sec-montecarlo){.capitulo} permite elegir la curva de cada actividad.
+La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, la media sube en las actividades con la cola a la derecha, que son la mayoría (capítulo [](#sec-tres){.capitulo}): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo [](#sec-montecarlo){.capitulo} permite elegir la curva de cada actividad.
 
 **Qué hacer con la normal.** Leerla como lo que es, la probabilidad de un solo camino. En un mismo modelo, la del proyecto nunca es mayor que la de ese camino, y por eso la normal suele quedar por encima de la real en cuanto hay caminos en paralelo. Pero no es una cota: la normal puede equivocarse por su cuenta en los dos sentidos (en «Pocas actividades», 0,500 frente a 0,596). Además, mirar los caminos casi críticos y su varianza, no solo el crítico, sobre todo donde se juntan muchos [@schonberger1981, pp. 69–70]; reservar un margen en el plazo; y, si la decisión importa, simular.
 

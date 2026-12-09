@@ -124,6 +124,11 @@ function comprobarEnlaces(dir, lista) {
     if (!fs.existsSync(path.join(dir, pagina))) { anotar('error', `el portal no tiene ${pagina}: ${url}`, archivo, linea); continue; }
     const lang = u.searchParams.get('lang');
     if (lang && !['es', 'en'].includes(lang)) anotar('error', `idioma desconocido (${lang}): ${url}`, archivo, linea);
+    // Sin «#», la página decide sola la notación (y el examen, la semilla): en español, la de los apuntes.
+    if (!u.hash && ['cpm.html', 'moodle.html', 'examen.html'].includes(pagina) && (lang || 'es') !== 'en') {
+      anotar('error', `sin nota: en español el portal abre la notación de los apuntes, no ES · EF · LS · LF (añadir #lang=es&nota=en): ${url}`, archivo, linea);
+      continue;
+    }
     if (u.hash && pagina === 'examen.html') {
       // examen.html tiene su propio estado (js/exam-app.js): decode avisa de cualquier clave o valor que no vale.
       const { warning } = require(path.join(dir, 'js', 'exam-app.js')).decode(u.hash);

@@ -106,7 +106,7 @@ En los ejemplos del libro y del portal, a y b son los **extremos** de la curva: 
 
 ![La beta-PERT de F (a = 2, m = 3, b = 9) con la duración más probable, la mediana y la media. La zona sombreada es la probabilidad de terminar en 3 días o antes. Figura propia, generada con `figuras/07-media-mediana.py`; las cifras salen del núcleo del portal.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curva con un pico en 3 y una cola larga hacia la derecha, entre 2 y 9 días. Tres líneas verticales: más probable, 3; mediana, 3,64, de trazos; y media, 3,83. El área bajo la curva entre 2 y 3 está sombreada y marcada con un 28 %. A la derecha, P(F ≤ 3) = 0,28, P(F ≤ media) = 0,56 y P(F ≤ mediana) = 0,50."}
 
-Con el ejemplo de Nicholas y Steyn, una actividad de 3, 5 y 13 días [@nicholas2012, p. 248], la probabilidad de terminar en la media o antes es del 55 % con la beta-PERT, y no del 50 %. El portal las da en las dos últimas filas de la tabla de comparación del apartado «Tres tiempos» (sección -@sec-tres-betas), y en el capítulo [](#sec-montecarlo){.capitulo} se pueden ver simulando.
+Con el ejemplo de Nicholas y Steyn, una actividad de 3, 5 y 13 días [@nicholas2012, p. 248], la probabilidad de terminar en la media o antes es del 55 % con la beta-PERT, y no del 50 %. El portal da estas probabilidades en las dos últimas filas de la tabla de comparación del apartado «Tres tiempos» (sección -@sec-tres-betas), y en el capítulo [](#sec-montecarlo){.capitulo} se pueden ver simulando.
 
 **Errores frecuentes.** El paso a paso del portal reconoce tres, y te avisa si escribes uno de estos valores:
 

@@ -3,7 +3,7 @@
 Lee la tabla tbl-asignatura-itinerarios de 20-asignatura.qmd, para que la figura no se separe de ella, y marca para
 cada familia y cada capítulo de teoría (1 a 14):
 
-- círculo lleno: el recorrido básico entero del capítulo es imprescindible («3 [B]», o un intervalo «1 [B] a 10 [B]»);
+- círculo lleno: el recorrido básico entero del capítulo es imprescindible («3 [B]», o un intervalo «1 [B] a 13 [B]»);
 - medio círculo: solo algunas secciones son imprescindibles («5.1–5.3», «13.4»);
 - círculo vacío: el capítulo, o parte de él, es recomendable u opcional.
 
