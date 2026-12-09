@@ -1,4 +1,8 @@
-# Genera el libro con Quarto, comprueba el HTML y lo publica en GitHub Pages.
+# Genera las dos ediciones del libro con Quarto, comprueba el HTML y las publica juntas en GitHub Pages.
+# La española sale en la raíz del sitio (_book/) y la inglesa en /en/ (_book/en/, de en/_quarto.yml), en ese orden:
+# quarto render vacía _book/ entero, y la inglesa carga los recursos compartidos de la raíz (../estilos.css, ../vendor/).
+# La inglesa se publica solo con «edicion-publicada: true» en en/_quarto.yml (T6 de la traducción); mientras tanto se
+# genera y se comprueba igual, y queda para revisarla como artefacto del flujo («edicion-inglesa», 14 días).
 # Requisito (una sola vez): Settings → Pages → Build and deployment → Source: «GitHub Actions».
 name: Publicar el libro
 
@@ -28,10 +32,33 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.10.19
-      - name: Generar el libro
+      - name: Generar la edición española
         run: quarto render
-      - name: Comprobar el HTML (enlaces, anclas, textos alternativos, recorrido básico)
+      - name: Comprobar el HTML de la edición española (enlaces, anclas, textos alternativos, recorrido básico)
         run: node comprobaciones/html.cjs
+      - name: Generar la edición inglesa
+        run: quarto render en
+      - name: Comprobar el HTML de la edición inglesa (lo mismo y las anclas de la española)
+        run: node comprobaciones/html.cjs en
+      - name: ¿Se publica la edición inglesa?
+        id: en
+        run: |
+          if grep -Eq '^edicion-publicada:[[:space:]]*true\b' en/_quarto.yml; then
+            echo "publicar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=false" >> "$GITHUB_OUTPUT"
+            echo "La edición inglesa se genera y se comprueba, pero no se publica (edicion-publicada: false en en/_quarto.yml)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Guardar la edición inglesa sin publicar, para revisarla
+        if: steps.en.outputs.publicar != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: edicion-inglesa
+          path: _book/
+          retention-days: 14
+      - name: Quitar la edición inglesa del sitio que se publica
+        if: steps.en.outputs.publicar != 'true'
+        run: rm -rf _book/en
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:

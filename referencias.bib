@@ -2,13 +2,13 @@
 % Cada entrada se coteja con la fuente antes de citarla; el cotejo se anota en el capítulo que la usa.
 % La bibliografía de partida está en el portal: 02-DOCS/wiki/product/referencias.md.
 %
-% EN (edición inglesa, R4): campos en español que hay que dar en inglés si se comparte este archivo:
-%   ects2015 (author «Comisión Europea» → European Commission; publisher → Publications Office of the European Union),
-%   lee1975 (type «Tesis de máster» → Master's thesis), anderson2001 (edition «edición abreviada» → abridged ed.),
-%   pmisp y aacepsp (howpublished «Página de la certificación» → Certification page),
-%   pmi2015curriculum (howpublished «Elaboradas por…» → Prepared by…), pmi2025 y fondahl1962 (note).
-%   Las anotaciones (annote) no salen en la lista y se quedan en español. El estilo (vendor/csl/apa.csl) está
-%   adaptado al español: la edición inglesa necesita el APA original.
+% EN (edición inglesa): este es el único archivo que se mantiene a mano. filtros/bib-en.py genera en/referencias-en.bib
+%   en cada render de la edición inglesa: pasa al inglés los campos en español (tabla CAMPOS: ects2015, lee1975,
+%   anderson2001, pmisp, aacepsp, pmi2015curriculum, pmi2025, fondahl1962, hillier2010, taha2012, microsoft-retardo),
+%   añade el título traducido entre corchetes a las obras que no están en inglés (TITULOS) y las entradas que solo usa
+%   la edición inglesa (NUEVAS). Si se cambia uno de esos campos aquí, o se añade una entrada con texto en español en un
+%   campo que sale en la lista, el guion falla hasta que se ponen al día sus tablas. Las anotaciones (annote) no salen
+%   en la lista y se quedan en español. La edición inglesa usa el APA original (vendor/csl/apa-en.csl).
 
 % ---------- Capítulo 1 (cotejadas el 2026-11-25 con los PDF de memoria/bibliografía) ----------
 

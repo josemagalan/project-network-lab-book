@@ -2,12 +2,15 @@
 
 Las etiquetas de nivel llevan el nombre largo y la sigla (Básico + B), y el CSS muestra uno u otro.
 En search.json, Quarto concatena los dos («BásicoB»). Este script se ejecuta como «post-render»
-y deja solo el nombre largo. No toca las páginas.
+y deja solo el nombre largo. No toca las páginas. Sirve a las dos ediciones: quita las siglas de los dos idiomas
+(filtros/textos.json; en inglés, «BasicB»).
 """
 import json
 import os
 
-CAMBIOS = (('BásicoB', 'Básico'), ('AvanzadoA', 'Avanzado'), ('Para saber más+', 'Para saber más'))
+from proyecto import textos
+
+CAMBIOS = tuple((largo + corto, largo) for lengua in ('es', 'en') for largo, corto in textos(lengua)['niveles'].values())
 
 
 def limpiar(valor):

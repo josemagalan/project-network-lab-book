@@ -18,6 +18,10 @@ A book for learning to plan projects with networks, with activities on the [Proj
 
 The Spanish edition comes first. The English edition will be a translation of it: passages that have to be rewritten rather than translated, and sources cited from a Spanish translation, carry an HTML comment `<!-- EN: … -->` saying what to do.
 
+## The English edition (in progress)
+
+*Projects Made Visible* lives in `en/`, a second Quarto project with the same file names and the same `sec-…` anchors. It shares the filters, checks, styles and vendored libraries with the Spanish edition, and is built after it into `_book/en/`, which is published as `/en/` of the same site once `edicion-publicada` in `en/_quarto.yml` is set to `true`. Until then the workflow builds and checks it and keeps it as a downloadable artifact. Its bibliography (`en/referencias-en.bib`) is generated from `referencias.bib` by `filtros/bib-en.py`, with the original APA style (`vendor/csl/apa-en.csl`). The chapters in `en/` start as copies of the Spanish ones with the portal links already switched to English (`traduccion/en-enlaces.py`) and are translated in place. Figures without an English version yet are copied from `figuras/` at build time (`filtros/figuras-en.py`). See [`traduccion/LEEME.md`](traduccion/LEEME.md) (in Spanish).
+
 ## How it is made
 
 - A [Quarto](https://quarto.org) book (`_quarto.yml`); each chapter is a `.qmd` file.
@@ -28,7 +32,7 @@ The Spanish edition comes first. The English edition will be a translation of it
 - The bibliography is in `referencias.bib`, with an APA style adapted to Spanish (`vendor/csl/`).
 - Display formulas are written in LaTeX (`$$ … $$`), drawn by KaTeX on the page and also usable for a PDF. When printing, `estilos.css` (`@media print`) keeps only the text and `imprimir.js` opens the folded solutions.
 - KaTeX is served locally (`vendor/katex/`). The only external request from the page is the visit counter (GoatCounter, without cookies).
-- On a push to `main`, GitHub Actions builds the book, checks the HTML (`comprobaciones/html.cjs`) and publishes it on GitHub Pages (`.github/workflows/publish.yml`).
+- On a push to `main`, GitHub Actions builds both editions, checks the HTML (`comprobaciones/html.cjs`) and publishes them on GitHub Pages (`.github/workflows/publish.yml`).
 - `comprobaciones/comprobar.cjs` warns when the portal changes or when an address in the book asks for a state the portal does not accept. `.github/workflows/comprobar.yml` runs it on every push and every Monday (`comprobaciones/LEEME.md`).
 
 To build it locally you need Quarto (≥ 1.10), Python 3 and, for the checks, Node 22:
@@ -38,6 +42,9 @@ quarto render      # output in _book/
 quarto preview     # live preview that updates on save
 node comprobaciones/html.cjs
 node comprobaciones/comprobar.cjs
+quarto render en   # English edition, after the Spanish one: output in _book/en/
+node comprobaciones/html.cjs en
+node comprobaciones/comprobar.cjs en
 ```
 
 The PDF edition is built from the same sources by `pdf/generar.py`, the generator of *Evolución a la vista* adapted to this book. It prints the web version in Chromium with a print style sheet that puts the solutions at the end of each chapter, adds the cover, credits and a table of contents with page numbers, and checks the result. While the book is under review, the PDF comes out as a draft and without a DOI. Requirements and instructions are in [`pdf/LEEME.md`](pdf/LEEME.md) (in Spanish).
@@ -46,7 +53,7 @@ The book’s own figures are in `figuras/`, next to the script that generates ea
 
 ## Feedback
 
-Every page of the book has a “Send a comment about this page” link (in Spanish, «Enviar un comentario sobre esta página»). It opens a GitHub form (`.github/ISSUE_TEMPLATE/comentario.yml`) with the page, chapter and version already filled in.
+Every page of the book has a “Send a comment about this page” link (in Spanish, «Enviar un comentario sobre esta página»). It opens a GitHub form (`.github/ISSUE_TEMPLATE/comentario.yml`; from the English edition, `comment.yml`) with the page, chapter and version already filled in.
 
 ## Authors / Autores
 

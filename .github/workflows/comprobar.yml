@@ -1,4 +1,4 @@
-# Comprueba el libro frente a la versión actual del portal (comprobaciones/LEEME.md).
+# Comprueba las dos ediciones del libro frente a la versión actual del portal (comprobaciones/LEEME.md).
 # Va aparte de la publicación: si falla, avisa, pero no impide publicar.
 name: Comprobar el libro frente al portal
 
@@ -23,3 +23,6 @@ jobs:
           node-version: 22
       - name: Versión del portal y estados de las direcciones
         run: node comprobaciones/comprobar.cjs
+      - name: Edición inglesa (en/) - direcciones en inglés, apéndices y enlaces del portal
+        if: success() || failure()
+        run: node comprobaciones/comprobar.cjs en

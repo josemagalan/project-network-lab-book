@@ -1,0 +1,13 @@
+{
+  "_comentario": "Textos fijos que comparten varios guiones del libro (filtros/indices.py, filtros/busqueda.py, filtros/glosario.py y comprobaciones/html.cjs), por idioma del proyecto (lang: en _quarto.yml o en/_quarto.yml). Los capítulos tienen que escribir exactamente estos textos: las etiquetas de nivel de los encabezados ([[Basic]{.largo}[B]{.corto}]{.nivel .basico}), el principio de la frase que cierra el recorrido básico y el título de la segunda parte en _quarto.yml.",
+  "es": {
+    "niveles": {"basico": ["Básico", "B"], "avanzado": ["Avanzado", "A"], "saber-mas": ["Para saber más", "+"]},
+    "continuacion": ["Para seguir el recorrido básico,", "Aquí termina el recorrido básico"],
+    "parte_sin_niveles": "El portal en clase"
+  },
+  "en": {
+    "niveles": {"basico": ["Basic", "B"], "avanzado": ["Advanced", "A"], "saber-mas": ["Further reading", "+"]},
+    "continuacion": ["To follow the basic track,", "The basic track ends here"],
+    "parte_sin_niveles": "The portal in class"
+  }
+}

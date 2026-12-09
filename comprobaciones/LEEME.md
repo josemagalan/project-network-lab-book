@@ -19,11 +19,23 @@ Los ejemplos del libro abren el portal [Project Network Lab](https://josemagalan
 
 4. **Enlaces del portal al libro.** El portal guarda en `js/core/booklinks.js` el archivo, el número y el título de cada capítulo al que enlaza, y el ancla y el título de cada sección (`libro-en-portal.cjs`). Falla si alguno ya no coincide con los `.qmd`: al renombrar una sección o un capítulo enlazado, hay que cambiar también el mapa del portal.
 
-`.github/workflows/comprobar.yml` lo ejecuta en cada *push* y *pull request*, cada lunes y a mano. No bloquea la publicación.
+`.github/workflows/comprobar.yml` lo ejecuta, para las dos ediciones, en cada *push* y *pull request*, cada lunes y a mano. No bloquea la publicación.
 
 En local: `node comprobaciones/comprobar.cjs` (con `--sin-versiones`, solo las direcciones; con `PNL_PORTAL=/ruta/al/portal`, usa esa copia en lugar de clonar).
 
 Al volver a comprobar el portal: repetir los ejemplos afectados, actualizar `revisado` en `portal.json` y explicar en `comentario` qué ha cambiado.
+
+## La edición inglesa (`en/`)
+
+Las dos comprobaciones aceptan el idioma: `node comprobaciones/comprobar.cjs en` y `node comprobaciones/html.cjs en` (después de generar las dos ediciones). En inglés:
+
+- las direcciones del portal llevan `lang=en` (ninguna `lang=es`; la portada y el profesorado, `?lang=en`) y `nota=en`, aunque en inglés ya sea el valor por defecto;
+- los apéndices se comprueban sobre `en/a-notaciones.qmd` y `en/c-direcciones.qmd`; el glosario es el mismo `apendices/glosario.txt`, cotejado con el portal en inglés;
+- el mapa del portal al libro se comprueba con `EDITIONS.en` de `js/core/booklinks.js` cuando exista (T6);
+- el HTML de `_book/en/` tiene las mismas páginas y las mismas anclas que el español y no enlaza páginas de la edición española;
+- la versión del portal y las cifras no dependen del idioma: solo se comprueban con la española.
+
+`traduccion/LEEME.md` explica los guiones de la traducción.
 
 ## El HTML generado (`html.cjs`)
 
@@ -32,6 +44,8 @@ Comprueba archivos y anclas locales, identificadores duplicados, referencias sin
 ```bash
 quarto render
 node comprobaciones/html.cjs
+quarto render en
+node comprobaciones/html.cjs en
 ```
 
-`.github/workflows/publish.yml` lo ejecuta antes de publicar: si falla, no se publica.
+`.github/workflows/publish.yml` lo ejecuta antes de publicar, en las dos ediciones: si falla, no se publica.

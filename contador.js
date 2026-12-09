@@ -19,7 +19,7 @@
       // El total llega como texto con separadores en inglés («1,234»): se lee como número y se escribe en el idioma del libro.
       var cifras = String(d && d.count != null ? d.count : '').replace(/[^\d]/g, '');
       if (!cifras || cifras === '0') return;
-      var n = Number(cifras).toLocaleString(es ? 'es-ES' : 'en-GB');
+      var n = Number(cifras).toLocaleString(es ? 'es-ES' : 'en-US');
       var a = document.createElement('a');
       a.href = PANEL;
       a.target = '_blank';

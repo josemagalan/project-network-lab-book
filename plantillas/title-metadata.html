@@ -1,10 +1,11 @@
-<!-- Datos normalizados por Quarto; el parcial nativo conserva enlaces y ORCID. -->
+<!-- Datos normalizados por Quarto; el parcial nativo conserva enlaces y ORCID. Los textos propios salen de
+     libro-textos (filiacion, correspondencia) en _quarto.yml y en/_quarto.yml, uno por edición. -->
 $if(by-author)$
 <div class="libro-autoria">
   <div class="quarto-title-meta-heading" id="autores-titulo">$labels.authors$</div>
   <ul class="autores-lista" role="list" aria-labelledby="autores-titulo">
   $for(by-author)$
-    <li class="autor">$_title-meta-author.html()$<sup class="autor-referencias">$for(by-author.affiliations)$<a href="#filiacion-$it.number$" aria-label="Filiación $it.number$: $it.name$">$it.number$</a>$sep$,$endfor$$if(by-author.attributes.corresponding)$<a href="#correspondencia-$by-author.number$" aria-label="Autor de correspondencia">*</a>$endif$</sup></li>
+    <li class="autor">$_title-meta-author.html()$<sup class="autor-referencias">$for(by-author.affiliations)$<a href="#filiacion-$it.number$" aria-label="$libro-textos.filiacion$ $it.number$: $it.name$">$it.number$</a>$sep$,$endfor$$if(by-author.attributes.corresponding)$<a href="#correspondencia-$by-author.number$" aria-label="$libro-textos.correspondencia$">*</a>$endif$</sup></li>
   $endfor$
   </ul>
   $if(by-affiliation)$
@@ -17,7 +18,7 @@ $if(by-author)$
   $endif$
   $for(by-author)$
   $if(by-author.attributes.corresponding)$
-  <p class="autor-correspondencia" id="correspondencia-$by-author.number$"><sup>*</sup> Autor de correspondencia.</p>
+  <p class="autor-correspondencia" id="correspondencia-$by-author.number$"><sup>*</sup> $libro-textos.correspondencia$.</p>
   $endif$
   $endfor$
 </div>

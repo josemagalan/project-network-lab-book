@@ -10,8 +10,10 @@
 
 **/*.quarto_ipynb
 
-# Numeración que calcula filtros/indices.py en cada render
+# Numeración que calcula filtros/indices.py en cada render (en las dos ediciones)
 /_numeracion.json
+/en/_numeracion.json
+/en/.quarto/
 
 # Documentos del proceso (decisiones, guía de redacción, sesiones): se quedan en el equipo del autor
 /memoria/

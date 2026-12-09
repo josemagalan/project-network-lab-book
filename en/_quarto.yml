@@ -1,0 +1,170 @@
+# Edición inglesa del libro: «Projects Made Visible» (claude/plan-traduccion.md, T1; decisión 1 del autor, 9-12-2026).
+# Un proyecto de Quarto aparte, en en/, con los mismos nombres de archivo y las mismas anclas sec-… que el español. Comparte
+# con él filtros/, comprobaciones/, vendor/, estilos.css, plantillas/ y los guiones (comentarios.js, imprimir.js, contador.js).
+# Sale en _book/en/ y se publica en /en/ del mismo sitio; las páginas cargan los recursos compartidos de la raíz (../).
+# Generar: primero el español (quarto render, en la raíz; vacía _book/) y después este (quarto render en, o cd en && quarto render).
+# Los .qmd de en/ salen de traduccion/en-enlaces.py --sembrar (copias del español con los enlaces del portal en inglés) y se
+# traducen en su sitio (T4). Las figuras que aún no tienen versión inglesa las copia del español filtros/figuras-en.py (T3).
+project:
+  type: book
+  output-dir: ../_book/en
+  pre-render:
+    - python3 ../filtros/figuras-en.py   # copia de ../figuras/ las figuras sin versión inglesa (en/figuras/.gitignore)
+    - python3 ../filtros/bib-en.py       # genera referencias-en.bib a partir de ../referencias.bib
+    - python3 ../filtros/indices.py      # _numeracion.json, indice.qmd y actividades.qmd, en inglés
+    - python3 ../filtros/glosario.py     # apendices/_glosario.md, inglés–español
+  post-render:
+    - python3 ../filtros/busqueda.py     # quita la sigla de nivel duplicada de los extractos de búsqueda
+  # Sin e-ante-i.py: solo actúa en páginas con lang="es".
+
+book:
+  title: "Projects Made Visible"
+  subtitle: "PERT, CPM and Network Diagrams in an Interactive Lab"
+  cover-image: figuras/portada.svg      # hasta T3, la portada española (filtros/figuras-en.py)
+  cover-image-alt: "Cover of Projects Made Visible. PERT, CPM and Network Diagrams in an Interactive Lab: a laboratory panel with a precedence table, the same network as activity-on-node and activity-on-arrow diagrams with the critical path in purple, a Gantt chart and the deadline risk."
+  favicon: ../favicon.svg
+  site-url: https://josemagalan.github.io/project-network-lab-book/en/
+  repo-url: https://github.com/josemagalan/project-network-lab-book
+  repo-branch: main
+  repo-subdir: en
+  repo-actions: [edit, source]
+  author:   # los mismos que en ../_quarto.yml; los nombres de las universidades y de los departamentos, como son
+    - name: José Manuel Galán
+      orcid: 0000-0003-3360-7602
+      corresponding: true
+      url: https://sites.google.com/site/josemagalan/
+      affiliations:
+        - name: Universidad de Burgos
+          department: Departamento de Ingeniería de Organización, Escuela Politécnica Superior
+          address: Edificio A1, Avda. Cantabria s/n
+          postal-code: "09006"
+          city: Burgos
+          country: Spain
+    - name: Silvia Díaz-de la Fuente
+      orcid: 0000-0002-5961-3368
+      url: https://produccioncientifica.usal.es/investigadores/2300823/detalle
+      affiliations:
+        - name: Universidad de Salamanca
+          department: Departamento de Cartografía e Ingeniería del Terreno, Escuela Politécnica Superior de Ávila
+          address: Hornos Caleros 50
+          postal-code: "05003"
+          city: Ávila
+          country: Spain
+    - name: Virginia Ahedo
+      orcid: 0000-0002-9812-388X
+      url: https://investigacion.ubu.es/investigadores/34947/detalle
+      affiliations:
+        - name: Universidad de Burgos
+          department: Departamento de Ingeniería de Organización, Escuela Politécnica Superior
+          address: Edificio A1, Avda. Cantabria s/n
+          postal-code: "09006"
+          city: Burgos
+          country: Spain
+    - name: María Pereda
+      orcid: 0000-0002-6151-1176
+      url: https://portalcientifico.upm.es/es/ipublic/researcher/331932
+      affiliations:
+        - name: Universidad Politécnica de Madrid
+          department: Grupo de investigación Ingeniería de Organización y Logística (IOL), Escuela Técnica Superior de Ingenieros Industriales
+          address: C/ José Gutiérrez Abascal 2
+          postal-code: "28006"
+          city: Madrid
+          country: Spain
+        - name: Grupo Interdisciplinar de Sistemas Complejos
+          city: Madrid
+          country: Spain
+    - name: José Ignacio Santos
+      orcid: 0000-0002-6653-043X
+      url: https://investigacion.ubu.es/investigadores/35543/detalle
+      affiliations:
+        - name: Universidad de Burgos
+          department: Departamento de Ingeniería de Organización, Escuela Politécnica Superior
+          address: Edificio A1, Avda. Cantabria s/n
+          postal-code: "09006"
+          city: Burgos
+          country: Spain
+  page-footer:
+    center: "Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code: [MIT](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE) · [Comments and contact](https://josemagalan.github.io/project-network-lab-book/en/avisos.html#contacto)"
+  language: en
+  chapters:
+    - index.qmd
+    - indice.qmd            # generado por ../filtros/indices.py
+    - part: "Theory and practice"
+      chapters:
+        - 01-redes.qmd
+        - 02-enunciado.qmd
+        - 03-roy.qmd
+        - 04-pert.qmd
+        - 05-tiempos.qmd
+        - 06-holguras.qmd
+        - 07-tres-tiempos.qmd
+        - 08-tcl.qmd
+        - 09-montecarlo.qmd
+        - 10-caso.qmd
+        - 11-desfases.qmd
+        - 12-coste-tiempo.qmd
+        - 13-recursos.qmd
+        - 14-recapitulacion.qmd
+    - part: "The portal in class"     # Parte II, sin niveles: el mismo nombre que parte_sin_niveles en ../filtros/textos.json
+      chapters:
+        - 15-portal.qmd
+        - 16-taller.qmd
+        - 17-ejercicios.qmd
+        - 18-examen.qmd
+        - 19-moodle.qmd
+        - 20-asignatura.qmd
+  appendices:
+    - a-notaciones.qmd
+    - b-glosario.qmd        # la tabla la genera ../filtros/glosario.py (apendices/_glosario.md), del inglés al español
+    - c-direcciones.qmd
+    - referencias.qmd
+    - actividades.qmd       # generado por ../filtros/indices.py
+    - avisos.qmd
+
+lang: en
+libro-version: "0.1"                          # borrador de la traducción; las dos ediciones pasan a 1.0 en T6
+libro-revision: "December 9, 2026"            # fecha de la última revisión; cambiarla con cada versión
+portal-url: https://josemagalan.github.io/project-network-lab/
+edicion-publicada: false                      # false: .github/workflows/publish.yml la genera y la comprueba, pero no la publica en /en/ (T6)
+libro-textos:                                 # textos de ../plantillas/title-metadata.html
+  filiacion: "Affiliation"
+  correspondencia: "Corresponding author"
+
+language:
+  search-submit-button-title: "Search the book"
+  search-label: "Search the book"
+  search-text-placeholder: "Search the book"
+  code-tools-source-code: "Book repository"
+bibliography: referencias-en.bib          # generado por ../filtros/bib-en.py a partir de ../referencias.bib; no se edita a mano
+csl: ../vendor/csl/apa-en.csl             # APA 7.ª ed. original de CSL, con la etiqueta del capítulo (../vendor/csl/LEEME.md)
+link-citations: true
+
+filters:
+  - ../filtros/numeracion.lua
+  - ../filtros/version.lua
+  - ../filtros/sin-en.lua       # quita los comentarios <!-- EN: … --> que queden
+
+crossref:
+  fig-title: Figure
+  tbl-title: Table
+  title-delim: "."
+
+format:
+  html:
+    theme: default
+    css: ../estilos.css
+    template-partials:
+      - ../plantillas/title-metadata.html
+    include-after-body:   # los guiones de la raíz del sitio; eligen los textos por el idioma de la página
+      text: |
+        <script src="../comentarios.js"></script>
+        <script src="../imprimir.js"></script>
+        <script data-goatcounter="https://josemagalan.goatcounter.com/count" data-goatcounter-settings='{"path": "/project-network-lab-book/"}' async src="https://gc.zgo.at/count.js"></script>
+        <script src="../contador.js"></script>
+    html-math-method:
+      method: katex
+      url: "../vendor/katex/"
+    toc: true
+    toc-title: "On this page"
+    number-sections: true
+    number-depth: 2

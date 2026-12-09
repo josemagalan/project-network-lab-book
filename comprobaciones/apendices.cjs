@@ -1,6 +1,7 @@
 'use strict';
 /*
- * Comprobación de los apéndices frente al portal (D037). La usa comprobar.cjs con la misma copia del portal.
+ * Comprobación de los apéndices frente al portal (D037). La usa comprobar.cjs con la misma copia del portal, para la
+ * edición española (raiz = la raíz del repositorio) o la inglesa (raiz = en/). glosario.txt es uno para las dos (repo).
  * - Notaciones (a-notaciones.qmd): cada sigla de NOTATION y EVENT_NOTATION (js/i18n.js) y de ES_NAME (js/core/gpr.js)
  *   tiene que estar en una fila «| anglosajona | española |» de las tablas del apéndice.
  * - Glosario (apendices/glosario.txt): el texto del tercer campo de cada término (una expresión regular) tiene que
@@ -21,7 +22,7 @@ function textosIngles(dir) {
   return { I, texto: salida.join('\n') };
 }
 
-module.exports = function comprobarApendices(raiz, dir, anotar) {
+module.exports = function comprobarApendices(raiz, dir, anotar, repo = raiz) {
   let I; let texto;
   try { ({ I, texto } = textosIngles(dir)); } catch (e) { anotar('error', `no se pudieron leer los textos del portal: ${e.message}`); return; }
   // Notaciones
@@ -46,7 +47,7 @@ module.exports = function comprobarApendices(raiz, dir, anotar) {
   }
   // Glosario
   const glos = 'apendices/glosario.txt';
-  const lineas = fs.readFileSync(path.join(raiz, glos), 'utf8').split('\n');
+  const lineas = fs.readFileSync(path.join(repo, glos), 'utf8').split('\n');
   let buscados = 0; let faltan = 0;
   lineas.forEach((l, i) => {
     if (!l.trim() || l.startsWith('#')) return;

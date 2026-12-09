@@ -1,0 +1,38 @@
+# English edition (en/): comentarios.js opens this form from the pages in English. Same fields (ids) as comentario.yml.
+name: Comment on the book (English edition)
+description: A typo, a result that does not match the book, a usability problem or a suggestion.
+labels: ["comentario"]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Type of comment
+      options:
+        - Typo or error in the text
+        - The result does not match the book
+        - Usability problem (link, button, portal, search)
+        - Suggestion
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Page
+      description: Filled in automatically if you come from the link in the book.
+      placeholder: https://josemagalan.github.io/project-network-lab-book/en/…
+  - type: input
+    id: capitulo
+    attributes:
+      label: Chapter or section
+  - type: input
+    id: version
+    attributes:
+      label: Book version
+      description: It is shown on the home page.
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: What you saw
+      description: If a result does not match, say what you expected, what you got and, if you can, the portal address.
+    validations:
+      required: true

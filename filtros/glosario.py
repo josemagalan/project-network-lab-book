@@ -4,13 +4,22 @@ glosario.txt tiene una línea por término, con seis campos separados por «|»:
 el portal en inglés (lo usa comprobaciones/comprobar.cjs), fuente del inglés si no es el portal, otras formas en
 español con su fuente, y capítulo. Escribe apendices/_glosario.md, ordenado alfabéticamente por el término (sin tener
 en cuenta tildes ni mayúsculas). Solo reescribe el archivo si cambia.
+
+Sirve a las dos ediciones (filtros/proyecto.py). glosario.txt es uno solo, el de la raíz; la tabla se escribe en el
+apendices/ del proyecto que ejecuta el guion. En la edición inglesa (en/) el glosario va del inglés al español
+(decisión 3 de claude/plan-traduccion.md): ordenado por el término inglés, con su fuente si no es el portal, el
+término español y las otras formas en español, con «(capítulo N)» como «(chapter N)».
 """
 import os
+import re
 import unicodedata
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORIGEN = os.path.join(RAIZ, 'apendices', 'glosario.txt')
-DESTINO = os.path.join(RAIZ, 'apendices', '_glosario.md')
+from proyecto import RAIZ as RAIZ_REPO, idioma, proyecto
+
+PROYECTO = proyecto()
+IDIOMA = idioma(PROYECTO)
+ORIGEN = os.path.join(RAIZ_REPO, 'apendices', 'glosario.txt')
+DESTINO = os.path.join(PROYECTO, 'apendices', '_glosario.md')
 AVISO = ('<!-- Archivo generado por filtros/glosario.py a partir de apendices/glosario.txt. '
          'No lo edites a mano: cambia glosario.txt. -->')
 
@@ -31,7 +40,18 @@ def leer():
             if len(campos) != 6:
                 raise SystemExit(f'glosario.py: la línea {n} de glosario.txt tiene {len(campos)} campos, no 6')
             filas.append(dict(zip(('es', 'en', 'buscar', 'fuente', 'otras', 'cap'), campos)))
-    return sorted(filas, key=lambda f: clave(f['es']))
+    return sorted(filas, key=lambda f: clave(f['en' if IDIOMA == 'en' else 'es']))
+
+
+def tabla_en(filas):
+    o = [AVISO, '', '| Term | Spanish | Other Spanish forms | Ch. |', '|:--|:--|:--|:-:|']
+    for f in filas:
+        ingles = f"*{f['en']}*" + (f" {f['fuente']}" if f['fuente'] else '')
+        otras = re.sub(r'\(capítulo(s?) ([^)]*)\)', lambda m: f"(chapter{m.group(1)} {m.group(2).replace(' y ', ' and ')})",
+                       f['otras'])
+        o.append(f"| {ingles} | {f['es']} | {otras or '—'} | {f['cap']} |")
+    o += ['', f': English–Spanish glossary ({len(filas)} terms). {{#tbl-glosario}}']
+    return '\n'.join(o) + '\n'
 
 
 def tabla(filas):
@@ -44,16 +64,17 @@ def tabla(filas):
 
 
 def main():
-    texto = tabla(leer())
+    texto = (tabla_en if IDIOMA == 'en' else tabla)(leer())
     try:
         with open(DESTINO, encoding='utf-8') as fh:
             if fh.read() == texto:
                 return
     except FileNotFoundError:
         pass
+    os.makedirs(os.path.dirname(DESTINO), exist_ok=True)
     with open(DESTINO, 'w', encoding='utf-8') as fh:
         fh.write(texto)
-    print('glosario.py: apendices/_glosario.md actualizado')
+    print(f'glosario.py: {os.path.relpath(DESTINO, RAIZ_REPO)} actualizado')
 
 
 if __name__ == '__main__':

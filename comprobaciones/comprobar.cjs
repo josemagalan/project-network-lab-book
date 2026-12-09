@@ -19,6 +19,12 @@
  * Uso: node comprobaciones/comprobar.cjs                 (necesita git y conexión)
  *      node comprobaciones/comprobar.cjs --sin-versiones  (solo los enlaces)
  *      PNL_PORTAL=/ruta/al/portal node comprobaciones/comprobar.cjs   (usa una copia local)
+ *      node comprobaciones/comprobar.cjs en               (la edición inglesa, en/)
+ *
+ * Edición inglesa (en): los mismos enlaces, apéndices y mapa del portal, sobre los .qmd de en/. Las direcciones llevan
+ * lang=en (ninguna lang=es; la portada y el profesorado, ?lang=en) y nota=en, aunque en inglés ya sea el valor por
+ * defecto: así no dependen de él. La versión del portal y las cifras no dependen del idioma y se comprueban solo con
+ * la española.
  * Salida: anotaciones de GitHub Actions (::error:: / ::warning:: / ::notice::) y un resumen.
  */
 'use strict';
@@ -27,13 +33,16 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const RAIZ = path.resolve(__dirname, '..');
+const REPO = path.resolve(__dirname, '..');
+const IDIOMA = process.argv.slice(2).includes('en') ? 'en' : 'es';
+const RAIZ = IDIOMA === 'en' ? path.join(REPO, 'en') : REPO;     // carpeta de los .qmd de la edición
 const MANIFIESTO = JSON.parse(fs.readFileSync(path.join(__dirname, 'portal.json'), 'utf8'));
-const SIN_VERSIONES = process.argv.includes('--sin-versiones');
+const SIN_VERSIONES = process.argv.includes('--sin-versiones') || IDIOMA === 'en';
 const resumen = [];
 let errores = 0;
 
 function anotar(nivel, texto, archivo, linea) {
+  if (archivo && IDIOMA === 'en' && !archivo.startsWith('en/') && !archivo.startsWith('apendices/')) archivo = `en/${archivo}`;
   const donde = archivo ? ` file=${archivo}${linea ? ',line=' + linea : ''}` : '';
   console.log(`::${nivel}${donde}::${texto}`);
   resumen.push(`- **${nivel}**: ${texto}${archivo ? ` (${archivo}${linea ? ':' + linea : ''})` : ''}`);
@@ -124,6 +133,16 @@ function comprobarEnlaces(dir, lista) {
     if (!fs.existsSync(path.join(dir, pagina))) { anotar('error', `el portal no tiene ${pagina}: ${url}`, archivo, linea); continue; }
     const lang = u.searchParams.get('lang');
     if (lang && !['es', 'en'].includes(lang)) anotar('error', `idioma desconocido (${lang}): ${url}`, archivo, linea);
+    if (IDIOMA === 'en') {
+      // En la edición inglesa, todas en inglés y con la notación escrita.
+      const h = new URLSearchParams(u.hash.slice(1));
+      const idioma = h.get('lang') || lang;
+      if (idioma !== 'en') { anotar('error', `la edición inglesa enlaza el portal ${idioma ? `con lang=${idioma}` : 'sin idioma'} (lang=en; traduccion/en-enlaces.py): ${url}`, archivo, linea); continue; }
+      if (['cpm.html', 'moodle.html', 'examen.html'].includes(pagina) && !h.has('nota')) {
+        anotar('error', `sin nota: aunque en inglés el portal ya abre ES · EF · LS · LF, el libro la escribe (añadir nota=en): ${url}`, archivo, linea);
+        continue;
+      }
+    }
     // Sin «#», la página decide sola la notación (y el examen, la semilla): en español, la de los apuntes.
     if (!u.hash && ['cpm.html', 'moodle.html', 'examen.html'].includes(pagina) && (lang || 'es') !== 'en') {
       anotar('error', `sin nota: en español el portal abre la notación de los apuntes, no ES · EF · LS · LF (añadir #lang=es&nota=en): ${url}`, archivo, linea);
@@ -190,15 +209,16 @@ try {
   anotar('error', `no se pudo obtener el portal: ${e.message}`);
 }
 if (dir) {
+  if (IDIOMA === 'en') anotar('notice', 'edición inglesa (en/): la versión del portal y las cifras se comprueban con la española');
   if (!SIN_VERSIONES && !process.env.PNL_PORTAL) comprobarVersion(dir, usan, usadas);
   comprobarEnlaces(dir, lista);
-  require('./apendices.cjs')(RAIZ, dir, anotar);
-  require('./cifras.cjs')(dir, anotar);
-  require('./libro-en-portal.cjs')(RAIZ, dir, anotar);
+  require('./apendices.cjs')(RAIZ, dir, anotar, REPO);
+  if (IDIOMA === 'es') require('./cifras.cjs')(dir, anotar);
+  require('./libro-en-portal.cjs')(RAIZ, dir, anotar, IDIOMA);
 }
 
 if (process.env.GITHUB_STEP_SUMMARY) {
-  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Comprobaciones frente al portal\n\n${resumen.join('\n')}\n`);
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Comprobaciones frente al portal${IDIOMA === 'en' ? ' (edición inglesa)' : ''}\n\n${resumen.join('\n')}\n`);
 }
 console.log(`\n${errores ? `${errores} error(es)` : 'Sin errores'}.`);
 process.exit(errores ? 1 : 0);

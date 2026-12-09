@@ -200,6 +200,9 @@ main .katex-display {
 .csl-entry {
   overflow-wrap: anywhere;
 }
+/* Título traducido entre corchetes de una obra que no está en inglés, en redonda aunque el título vaya en cursiva
+   (APA 7). Lo escribe filtros/bib-en.py en la edición inglesa como {\textup{[…]}}. */
+.csl-entry .upright { font-style: normal; }
 
 /* Acceso al SVG original para leer rótulos con el zoom del navegador. */
 a.ampliar-figura { display: inline-block; margin: 0 0 1rem; font-size: 0.9rem; }
