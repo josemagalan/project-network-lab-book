@@ -21,6 +21,7 @@ Uso (desde la raíz del libro):
   PNL_PORTAL=/ruta/al/portal …                  además comprueba que los nombres ingleses de la tabla que vienen del
                                                 portal siguen siendo los del portal (js/core/statements.js, stochex.js, resex.js)
 """
+import json
 import os
 import re
 import shutil
@@ -138,6 +139,11 @@ def traducir_wr(valor, avisar):
     return js_form(';'.join(':'.join(p) for p in partes)) if cambiado else valor
 
 
+# Los enunciados propios (own=) ya traducidos y subrayados de nuevo: {own español: own inglés}, de en-enunciados.cjs
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'en-enunciados.json'), encoding='utf-8') as _fh:
+    ENUNCIADOS = json.load(_fh)
+
+
 def convertir_url(url, avisar):
     base, sep, hash_ = url.partition('#')
     pagina, _, consulta = base[len(PORTAL):].partition('?')
@@ -160,7 +166,10 @@ def convertir_url(url, avisar):
             elif clave == 'wr':
                 piezas[i] = 'wr=' + traducir_wr(valor, avisar)
             elif clave == 'own':
-                avisar('enunciado propio (own=): rehacerlo en «Prepare a statement» con el enunciado traducido (cap. 16)')
+                if valor in ENUNCIADOS:
+                    piezas[i] = 'own=' + ENUNCIADOS[valor]
+                elif valor not in ENUNCIADOS.values():
+                    avisar('enunciado propio (own=) sin versión inglesa: añadirlo a traduccion/en-enunciados.cjs y pasarlo')
         nueva += '#' + '&'.join(piezas)
     return nueva
 

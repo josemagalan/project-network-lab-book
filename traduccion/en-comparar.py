@@ -4,8 +4,8 @@
 Lo que la traducción no puede cambiar, y lo que no puede quedar del español. Para cada archivo:
 
 Errores (hay que corregirlos):
-- las direcciones del portal: las mismas, en el mismo orden, que en la versión de en/ del último commit (ya pasadas
-  al inglés por traduccion/en-enlaces.py); se compara la lista entera, carácter a carácter;
+- las direcciones del portal: las del español, en el mismo orden, pasadas al inglés con traduccion/en-enlaces.py
+  (convertir_url, con sus tablas de nombres y de enunciados propios); se compara la lista entera, carácter a carácter;
 - los identificadores ({#sec-…}, #ejemplo-…, #fig-…, #tbl-…, #eq-…) y las referencias cruzadas (@fig-…, @sec-…,
   [](#…), [](archivo.qmd#…)): los mismos que en el español;
 - la estructura: los encabezados por nivel, los bloques ::: con sus clases e identificadores (sin el título), los
@@ -25,11 +25,13 @@ Sale con 1 si hay errores.
 import json
 import os
 import re
-import subprocess
 import sys
 from collections import Counter
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import importlib  # noqa: E402
+enlaces = importlib.import_module('en-enlaces')
 PORTAL = re.compile(r'https://josemagalan\.github\.io/project-network-lab/[^\s)\]"\'>]*')
 with open(os.path.join(RAIZ, 'filtros', 'textos.json'), encoding='utf-8') as fh:
     TEXTOS = json.load(fh)
@@ -94,13 +96,6 @@ def parece_espanol(parrafo):
     return es >= 4 and es > 2 * en
 
 
-def en_commit(rel):
-    try:
-        return subprocess.run(['git', 'show', f'HEAD:{rel}'], cwd=RAIZ, capture_output=True, text=True, check=True).stdout
-    except subprocess.CalledProcessError:
-        return None
-
-
 def comparar(rel):
     nombre = os.path.basename(rel)
     with open(os.path.join(RAIZ, nombre), encoding='utf-8') as fh:
@@ -109,8 +104,7 @@ def comparar(rel):
         en = fh.read()
     errores, avisos = [], []
     # Direcciones del portal
-    antes = en_commit(rel)
-    base = PORTAL.findall(antes if antes is not None else es)
+    base = [enlaces.convertir_url(u, lambda m: None) for u in PORTAL.findall(es)]
     ahora = PORTAL.findall(en)
     if base != ahora:
         if len(base) != len(ahora):

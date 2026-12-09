@@ -15,7 +15,16 @@
 
 ## `en-enlaces.py` (T2)
 
-Pasa las direcciones del portal de `en/*.qmd` al inglés: `lang=es` → `lang=en`, `?lang=en` en la portada y el profesorado, y los nombres de las actividades de `t=` y de los recursos de `wr=` con su tabla `NOMBRES` (los del portal, comprobables con `PNL_PORTAL`, y los de la jornada del cap. 16 y la máquina de Electrona, que son solo del libro). El resto de la dirección queda igual, byte a byte. Lo que no sabe resolver lo apunta en `en/notas/enlaces.md`: hoy, los dos enlaces `own=` del cap. 16, que se rehacen a mano en «Prepare a statement» con el enunciado traducido (después de T4).
+Pasa las direcciones del portal de `en/*.qmd` al inglés: `lang=es` → `lang=en`, `?lang=en` en la portada y el profesorado, y los nombres de las actividades de `t=` y de los recursos de `wr=` con su tabla `NOMBRES` (los del portal, comprobables con `PNL_PORTAL`, y los de la jornada del cap. 16 y la máquina de Electrona, que son solo del libro). El resto de la dirección queda igual, byte a byte. Los enunciados propios (`own=`, los dos enlaces de la jornada del cap. 16) los cambia por su versión inglesa con la tabla `traduccion/en-enunciados.json`. Lo que no sabe resolver lo apunta en `en/notas/enlaces.md`.
+
+## `en-enunciados.cjs` (T6)
+
+Rehace en inglés los dos enlaces `own=` del cap. 16 con el código del propio portal: toma los españoles, pone el enunciado de `en/16-taller.qmd` (el bloque «> The school is organizing…»), vuelve a subrayar los 18 fragmentos sobre las palabras inglesas (lista `FRAGMENTOS`), pone los nombres ingleses en las tablas, lo valida con `statement.validate` y escribe `traduccion/en-enunciados.json`. Si cambia el enunciado inglés o el español, se pasa de nuevo y después `en-enlaces.py`; `figuras/16-capturas.cjs` lleva el primer enlace copiado en `PREP_EN`.
+
+```bash
+PNL_PORTAL=../project-network-lab node traduccion/en-enunciados.cjs
+python3 traduccion/en-enlaces.py
+```
 
 ```bash
 python3 traduccion/en-enlaces.py --sembrar    # copia a en/ los .qmd que falten y convierte los enlaces
@@ -55,4 +64,4 @@ PNL_LANG=en NODE_PATH=… PLAYWRIGHT_BROWSERS_PATH=… node 05-capturas.cjs   # 
 python3 ../filtros/figuras-en.py en --lista   # las que siguen siendo copias del español
 ```
 
-Siguen siendo copias, a propósito, las seis imágenes de archivo (Clark, Polaris, Priestley, el casino, Metropolis, Ulam y von Neumann), `09-boleto.svg` y `11-gantt.png`, que no tienen texto, y `16-preparar.png`, que espera a los dos enlaces `own=` del cap. 16: cuando estén, `PNL_PREP_EN=<estado de «Prepare a statement»> PNL_LANG=en node 16-capturas.cjs`. `15-portada.png` muestra hoy «Read the book (in Spanish)»: se repite en T6, cuando el portal enlace la edición inglesa.
+Siguen siendo copias, a propósito, las seis imágenes de archivo (Clark, Polaris, Priestley, el casino, Metropolis, Ulam y von Neumann), `09-boleto.svg` y `11-gantt.png`, que no tienen texto. `15-portada.png` muestra hoy «Read the book (in Spanish)»: se repite en T6, cuando el portal enlace la edición inglesa.
