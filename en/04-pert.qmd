@@ -345,7 +345,7 @@ Kim proposed a heuristic method for systematically identifying the dummies of an
 - **One to many.** If several one-to-one dummies leave an activity toward successors with the same predecessors, they are replaced by a single one.
 - **Many to many.** If both of the previous situations occur at once, one dummy is enough for all of them [@kim2008, p. 741].
 
-Kim deliberately allows several start and end events, to leave out uniqueness dummies and focus on dependency dummies [@kim2008, p. 740]; the portal merges them into one and adds the uniqueness dummies, as in the other networks.
+Kim deliberately allows several start and end events, to leave out uniqueness dummies (his *naming dummies*) and focus on dependency dummies (his *logical dummies*) [@kim2008, p. 740]; the portal merges them into one and adds the uniqueness dummies, as in the other networks.
 
 ::: {.callout-tip .ejemplo #ejemplo-pert-kim title="Reproducible example · Mecánicas del Sureste, with Kim"}
 **Data.** The table of Mecánicas del Sureste, with the successors of each activity: A {E}; B {E, F, G}; C {G}; D {K}; E {H, I}; F {H, I}; G {I}; H {K}; I {J}; J {K}.
