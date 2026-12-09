@@ -19,7 +19,7 @@ In Chapter [](#sec-redes){.capitulo} we saw the activity-on-node network of Mec�
 
 - Each **activity** is a **node**: a box with its name and its duration.
 - Each **immediate precedence** in the table is an **arrow**, from the predecessor to the successor.
-- Two more nodes are added, **Start** and **End**. They are milestones, not work: they last 0. Start is joined to all the start activities, those with no predecessors, and all the end activities, those with no successors, are joined to End.
+- Two more nodes are added, **Start** and **End**. They are milestones, not work: their duration is 0. Start is joined to all the start activities, those with no predecessors, and all the end activities, those with no successors, are joined to End.
 - No other node or arrow is needed. Unlike the activity-on-arrow network, the activity-on-node network needs no dummies.
 
 Start and End are only essential when there are several start activities or several end activities: that way the network has a single beginning and a single end, which is where the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} start and finish. The portal always draws them, for uniformity.
@@ -63,7 +63,7 @@ Applied to a node, these blocks say how many arrows come in and how many go out:
 
 ![The four building blocks of an activity-on-node network. Original figure, generated with `figuras/03-prelaciones.py`.](figuras/03-prelaciones.svg){#fig-roy-prelaciones fig-alt="Four panels with boxes and arrows from left to right. Linear: A goes to B. Convergent: A and B go to C. Divergent: A goes to B and to C. Convergent-divergent: A goes to C and to D, and B also goes to C and to D, with two arrows that cross."}
 
-These blocks are not a matter of vocabulary. The PMI guide calls an activity with several predecessors **path convergence** and one with several successors **path divergence**, and warns that they carry the most risk: a convergent activity can be delayed by any of its predecessors, and a divergent one delays all its successors [@pmi2025, guide, p. 127]. Convergence will come up again in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}, when durations are uncertain.
+These blocks are more than a curiosity of vocabulary. The PMI guide speaks of **path convergence** when an activity has several predecessors and of **path divergence** when it has several successors, and warns that they carry the most risk: a convergent activity can be delayed by any of its predecessors, and a divergent one delays all its successors [@pmi2025, guide, p. 127]. Convergence will come up again in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}, when durations are uncertain.
 
 To classify the nodes, we will not count the arrows from Start or to End: they belong to the network, not to the project.
 
@@ -105,7 +105,7 @@ Look at the arrows **D → E** and **H → F**: they skip a column. An arrow lik
 
 **The topological order.** Reading the network column by column gives a list of the activities in which each one appears after all its predecessors: A, D, B, C, H, E, F, G. A list like that is called a **topological order**. It is the first thing the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} do: to calculate when an activity can start, all its predecessors must have been calculated first, and the topological order guarantees that they have.
 
-The topological order is not unique. Within a column the order does not matter, and sometimes an activity from a later column can be moved forward: A, B, C, D, E, G, H, F is also a topological order of the lab move, because H only waits for D, and F for E and H.
+The topological order is not unique. Within a column the order does not matter, and sometimes an activity from a later column can be moved earlier: A, B, C, D, E, G, H, F is also a topological order of the lab move, because H only waits for D, and F for E and H.
 
 :::: {.callout-note .ejercicio #ejercicio-roy-niveles title="Exercise · The levels of Mecánicas del Sureste"}
 Calculate the level of each activity of Mecánicas del Sureste (predecessor table from Chapter [](#sec-enunciado){.capitulo}) and compare it with the columns in Figure -@fig-redes-roy.
@@ -143,7 +143,7 @@ The comparison is made, as in Chapter [](#sec-enunciado){.capitulo}, by what the
 - **Joins with Start and End:** “Activity A has no predecessors: it starts from Start”, “Activity A has predecessors: it does not start from Start”, and the same with End.
 - **Redundancy warning:** “The arc A → C is already implied by A → B → C: it is redundant, but costs nothing”.
 
-That the comparison is by what both imply has a consequence. If an arrow is missing but another path joins the two activities, the checker does not say it is missing: that other path makes some activity wait for another without the table asking for it, and the error is a **false precedence** on one of its arrows. “Missing precedence” only appears when no path joins the two activities.
+Comparing by what the two imply has one consequence. If an arrow is missing but another path joins the two activities, the checker does not say it is missing: that other path makes some activity wait for another without the table asking for it, and the error is a **false precedence** on one of its arrows. “Missing precedence” only appears when no path joins the two activities.
 
 As with the table, a redundant arrow is a **warning**, not an error: the network still says the same as the table. The other problems are errors, because they change the project.
 
@@ -198,9 +198,9 @@ To follow the basic track, continue with [Chapter “The activity-on-arrow netwo
 
 ## Topological order and layered drawing [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-roy-topologico}
 
-A topological order **exists if and only if there are no cycles**, that is, if the network is a directed acyclic graph or DAG (Section -@sec-enunciado-transitiva). If the network has a cycle, none of its activities can go first: each one waits for another in the cycle, and there is no topological order. If there are no cycles, there is always at least one activity with no pending predecessors, because otherwise, going back through predecessors, we would pass through an activity already seen again, and that would be a cycle. That activity is put first, removed from the network, and the process is repeated.
+A topological order **exists if and only if there are no cycles**, that is, if the network is a directed acyclic graph or DAG (Section -@sec-enunciado-transitiva). If the network has a cycle, none of its activities can go first: each one waits for another in the cycle, and there is no topological order. If there are no cycles, there is always at least one activity with no pending predecessors, because otherwise, going back from predecessor to predecessor, we would eventually return to an activity already seen, and that would be a cycle. That activity is put first, removed from the network, and the process is repeated.
 
-That reasoning is an algorithm, and Kahn published it in 1962 with activity-on-arrow networks precisely in mind. He explained that, in the calculation of such a network, sorting it topologically was the hardest part from a computational point of view, and that the manual solution, numbering the events so that the numbers increase along every path, became unmanageable in large networks that are revised periodically [@kahn1962, p. 558]. His method keeps count of how many predecessors each element has left: those that reach 0 go into the sorted list, and their output takes one predecessor off each of their successors [@kahn1962, p. 559]. With it, he estimated that an activity-on-arrow network of 30,000 activities could be sorted in less than an hour on an IBM 7090 [@kahn1962, p. 558].
+That reasoning is an algorithm, and Kahn published it in 1962 with PERT networks precisely in mind. He explained that, in the calculation of such a network, sorting it topologically was the hardest part from a computational point of view, and that the manual solution, numbering the events so that the numbers increase along every path, became unmanageable in large networks that are revised periodically [@kahn1962, p. 558]. His method keeps count of how many predecessors each element has left: those that reach 0 go into the sorted list, and removing them takes one predecessor off each of their successors [@kahn1962, p. 559]. With it, he estimated that an activity-on-arrow network of 30,000 activities could be sorted in less than an hour on an IBM 7090 [@kahn1962, p. 558].
 
 ```
 for each activity X: count[X] ← number of predecessors of X
@@ -213,13 +213,13 @@ while ready is not empty:
 if the order does not have all the activities: there is a cycle
 ```
 
-In the language of graphs, the algorithm does two things at once: if the graph is a DAG, it sorts it; if it is not, it finds out, because the activities of a cycle never reach a count of 0.
+In the language of graphs, the algorithm does two things at once: if the graph is a DAG, it sorts it; if it is not, it detects that, because the activities of a cycle never reach a count of 0.
 
-The portal uses this method with a tie-break: when several activities are ready, it takes out first the one with the smallest name. That way, the same project always gives the same order, the first in alphabetical order of all the possible ones. The levels come out of the same pass: each activity takes 1 plus the highest level of its predecessors, which have already been calculated.
+The portal uses this method with a tie-break: when several activities are ready, it removes first the one whose name comes first alphabetically. That way, the same project always gives the same order, the alphabetically first of all the possible ones. The levels come out of the same pass: each activity takes 1 plus the highest level of its predecessors, which have already been calculated.
 
 A consequence: if the rows and columns of the matrix in Chapter [](#sec-enunciado){.capitulo} are sorted in topological order, all the marks fall on one side of the diagonal. The matrix is **triangular**, and that is only possible if there are no cycles.
 
-**Layered drawing.** Placing the nodes in columns is not enough for the network to read well: within each column, the order of the nodes decides how many arrows cross. Sugiyama, Tagawa, and Toda (1981) proposed a four-step method for drawing these hierarchies, and gave as an example project networks, which a project's engineers need to see every day [@sugiyama1981, p. 110]:
+**Layered drawing.** Placing the nodes in columns is not enough for the network to read well: within each column, the order of the nodes decides how many arrows cross. Sugiyama, Tagawa, and Toda (1981) proposed a four-step method for drawing these hierarchies, and gave as an example PERT networks, which a project's engineers need to see every day [@sugiyama1981, p. 110]:
 
 1. Each node is assigned a level, and each arrow that skips levels is split with **dummy vertices**, one at each intermediate level.
 2. The nodes of each level are reordered to reduce arrow crossings. One of their methods, the **barycentric** method, places each node according to the average position of its neighbors in the adjacent level.
@@ -229,7 +229,7 @@ A consequence: if the rows and columns of the matrix in Chapter [](#sec-enunciad
 The portal follows this idea. In Figure -@fig-roy-mudanza, the arrow D → E makes a detour below the column of B, C, and H: it passes through a dummy vertex that has its own lane, so as not to cross behind a box. In layered drawing, these vertices are a drawing tool, not activities: they have nothing to do with the dummies of the activity-on-arrow network.
 
 :::: {.callout-note .ejercicio #ejercicio-roy-kahn title="Exercise · Kahn by hand"}
-Apply Kahn's algorithm to the lab move, always taking out first the activity with the smallest name, as the portal does.
+Apply Kahn's algorithm to the lab move, always removing first the activity whose name comes first alphabetically, as the portal does.
 
 1. What order comes out?
 2. Compare it with the column order of Section -@sec-roy-niveles. Are both valid?
@@ -247,7 +247,7 @@ Apply Kahn's algorithm to the lab move, always taking out first the activity wit
 **Beyond finish-to-start.** In the activity-on-node network, an arrow joins two activities and nothing else. That is why it is easy to give it a label saying what type of relationship it is: start-to-start, finish-to-finish, with a lag of two days… The nodes do not change. In the activity-on-arrow network, on the other hand, the arrows are the activities, and a relationship other than finish-to-start forces you to split activities or add events and dummies. That flexibility is one of the advantages of the node network, and it is the subject of Chapter [](#sec-desfases){.capitulo}.
 
 ::: {.callout-note .mas-portal title="More in the portal"}
-- **Build the AON**, in the Exercises tab: the portal generates a new table and corrects your network. In Exam mode, the correction appears when you hand in, with a mark.
+- **Build the AON**, in the Exercises tab: the portal generates a new table and marks your network. In Exam mode, the marking appears when you hand in, with a score.
 - **Detective**, in the same tab: choose the activity-on-node network and the type of errors (in the network, in the calculations, or all). The calculation errors are in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}.
 - **Workshop:** type or paste your own table and get its activity-on-node network. The workshop's **AON challenge** view lets you draw it and check it.
 :::

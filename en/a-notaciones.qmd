@@ -14,18 +14,18 @@ This appendix gathers the notations of the book and of the portal. The book uses
 | Free float | FF | HL | FF = min ES of the successors − EF | 6 |
 | Independent float | IF | HI | IF = max (0, min ES of the successors − max LF of the predecessors − d) | 6 |
 | Safety float | SF | HS | SF = LF − max LF of the predecessors − d | 6 |
-| Earliest event time | TE | tᵢ | Longest sum of durations from the initial event | 5 |
-| Latest event time | TL | tᵢ* | Project duration (or deadline) minus the longest sum of durations from the event to the final event | 5 |
+| Earliest event time | TE | tᵢ | Longest sum of durations from the start event | 5 |
+| Latest event time | TL | tᵢ* | Project duration (or deadline) minus the longest sum of durations from the event to the end event | 5 |
 
-: The portal's two notations. d is the duration of the activity. In the Spanish notation, the same letter is used for activities and events: the context tells which. Event slack is TL − TE, with no symbol of its own. {#tbl-notaciones-tiempos}
+: The portal's two notations. d is the duration of the activity. In the Spanish notation, the same letter is used for activities and events: the context tells which. Event slack is TL − TE, with no symbol of its own. HT, HL, HI, and HS are the initials of *holgura total*, *libre*, *independiente*, and *de seguridad*. {#tbl-notaciones-tiempos}
 
-Dates are **instants**, measured from the start of the project at instant 0: an activity with ES = 0 and d = 3 occupies days 1, 2, and 3 (Chapter [](#sec-tiempos-fechas){.capitulo}).
+Dates are **points in time**, measured from the start of the project at time 0: an activity with ES = 0 and d = 3 occupies days 1, 2, and 3 (Chapter [](#sec-tiempos-fechas){.capitulo}).
 
-**Where the passes start.** The forward pass starts from Start at instant 0. The backward pass starts from End at the project duration, the largest EF, unless a deadline is given. With the duration, the critical activities are those with TF = 0, and free float never exceeds total float. With a deadline, all the total floats shift by the difference between the deadline and the duration, and the critical activities are those with the minimum total float, which is no longer 0; with a shorter deadline, some free float can exceed total float (Chapter [](#sec-holguras){.capitulo}). When a formula in this appendix says “the duration or the deadline”, it refers to this choice.
+**Where the passes start.** The forward pass starts from Start at time 0. The backward pass starts from End at the project duration, the largest EF, unless a deadline is given. With the duration, the critical activities are those with TF = 0, and free float never exceeds total float. With a deadline, all the total floats shift by the difference between the deadline and the duration, and the critical activities are those with the minimum total float, which is no longer 0; with a shorter deadline, some free float can exceed total float (Chapter [](#sec-holguras){.capitulo}). When a formula in this appendix says “the duration or the deadline,” it refers to this choice.
 
 ## The node boxes {#sec-notaciones-cajas}
 
-The portal draws each activity of the activity-on-node network in one of three formats, also in **Settings** (Figure [-@fig-notaciones-cajas]): the **7 fields** box (ES · d · EF on top, the activity in the middle, LS · TF · LF at the bottom), which is the one in this book; the **4 fields** box (the activity on top, ES on the left, LS on the right, and the duration at the bottom); and the **Compact** one (ES / d / LS above the node).
+The portal draws each activity of the activity-on-node network in one of three formats, also in **Settings** (Figure [-@fig-notaciones-cajas]): the 7-field box (**7 fields**: ES · d · EF on top, the activity in the middle, LS · TF · LF at the bottom), which is the one in this book; the 4-field box (**4 fields**: the activity on top, ES on the left, LS on the right, and the duration at the bottom); and the compact one (**Compact**: ES / d / LS above the node).
 
 ![The box of activity F of Mecánicas del Sureste in the portal's three formats. Original figure, generated with `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-notaciones-cajas fig-alt="Three panels with the same activity F of Mecánicas del Sureste. On the left, the 7-field box: on top 3, 3, and 6 (ES, d, and EF); in the middle, F; at the bottom 4, 1, and 7 (LS, TF, and LF). In the center, the 4-field box: F on top, 3 on the left (ES), 4 on the right (LS), and 3 at the bottom (duration). On the right, the compact node with 3/3/4 above it (ES, d, and LS)."}
 
@@ -53,12 +53,12 @@ In the book's notation, **FF** is both the finish-to-finish relationship and fre
 | α, β | Parameters of the beta-PERT | 7 |
 | α, γ | Exponents of the beta of Malcolm et al. (the parameters minus 1) | 7 |
 | tₑ | Mean of a duration: (a + 4m + b)/6 | 7 |
-| σ², σ | Variance and standard deviation of a duration or of a path; in the classical calculation, that of a duration is ((b − a)/6)² | 7 |
+| σ², σ | Variance and standard deviation of a duration or of a path; in the classic calculation, that of a duration is ((b − a)/6)² | 7 |
 | μ | Mean: of a duration (Chapter 7) and of the duration of a path or of the project (Chapter 8) | 7 |
 | T | Project duration (in Chapter [](#sec-coste){.capitulo}, the one required) | 9 |
-| z, Φ | Standardized value, z = (deadline − μ)/σ, and cumulative distribution function of the normal | 8 |
+| z, Φ | Standardized value, z = (deadline − μ)/σ, and cumulative distribution function of the normal distribution | 8 |
 | ρ | Correlation coefficient | 8 |
-| φ | Density function of the normal | 8 |
+| φ | Density function of the normal distribution | 8 |
 | c | Criticality index of an activity | 9 |
 | δ | The small amount by which an activity is shortened (criticality as a derivative) | 9 |
 | E[T] | Expected value of the project duration | 9 |

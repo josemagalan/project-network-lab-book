@@ -1,6 +1,6 @@
 # Working with your own network {#sec-taller}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), tabs [Workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en){target="_blank"} and [From statement to table](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&mm=prepare&st=own&nota=en){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), the [Workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en){target="_blank"} and [From statement to table](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&mm=prepare&st=own&nota=en){target="_blank"} tabs.
 
 ::: {.callout-note .para-que title="What it is for"}
 To bring the network from your notes, from an exam, or from a case of your own into the lab, and use it in its tabs. By the end you will know how to type or paste a table in the workshop, pass it on to the other tabs, prepare a statement with its solution, and share it all with a link.
@@ -23,7 +23,7 @@ The workshop is the tab for typing in any table and solving it with the same too
 5. Read the validation, on the right. **Errors** prevent the calculation: a cycle, a precedence that is not an activity in the table, a repeated or invalid identifier, a duration that is negative or not a number. **Warnings** do not: a redundant precedence is flagged as redundant, but it does not change the results (Chapter [](#sec-enunciado-validar){.capitulo}).
 6. With “The table is correct”, the buttons take the table to **Step by step** (the guided tour of Chapters [](#sec-roy){.capitulo} to [](#sec-holguras){.capitulo}, with the same steps and prediction mode), **Results**, **Compare methods**, and **Dummy challenge** (Chapter [](#sec-pert-comprobar){.capitulo}). Below are the AON and the AOA network, the matrix, the **AON challenge**, and “Export”.
 
-![The open day in the workshop, with the predecessors typed by hand and the successors computed; on the right, the validation: “The table is correct: 6 activities, duration 8”. Portal screenshot, generated with `figuras/16-capturas.cjs`.](figuras/16-taller.png){#fig-taller-tabla fig-alt="Workshop tab. At the top, Load an example, Clear, Practice from a statement (M0), and Random table with its level; below, folded, More options: paste, MS Project and ProjectLibre. A six-row table with Activity, Name, Duration, Predecessors, and computed Successors: A Define the program 2, no predecessors, successors B, C, E; B Book the hall 1, A; C Design the poster 3, A; D Send the invitations 2, B C; E Prepare the demonstrations 4, A; F Hold the open day 1, D E. On the right, in green, The table is correct: 6 activities, duration 8, with the buttons Step by step, Results, Compare methods, and Dummy challenge."}
+![The open day in the workshop, with the predecessors typed by hand and the successors computed; on the right, the validation: “The table is correct: 6 activities, duration 8”. Portal screenshot, generated with `figuras/16-capturas.cjs`.](figuras/16-taller.png){#fig-taller-tabla fig-alt="Workshop tab. At the top, Load an example, Clear, Practice from a statement (M0), and Random table with its level; below, collapsed, More options: paste, MS Project and ProjectLibre. A six-row table with Activity, Name, Duration, Predecessors, and computed Successors: A Define the program 2, no predecessors, successors B, C, E; B Book the hall 1, A; C Design the poster 3, A; D Send the invitations 2, B C; E Prepare the demonstrations 4, A; F Hold the open day 1, D E. On the right, in green, The table is correct: 6 activities, duration 8, with the buttons Step by step, Results, Compare methods, and Dummy challenge."}
 
 ::: {.callout-note .en-app title="In the portal · Workshop, “The open day in the workshop”"}
 [Open: the open day in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}
@@ -37,11 +37,11 @@ One, a uniqueness dummy: B and C both go from the end of A to the start of D.
 </details>
 :::
 
-There are a few limits, all with their message:
+There are a few limits, each with its own message:
 
 - at most **30 activities**;
 - identifiers of **1 to 4 letters or digits**; INI, FIN, START, END, and PRIN are reserved for the start and end nodes;
-- a table **without any duration** can be built, but not calculated: “Its activity-on-arrow network can be built; to compute times, enter every duration.” The step by step of the construction, the comparison, and the challenges still work.
+- a table **without any duration** can be built, but not calculated: “Its activity-on-arrow network can be built; to compute times, enter every duration.” The step-by-step construction, the comparison, and the challenges still work.
 
 Two more shortcuts. **Load an example** loads any of the portal's tables, and **Random table** loads a new table of the chosen level, like those in “Exercises”. After a random table, the browser's “Back” brings back the one you had before. After **Load an example** or **Clear**, it does not: the previous table is lost, so it is worth copying its link first.
 
@@ -73,7 +73,7 @@ A E F, the one with the larger variance: 64/36, against 0 for A C D F, whose dur
 :::
 
 ::: {.callout-caution .ojo title="Watch out"}
-Your own table **does not reach** “Exercises” or the Moodle banks, which generate their own tables from a seed. The printable exam does accept it, in “Your table”, with at most 16 activities: you type it, paste it from a spreadsheet, load it from a link of the workshop, of “Uncertain durations”, or of “Lags”, or open an .xml file. It is Form A of the exam; the other forms are generated tables (Chapter [](#sec-examen){.capitulo}).
+Your own table **does not reach** “Exercises” or the Moodle banks, which generate their own tables from a seed. The printable exam does accept it, in “Your table”, with at most 16 activities: you type it, paste it from a spreadsheet, load it from a workshop, “Uncertain durations”, or “Lags” link, or open an .xml file. It is Form A of the exam; the other forms are generated tables (Chapter [](#sec-examen){.capitulo}).
 :::
 
 ## A statement of your own {#sec-taller-enunciado}
@@ -83,7 +83,7 @@ Chapter [](#sec-enunciado-leer){.capitulo} shows how to turn a statement into a 
 1. In **From statement to table**, press **Prepare a statement**.
 2. Paste the text (up to 3,000 characters), choose the **Language of the text**, and press **Use this text**.
 3. Underline, as in “Practice”, the activities with their letter, the durations, the dependency phrases with the precedences they give, and the phrases that give none. What you underline is the solution of the underlining.
-4. Write the **Reference table (the solution)**, as a list or as a matrix. It should be the cleaned table, with no redundancies.
+4. Type the **Reference table (the solution)**, as a list or as a matrix. It should be the cleaned table, with no redundancies.
 5. Under **Share**, copy the two links: **Copy link for students**, with the text not underlined and the table empty, and **Copy link with the solution**, to present it afterward.
 
 ![“Prepare a statement” with the open day: on the left, the text with its underlines (activities, durations, precedences, and a phrase that gives no precedence); on the right, the reference table, the validation, and “Share”. Portal screenshot, generated with `figuras/16-capturas.cjs`.](figuras/16-preparar.png){#fig-taller-preparar fig-alt="From statement to table tab in Prepare a statement mode. On the left, the open day text with underlines: each activity with its letter in a tag, each duration with its value, each dependency phrase with its precedences (A→B A→C; C→D B→D; A→E; D→F E→F; A→F), and the phrase saying that the poster and the demonstrations can go on at the same time with the tag no precedence. On the right, the six-row reference table, the validation (no cycles and no redundant precedences; start A, end F), and the Share box with Ready to share and the buttons Copy link for students and Copy link with the solution."}
@@ -120,7 +120,7 @@ If you do not need a text of your own, there are two alternatives. **Random stat
 
 ## Sharing by link {#sec-taller-enlace}
 
-The workshop reminds you of this next to the validation: “The link in the address bar always holds your table: reload or share it.” To share a table, just copy the address and paste it in the virtual classroom or in an email (Section [-@sec-portal-enlace]).
+The workshop reminds you of this next to the validation: “The link in the address bar always holds your table: reload or share it.” To share a table, just copy the address and paste it in the LMS or in an email (Section [-@sec-portal-enlace]).
 
 The link has a maximum size, and so does each field of the table (the figures are in Appendix -@sec-direcciones); whatever goes beyond them is cut off, without warning, when reloading or sharing. A table of 30 activities fits if the names are short; with 30 long names, it no longer does.
 
@@ -133,11 +133,11 @@ The link has a maximum size, and so does each field of the table (the figures ar
 
 The workshop, “Lags”, and “Resources” exchange projects with Microsoft Project and ProjectLibre in the XML format that both programs save. In the workshop, the two buttons are in **More options: paste, MS Project and ProjectLibre**.
 
-- **Export.** **Export to MS Project or ProjectLibre (.xml)** asks for a start date, that of time 0 of the network, and downloads the file. In it, every day is a working day, from 8:00 to 17:00, and each task is called “A. Name”, with its identifier in front. In “Lags” it also asks for the target program, because ProjectLibre allows only one relation between two activities: if there are two, the second one goes through an auxiliary milestone. The button is not enabled if the table has errors or is missing a duration.
-- **Open.** **Open .xml** loads a project saved as XML from either of the two programs. The .mpp (Microsoft Project) and .pod (ProjectLibre) files do not open: they have to be saved first with “Save as” and the XML type. The portal chooses the tab: the workshop, if all relationships are finish-to-start with no lag and there are no resources; “Lags”, if there are other relationships, even if there are resources, which are then lost; “Resources”, if there are resources with usage and all relationships are finish-to-start. Each task takes its identifier from its name, if it has the form “A. Name”; if not, the portal assigns new letters and says so. Then it lists what changed on opening: summary or inactive tasks dropped, durations rounded, date constraints dropped, percentage lags converted to days.
+- **Export.** **Export to MS Project or ProjectLibre (.xml)** asks for a start date, that of time 0 of the network, and downloads the file. In it, every day is a working day, from 8:00 a.m. to 5:00 p.m., and each task is called “A. Name”, with its identifier in front. In “Lags” it also asks for the target program, because ProjectLibre allows only one relationship between two activities: if there are two, the second one goes through an auxiliary milestone. The button is not enabled if the table has errors or is missing a duration.
+- **Open.** **Open .xml** loads a project saved as XML from either of the two programs. .mpp (Microsoft Project) and .pod (ProjectLibre) files cannot be opened: they have to be saved first with “Save as” and the XML type. The portal chooses the tab: the workshop, if all relationships are finish-to-start with no lag and there are no resources; “Lags”, if there are other relationships, even if there are resources, which are then lost; “Resources”, if there are resources with usage and all relationships are finish-to-start. Each task takes its identifier from its name, if it has the form “A. Name”; if not, the portal assigns new letters and says so. Then it lists what changed on opening: summary or inactive tasks dropped, durations rounded, date constraints dropped, percentage lags converted to days.
 
 ::: {.callout-caution .ojo title="Watch out"}
-- It takes 30 activities, 120 relations, and 3 work resources.
+- The limits are 30 activities, 120 relationships, and 3 work resources.
 - The portal calculates the dates from the precedences only: the date constraints and the program's manual scheduling are lost on opening.
 - Opening a file replaces the tab's own table. The portal asks first.
 :::

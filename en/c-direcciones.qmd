@@ -12,9 +12,9 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 
 - A parameter that is not written takes its **default value**. A value the portal does not understand is replaced by the default, and the portal warns that the link was incomplete or damaged.
 - `step` counts **from 0**: `step=11` is “Step 12” on the counter.
-- Texts (your own table, your own statement, the costs, or the resources) go **packed**: they are not written by hand, but copied from the portal.
+- Texts (your own table, your own statement, the costs, or the resources) go **packed**: they are not typed by hand, but copied from the portal.
 - **Limits.** The address takes about 8,000 characters. In your own workshop table, each name takes up to 80 characters, each duration 12, and each list of precedences 200; your own statement, 3,000. Whatever goes beyond that is cut, without warning, on reloading or sharing.
-- The tables list the parameters that the book's links use and those worth knowing to write one; the portal stores others (positions in the drawing, intermediate states) that it writes on its own and that are not listed.
+- The tables list the parameters that the book's links use and those worth knowing to type one; the portal stores others (positions in the drawing, intermediate states) that it writes on its own and that are not listed.
 - The links in this book always carry `nota=en`. In English it is the default value, but the links carry it anyway, so as not to depend on it (the book's check requires it).
 
 ## Common parameters {#sec-direcciones-comunes}
@@ -66,7 +66,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 | `mv` | `read`, `disc`, `rep` | In Monte Carlo: read a simulation, discrete by hand, or replications by hand |
 | `xo` | `1` | In Probability, with “The other route” |
 
-What the student types (their answers and, in the detective, their marks) also goes in the address; the portal stores it on its own.
+What the student types (their answers and, in the detective, the errors they have flagged) also goes in the address; the portal stores it on its own.
 
 ## Uncertain durations {#sec-direcciones-inciertas}
 
@@ -97,7 +97,7 @@ What the student types (their answers and, in the detective, their marks) also g
 | `qe`, `qt` | `fc`, `cc`, `n16`, `rb`, `rv`, `cl`, `own`; packed | Lags: the example or your own table |
 | `qn` | `roy`, `pert`, `both` | Lags: which networks are shown |
 | `qg` | `0`, `1`, `2` | Lags: no Gantt, at early dates, or at late dates |
-| `qr` | number | Lags: the highlighted relation |
+| `qr` | number | Lags: the highlighted relationship |
 | `qw` | `I:4` | Lags: “What if…?”, the activity and its new duration |
 | `ke`, `kt` | `kl`, `ni`, `nip`, `rf`, `own`; packed | Time–cost: the example or your own table |
 | `kc` | packed | Time–cost: the project's costs (indirect, deadline, penalty, and bonus) |
@@ -136,7 +136,7 @@ The header, the extras, the paper, the scale, and the marks also travel in the l
 |:--|:--|:--|:--|
 | A link to what you see | Any tab | The page's address | -@sec-portal-enlace |
 | The AON and AOA networks and the Gantt chart | **Export**, next to each network | SVG, PNG (at twice the size), TikZ to copy, or a .tex file | -@sec-portal-exportar |
-| The table of the workshop, of Lags, and of Resources | Workshop → **More options**; in Lags and in Resources, below the table's title or below “Paste from a spreadsheet” | Microsoft Project and ProjectLibre XML, with the relations and the lags or with the resources (and an .xml from those programs can be opened, also in “Your table” in the exam) | -@sec-taller-programas |
+| The table of the workshop, of Lags, and of Resources | Workshop → **More options**; in Lags and in Resources, below the table's title or below “Paste from a spreadsheet” | Microsoft Project and ProjectLibre XML, with the relationships and the lags or with the resources (and an .xml from those programs can be opened, also in “Your table” in the exam) | -@sec-taller-programas |
 | A question bank | `moodle.html` | Moodle XML | -@sec-moodle-generar |
 | An exam | `examen.html` | Browser printing (also to PDF) and its link | -@sec-examen-imprimir |
 | The M7 project and its simulation | Uncertain durations → M7, **Download** | Project in JSON and Python code that repeats the Monte Carlo simulation | -@sec-mc-ampliaciones |

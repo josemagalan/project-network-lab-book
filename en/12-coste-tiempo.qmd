@@ -11,7 +11,7 @@ By the end of the basic track of this chapter, you will be able to:
 - add the indirect costs and find the duration with the minimum total cost.
 :::
 
-The customer of Mecánicas del Sureste wants the machine before the 13 days of the plan. It can be shortened, at a price: overtime, a second shift, a supplier that delivers the same day. The question is no longer how long the project takes, but **what to shorten, by how much, and how far it is worth it**.
+Mecánicas del Sureste's customer wants the machine sooner than the plan's 13 days. The plan can be shortened, at a price: overtime, a second shift, a supplier that delivers the same day. The question is no longer how long the project takes, but **what to shorten, by how much, and how far it is worth it**.
 
 The PMI guide calls this **schedule compression** and distinguishes two techniques [@pmi2025, guide, pp. 196–197]. **Crashing** shortens the schedule by adding resources at the lowest incremental cost: overtime, more people, express deliveries; it only works on critical activities and does not always produce a viable result. **Fast tracking** does at the same time, at least in part, what was planned in sequence, such as starting the foundations before the drawings are finished, at the risk of rework. Fast tracking is overlapping, the subject of Chapter [](#sec-desfases){.capitulo}; this chapter deals with crashing.
 
@@ -28,7 +28,7 @@ A straight line is assumed between the two: each day taken off costs the same. T
 
 $$\text{slope} = \frac{\text{crash cost} - \text{normal cost}}{\text{normal duration} - \text{crash duration}}.$$
 
-You cannot go below the crash point, however much you spend. An activity whose crash duration equals its normal duration **cannot be shortened**: it has no slope. Something else would be an activity that can be shortened at no cost (the two costs equal and the crash duration smaller): its slope would be 0, and it would be shortened first. The duration at the crash point is also called the **crash time**, and its cost is the **crash cost**.
+You cannot go below the crash point, however much you spend. An activity whose crash duration equals its normal duration **cannot be shortened**: it has no slope. An activity that can be shortened at no cost (the two costs equal and the crash duration smaller) is a different matter: its slope would be 0, and it would be shortened first. The duration at the crash point is also called the **crash time**, and its cost is the **crash cost**.
 
 ![The cost–duration line of activity I of Mecánicas, between its crash point (1 day, €13,000) and its normal point (2 days, €6,000): each day taken off costs €7,000. The dashed triangle shows it: 1 day less, €7,000 more. Original figure, generated with `figuras/12-recta.py`.](figuras/12-recta.svg){#fig-coste-recta fig-alt="Chart with the duration of I in days on the horizontal axis and its direct cost in thousands of euros on the vertical axis. A straight line joins the crash point, at 1 day and 13, with the normal point, at 2 days and 6. A label says: slope equals 13 minus 6 over 2 minus 1, 7 per day. Below the line, a dashed triangle: a horizontal arrow from 2 to 1 day, “1 day less”, and a vertical one from 6 to 13, “€7,000 more”. The area to the left of 1 day is shaded: you cannot go below it."}
 
@@ -93,12 +93,12 @@ A, (8 − 4)/(2 − 1) = 4; C, (4 − 3)/(2 − 1) = 1; D, (12 − 10)/(8 − 6)
 
 : The four ways to go from 12 to 11 days. {#tbl-coste-12-11}
 
-**J** is shortened, for 3: an activity that is on both paths comes out cheaper than one on each. Klastorin does the same in his example, where shortening C, common to both paths, costs 10 versus the 13 of shortening A and B [@klastorin2004, pp. 116–117]. The cheapest set that cuts all the critical paths is called a **minimum cut** of the network of critical activities, and that is how the tab calculates it [@phillips1977, pp. 393–396].
+We shorten **J**, for 3: an activity that is on both paths comes out cheaper than one on each. Klastorin does the same in his example, where shortening C, common to both paths, costs 10 versus the 13 of shortening A and B [@klastorin2004, pp. 116–117]. The cheapest set that cuts all the critical paths is called a **minimum cut** of the network of critical activities, and that is how the tab calculates it [@phillips1977, pp. 393–396].
 
 **Two warnings from earlier chapters.** Chapter [](#sec-montecarlo){.capitulo} said that, by criticality, it was best to shorten K, and then I and J. With costs, K cannot be shortened, I is the most expensive, and the first one to be shortened is B: criticality says where shortening helps; cost, where it pays off. And Chapter [](#sec-desfases){.capitulo} warned that, with lags, shortening a critical activity may do no good at all. This chapter works, like the tab, with finish-to-start relationships and no lags; the rest is in Section -@sec-coste-mas.
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-paso title="Reproducible example · Choose the set"}
-**Data.** Mecánicas with costs, step by step in prediction mode, at the step from 12 to 11 days. You check the activities you would shorten, write the cost of the day, and check your answer.
+**Data.** Mecánicas with costs, step by step in prediction mode, at the step from 12 to 11 days. You check the activities you would shorten, type the cost of the day, and verify your answer.
 
 **Predict.** The set and its cost.
 
@@ -190,7 +190,7 @@ If the contract adds a **penalty** for each day of delay beyond a deadline, or a
 
 ![The cost curve of Mecánicas in the tab: the direct cost (optimum), the indirect costs, and the total cost, with its minimum of 117 at 10 days. Portal screenshot, generated with `figuras/12-capturas.cjs`.](figuras/12-curva.png){#fig-coste-curva fig-alt="Chart with the project duration, from 8 to 13 days, on the horizontal axis. The total cost line goes from 121 at 8 days to 117 at 10 days, marked with a green dot, and rises to 123 at 13 days. The direct cost falls from 81 to 58; the indirect costs rise from 40 to 65, dashed."}
 
-Domínguez Machuca and his coauthors point out a practical use of these curves: discussing with management or with customers when they ask for a shorter deadline without seeing what it costs [@machuca1995, p. 346; @meredith2009, p. 390].
+Domínguez Machuca and his coauthors point out a practical use of these curves: in discussions with management or with customers who ask for a shorter deadline without seeing what it costs [@machuca1995, p. 346; @meredith2009, p. 390].
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-total title="Reproducible example · The cheapest duration"}
 **Data.** Mecánicas with costs and indirect costs of 5 per day, with the crashing table and the cost curve.
@@ -251,12 +251,12 @@ To follow the basic track, continue with [Chapter “Resources”](13-recursos.q
 
 : The step-by-step rule in the “When the rule misses the minimum” example: what it shortens at each step, its cost, the direct cost, and the durations of A to E, versus the minimum for each duration (in parentheses, its durations when they are not the rule's). {#tbl-coste-falla}
 
-**The linear model.** The minimum for each duration comes from a linear program [@kelley1961, pp. 296–297; @hillier2001, pp. 497–498]. It is the one from Section -@sec-tiempos-pl with the durations as variables. For each activity X, s(X) is its start and f(X) its finish; its duration, f(X) − s(X), has to be between the crash duration, dᵤ(X), and the normal one, dₙ(X); each activity starts after each predecessor finishes; all of them start at 0 or later (without that condition, the model could bring the whole schedule forward and meet any T without shortening anything); and the project finishes no later than the required duration T. The direct cost is minimized: the sum of the normal costs, Cₙ(X), plus, for each activity, the slope p(X) times the days taken off it:
+**The linear model.** The minimum for each duration comes from a linear program [@kelley1961, pp. 296–297; @hillier2001, pp. 497–498]. It is the one from Section -@sec-tiempos-pl with the durations as variables. For each activity X, s(X) is its start and f(X) its finish; its duration, f(X) − s(X), has to be between the crash duration, d~c~(X), and the normal one, dₙ(X); each activity starts after each predecessor finishes; all of them start at 0 or later (without that condition, the model could bring the whole schedule forward and meet any T without shortening anything); and the project finishes no later than the required duration T. The direct cost is minimized: the sum of the normal costs, Cₙ(X), plus, for each activity, the slope p(X) times the days taken off it:
 
 $$
 \begin{aligned}
 \text{minimize}\quad & \sum_X \Big[\, C_n(X) + p(X)\,\big(d_n(X) - f(X) + s(X)\big) \Big]\\
-\text{subject to}\quad & d_u(X) \le f(X) - s(X) \le d_n(X) \quad \text{for each activity } X,\\
+\text{subject to}\quad & d_c(X) \le f(X) - s(X) \le d_n(X) \quad \text{for each activity } X,\\
 & s(Y) \ge f(X) \quad \text{for each precedence from } X \text{ to } Y,\\
 & s(X) \ge 0, \quad f(X) \le T \quad \text{for each activity } X.
 \end{aligned}
@@ -266,7 +266,7 @@ Klastorin solves it with a spreadsheet [@klastorin2004, pp. 117–119]. If the n
 
 **The minimum cut and the exact methods.** Fulkerson and Kelley gave the first exact solution, with network flows [@phillips1977, p. 394]. Phillips and Dessouky set it up as a minimum cut in a flow network built from the project, in which an arc of the cut can be an activity that is shortened or one that is lengthened again (pp. 394 and 396): that is what the optimum does with C in the example. The minimum cut may not be unique (p. 396); the tab then gives the alternative in parentheses (“A and B (or B and E)”).
 
-::: {.callout-tip .ejemplo #ejemplo-coste-rf title="Reproducible example · The rule stays above"}
+::: {.callout-tip .ejemplo #ejemplo-coste-rf title="Reproducible example · The rule stays above the minimum"}
 **Data.** The tab's “When the rule misses the minimum” example, with the 8-period row selected. It is the smallest example found at random in which the step-by-step rule does not give the minimum. The paths are A → E, of 10 periods; B → C → E, of 11; and B → D, of 12, which is the normal duration, with a direct cost of 60.
 
 | Activity | Predecessors | Normal (periods) | Crash (periods) | Normal cost | Crash cost | Slope (per period) |
@@ -308,12 +308,12 @@ C is only on the path B → C → E. When B and E are shortened by one period ea
 
 **With lags.** With the lags of Chapter [](#sec-desfases){.capitulo}, I is neutral in Mecánicas: paying 7 to shorten it would gain nothing. And when a reverse critical activity is shortened, the project gets longer. The rule in this chapter, and the tab, assume finish-to-start relationships with no lags.
 
-**With uncertain durations.** @johnson1990 propose three rules for shortening a project with uncertain durations: shorten the activity on the expected critical path with the lowest slope, the one with the highest criticality index, or the one with the lowest expected marginal cost per period [cited by @klastorin2004, p. 157]. The second uses the criticality of Chapter [](#sec-montecarlo){.capitulo}.
+**With uncertain durations.** @johnson1990 propose three rules for shortening a project with uncertain durations: shorten the activity on the expected critical path with the lowest slope, the one with the highest criticality index, or the one with the lowest expected marginal cost per period [as cited in @klastorin2004, p. 157]. The second uses the criticality of Chapter [](#sec-montecarlo){.capitulo}.
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-atajo title="Reproducible example · The shortcut in Mecánicas"}
 **Data.** Mecánicas with costs and Nicholas's **Shortcut** instead of the crashing.
 
-**Predict.** Which activities are lengthened from “everything crashed”, and in what order?
+**Predict.** Which activities are lengthened from “everything crashed,” and in what order?
 
 [Open: Nicholas's shortcut in Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&ka=1){.abrir target="_blank"}
 
@@ -336,7 +336,7 @@ Everything crashed: 6 days and 20 + 19 + 5 + 14 + 2 = 60. The shortcut first len
 
 ## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-coste-ampliaciones}
 
-**Electrona with costs.** Chapter [](#sec-caso){.capitulo} recommended to management shortening, if possible and worth it, the materials for X and Y (A), the final assembly (J), and packaging (K). Exercise [](#ejercicio-coste-electrona) puts a price on it.
+**Electrona with costs.** Chapter [](#sec-caso){.capitulo} recommended that management shorten, if possible and worth it, the materials for X and Y (A), the final assembly (J), and packaging (K). Exercise [](#ejercicio-coste-electrona) puts a price on it.
 
 **A problem that is still being studied.** The time–cost trade-off of this chapter, with straight lines and whole days, is the starting point of a very large literature: discrete options for each activity, quality as a third objective, uncertain durations and costs, and exact, heuristic, and metaheuristic methods (genetic algorithms, ant colonies). Two reviews serve as an entry point. @zhou2013 classify the methods into mathematical, heuristic, and metaheuristic (p. 1091) and discuss the move to a time–cost–quality problem (p. 1092), with examples from construction. @hosseinpour2023 review the algorithms of the last fifteen years and the ways of handling uncertainty, fuzzy, probabilistic, interval-based, or robust (p. 141), and the extension with quality (p. 144).
 

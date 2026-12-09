@@ -19,8 +19,8 @@ from idioma import t, salida, LANG
 
 CAPS = range(1, 15)
 FAMILIAS = [  # (fila de la tabla en español, en inglés; nombre en la figura en español, en inglés)
-    ('Organización (bloque corto)', 'Organization (short block)',
-     'Organización (bloque corto)', 'Organization (short block)'),
+    ('Organización (bloque corto)', 'Production and operations management (short block)',
+     'Organización (bloque corto)', 'Production and operations (short block)'),
     ('Investigación operativa', 'Operations research', 'Investigación operativa', 'Operations research'),
     ('Gestión de proyectos en ingeniería', 'Project management in engineering',
      'Gestión de proyectos en ingeniería', 'Project management in engineering'),

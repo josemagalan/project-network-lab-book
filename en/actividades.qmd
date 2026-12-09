@@ -98,7 +98,7 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [Example 12.4](12-coste-tiempo.qmd#ejemplo-coste-total) | The cheapest duration | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 12.4](12-coste-tiempo.qmd#ejercicio-coste-7) | Indirect costs of 7 per day | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [In the portal](12-coste-tiempo.qmd#sec-coste-indirectos) | “Time–cost” | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 12.5](12-coste-tiempo.qmd#ejemplo-coste-rf) | The rule stays above | [12.5](12-coste-tiempo.qmd#sec-coste-optimo) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 12.5](12-coste-tiempo.qmd#ejemplo-coste-rf) | The rule stays above the minimum | [12.5](12-coste-tiempo.qmd#sec-coste-optimo) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Example 12.6](12-coste-tiempo.qmd#ejemplo-coste-atajo) | The shortcut in Mecánicas | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Example 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | The profile of Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Example 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, step by step | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
@@ -399,7 +399,7 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [Example 12.4](12-coste-tiempo.qmd#ejemplo-coste-total) | The cheapest duration | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 12.4](12-coste-tiempo.qmd#ejercicio-coste-7) | Indirect costs of 7 per day | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [In the portal](12-coste-tiempo.qmd#sec-coste-indirectos) | “Time–cost” | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 12.5](12-coste-tiempo.qmd#ejemplo-coste-rf) | The rule stays above | [12.5](12-coste-tiempo.qmd#sec-coste-optimo) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 12.5](12-coste-tiempo.qmd#ejemplo-coste-rf) | The rule stays above the minimum | [12.5](12-coste-tiempo.qmd#sec-coste-optimo) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Exercise 12.5](12-coste-tiempo.qmd#ejercicio-coste-rf) | Why the unit off C is not needed | [12.5](12-coste-tiempo.qmd#sec-coste-optimo) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Example 12.6](12-coste-tiempo.qmd#ejemplo-coste-atajo) | The shortcut in Mecánicas | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Exercise 12.6](12-coste-tiempo.qmd#ejercicio-coste-atajo) | A shortcut that fails | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |

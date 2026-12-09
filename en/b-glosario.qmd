@@ -4,4 +4,4 @@ The glossary lists the book's terms, ordered by the English term, with their Spa
 
 {{< include apendices/_glosario.md >}}
 
-The portal in English uses *total float* for the total float of an activity and *slack* for the float of an event. In the literature, *total slack* is used with the same meaning as *total float*.
+The portal in English says *float* for activities (*total float*, *free float*) and *slack* for events. In the literature, *total slack* is used with the same meaning as *total float*.

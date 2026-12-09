@@ -62,7 +62,7 @@ $$
 \mathrm{ES} = \max\,\{\mathrm{EF}\ \text{of the predecessors}\} \qquad \mathrm{EF} = \mathrm{ES} + d
 $$
 
-The initial activities, whose only predecessor is Start, have ES = 0. The predecessor that gives the maximum is the one that **governs**: if it is delayed, it delays the successor. If several tie, they all govern; it makes no difference to the figure, but in Chapter [](#sec-holguras){.capitulo} we will see that the tie matters.
+The start activities, whose only predecessor is Start, have ES = 0. The predecessor that gives the maximum is the one that **governs**: if it is delayed, it delays the successor. If several tie, they all govern; it makes no difference to the figure, but in Chapter [](#sec-holguras){.capitulo} we will see that the tie matters.
 
 To apply the formula to an activity, you first need the EF of all its predecessors. That is why the activities are visited in **topological order**, the one from Chapter [](#sec-roy){.capitulo}: each one comes after all its predecessors. In an activity-on-node network drawn in columns, you just go from left to right.
 
@@ -106,15 +106,15 @@ The cleaned table of the lab move (Chapter [](#sec-enunciado){.capitulo}) is: A 
 
 How long can an activity wait without delaying the project?
 
-The backward pass starts at the end. If the project takes 13 days, the latest it can finish is 13: that is the **late finish of End**. From there, the network is visited in **reverse** topological order, from right to left. An activity has to finish in time for the **most urgent** of its successors, the one with the smallest late start, to start:
+The backward pass starts at the end. If the project takes 13 days, the latest it can finish is 13: that is the **late finish of End**. From there, the network is visited in **reverse** topological order, from right to left. An activity has to finish in time for its **most urgent** successor to start, that is, the one with the smallest late start:
 
 $$
 \mathrm{LF} = \min\,\{\mathrm{LS}\ \text{of the successors}\} \qquad \mathrm{LS} = \mathrm{LF} - d
 $$
 
-In Mecánicas, K is the only final activity: LF = 13 and LS = 13 − 1 = 12. J precedes K: LF = 12 and LS = 9. K waits for D, H, and J, so all three have LF = 12. E has two successors, H (LS = 11) and I (LS = 7): I governs, and LF = 7.
+In Mecánicas, K is the only end activity: LF = 13 and LS = 13 − 1 = 12. J precedes K: LF = 12 and LS = 9. K waits for D, H, and J, so all three have LF = 12. E has two successors, H (LS = 11) and I (LS = 7): I governs, and LF = 7.
 
-Once the backward pass is done, you can check the calculation. If you started from the duration, the smallest LS of the initial activities has to be 0: if it were larger, the project could start later and still finish on time, which contradicts its duration being the minimum. Taha makes the same point for the arrow network: correct calculations always end with a latest time of 0 at the start event [@taha2007, p. 284]. And at every activity, ES ≤ LS.
+Once the backward pass is done, you can check the calculation. If you started from the duration, the smallest LS of the start activities has to be 0: if it were larger, the project could start later and still finish on time, which contradicts its duration being the minimum. Taha makes the same point for the arrow network: correct calculations always end with a latest time of 0 at the start event [@taha2007, p. 284]. And at every activity, ES ≤ LS.
 
 **An imposed deadline.** Sometimes the project has to finish by a fixed date, which need not match its duration. The backward pass then starts from that deadline instead of the duration, and all the late dates shift with it. Kelley and Walker already set up the calculation this way, with a fixed project completion date equal to or later than the earliest one [@kelley1959, p. 163]. What happens when the deadline is shorter than the duration is covered in Chapter [](#sec-holguras){.capitulo}.
 
@@ -122,7 +122,7 @@ Once the backward pass is done, you can check the calculation. If you started fr
 
 - **Swapping the maximum for the minimum.** Going forward you take the maximum, because you have to wait for all the predecessors; going backward, the minimum, because you have to be in time for all the successors.
 - **Comparing the wrong dates.** ES is calculated from the predecessors' **EF**, not their ES. LF, from the successors' **LS**, not their LF.
-- **Giving a final activity its own EF as its LF.** Every final activity has an LF equal to the project duration (or the deadline), even if it finishes earlier. In the lab move, G finishes at 7 at the earliest, but its LF is 9.
+- **Giving an end activity its own EF as its LF.** Every end activity has an LF equal to the project duration (or the deadline), even if it finishes earlier. In the lab move, G finishes at 7 at the earliest, but its LF is 9.
 - **Adding 1** when going from one activity to the next, mixing points in time and calendar days (Section -@sec-tiempos-fechas).
 
 ::: {.callout-tip .ejemplo #ejemplo-tiempos-atras title="Reproducible example · The calculation detective"}
@@ -140,7 +140,7 @@ The detective's boxes have seven fields: ES, d, and EF on top; LS, the total flo
 - **The ES of I is 5, and should be 11.** I waits for E, G, and H, which finish at 5, 11, and 8. The minimum was taken instead of the maximum. You can tell without calculating anything: with ES = 5 and d = 3, the EF cannot be 14.
 - **The LF of E is 14, and should be 7.** E has two successors, F (LS = 7) and I (LS = 14). The maximum was taken instead of the minimum. It also shows in the box: LS = 2 and d = 5 give LF = 7.
 
-Both are the mistake in the first item of the list. Checking that EF = ES + d and LF = LS + d in every box is a quick way to find cells that were copied or calculated wrongly.
+Both are instances of the first mistake on the list. Checking that EF = ES + d and LF = LS + d in every box is a quick way to find cells that were copied or calculated wrongly.
 </details>
 :::
 
@@ -154,7 +154,7 @@ With the results of Exercise [](#ejercicio-tiempos-delante):
 <details>
 <summary>**Show the solution**</summary>
 
-1. F and G are final: LF = 9 for both, and LS = 6 and 8. E has F and G as successors: LF = min {6, 8} = 6 and LS = 5. H precedes only F: LF = 6 and LS = 5. B and C precede E: LF = 5 and LS = 3. D precedes E and H: LF = min {5, 5} = 5 and LS = 0. A precedes B and C: LF = min {3, 3} = 3 and LS = 0.
+1. F and G are end activities: LF = 9 for both, and LS = 6 and 8. E has F and G as successors: LF = min {6, 8} = 6 and LS = 5. H precedes only F: LF = 6 and LS = 5. B and C precede E: LF = 5 and LS = 3. D precedes E and H: LF = min {5, 5} = 5 and LS = 0. A precedes B and C: LF = min {3, 3} = 3 and LS = 0.
 2. The smallest LS is 0, that of A and D, and no activity has ES > LS. The calculation checks out.
 3. In all of them except G, which can start at 6 and also at 8. What that difference means, and why the others have none, is the question of Chapter [](#sec-holguras){.capitulo}.
 </details>
@@ -178,8 +178,8 @@ What if the activities are arrows?
 
 In the activity-on-arrow network the nodes are events, and the calculation is done on them. Each event has two times:
 
-- **Earliest time (TE):** the earliest it can occur. An event occurs when all the arrows into it have finished, so TE is the **maximum**, over those arrows, of the earliest time of the origin event plus the duration of the arrow. The start event has TE = 0.
-- **Latest time (TL):** the latest it can occur without delaying the project. You start from the end event, with TL equal to its TE, and TL is the **minimum**, over the arrows leaving the event, of the latest time of the destination event minus the duration of the arrow.
+- **Earliest time (TE):** the earliest it can occur. An event occurs when all the arrows into it have finished, so TE is the **maximum**, over those arrows, of the earliest time of the event the arrow leaves plus the duration of the arrow. The start event has TE = 0.
+- **Latest time (TL):** the latest it can occur without delaying the project. You start from the end event, with TL equal to its TE, and TL is the **minimum**, over the arrows leaving the event, of the latest time of the event the arrow reaches minus the duration of the arrow.
 
 Dummies count as arrows of duration 0. Events are visited by number, from lowest to highest going forward and from highest to lowest going backward. This works because, as we saw in Chapter [](#sec-pert){.capitulo}, every arrow goes from a lower number to a higher one: the numbering is a topological order of the events. Taha also calls these traversals the **forward pass** and the **backward pass**, and notes that the earliest time of an event is the length of the longest path to it [@taha2007, pp. 282–283].
 
@@ -300,7 +300,7 @@ With the dates from Exercises [](#ejercicio-tiempos-delante) and [](#ejercicio-t
 
 - Each activity has four dates: ES, EF, LS, and LF, with EF = ES + d and LS = LF − d. Dates are points in time measured from the start of the project, at time 0.
 - The forward pass visits the activities in topological order: ES = max EF of the predecessors. The ES of End is the project duration, that of the longest path, without trying every path.
-- The backward pass starts from the duration (or from a deadline) and goes through the network in reverse: LF = min LS of the successors. Every final activity has as its LF the date set for End: the duration or the deadline.
+- The backward pass starts from the duration (or from a deadline) and goes through the network in reverse: LF = min LS of the successors. Every end activity has as its LF the date set for End: the duration or the deadline.
 - In the activity-on-arrow network, each event has an earliest and a latest time. For an activity from event i to event j, ES = TE(i) and LF = TL(j); EF and LS are calculated with the duration.
 - The same dates are written in English or Spanish notation, in 7-field, 4-field, or compact boxes, and in a Gantt chart with early or late dates.
 - In some activities, ES = LS; in others, not. What that difference means is the subject of the next chapter.
@@ -374,7 +374,7 @@ for each activity i in reverse order, except End:
 
 **Why ES is a longest path.** Let us call the *length* of a path from Start to an activity j the sum of the durations of the activities on the path, not counting j. It can be proved by induction, following the topological order, that ES(j) is the largest of those lengths:
 
-- It is true for the initial activities: the only path is Start → j, of length 0.
+- It is true for the start activities: the only path is Start → j, of length 0.
 - Suppose it is true for all the activities before j in the order. Every path to j arrives through some predecessor i, and its length is that of a path to i plus d(i). The largest possible, through i, is ES(i) + d(i) = EF(i). And the maximum over all the predecessors is exactly the ES(j) that the algorithm calculates.
 
 In particular, ES(End) is the length of the longest path in the whole network: the project duration. The backward pass is the same argument from the end: LF(i) is the project duration minus the duration of the longest path from a successor of i to End.
@@ -385,10 +385,10 @@ The network is a DAG (Section -@sec-roy-topologico), and that changes everything
 
 The same argument works for the activity-on-arrow network, where the nodes are events and the arrows already have weights, the duration of each activity or 0 for the dummies. That is what Taha says: the earliest time of an event is the longest path to it [@taha2007, pp. 282–283].
 
-**Many paths, one pass.** Trying every path would be unworkable, because the number of paths can grow exponentially with the size of the network. The portal always counts them, with another traversal of the network, and lists them only if there are 50 at most.
+**Many paths, one pass.** Trying every path would be unworkable, because the number of paths can grow exponentially with the size of the network. The portal always counts them, with another traversal of the network, and lists them only if there are at most 50.
 
 :::: {.callout-note .ejercicio #ejercicio-tiempos-dag title="Exercise · The ladder"}
-A network has n stages with two activities each, X₁ and Y₁, X₂ and Y₂…, up to Xₙ and Yₙ. The activities of the first stage are initial, those of the last are final, and each activity in a stage waits for both activities of the previous stage.
+A network has n stages with two activities each, X₁ and Y₁, X₂ and Y₂…, up to Xₙ and Yₙ. The activities of the first stage are start activities, those of the last are end activities, and each activity in a stage waits for both activities of the previous stage.
 
 1. How many activities, how many arrows between activities, and how many paths from Start to End does the network have?
 2. How many additions does it take to obtain the duration by trying every path? And with the forward pass?
@@ -429,9 +429,9 @@ In Mecánicas there are fifteen inequalities, one for each arrow of the AON netw
 
 For the late starts, it is not enough to change the sign and maximize the sum: nothing prevents delaying all the activities and the finish at once, and the program has no optimum. There are two ways out. One is to fix s(End) = 13 and maximize the sum: the optimum is the LS values. The other, Klastorin's, is to give the finish a larger weight: minimize W·s(End) minus the sum of the starts of the n activities, without s(End) in that sum [-@klastorin2004, p. 95]. He uses W = 10, an order of magnitude more than the other weights, and in his example, with six activities, that is enough. The exact condition, which Klastorin does not give, is that the weight must exceed the number of activities: if everything is delayed by one day, the objective changes by W − n, and with W ≤ n delaying everything does not make the objective worse. In Mecánicas, with eleven activities, W = 10 does not work: W has to be greater than 11 (12, for example). Each activity moves between its ES and its LS: that is the float of the next chapter.
 
-**The dual: the critical path.** Every linear program has a dual, and the dual of this one is a path problem. Each precedence from X to Y is assigned a variable y ≥ 0, and the sum of d(X)·y is maximized, subject to at least as much leaving each activity as enters it and no more than one unit reaching End. The optimum sends one unit of “flow” along the longest path, which starts at an initial activity and reaches End: in Mecánicas, B → E → I → J → K → End, with 3 + 4 + 2 + 3 + 1 = 13. The two formulations give the same value, as the duality theorem says. Moreover, the dual variables are greater than 0 only on precedences that hold with equality, s(Y) = s(X) + d(X), in every 13-day schedule, and those are the ones on the critical paths (in a particular schedule, others hold with equality as well: in the early one, E → H). The “at least” is there because there is no variable for Start: the flow can begin at any activity. Taha sets up this second model directly on the arrow network, with a start event from which the unit leaves and flow conservation with equality at every event; that way, he notes, you get the critical path and the duration, but not the dates [@taha2007, pp. 292–293].
+**The dual: the critical path.** Every linear program has a dual, and the dual of this one is a path problem. Each precedence from X to Y is assigned a variable y ≥ 0, and the sum of d(X)·y is maximized, subject to at least as much leaving each activity as enters it and no more than one unit reaching End. The optimum sends one unit of “flow” along the longest path, which begins at a start activity and reaches End: in Mecánicas, B → E → I → J → K → End, with 3 + 4 + 2 + 3 + 1 = 13. The two formulations give the same value, as the duality theorem says. Moreover, the dual variables are greater than 0 only on precedences that hold with equality, s(Y) = s(X) + d(X), in every 13-day schedule, and those are the ones on the critical paths (in a particular schedule, others hold with equality as well: in the early one, E → H). The “at least” is there because there is no variable for Start: the flow can begin at any activity. Taha sets up this second model directly on the arrow network, with a start event from which the unit leaves and flow conservation with equality at every event; that way, he notes, you get the critical path and the duration, but not the dates [@taha2007, pp. 292–293].
 
-**What the dual tells you.** The sum of the dual variables on the precedences that leave an activity says how much the duration grows for each day that activity is lengthened, as long as the lengthening is small: 1 for those on the critical path, 0 for the rest. “Small” matters: an activity with half a day of float, lengthened by a whole day, lengthens the project by half a day. With a single critical path, the count holds in both directions. With several, the dual has several solutions and the direction matters: when an activity is lengthened, the largest value the dual can give it is what counts, and when it is shortened, the smallest. Lengthening a critical activity lengthens the project; shortening it may not shorten the project, if another critical path does not go through it. This is, in the language of the dual, what forces you to shorten all the critical paths at once (Section -@sec-coste-que).
+**What the dual tells you.** The sum of the dual variables on the precedences that leave an activity says how much the duration grows for each day that activity is lengthened, as long as the lengthening is small: 1 for those on the critical path, 0 for the rest. “Small” matters: an activity with half a day of float, lengthened by a whole day, lengthens the project by half a day. With a single critical path, this figure holds in both directions. With several, the dual has several solutions and the direction matters: when an activity is lengthened, the largest value the dual can give it is what counts, and when it is shortened, the smallest. Lengthening a critical activity lengthens the project; shortening it may not shorten the project, if another critical path does not go through it. This is, in the language of the dual, what forces you to shorten all the critical paths at once (Section -@sec-coste-que).
 
 **Why it matters.** With this model, extending the problem means adding variables or constraints, and any optimization software, down to a spreadsheet's Solver, can solve it. If the durations are also variables, between the crash and the normal duration, and the cost is minimized, you get the time–cost model (Section -@sec-coste-optimo). And each inequality is already one of Bernard Roy's **potential constraints**, from the method that the activity-on-node network comes from: with a lag, only the right-hand side changes, s(Y) − s(X) ≥ weight, and lags work with these same inequalities (Section -@sec-desfases-fondo). Klastorin already includes in each constraint a lag between the finish of one activity and the start of the next [-@klastorin2004, p. 93].
 
@@ -444,7 +444,7 @@ For the late starts, it is not enough to change the sign and maximize the sum: n
 <details>
 <summary>**Show the solution**</summary>
 
-1. Eleven: the nine precedences in the table and two more toward End, one per final activity. s(B) ≥ s(A) + 3, s(C) ≥ s(A) + 3, s(H) ≥ s(D) + 5, s(E) ≥ s(B) + 2, s(E) ≥ s(C) + 2, s(E) ≥ s(D) + 5, s(G) ≥ s(E) + 1, s(F) ≥ s(E) + 1, s(F) ≥ s(H) + 1, s(End) ≥ s(G) + 1, and s(End) ≥ s(F) + 3. A and D, which are initial, only have s ≥ 0. s(End) is minimized.
+1. Eleven: the nine precedences in the table and two more toward End, one per end activity. s(B) ≥ s(A) + 3, s(C) ≥ s(A) + 3, s(H) ≥ s(D) + 5, s(E) ≥ s(B) + 2, s(E) ≥ s(C) + 2, s(E) ≥ s(D) + 5, s(G) ≥ s(E) + 1, s(F) ≥ s(E) + 1, s(F) ≥ s(H) + 1, s(End) ≥ s(G) + 1, and s(End) ≥ s(F) + 3. A and D, which are start activities, only have s ≥ 0. s(End) is minimized.
 2. With A 0, D 0, B 3, C 3, H 5, E 5, G 6, F 6, and End 9, they all hold. Another optimum: the same with G at 7 or 8; G can move up to its LS, 8.
 3. One unit along A → B → E → F → End: 3 + 2 + 1 + 3 = 9. It is not the only one: A → C → E → F → End, D → E → F → End, and D → H → F → End also add up to 9, and any split of the unit among those paths is optimal.
 4. With B at 3 days, the path A → B → E → F adds up to 10 and the project takes 10. With B at 1 day, the other three paths stay at 9 and the project does not get shorter. Lengthening B costs a day and shortening it gains nothing. The dual can give B → E any value between 0 and 1: the largest, 1, says how much the duration grows when B is lengthened; the smallest, 0, how much is gained by shortening it.

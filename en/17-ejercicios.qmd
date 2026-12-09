@@ -1,6 +1,6 @@
 # The portal's exercises {#sec-ejercicios}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), tab [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=easy&sd=7&nota=en&gv=1){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=easy&sd=7&nota=en&gv=1){target="_blank"} tab.
 
 ::: {.callout-note .para-que title="What it is for"}
 To give each student new exercises, marked instantly, without preparing anything. By the end you will know how to generate an exercise of any of the seven types, choose its level, share it with its seed, tell Practice mode from Exam mode, and read the marking with errors carried forward.
@@ -10,7 +10,7 @@ The examples in the first part of the book are fixed: Mecánicas, Electrona, and
 
 ## Generating an exercise {#sec-ejercicios-generar}
 
-1. Open the **Exercises** tab. If the link does not bring a seed, the portal draws one.
+1. Open the **Exercises** tab. If the link does not carry a seed, the portal draws one.
 2. Choose the **Type**: Calculation, Build the AON, Build the AOA, Detective, Probability (CLT), Monte Carlo, or Lags (Section [-@sec-ejercicios-tipos]).
 3. Choose the **Level**: Easy, Medium, or Hard. Next to it, a line sums up what that level gives (Table -@tbl-ejercicios-niveles); in the detective, the network and error controls go there instead.
 4. Choose the **Mode**: Practice or Exam (Section [-@sec-ejercicios-modos]).
@@ -21,13 +21,13 @@ Changing the level, the mode, or the type keeps the seed, but starts from scratc
 The **More options** drop-down has the rest, and its label says what it holds for each type: in Calculation, “More options: seed, Customize, what to find and statement”; in Probability, “seed, Customize and what to find”; in Lags, only “seed”; in the others, “seed and Customize”.
 
 - **Seed**, to type a specific one, from 1 to 999,999. It is the way for two people to see the same exercise without passing each other a link.
-- **Customize**, in every type except Lags, to set the parameters of the table instead of a level: from 4 to 30 activities, from 1.0 to 3.0 predecessors per activity on average when drawing the table (the redundant ones are removed afterward, so the final table has fewer: at Hard, about 1.4 instead of 2), the dummies of the minimum AOA network (only up to 16 activities, and at most a third of them), from 1 to 3 critical paths, and a whole-number maximum duration from 2 to 30. **Generate** looks for a table like that. If the values do not fit together, the portal says so before searching; if it finds none, it says what failed most and what it is best to relax.
+- **Customize**, in every type except Lags, to set the parameters of the table instead of a level: from 4 to 30 activities, from 1.0 to 3.0 predecessors per activity on average when the table is drawn (the redundant ones are removed afterward, so the final table has fewer: at Hard, about 1.4 instead of 2), the dummies of the minimum AOA network (only up to 16 activities, and at most a third of them), from 1 to 3 critical paths, and a whole-number maximum duration from 2 to 30. **Generate** looks for a table like that. If the values do not fit together, the portal says so before searching; if it finds none, it says what failed most and what it is best to relax.
 - **What to find**, in Calculation: activity times, event times, floats, safety float, and critical paths. By default, activity times, floats (total, free, and independent), and critical paths. In Probability, this group only has **The other route** (Section [-@sec-ejercicios-tipos]).
-- **Give the project as a statement**, only in Calculation and with a level: the exercise gives a text with the same project, in one of four contexts (a refurbishment, a launch, a conference, or a move), which comes from the seed, and with wording that follows the level: at Hard, in prose and without letters. The table stays folded under **Show the table**, to check your reading. It is the same as “Random statement” in M0 (Chapter [](#sec-enunciado-ampliaciones){.capitulo}).
+- **Give the project as a statement**, only in Calculation and with a level: the exercise gives a text with the same project, in one of four contexts (a refurbishment, a launch, a conference, or a move), which comes from the seed, and with wording that follows the level: at Hard, in prose and without letters. The table stays collapsed under **Show the table**, to check your reading. It is the same as “Random statement” in M0 (Chapter [](#sec-enunciado-ampliaciones){.capitulo}).
 
 | Type | Easy | Medium | Hard |
 |:--|:--|:--|:--|
-| Calculation, Build the AON, Build the AOA, and Detective | 6–7 activities, 1.2 predecessors on average when drawing, 0–1 dummies, 1 critical path, d from 1 to 9 | 9–10 activities, 1.6 predecessors, 2–3 dummies, 1–2 critical paths, d from 1 to 12 | 12–14 activities, 2 predecessors, 3–5 dummies, 2–3 critical paths, d from 1 to 15 |
+| Calculation, Build the AON, Build the AOA, and Detective | 6–7 activities, 1.2 predecessors on average when drawn, 0–1 dummies, 1 critical path, d from 1 to 9 | 9–10 activities, 1.6 predecessors, 2–3 dummies, 1–2 critical paths, d from 1 to 12 | 12–14 activities, 2 predecessors, 3–5 dummies, 2–3 critical paths, d from 1 to 15 |
 | Detective: planted errors | 1 | 2 | 3 |
 | Probability (CLT) | 6–7 activities, 1 critical path, 30% of durations fixed (a = m = b) | 9–10 activities, 1–2 critical paths, 20% fixed | 12–14 activities, 2–3 critical paths, 15% fixed |
 | Monte Carlo: Read a simulation | A network of that level, with the beta-PERT on every activity and 10,000 replications | Same | Same |
@@ -54,12 +54,12 @@ Yes, one: E depends only on A, and C, on A and B.
 
 ## The seven types {#sec-ejercicios-tipos}
 
-Each type practices what a chapter in the first part teaches, and each chapter mentions it in its “More in the portal” box. This section says what you do in each one; how it is marked, in the next one. **Learn more**, in the tab, has a section per type with the details of its marking.
+Each type gives practice in what a chapter in the first part teaches, and each chapter mentions it in its “More in the portal” box. This section says what you do in each one; how it is marked, in the next one. **Learn more**, in the tab, has a section per type with the details of its marking.
 
 | Type | What you do | Chapters |
 |:--|:--|:-:|
 | Calculation | Fill in the answer table: ES, EF, LS, and LF, the duration, the floats, the critical activities, and the critical paths; if asked, also the event times, in the AOA network of the rules | 5 and 6 |
-| Build the AON | Draw the activity-on-node network on a canvas, with the mouse or the keyboard, or write it in “Your network as a table” | 3 |
+| Build the AON | Draw the activity-on-node network on a canvas, with the mouse or the keyboard, or type it in “Your network as a table” | 3 |
 | Build the AOA | Draw the activity-on-arrow network, with the fewest dummies, on the canvas or in the event table | 4 |
 | Detective | Find the errors planted in a ready-made network, AON or AOA: in the network, in the calculations (times, floats, and critical activities), or in both | 3 to 6 |
 | Probability (CLT) | With three durations per activity: tₑ and σ², the critical path of the means, the probability for a deadline, and the deadline for a probability | 7 and 8 |
@@ -68,7 +68,7 @@ Each type practices what a chapter in the first part teaches, and each chapter m
 
 : The seven types of exercise. {#tbl-ejercicios-tipos}
 
-Some types have their own controls, next to the level. The **detective** chooses the network (AON or AOA) and the errors (in the network, in the calculations, or all), and says how many it has planted: “This network has 2 errors. Find them and say what is wrong.” You click the element that is wrong and choose what is wrong with it; what is missing, such as an arc, is marked on one of its two ends. **Monte Carlo** chooses the variant. **Probability**, with **The other route**, adds a path with no activities in common with the critical one, and asks for the probability that both arrive on time; it also has a **Normal table**. If two paths tie on the means, the critical one is the one with the larger variance, and the exercise reminds you of this.
+Some types have their own controls, next to the level. The **detective** chooses the network (AON or AOA) and the errors (in the network, in the calculations, or all), and says how many it has planted: “This network has 2 errors. Find them and say what is wrong.” You click the element that is wrong and choose what is wrong with it; what is missing, such as an arc, is marked on one of its two ends. **Monte Carlo** chooses the variant. **Probability**, with **The other route**, adds a path with no activities in common with the critical one, and asks for the probability that both finish on time; it also has a **Normal table**. If two paths tie on the means, the critical one is the one with the larger variance, and the exercise reminds you of this.
 
 ## Practice and Exam {#sec-ejercicios-modos}
 
@@ -94,7 +94,7 @@ Both modes give the same exercise. What changes is what you see while solving it
 
 ### Errors carried forward
 
-In a chained calculation, a single early error spoils everything that comes after it. If ES(C) is wrong, so are EF(C), the times of C's successors, the duration and, in the backward pass, almost everything else, even if each sum is done correctly. Marking only against the solution would penalize that error many times.
+In a chained calculation, a single early error spoils everything that comes after it. If ES(C) is wrong, so are EF(C), the times of C's successors, the duration and, in the backward pass, almost everything else, even if each calculation is done correctly. Marking only against the solution would penalize that error many times.
 
 That is why Calculation, Probability, Monte Carlo (in the two by-hand variants), and Lags judge each cell **twice**: against the solution, and against the formula of the method applied to what the student has written before. There are three outcomes:
 
@@ -133,7 +133,7 @@ Three details of the marking in Calculation:
 - **The critical paths** are judged with the critical activities checked and the student's duration: they are worth as many marks as there are paths that follow from their checks, and leaving one unwritten also lowers the score. Each path that is not critical, repeated, or badly written loses one mark, without going below zero.
 
 ::: {.callout-caution .ojo title="Watch out"}
-An unchecked **Critical** box is an answer: “not critical”. Whoever leaves the column empty gets the non-critical activities right and the critical ones wrong. If you only want to practice the times, uncheck **Floats** and **Critical paths** in **What to find**. In Lags the same happens with the critical activity and critical relationship boxes.
+An unchecked **Critical** box is an answer: “not critical”. Whoever leaves the column empty gets the noncritical activities right and the critical ones wrong. If you only want to practice the times, uncheck **Floats** and **Critical paths** in **What to find**. In Lags the same happens with the critical activity and critical relationship boxes.
 :::
 
 ### The other types
@@ -144,7 +144,7 @@ An unchecked **Critical** box is an answer: “not critical”. Whoever leaves t
 | Build the AOA | On handing in, in Exam. Correct with the minimum number of dummies, 100; with k extra dummies, 100 − 5k, not below 80; incorrect, the percentage of immediate precedences it represents, up to a maximum of 60 (Section [-@sec-pert-comprobar]) |
 | Detective | Each mark on the element with the error and with its type is worth 1; on the element, with another type, ½; on an element with no error, −½. The score is the sum over the planted errors, not below zero |
 | Probability (CLT) | With errors carried forward. Tolerances: ±0.01 for means, variances, and z (for the project's μ and σ², ±0.01 per activity added); the probability, the one from the table, with four decimal places, or the exact one; the deadline, ±0.05. For 95%, z = 1.64, 1.645, and 1.65 are all accepted |
-| Monte Carlo | When reading the simulation, a time is accepted within ± one histogram bin, and a probability or an index within ±0.05. By hand, the figures within ±0.001 (probabilities, also as a fraction: 2/27), and the duration and the critical activities of each replication, exact; with errors carried forward in E[T], the probability, and the criticality |
+| Monte Carlo | When reading the simulation, a time is accepted within ± one histogram class, and a probability or an index within ±0.05. By hand, the figures within ±0.001 (probabilities, also as a fraction: 2/27), and the duration and the critical activities of each replication, exact; with errors carried forward in E[T], the probability, and the criticality |
 | Lags | With errors carried forward, like Calculation, in the times, the floats, and the critical activities. The class of a critical activity is judged only on the truly critical activities, without errors carried forward |
 
 : The marking of the other types. {#tbl-ejercicios-notas}
@@ -172,8 +172,8 @@ None: it says that there is no precedence between B and E.
 
 ::: {.callout-caution .ojo title="Watch out"}
 - **The course's notation.** Put `nota=es` or `nota=en` in the links you share, so that the answer table uses the same abbreviations as your notes (Section [-@sec-portal-ajustes]).
-- **The generator version.** The link you copy from “Exercises” carries it (`gv`). If the generator changes some day, that link will open the exercise of the new version, which will not be the same, and the portal will say so (Section [-@sec-portal-enlace]). If you write a link by hand, add `gv=1` yourself; in Lags, which has its own generator, `lgv=1`. For material that is going to last several years, also keep the exercise table, for example with the blank network from **Export**, which includes the durations.
-- **What was typed goes in the link.** If a student sends you theirs for you to look at, they also send you their answers; and so does anyone who sees it in a forum (Section [-@sec-portal-enlace]).
+- **The generator version.** The link you copy from “Exercises” carries it (`gv`). If the generator changes some day, that link will open the exercise of the new version, which will not be the same, and the portal will say so (Section [-@sec-portal-enlace]). If you type a link by hand, add `gv=1` yourself; in Lags, which has its own generator, `lgv=1`. For material that is going to last several years, also keep the exercise table, for example with the blank network from **Export**, which includes the durations.
+- **What was typed goes in the link.** If a student sends you theirs for you to look at, they also send you their answers; and anyone who sees it in a forum gets them too (Section [-@sec-portal-enlace]).
 :::
 
 ## Summary {.unnumbered #resumen}

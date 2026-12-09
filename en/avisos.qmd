@@ -2,7 +2,7 @@
 
 ## How to cite this book {#como-citar}
 
-This book is a draft (version {{< meta libro-version >}}). How to cite it and its DOI will be published with the first edition, which will be archived in Zenodo together with the version of the portal it uses.
+This book is a draft (version {{< meta libro-version >}}). How to cite it and its DOI will be published with the first edition, which will be archived on Zenodo together with the version of the portal it uses.
 
 ## Acknowledgments {#agradecimientos}
 
@@ -44,7 +44,7 @@ If you do not have a GitHub account, you can write to any of the authors through
 - [José Manuel Galán](https://sites.google.com/site/josemagalan/){target="_blank"}\*. ORCID: [0000-0003-3360-7602](https://orcid.org/0000-0003-3360-7602){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, Spain.
 - [Silvia Díaz-de la Fuente](https://produccioncientifica.usal.es/investigadores/2300823/detalle){target="_blank"}. ORCID: [0000-0002-5961-3368](https://orcid.org/0000-0002-5961-3368){target="_blank"}. Departamento de Cartografía e Ingeniería del Terreno, Escuela Politécnica Superior de Ávila, Universidad de Salamanca. Hornos Caleros 50, 05003 Ávila, Spain.
 - [Virginia Ahedo](https://investigacion.ubu.es/investigadores/34947/detalle){target="_blank"}. ORCID: [0000-0002-9812-388X](https://orcid.org/0000-0002-9812-388X){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, Spain.
-- [María Pereda](https://portalcientifico.upm.es/es/ipublic/researcher/331932){target="_blank"}. ORCID: [0000-0002-6151-1176](https://orcid.org/0000-0002-6151-1176){target="_blank"}. Research group Ingeniería de Organización y Logística (IOL), Escuela Técnica Superior de Ingenieros Industriales, Universidad Politécnica de Madrid. C/ José Gutiérrez Abascal 2, 28006 Madrid, Spain; and Grupo Interdisciplinar de Sistemas Complejos, Madrid, Spain.
+- [María Pereda](https://portalcientifico.upm.es/es/ipublic/researcher/331932){target="_blank"}. ORCID: [0000-0002-6151-1176](https://orcid.org/0000-0002-6151-1176){target="_blank"}. Grupo de investigación Ingeniería de Organización y Logística (IOL), Escuela Técnica Superior de Ingenieros Industriales, Universidad Politécnica de Madrid. C/ José Gutiérrez Abascal 2, 28006 Madrid, Spain; and Grupo Interdisciplinar de Sistemas Complejos, Madrid, Spain.
 - [José Ignacio Santos](https://investigacion.ubu.es/investigadores/35543/detalle){target="_blank"}. ORCID: [0000-0002-6653-043X](https://orcid.org/0000-0002-6653-043X){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, Spain.
 
 \* Corresponding author.

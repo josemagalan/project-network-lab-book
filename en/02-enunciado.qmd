@@ -64,8 +64,8 @@ Figure -@fig-enunciado-ruta shows the tour at the step for the phrase about the 
 [Explore the lab move in “Practice”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){.explorar target="_blank"}
 
 - Press **Underline** and mark an activity, a duration, and a dependency phrase in the text. Each underline asks what it gives: the activity and its letter, the duration, or the precedences of the phrase.
-- What you underline goes into the table on the right. You can also write the table directly, without underlining.
-- Press **Check** to compare your table with the statement's. The correction says what is missing, what is extra, and what is the wrong way around.
+- What you underline goes into the table on the right. You can also type the table directly, without underlining.
+- Press **Check** to compare your table with the statement's. The marking says what is missing, what is extra, and what is the wrong way around.
 :::
 
 ## Many ways of saying A → B [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-frases}
@@ -86,17 +86,17 @@ Because the same precedence can be said in many ways. All these phrases give **A
 - “B depends on A.”
 - “B cannot start without knowing the result of A.”
 
-Watch the **direction**. “B follows A” and “B is preceded by A” name B first, but B goes second: read in a hurry, they give B → A, exactly the opposite. The passive turns things around again: “A is followed by B” names A first, and A does go first. So neither the order of the letters nor the verb alone settles it; ask which activity has to wait. “Until” and “before” are traps too: “B cannot start until A has finished” and “A must be done before B” are the same precedence, although one names B first and the other A. A reversed precedence is not always noticeable in the table, but it changes the project and, sometimes, creates a cycle that cannot be met (Section -@sec-enunciado-validar).
+Watch the **direction**. “B follows A” names B first, but B goes second: read in a hurry, it gives B → A, exactly the opposite. The passive swaps the letters every time: “B is preceded by A” names B first too, while “A is followed by B” names A first, and A does go first. So neither the order of the letters nor the verb alone settles it; ask which activity has to wait. “Until” and “before” are traps too: “B cannot start until A has finished” and “A must be done before B” are the same precedence, although one names B first and the other A. A reversed precedence is not always noticeable in the table, but it changes the project and, sometimes, creates a cycle that no schedule can satisfy (Section -@sec-enunciado-validar).
 
 Other precedences are not stated in a dependency phrase but deduced from what each activity does. In the kitchen refit, “Once the kitchen is empty, the electrician can rewire the kitchen” says that the rewiring waits for stripping out the old kitchen, although not in those words. The fewer explicit phrases a statement has, the more you have to reason about the work.
 
 And some phrases look like dependency phrases but **give no precedence**:
 
-- **“In parallel” or “at the same time.”** It says precisely that the two activities do not wait for each other.
+- **“In parallel” or “at the same time.”** These say precisely that the two activities do not wait for each other.
 - **Sharing a resource.** That the electrician and the painter use the same ladder, or that B and C use the same van, does not force one to be done before the other: it is a resource constraint, not an ordering one. How to plan with limited resources is covered in Chapter [](#sec-recursos){.capitulo}.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-frases title="Exercise · Translating phrases"}
-Write the precedences that each phrase gives, or “none”. The first four are from a product launch: market research (A), product design (B), set the price (C), advertising campaign (D), manufacture the first batch (E), and launch (F). The other four are from the kitchen refit: strip out the old kitchen (A), rewire the kitchen (B), replace the pipes (C), tile the walls (D), paint the ceiling (E), and fit the units (F).
+Write the precedences that each phrase gives, or “none.” The first four are from a product launch: market research (A), product design (B), set the price (C), advertising campaign (D), manufacture the first batch (E), and launch (F). The other four are from the kitchen refit: strip out the old kitchen (A), rewire the kitchen (B), replace the pipes (C), tile the walls (D), paint the ceiling (E), and fit the units (F).
 
 1. “Both the design and the price depend on the market research.”
 2. “The campaign cannot start without knowing the price.”
@@ -169,7 +169,7 @@ The third form is the **precedence matrix**: one row and one column per activity
 
 The matrix takes up more room than the list, but it can be read at a glance. Each row is the list of predecessors of its activity, and each column, the list of successors. That is why an **empty row** is a **start activity**, which can start without waiting for anyone (A, B, C, and D), and an **empty column** is an **end activity**, which nobody waits for (K).
 
-Some statements say explicitly which activity is the first or the last: “market research comes first”, “the launch is the last task”. It is not enough for the launch to have no successors: if another branch also ends with no successors, it could finish after the launch. “The launch is the last task” means that everything else has to have finished before, so the launch has to be the **only** end activity; in the same way, if the statement says that A is the first, A has to be the **only** start activity. If the table does not comply, it is worth asking the client: either a precedence is missing, or the phrase did not mean that much. And conversely, beware of reading too much into the words: the lab move begins by saying “First, someone has to take an inventory of the equipment”, but D, getting the new laboratory ready, does not wait for anyone either. The lab move has two start activities, A and D.
+Some statements say explicitly which activity is the first or the last: “market research comes first”, “the launch is the last task”. It is not enough for the launch to have no successors: if another branch also ends with no successors, it could finish after the launch. “The launch is the last task” means that everything else has to have finished before it, so the launch has to be the **only** end activity; in the same way, if the statement says that A is the first, A has to be the **only** start activity. If the table does not satisfy this, it is worth asking the client: either a precedence is missing, or the phrase did not mean as much as that. And conversely, beware of reading too much into the words: the lab move begins by saying “First, someone has to take an inventory of the equipment”, but D, getting the new laboratory ready, does not wait for anyone either. The lab move has two start activities, A and D.
 
 ::: {.callout-tip .ejemplo #ejemplo-enunciado-matriz title="Reproducible example · The matrix in the portal"}
 **Data.** The Mecánicas del Sureste table by predecessors, in the matrix view.
@@ -193,13 +193,13 @@ A table can be well written and still have two problems: saying more than necess
 
 **Transitive and redundant precedences.** If A → B and B → E, then A also goes before E, although no phrase says so: it is a **transitive** precedence, which comes from chaining others. In the lab move, “the move cannot start before the inventory” gives A → E, which was already implied by A → B → E (and by A → C → E). A precedence like that is called **redundant**: writing it does not change the project, because the others already require it.
 
-A redundancy **is not an error**. The table with A → E describes the same project as the table without it, and the times and floats calculated will be the same. But it is worth removing it before drawing. Each redundant precedence is one arrow too many in the activity-on-node network, and in the activity-on-arrow network it can force you to draw dummies that are not needed (Chapter [](#sec-pert){.capitulo}). The table without any redundant precedence is the **cleaned table**: it says the same as the original and has nothing to spare.
+A redundancy **is not an error**. The table with A → E describes the same project as the table without it, and the times and floats calculated will be the same. But it is worth removing it before drawing. Each redundant precedence is one arrow too many in the activity-on-node network, and in the activity-on-arrow network it can force you to draw dummies that are not needed (Chapter [](#sec-pert){.capitulo}). The table without any redundant precedence is the **cleaned table**: it says the same as the original, with nothing superfluous.
 
 All this holds for finish-to-start relationships with no lag, the only ones we use for now. With lags (Chapter [](#sec-desfases){.capitulo}), A → B → C no longer necessarily implies the same as A → C.
 
 **Cycles.** A **cycle** is a chain of precedences that comes back to its starting point: A → C, C → B, and B → A. Each activity in the cycle would have to wait for itself to finish, so none of them can start, and the project cannot be completed (the activities that do not depend on the cycle could start). A cycle is not a warning but an **error**: it almost always comes from a phrase read the wrong way around, and it has to be corrected before going on. With a cycle there is no cleaned table either, because it makes no sense to ask which precedences are superfluous in an impossible project.
 
-![A redundant precedence versus a cycle. On the left, A → B and B → E already imply A → E (dashed): it is superfluous, but not an error. On the right, A → C, C → B, and B → A come back to the starting point: none of the three can start. Original figure, generated with `figuras/02-redundancia.py`.](figuras/02-redundancia.svg){#fig-enunciado-redundancia fig-alt="Two panels with boxes and arrows. Redundant precedence: arrows from A to B and from B to E, and a curved dashed arrow from A to E; below, “superfluous, but not an error”. Cycle: three red boxes, A at the top, C at the bottom right, and B at the bottom left, with red arrows from A to C, from C to B, and from B to A; below, “none can start: it is an error”."}
+![A redundant precedence versus a cycle. On the left, A → B and B → E already imply A → E (dashed): it is superfluous, but not an error. On the right, A → C, C → B, and B → A come back to the starting point: none of the three can start. Original figure, generated with `figuras/02-redundancia.py`.](figuras/02-redundancia.svg){#fig-enunciado-redundancia fig-alt="Two panels with boxes and arrows. Redundant precedence: arrows from A to B and from B to E, and a curved dashed arrow from A to E; below, “superfluous, but not an error.” Cycle: three red boxes, A at the top, C at the bottom right, and B at the bottom left, with red arrows from A to C, from C to B, and from B to A; below, “none can start: it is an error.”"}
 
 ::: {.callout-tip .ejemplo #ejemplo-enunciado-mudanza-depurar title="Reproducible example · The lab move's redundancy"}
 **Data.** The lab move table as it comes out of reading all the phrases, with A → E included: E has A, B, C, and D as predecessors.
@@ -238,7 +238,7 @@ A department is organizing a conference with seven tasks: choose the date and th
 ## Summary {.unnumbered #resumen}
 
 - A statement gives three kinds of information: activities, durations, and dependency phrases. Each dependency phrase gives one or more precedences A → B.
-- The same precedence can be said in many ways, and it has to be read in the right direction. “In parallel”, “at the same time”, and shared resources do not give precedences.
+- The same precedence can be said in many ways, and it has to be read in the right direction. “In parallel,” “at the same time,” and shared resources do not give precedences.
 - The table is written by predecessors, by successors, or as a matrix. In the matrix, an empty row is a start activity and an empty column, an end activity.
 - A redundant precedence is one that others already imply: it is not an error, but it is worth removing before drawing. The table without redundancies is the cleaned table.
 - A cycle is an error: the project could not be completed. It almost always comes from a phrase read the wrong way around.
@@ -258,7 +258,7 @@ Two tables describe the same project if they have the same transitive closure, e
 
 **The reduction is unique if there are no cycles.** In a graph with no cycles, an arc X → Y is redundant if and only if there is another path from X to Y. If all the redundant arcs are removed at once, the closure does not change. Any path that used a removed arc can be rerouted along a longer path that avoids it, and since in a graph with no cycles paths cannot grow indefinitely, the detour ends up using only arcs that stay. So there is only one cleaned table. With cycles that is not so: in a graph with all six possible arcs between A, B, and C, both A → B → C → A and A → C → B → A preserve the closure, and neither is better than the other. It is another reason to correct cycles before cleaning up.
 
-**The Roy–Warshall algorithm.** To calculate the transitive closure of a matrix there is a classic algorithm, which Bernard Roy published in 1959 and Stephen Warshall in 1962, independently [@roy1959b; @warshall1962; cited in @bouyssou2019, p. 5]. The matrix is written so that cell (X, Y) is 1 if X → Y. Watch out: it is the **transpose** of the portal's matrix, which puts the activity in the row and its predecessor in the column. The algorithm takes each activity K, one after another, and for each pair (X, Y) applies one rule: if X reaches K and K reaches Y, then X reaches Y.
+**The Roy–Warshall algorithm.** To calculate the transitive closure of a matrix there is a classic algorithm, which Bernard Roy published in 1959 and Stephen Warshall in 1962, independently [@roy1959b; @warshall1962; as cited in @bouyssou2019, p. 5]. The matrix is written so that cell (X, Y) is 1 if X → Y. Watch out: it is the **transpose** of the portal's matrix, which puts the activity in the row and its predecessor in the column. The algorithm takes each activity K, one after another, and for each pair (X, Y) applies one rule: if X reaches K and K reaches Y, then X reaches Y.
 
 ```
 for each activity K:
@@ -320,8 +320,8 @@ This is the table the portal accepts as correct. Press **Check** with your table
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Random statement.** In the **Statement** selector, the **Random statement** option writes a new one in one of four contexts (refurbishing an apartment, launching a product, organizing a conference, or moving a laboratory) and at three levels. At the hard level, the text is in prose, with no letters, with a shared resource and a redundant precedence written in on purpose.
-- **Open the cleaned table** directly as an activity-on-node network, as an activity-on-arrow network, or in the workshop, with the buttons below the validation. It is the step to Chapters [](#sec-roy){.capitulo} and [](#sec-pert){.capitulo}.
-- **Prepare a statement.** Teachers can paste their own text, underline it, write the solution, and share it with a link. This is explained in Chapter [](#sec-taller-enunciado){.capitulo}.
+- **Open the cleaned table** directly as an activity-on-node network, as an activity-on-arrow network, or in the workshop, with the buttons below the validation. It is the bridge to Chapters [](#sec-roy){.capitulo} and [](#sec-pert){.capitulo}.
+- **Prepare a statement.** Teachers can paste their own text, underline it, type in the solution, and share it with a link. This is explained in Chapter [](#sec-taller-enunciado){.capitulo}.
 :::
 
 ## Chapter references {.unnumbered #referencias}
