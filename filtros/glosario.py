@@ -43,13 +43,28 @@ def leer():
     return sorted(filas, key=lambda f: clave(f['en' if IDIOMA == 'en' else 'es']))
 
 
+def cita_en(texto):
+    """Los localizadores de las citas, en inglés: «guía» → «guide», «estándar» → «standard»; «pp. 169 y 207» →
+    «pp. 169, 207» (con «y» o «and», el estilo toma solo la primera página y escribe «p.»)."""
+    def loc(m):
+        c = m.group(0).replace('guía', 'guide').replace('estándar', 'standard')
+        return re.sub(r'(pp?\. [\d–-]+) y ([\d–-]+)', r'\1, \2', c)
+    return re.sub(r'\[@[^\]]*\]', loc, texto)
+
+
 def tabla_en(filas):
     o = [AVISO, '', '| Term | Spanish | Other Spanish forms | Ch. |', '|:--|:--|:--|:-:|']
     for f in filas:
-        ingles = f"*{f['en']}*" + (f" {f['fuente']}" if f['fuente'] else '')
-        otras = re.sub(r'\(capítulo(s?) ([^)]*)\)', lambda m: f"(chapter{m.group(1)} {m.group(2).replace(' y ', ' and ')})",
-                       f['otras'])
-        o.append(f"| {ingles} | {f['es']} | {otras or '—'} | {f['cap']} |")
+        es, en = f['es'], f['en']
+        # La sigla o el símbolo que el término español lleva entre paréntesis va con el inglés si este no tiene la suya:
+        # «comienzo temprano (ES)» | early start → *early start (ES)* | comienzo temprano.
+        m = re.match(r'^(.*\S) \(([^()\s]{1,4})\)$', es)
+        if m and '(' not in en:
+            es, en = m.group(1), f'{en} ({m.group(2)})'
+        ingles = f"*{en}*" + (f" {cita_en(f['fuente'])}" if f['fuente'] else '')
+        otras = re.sub(r'\(capítulo(s?) ([^)]*)\)', lambda m: f"(Chapter{m.group(1)} {m.group(2).replace(' y ', ' and ')})",
+                       cita_en(f['otras']))
+        o.append(f"| {ingles} | {es} | {otras or '—'} | {f['cap']} |")
     o += ['', f': English–Spanish glossary ({len(filas)} terms). {{#tbl-glosario}}']
     return '\n'.join(o) + '\n'
 

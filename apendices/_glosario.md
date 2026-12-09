@@ -44,7 +44,7 @@
 | duración pesimista (b) | *pessimistic duration* | tiempo pesimista [@taha2012, p. 262] | 7 |
 | duración urgente | *crash duration* | tiempo de quiebre [@hillier2010, p. 374] | 12 |
 | ejecución rápida | *fast tracking* [@pmi2025, guía, pp. 196–197] | — | 12 |
-| enunciado | *problem statement* | — | 2 |
+| enunciado | *statement (problem statement)* | — | 2 |
 | error consecuente | *error carried forward (follow-through marking)* | — | 17, 18 |
 | esquema paralelo | *parallel scheme* | — | 13 |
 | esquema serie | *serial scheme* | — | 13 |
@@ -116,7 +116,7 @@
 | tiempo temprano de un suceso (TE) | *earliest event time* | tiempo de ocurrencia más temprano [@taha2012, p. 253] | 5 |
 | tipos de prelación (convergente, divergente) | *path convergence, path divergence* [@pmi2025, guía, p. 127] | — | 3 |
 | tres tiempos | *three-point estimate* | — | 7 |
-| valor ganado (EV) | *earned value (EV)* [@pmi2025, guía, pp. 169 y 207] | — | 14 |
+| valor ganado (EV) | *earned value (EV)* [@pmi2025, guía, pp. 169, 207] | — | 14 |
 | varianza (σ²) | *variance* | — | 7 |
 
 : Glosario español–inglés (116 términos). {#tbl-glosario}

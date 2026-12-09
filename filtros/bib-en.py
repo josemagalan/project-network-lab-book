@@ -114,6 +114,24 @@ def campo(entrada, nombre):
     return m.end(), i - 1
 
 
+def proteger_mayusculas(valor):
+    """Las palabras con mayúscula inicial de un título, salvo la primera, entre llaves. El APA inglés pasa los títulos a
+    minúscula («Bernard roy», «The gantt chart»); referencias.bib los escribe ya como deben salir, y el estilo español
+    no los toca. Solo fuera de las llaves que ya haya."""
+    salida, nivel, primera = [], 0, True
+    for trozo in re.split(r'([{}]|[^\W\d_][\w\'’-]*)', valor):
+        if trozo == '{':
+            nivel += 1
+        elif trozo == '}':
+            nivel -= 1
+        elif trozo and re.match(r'[^\W\d_]', trozo):
+            if nivel == 0 and not primera and trozo[0].isupper() and not (salida and salida[-1].endswith('\\')):
+                trozo = '{' + trozo + '}'
+            primera = False
+        salida.append(trozo)
+    return ''.join(salida)
+
+
 def traducir(clave, entrada, errores):
     for nombre, (es, en) in CAMPOS.get(clave, {}).items():
         span = campo(entrada, nombre)
@@ -121,6 +139,15 @@ def traducir(clave, entrada, errores):
             errores.append(f'{clave}.{nombre}: se esperaba «{es}» en referencias.bib')
             continue
         entrada = entrada[:span[0]] + en + entrada[span[1]:]
+    for nombre in ('title', 'booktitle'):
+        span = campo(entrada, nombre)
+        if span:
+            entrada = entrada[:span[0]] + proteger_mayusculas(entrada[span[0]:span[1]]) + entrada[span[1]:]
+    # Revistas en otra lengua: el APA inglés les pondría mayúsculas de título («Académie Des Sciences»).
+    span = campo(entrada, 'journal')
+    if span and (re.search(r'^\s*language\s*=', entrada, re.M) or re.search(r"\b(?:de|des|du|la|le|l')\b", entrada[span[0]:span[1]])) \
+            and not entrada[span[0]:span[1]].startswith('{'):
+        entrada = entrada[:span[0]] + '{' + entrada[span[0]:span[1]] + '}' + entrada[span[1]:]
     if clave in TITULOS:
         span = campo(entrada, 'title')
         entrada = entrada[:span[1]] + ' {\\textup{[' + TITULOS[clave] + ']}}' + entrada[span[1]:]

@@ -33,7 +33,7 @@ El PERT supone que esa curva es una **distribución beta** [@malcolm1959, p. 651
 
 <!-- EN: reescribir: «la notación española del portal» se presenta como la alternativa de Settings; las demás notaciones (Klastorin, Hillier y Lieberman, PMI) se quedan -->
 
-**Notaciones.** Este libro y el portal escriben a, m y b, como Malcolm et al. y Taha. La notación española del portal usa tₒ, tₘ y tₚ, como Klastorin con superíndices [@klastorin2004, pp. 49 y 136]; Hillier y Lieberman escriben o, m y p; y la guía del PMI, t~O~, t~M~ y t~P~, y llama al método **estimación multipunto** [@pmi2025, guía, p. 183].
+**Notaciones.** Este libro y el portal escriben a, m y b, como Malcolm et al. y Taha. La notación española del portal usa tₒ, tₘ y tₚ, como Klastorin con superíndices [@klastorin2004, pp. 49, 136]; Hillier y Lieberman escriben o, m y p; y la guía del PMI, t~O~, t~M~ y t~P~, y llama al método **estimación multipunto** [@pmi2025, guía, p. 183].
 
 ::: {.callout-tip .ejemplo #ejemplo-tres-curva title="Ejemplo reproducible · La curva de una actividad"}
 **Datos.** El proyecto informático de 6 tareas de Klastorin, uno de los ejemplos de la pestaña (la pestaña abre con Mecánicas con tres tiempos). Su actividad A, el análisis de requisitos, tiene a = 2, m = 6 y b = 14 semanas.
@@ -80,7 +80,7 @@ En Mecánicas, F tiene a = 2, m = 3 y b = 9 días:
 - tₑ = (2 + 4 · 3 + 9)/6 = 23/6 ≈ 3,83 días;
 - σ = (9 − 2)/6 = 7/6 ≈ 1,17 días, y σ² = 49/36 ≈ 1,36 días².
 
-La media queda por encima de la más probable, porque la cola va a la derecha. Con la cola a la izquierda queda por debajo: la tarea de programación del capítulo 2 de Klastorin, que tarda 6 días en el mejor caso, 14 en el peor y 11 lo más probable, tiene media (6 + 44 + 14)/6 ≈ 10,67 días y σ = 8/6 ≈ 1,33 [@klastorin2004, pp. 49 y 136]. Si la actividad es simétrica, como A de Mecánicas (1, 2, 3), la media es m. Y si a = m = b, como en H y K (1, 1, 1), no hay incertidumbre: media 1 y varianza 0, sin hacer cuentas.
+La media queda por encima de la más probable, porque la cola va a la derecha. Con la cola a la izquierda queda por debajo: la tarea de programación del capítulo 2 de Klastorin, que tarda 6 días en el mejor caso, 14 en el peor y 11 lo más probable, tiene media (6 + 44 + 14)/6 ≈ 10,67 días y σ = 8/6 ≈ 1,33 [@klastorin2004, pp. 49, 136]. Si la actividad es simétrica, como A de Mecánicas (1, 2, 3), la media es m. Y si a = m = b, como en H y K (1, 1, 1), no hay incertidumbre: media 1 y varianza 0, sin hacer cuentas.
 
 La tabla completa de Mecánicas con tres tiempos, que usaremos en lo que queda de capítulo, es esta. La más probable es la duración de los capítulos [](#sec-tiempos){.capitulo} y [](#sec-holguras){.capitulo}. Cinco actividades tienen la cola a la derecha (B, C, D, F e I), cuatro son simétricas (A, E, G y J) y dos tienen la duración fija (H y K).
 
@@ -264,7 +264,7 @@ Deja para el capítulo [](#sec-tcl){.capitulo} la z, la probabilidad y el plazo.
 
 : Los supuestos del PERT de tres tiempos. Los tres últimos son los del panel «Supuestos» del «Aprende más» del portal. {#tbl-tres-supuestos}
 
-**Las críticas a la estimación.** La elección de la beta fue arbitraria, aunque razonable [@clark1962; citado por @klastorin2004, p. 49]. Se duda de que alguien pueda estimar bien los extremos de una actividad que nunca ha vivido, y de que quien estima distinga la duración más probable de la mediana [@klastorin2004, p. 50]; Domínguez Machuca et al. reconocen que los responsables de las estimaciones no se sienten seguros con los valores extremos, porque muchas actividades se hacen pocas veces [@machuca1995, p. 337]<!-- EN: añadir @meredith2009, p. 361 -->. Y quien estima no es neutral. Si va a tener que hacer la actividad y le penalizan por pasarse, tiende a inflar su estimación [@klastorin2004, pp. 48 y 53]; quien quiere vender el proyecto tiende a quedarse corto [@nicholas2012, p. 255]. Son dos sesgos opuestos, y ninguna fórmula los corrige.
+**Las críticas a la estimación.** La elección de la beta fue arbitraria, aunque razonable [@clark1962; citado por @klastorin2004, p. 49]. Se duda de que alguien pueda estimar bien los extremos de una actividad que nunca ha vivido, y de que quien estima distinga la duración más probable de la mediana [@klastorin2004, p. 50]; Domínguez Machuca et al. reconocen que los responsables de las estimaciones no se sienten seguros con los valores extremos, porque muchas actividades se hacen pocas veces [@machuca1995, p. 337]<!-- EN: añadir @meredith2009, p. 361 -->. Y quien estima no es neutral. Si va a tener que hacer la actividad y le penalizan por pasarse, tiende a inflar su estimación [@klastorin2004, pp. 48, 53]; quien quiere vender el proyecto tiende a quedarse corto [@nicholas2012, p. 255]. Son dos sesgos opuestos, y ninguna fórmula los corrige.
 
 ## Resumen {.unnumbered #resumen}
 
