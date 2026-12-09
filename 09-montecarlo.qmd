@@ -466,7 +466,7 @@ Para seguir el recorrido básico, continúa por el [capítulo «Un caso completo
 **El índice de significación.** Williams propuso también un índice que pesa cada actividad por lo que dura frente a lo que podría durar sin retrasar el proyecto. Con la fórmula que recogen Acebes et al. [-@acebes2021, ec. 6], que es la del portal [@williams1992; citado por @acebes2021]:
 
 $$
-\mathrm{SI} = E\!\left[\frac{d}{d + \mathrm{TF}} \cdot \frac{T}{E(T)}\right]
+\mathrm{SI} = E\!\left[\frac{d}{d + \mathrm{TF}} \cdot \frac{T}{E[T]}\right]
 $$
 
 donde d es la duración de la actividad en la réplica, TF su holgura total y T la duración del proyecto. En una réplica en que la actividad es crítica, el primer factor vale 1 (también si d = 0: con holgura total 0, el portal toma 1); con mucha holgura, casi 0; y el factor T/E[T] da más peso a las réplicas en que el proyecto se alarga. En Mecánicas, K vale 1; J, I y B, más de 0,98; E, 0,91; F, 0,85; D, 0,66; G, A y C, en torno a 0,5; H, 0,18. Ordena casi como la criticidad, pero no deja a ninguna actividad en 0: H, que nunca es crítica, todavía cuenta algo.
