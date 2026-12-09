@@ -1,0 +1,72 @@
+# Notaciones {#sec-notaciones}
+
+<!-- EN: reescribir: todo el apéndice. En inglés sirve a quien lee manuales en español o usa la notación española del portal: la columna «Anglosajona» pasa a ser la del libro y la «Española» se explica como la alternativa; la tabla de las relaciones (FC, CC, FF y CF), igual -->
+
+Este apéndice reúne las notaciones del libro y del portal. El libro usa por defecto la **notación anglosajona**, la de la guía del PMI y la de casi todos los programas; muchos manuales en español usan la **española**. El portal ofrece las dos en **Ajustes**, y la elegida viaja en el enlace (`nota=en` o `nota=es`).
+
+## Tiempos y holguras {#sec-notaciones-tiempos}
+
+| Concepto | Anglosajona | Española | Definición | Cap. |
+|:--|:-:|:-:|:--|:-:|
+| Comienzo temprano | ES | tᵢ | ES = máx EF de las predecesoras (0 si no tiene) | 5 |
+| Fin temprano | EF | fᵢ | EF = ES + d | 5 |
+| Comienzo tardío | LS | tᵢ* | LS = LF − d | 5 |
+| Fin tardío | LF | fᵢ* | LF = mín LS de las sucesoras (la duración del proyecto o el plazo si no tiene) | 5 |
+| Holgura total | TF | HT | TF = LS − ES = LF − EF | 6 |
+| Holgura libre | FF | HL | FF = mín ES de las sucesoras − EF | 6 |
+| Holgura independiente | IF | HI | IF = máx (0, mín ES de las sucesoras − máx LF de las predecesoras − d) | 6 |
+| Holgura de seguridad | SF | HS | SF = LF − máx LF de las predecesoras − d | 6 |
+| Tiempo temprano de un suceso | TE | tᵢ | Mayor suma de duraciones desde el suceso inicial | 5 |
+| Tiempo tardío de un suceso | TL | tᵢ* | Duración del proyecto (o plazo) menos la mayor suma de duraciones desde el suceso hasta el suceso final | 5 |
+
+: Las dos notaciones del portal. d es la duración de la actividad. En la española, la misma letra sirve para actividades y sucesos: el contexto dice cuál es. La holgura de un suceso es TL − TE, sin símbolo propio. {#tbl-notaciones-tiempos}
+
+Las fechas son **instantes**, medidos desde el comienzo del proyecto en el instante 0: una actividad con ES = 0 y d = 3 ocupa los días 1, 2 y 3 (capítulo [](#sec-tiempos-fechas){.capitulo}).
+
+**Dónde empiezan las pasadas.** La pasada hacia delante parte de Inicio en el instante 0. La pasada hacia atrás parte de Fin en la duración del proyecto, el mayor EF, salvo que se dé un plazo. Con la duración, las críticas son las de TF = 0 y la holgura libre nunca supera a la total. Con un plazo, todas las holguras totales se desplazan lo que el plazo se separa de la duración, y las críticas son las de holgura total mínima, que ya no es 0; con un plazo más corto, alguna holgura libre puede superar a la total (capítulo [](#sec-holguras){.capitulo}). Cuando una fórmula de este apéndice dice «la duración o el plazo», se refiere a esta elección.
+
+## Las cajas del nodo {#sec-notaciones-cajas}
+
+El portal dibuja cada actividad de la red ROY en uno de tres formatos, también en **Ajustes** (figura [-@fig-notaciones-cajas]): la caja de **7 campos** (ES · d · EF arriba, la actividad en medio, LS · TF · LF abajo), que es la de este libro; la de **4 campos** (la actividad arriba, ES a la izquierda, LS a la derecha y la duración abajo); y la **compacta** (ES / d / LS sobre el nodo).
+
+![La caja de la actividad F de Mecánicas del Sureste en los tres formatos del portal. Figura propia, generada con `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-notaciones-cajas fig-alt="Tres paneles con la misma actividad F de Mecánicas del Sureste. A la izquierda, la caja de 7 campos: arriba 3, 3 y 6 (ES, d y EF); en medio, F; abajo 4, 1 y 7 (LS, TF y LF). En el centro, la caja de 4 campos: F arriba, 3 a la izquierda (ES), 4 a la derecha (LS) y 3 abajo (duración). A la derecha, el nodo compacto con 3 / 3 / 4 encima (ES, d y LS)."}
+
+## Las relaciones con desfase {#sec-notaciones-desfases}
+
+| Relación | Anglosajona | Española | Condición (desfase l) | Cap. |
+|:--|:-:|:-:|:--|:-:|
+| Fin–comienzo | FS | FC | ES(j) ≥ EF(i) + l | 11 |
+| Comienzo–comienzo | SS | CC | ES(j) ≥ ES(i) + l | 11 |
+| Fin–fin | FF | FF | EF(j) ≥ EF(i) + l | 11 |
+| Comienzo–fin | SF | CF | EF(j) ≥ ES(i) + l | 11 |
+
+: Las cuatro relaciones de precedencia, de i a j. Un desfase positivo es una espera; uno negativo, un adelanto. {#tbl-notaciones-desfases}
+
+En la notación anglosajona, **FF** es a la vez la relación fin–fin y la holgura libre, y **SF**, la relación comienzo–fin y la holgura de seguridad. Por eso el capítulo [](#sec-desfases-relaciones){.capitulo} escribe la relación con palabras.
+
+## Otros símbolos {#sec-notaciones-simbolos}
+
+| Símbolo | Significado | Cap. |
+|:-:|:--|:-:|
+| A → B | A tiene que terminar antes de que empiece B (fin–comienzo sin desfase) | 2 |
+| f1, f2…; F1, F2… | Ficticias de la red PERT: en minúscula si el proyecto tiene una actividad F (o F1, F2…) | 4 |
+| post(X), pre(X) | Conjunto de las actividades posteriores y de las precedentes de X, en las reglas de los conjuntos | 4 |
+| a, m, b | Duración optimista, más probable y pesimista | 7 |
+| α, β | Parámetros de la beta-PERT | 7 |
+| α, γ | Exponentes de la beta de Malcolm et al. (los parámetros menos 1) | 7 |
+| tₑ | Media de una duración: (a + 4m + b)/6 | 7 |
+| σ², σ | Varianza y desviación típica de una duración o de un camino; en el cálculo clásico, la de una duración es ((b − a)/6)² | 7 |
+| μ | Media: de una duración (capítulo 7) y de la duración de un camino o del proyecto (capítulo 8) | 7 |
+| T | Duración del proyecto (en el capítulo [](#sec-coste){.capitulo}, la que se pide) | 9 |
+| z, Φ | Valor tipificado, z = (plazo − μ)/σ, y función de distribución de la normal | 8 |
+| ρ | Coeficiente de correlación | 8 |
+| φ | Función de densidad de la normal | 8 |
+| c | Índice de criticidad de una actividad | 9 |
+| δ | Lo poco que se acorta una actividad (la criticidad como derivada) | 9 |
+| E[T] | Valor esperado de la duración del proyecto | 9 |
+| P50, P80, P90, P95 | Percentiles: el plazo que se cumple con esa probabilidad | 9 |
+| n | Número de réplicas de una simulación | 9 |
+| l | Desfase de una relación: espera si es positivo, adelanto si es negativo | 11 |
+| ⌈x⌉ | x redondeado hacia arriba (en la cota de Baker) | 13 |
+
+: Otros símbolos del libro. {#tbl-notaciones-simbolos}

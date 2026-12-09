@@ -1,0 +1,9 @@
+# Glosario español–inglés {#sec-glosario}
+
+<!-- EN: reescribir: en inglés, el glosario va del inglés al español (ordenado por el término inglés) y sirve a quien lee manuales en español; la nota sobre los nombres propios del portal se queda -->
+
+El glosario recoge los términos del libro con su equivalente en inglés y el capítulo donde se definen. El inglés es el del portal en inglés, que usa en general los términos de la literatura; los pocos que el portal no usa llevan su fuente. Algunos nombres son propios del portal y de este libro, sin un uso asentado en inglés, entre ellos *chain matrix* (la matriz de encadenamiento), *set rules* (las reglas de los conjuntos), *cleaned table* (la tabla depurada) y *progressive drawing* (el dibujo progresivo). *Safety float* (la holgura de seguridad) es la forma del portal; Klastorin la llama *safety slack* [-@klastorin2004, p. 93]. El error consecuente, en cambio, tiene nombre asentado en la evaluación: *error carried forward* (o *follow-through marking*). La tercera columna da otras formas que se encuentran en español, con su fuente: algunas son de manuales publicados en México, como **ruta crítica** por **camino crítico** o **evento** por **suceso**, y otras, de programas de planificación o de este mismo libro.
+
+{{< include apendices/_glosario.md >}}
+
+El portal en inglés llama *total float* a la holgura total y *slack* a la holgura de los sucesos. En la literatura, *total slack* se usa con el mismo sentido que *total float*.

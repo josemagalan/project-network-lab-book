@@ -1,0 +1,153 @@
+# Bancos de preguntas para Moodle {#sec-moodle}
+
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), página [Bancos de preguntas para Moodle](https://josemagalan.github.io/project-network-lab/moodle.html#v=moodle&lang=en&nota=en){target="_blank"} (`moodle.html`).
+
+::: {.callout-note .para-que title="Para qué sirve"}
+Para montar en el aula virtual un cuestionario en el que cada estudiante recibe ejemplares distintos del mismo ejercicio, corregidos por Moodle. Al terminar sabrás qué pide cada etapa, generar un banco, importarlo, montar el cuestionario con preguntas aleatorias y usar las series encadenadas.
+:::
+
+`moodle.html` genera en el navegador un banco de preguntas en formato **Moodle XML**, que cualquier Moodle importa sin instalar nada. Cada pregunta se construye con el mismo cálculo que el laboratorio, y su retroalimentación enlaza con el ejercicio en el portal y con su solución paso a paso. La página tiene dos pestañas: **Preguntas por etapas** y **Series encadenadas**. Arriba se eligen el idioma y la notación del banco.
+
+![La página de los bancos de Moodle con lo que viene marcado: las etapas 0 a 10, el nivel «Media» y 10 ejemplares por categoría, que dan 120 preguntas en 12 categorías. A la derecha, la vista previa de una pregunta de la etapa 0. Captura del portal, generada con `figuras/19-capturas.cjs`.](figuras/19-banco.png){#fig-moodle-banco fig-alt="Página Bancos de preguntas para Moodle, pestaña Preguntas por etapas. A la izquierda, el texto de presentación, el recuadro «Se generarán 120 preguntas en 12 categorías» con el botón Descargar banco (Moodle XML) y la lista de etapas: Cálculo, de 0 a 6, y Construir y detectar, de 7 a 10, todas marcadas. A la derecha, la vista previa de la etapa 0: el nombre de la pregunta (etapa y nivel), el enunciado de la mudanza de un laboratorio y una tabla con una fila de casillas por actividad para marcar sus predecesoras inmediatas."}
+
+## Las etapas {#sec-moodle-etapas}
+
+El banco va por **etapas**, una por cada paso del recorrido. Cada etapa es una categoría del banco, con una subcategoría por nivel. En las etapas de cálculo, cada pregunta da como datos los resultados correctos de la anterior: un error en los tiempos tempranos no estropea la pregunta de los tardíos.
+
+| Etapa | Qué pide | Tipo | Capítulo |
+|:--|:--|:--|:-:|
+| 0 · Enunciado → tabla | Las predecesoras inmediatas de cada actividad, con una fila de casillas; una redundante no suma ni resta, una falsa resta | Cloze | 2 |
+| 1 · Tiempos tempranos | ES y EF de cada actividad y la duración | Cloze | 5 |
+| 2 · Tiempos tardíos | LS y LF, dados los tempranos | Cloze | 5 |
+| 3 · Holguras | Total, libre e independiente (y de seguridad, si se marca) | Cloze | 6 |
+| 4a · Actividades críticas | Las críticas, en una fila de casillas, dados los cuatro tiempos; cada no crítica marcada resta, y marcarlas todas da 0 | Cloze | 6 |
+| 4b · Caminos críticos | Todos los caminos críticos | Opción múltiple | 6 |
+| 5 · Sucesos: tiempos tempranos | El tiempo temprano de cada suceso, con la red PERT dada por sus arcos | Cloze | 5 |
+| 6 · Sucesos: tiempos tardíos y holguras | El tiempo tardío y la holgura de cada suceso | Cloze | 5 |
+| 7 · Mínimo de ficticias | Un número: las ficticias de la red PERT mínima | Cloze | 4 |
+| 8 · Sucesores de cada suceso | Lo que sale de cada suceso de la red de las reglas, con casillas; cada una mal marcada resta | Cloze | 4 |
+| 9 · Precedencias inmediatas | Las inmediatas de una tabla con redundantes añadidas (1, 2 o 3, según el nivel); marcar una redundante resta | Cloze | 2 |
+| 10 · Detective | El error de una red ROY o PERT, como imagen y como tabla | Opción múltiple | 3 y 4 |
+| 11 · Medias y varianzas | tₑ y σ² de cada actividad, con a, m y b (±0,01) | Cloze | 7 |
+| 12 · Camino crítico de las medias | El camino (opción múltiple dentro de la pregunta), μ y σ² | Cloze | 8 |
+| 13 · Probabilidad de un plazo | z y P(T ≤ plazo); la z y el plazo de una probabilidad | Cloze | 8 |
+| 14 · La otra ruta | La media, la varianza, la z y la probabilidad de una ruta sin actividades en común con el camino crítico, y la probabilidad de las dos | Cloze | 8 |
+| 15 · Leer una simulación | Un percentil, P(T ≤ plazo), un índice y una pregunta de interpretación, con los gráficos como imagen | Cloze | 9 |
+| 16 · Discretas a mano | E[T], P(T ≤ plazo) y la criticidad de las discretas | Cloze | 9 |
+| 17 · Réplicas a mano | La duración de cada réplica, P(T ≤ plazo) y las criticidades | Cloze | 9 |
+| 18 · Desfases: tiempos tempranos | ES y EF de cada actividad y la duración, con la tabla de relaciones y la red ROY como imagen | Cloze | 11 |
+| 19 · Desfases: tiempos tardíos | LS y LF, dados los tempranos | Cloze | 11 |
+| 20 · Desfases: holguras | Total y libre, dados los cuatro tiempos | Cloze | 11 |
+| 21 · Desfases: actividades y relaciones críticas | Casillas de las actividades y de las relaciones críticas; cada falsa resta | Cloze | 11 |
+| 22 · Desfases: clase de cada crítica | La clase de cada actividad crítica, en un desplegable con las seis | Cloze | 11 |
+
+: Las etapas del banco. «Cloze» es el tipo de pregunta de Moodle con huecos dentro del texto (respuestas anidadas): cada hueco se puntúa por separado. {#tbl-moodle-etapas tbl-colwidths="[26,50,14,10]"}
+
+Las etapas 7 a 22 llevan una descripción junto a su casilla; las tolerancias de cualquier etapa se ven en la vista previa, en «Respuestas que acepta Moodle». Algunas aceptan varias respuestas: en la 13, la probabilidad de la tabla de la normal o la exacta, y para el 95 %, z = 1,64, 1,645 o 1,65, cada una con su plazo, porque las tablas impresas no coinciden.
+
+::: {.callout-note title="En preparación"}
+Las etapas de coste–tiempo y de recursos aún no están en el banco. Esta tabla se ampliará con ellas.
+:::
+
+## Generar un banco {#sec-moodle-generar}
+
+1. Abre `moodle.html` y elige el **Idioma** y la **Notación** del banco, arriba. El banco sale en ese idioma y con esa notación.
+2. En **Preguntas por etapas**, marca las etapas. Vienen marcadas de la 0 a la 10, en cuatro grupos plegables: Cálculo (0 a 6), Construir y detectar (7 a 10), Probabilidad y Montecarlo (11 a 17) y Desfases (18 a 22).
+3. Marca uno o varios **Niveles**. Cada uno dice el tamaño de sus tablas: «Media», por ejemplo, tiene 9 o 10 actividades, de 2 a 3 ficticias y 1 o 2 caminos críticos. Las etapas de desfases (18 a 22) tienen sus propios tamaños, que la página da en su grupo: «Media», de 7 a 8 actividades.
+4. Elige los **Ejemplares por categoría**, de 1 a 50 (10 por defecto). La página dice cuántas preguntas saldrán: con lo que viene marcado, 120 preguntas en 12 categorías.
+5. Mira la **Vista previa**: elige en el desplegable **Etapa** cada una de las marcadas. Usa el primer nivel marcado (para ver otro, desmarca los demás). Enseña una pregunta como la verá el alumnado, sin el estilo de Moodle, con la retroalimentación plegada y, debajo, las **Respuestas que acepta Moodle**.
+6. Pulsa **Descargar banco (Moodle XML)**. La generación avanza con una barra de progreso y se puede cancelar. El archivo se llama `banco-redes-AAAA-MM-DD-s<semilla>.xml`, y al acabar la página dice cuántas preguntas tiene y su semilla.
+
+![La vista previa de la etapa 13, «Probabilidad de un plazo»: el nombre de la pregunta (etapa y nivel), el enunciado con μ y σ², los cuatro huecos y, debajo, las respuestas que acepta Moodle, con sus tolerancias. Captura del portal, generada con `figuras/19-capturas.cjs`.](figuras/19-vista.png){#fig-moodle-vista fig-alt="Vista previa de una pregunta de la etapa 13 · Probabilidad de un plazo, nivel medio. El enunciado da el camino crítico de las medias A – B – C con μ = 16,83 y σ² = 0,92 y pide, en cuatro huecos, la z del plazo de 19 semanas, P(T ≤ 19), la z para una probabilidad del 80 % y el plazo con esa probabilidad. Debajo, plegada, la retroalimentación general, y desplegadas las respuestas que acepta Moodle: z 2,26 ± 0,01; P 0,9881 ± 0,0005 o la exacta 0,988163 ± 0,005; z del 80 % 0,84 ± 0,01 o 0,842 ± 0,0005; plazo 17,6357 ± 0,05 o 17,637255 ± 0,05."}
+
+::: {.callout-note .en-app title="En el portal · Bancos de preguntas para Moodle, «Vista previa»"}
+[Abrir: bancos de preguntas para Moodle](https://josemagalan.github.io/project-network-lab/moodle.html#v=moodle&lang=en&nota=en){.abrir .configurar target="_blank"}
+
+<!-- EN: reescribir: «en español» pasa a «en inglés» y el ejercicio de cambiar a la notación española se queda -->
+
+La página no guarda en la dirección lo que marcas. El enlace abre la página en español y, como todos los de este libro, con la notación anglosajona. Elige la etapa 1 en el desplegable **Etapa** de la vista previa y cambia la notación a la española: ¿qué cambia en la pregunta? Después marca la etapa 13, elígela en **Etapa** y mírala: ¿qué respuestas acepta para la probabilidad?
+:::
+
+Dos cosas que conviene saber antes de descargar:
+
+- **Puede haber menos ejemplares de los pedidos.** Algunas etapas necesitan tablas con una forma concreta (la 14, una ruta sin actividades en común con el camino crítico) y tardan más en generarse. Si no encuentra bastantes ejemplares distintos, la página lo dice: «No se han encontrado bastantes ejemplares distintos para…».
+- **Cada descarga es un banco nuevo.** Cada una usa una semilla distinta, así que el mismo banco no se puede volver a generar desde la página. Guarda el archivo que importes.
+
+## Importar y montar el cuestionario {#sec-moodle-importar}
+
+El archivo se importa en un banco de preguntas del curso. Las preguntas quedan dentro de una categoría «Redes de proyectos», con una subcategoría por etapa y, dentro, una por nivel: por ejemplo, «Redes de proyectos / 1 · Tiempos tempranos / Media». Además llevan marcas (etiquetas) con la etapa, el nivel, el idioma y la versión del generador, como `pnl-early` o `level-easy`, que sirven para filtrar en el banco.
+
+<!-- EN: reescribir: los pasos, los menús y los botones son los de Moodle 5.3 en español; en inglés, repetirlos en el sitio de demostración de Moodle en inglés y copiar los nombres de allí (More → Question banks, Import, Moodle XML format…), también los de Moodle 4 y los del recuadro «Ojo». Las categorías del banco salen en inglés del generador en inglés -->
+
+Estos son los pasos en Moodle 5, comprobados en el sitio de demostración de Moodle (versión 5.3, en español) con un banco de seis etapas:
+
+1. En el curso, abre **Más → Bancos de preguntas**. Desde Moodle 5.0, los bancos de preguntas son actividades del curso, y un curso puede tener varios [@moodle-bancos]. Si no tiene ninguno, pulsa **Crear banco de preguntas por defecto**, y abre el banco («Banco de preguntas de curso…»).
+2. En el desplegable **Preguntas** del banco, elige **Importar**. Marca el **Formato Moodle XML** y arrastra el archivo o elígelo con «Seleccione un archivo…». En «General», deja marcadas **Obtener categoría de archivo** y **Obtener contexto de archivo**, que vienen así: son las que crean las categorías.
+3. Pulsa **Importar**. Moodle enseña las preguntas que ha leído («Importando 6 preguntas desde archivo»); pulsa **Continuar**.
+4. En el cuestionario, en **Preguntas**, abre **Agregar → una pregunta aleatoria**. El diálogo empieza en el banco del propio cuestionario: pulsa **Cambiar de banco** y elige el banco del curso. Filtra por la **Categoría** del nivel (por ejemplo, «Fácil» dentro de «1 · Tiempos tempranos»), elige el **Número de preguntas aleatorias** y pulsa **Agregar pregunta aleatoria**. Repite con cada etapa. Cada estudiante recibe un ejemplar distinto del mismo nivel. Cada pregunta vale 1 punto; se puede cambiar en el cuestionario.
+5. En la configuración del cuestionario, en las **Opciones de revisión**, muestra la «Respuesta correcta», la «Retroalimentación específica» y la «Retroalimentación general» solo **después de cerrar el cuestionario**: las tres dejan ver la solución, y la general lleva los enlaces al laboratorio.
+
+En Moodle 4, el banco es uno solo, en **Banco de preguntas** dentro del menú del curso; desde allí se importa igual, y la pregunta aleatoria sale de él sin cambiar de banco. La página del portal resume estos pasos, para Moodle 5 y para Moodle 4, en «Cómo usarlo en Moodle», plegado al final del formulario.
+
+::: {.callout-caution .ojo title="Ojo"}
+- **El laboratorio resuelve el cuestionario.** Cualquier tabla del banco se puede pegar en el taller y resolverse allí. La etapa 7 lo pide expresamente (enlaza «Construir el PERT» en modo Examen), y las 8 a 10 se resuelven abriendo la tabla en el laboratorio (la red de M2 o el taller); la página avisa de que en un examen a distancia son menos seguras. En un cuestionario a distancia y sin vigilancia, ninguna etapa es segura: úsalo para practicar o en el aula.
+- **Safe Exam Browser.** Si lo usas, comprueba que los enlaces de la retroalimentación se pueden abrir durante la revisión.
+- **Ojo con las subcategorías.** Al elegir la categoría de la pregunta aleatoria, Moodle marca «Mostrar también preguntas de las subcategorías». Si eliges la etapa («1 · Tiempos tempranos») en lugar del nivel, saldrán mezclados los tres niveles.
+- **Las rutas de Moodle cambian con la versión.** Los nombres de este capítulo son los de Moodle 5.3 en español; si tu aula virtual no los tiene, busca la importación de preguntas en la ayuda de tu versión.
+:::
+
+## Series encadenadas {#sec-moodle-series}
+
+Una **serie** es una sola pregunta cloze que lleva un mismo proyecto por varias etapas, en orden, cada una en una parte. A diferencia de las preguntas por etapas, una parte no da los resultados de las anteriores: cada estudiante sigue con los suyos, como en un examen en papel.
+
+1. Pasa a la pestaña **Series encadenadas**.
+2. Marca las **Etapas de la serie**. Vienen marcadas la 0, la 1, la 3, la 11, la 12 y la 13. En gris, las que no pueden ir en una serie: la 9 y la 10 cambian la tabla o enseñan una red con errores, de la 15 a la 17 son de Montecarlo, con otros datos, y de la 18 a la 22 llevan relaciones con desfase.
+3. Elige el **Nivel** y el **Número de series**, de 1 a 50, y descarga.
+4. En Moodle, todas las series de una descarga van a una categoría «Redes de proyectos / Series / <etapas> / <nivel>» (por ejemplo, «Redes de proyectos / Series / 0-1-3-11-12-13 / Media»). Una serie entera es una sola pregunta de 1 punto: en el cuestionario, conviene darle más peso. Una pregunta aleatoria de esa categoría da a cada estudiante una serie distinta.
+
+Con alguna etapa del TCL (11 a 14), las etapas 1 a 6 usan como duraciones las medias tₑ, con dos decimales, como en el examen. Con el enunciado (etapa 0), el texto da m y una tabla debajo da a y b.
+
+::: {.callout-caution .ojo title="Ojo"}
+**En una serie, el error se arrastra.** Moodle corrige cada hueco contra la solución del proyecto, no contra los datos de cada estudiante. Quien se equivoca en los tiempos tempranos tendrá mal también los tardíos y las holguras, aunque los calcule bien a partir de sus números. La corrección con el error consecuente solo está en «Ejercicios» y en la rúbrica del examen imprimible (los explican los capítulos [](#sec-ejercicios){.capitulo} y [](#sec-examen){.capitulo}). Para no penalizar dos veces, usa preguntas por etapas o revisa a mano las series con errores al principio.
+:::
+
+## La semilla de cada pregunta {#sec-moodle-semilla}
+
+Cada pregunta del banco viene de una semilla, como los ejercicios del portal. El alumnado no la ve, pero está en el **nombre de la pregunta**, que el profesorado ve en el banco. Por ejemplo:
+
+> 1 · Tiempos tempranos · media · n=10 · s=987989 · gv=1
+
+El nombre da la etapa, el nivel, el número de actividades (`n`), la semilla (`s`) y la versión del generador de tablas (`gv`). Las preguntas de enunciado llevan además la versión del generador de enunciados (`sv`), y las de probabilidad y Montecarlo, la de su generador (`pg`). Las de desfases llevan `lgv`, la versión de su generador, en lugar de `gv`. Una serie se llama, por ejemplo, «Serie 0-1-3-11-12-13 · media · n=10 · s=72656 · gv=1 · pg=1 · sv=2».
+
+Con eso, una pregunta se puede reproducir ante una reclamación. La retroalimentación de cada pregunta enlaza con el mismo ejercicio o enunciado en el laboratorio y con su solución, paso a paso o en M6 y M7. Qué pasa si el generador del portal ha cambiado desde que se creó el banco, en la sección [-@sec-portal-enlace].
+
+## Fuera de Moodle {#sec-moodle-fuera}
+
+El banco es Moodle XML, el formato propio de Moodle, y otras plataformas no lo leen directamente. Lo que sí importan, comprobado en su documentación el 7 de diciembre de 2026:
+
+- **Canvas** importa paquetes QTI 1.2 y 2.1 y copias de seguridad de cursos de Moodle, pero no un archivo de preguntas de Moodle XML; y Moodle dejó de exportar QTI a partir de la versión 2.1 ([guía de Canvas](https://guides.instructure.com/m/4152/l/40724-how-do-i-import-quizzes-from-qti-packages); [herramienta de importación](https://community.canvaslms.com/docs/DOC-2676)).
+- **Blackboard Learn** importa paquetes QTI 2.1 como bancos o conjuntos de preguntas, y solo de verdadero o falso, opción múltiple, respuesta múltiple, rellenar un hueco y ensayo ([ayuda de Blackboard](https://help.blackboard.com/node/29551)).
+- **Brightspace** importa en su biblioteca de preguntas archivos CSV y paquetes QTI; el CSV no admite las preguntas de rellenar huecos ni las de varias respuestas cortas ([base de conocimiento de D2L](https://community.d2l.com/brightspace/kb/articles/3411-question-library)).
+
+Casi todas las etapas son preguntas Cloze, con varios huecos en una misma pregunta, y ninguno de esos caminos las conserva tal cual. Pasar el banco por un Moodle de prueba para sacar una copia de seguridad o un paquete QTI, o usar un conversor, puede funcionar con algunas etapas; nosotros no lo hemos probado, y cada pregunta habría que revisarla. Hay servicios comerciales que lo intentan: [Formswrite](https://formswrite.com/convert/moodle-to-brightspace), por ejemplo, dice convertir un banco de Moodle XML en un paquete de Brightspace y avisa de los tipos de pregunta que Brightspace no admite. Lo citamos como ejemplo, no como recomendación. Fuera de Moodle, el portal ofrece dos caminos que no dependen de la plataforma: el **examen imprimible** (capítulo [](#sec-examen){.capitulo}) y los **ejercicios con semilla** en modo Examen, que se reparten con un enlace; el enlace con la entrega sirve para revisarla, no como prueba de la nota (capítulo [](#sec-ejercicios){.capitulo}).
+
+## Resumen {.unnumbered #resumen}
+
+- `moodle.html` genera un banco en Moodle XML con 24 etapas (de la 0 a la 22, con la 4a y la 4b), de la tabla al Montecarlo y los desfases, en tres niveles y con 1 a 50 ejemplares por categoría. Cada pregunta enlaza con su ejercicio en el laboratorio.
+- En las preguntas por etapas, cada pregunta de cálculo da los resultados correctos de la anterior. En las series, cada estudiante sigue con los suyos, y el error se arrastra.
+- Se importa en el banco de preguntas del curso (en Moodle 5, en uno de sus bancos), con una pregunta aleatoria por categoría en el cuestionario y la solución visible solo después de cerrarlo.
+- El nombre de cada pregunta lleva su semilla y la versión del generador, para reproducirla.
+- Canvas, Blackboard y Brightspace no importan Moodle XML, y sus formatos no conservan las preguntas Cloze; fuera de Moodle, el examen imprimible y los ejercicios con semilla.
+
+**Puedes seguir cuando** sepas generar un banco con las etapas que enseñas, importarlo y montar un cuestionario en el que cada estudiante reciba ejemplares distintos.
+
+::: {.callout-note .mas-portal title="Más en el portal"}
+- **«Pedir también la holgura de seguridad en la etapa 3»**, al final de la lista de etapas.
+- **La etapa 7** enlaza en su enunciado el ejercicio «Construir el PERT» en modo Examen, para construir la red mínima en el laboratorio.
+- **Los gráficos de la etapa 15** van dentro del XML como imágenes, con su texto alternativo, y sus datos van también en una tabla plegada.
+:::
+
+## Referencias del capítulo {.unnumbered #referencias}
+
+::: {.referencias-capitulo #refs}
+:::

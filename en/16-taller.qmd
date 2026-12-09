@@ -1,0 +1,166 @@
+# Trabajar con tu propia red {#sec-taller}
+
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestañas [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en){target="_blank"} y [Del enunciado a la tabla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&mm=prepare&st=own&nota=en){target="_blank"}.
+
+::: {.callout-note .para-que title="Para qué sirve"}
+Para llevar al laboratorio la red de tus apuntes, de un examen o de un caso propio, y usarla en sus pestañas. Al terminar sabrás escribir o pegar una tabla en el taller, pasarla a las demás pestañas, preparar un enunciado con su solución y compartirlo todo con un enlace.
+:::
+
+La primera parte del libro trabaja con las redes que trae el portal: Mecánicas del Sureste, Electrona y los demás ejemplos. Una asignatura tiene las suyas. Este capítulo las lleva al portal con un caso pequeño escrito para la ocasión, la jornada de puertas abiertas de una escuela:
+
+> La escuela organiza una jornada de puertas abiertas. Lo primero es definir el programa (A, 2 días). Con el programa definido, hay que reservar el salón de actos (B, 1 día) y diseñar el cartel (C, 3 días). Las invitaciones a los institutos (D, 2 días) se envían cuando el cartel está listo y el salón reservado. En cuanto se conoce el programa, los laboratorios preparan sus demostraciones (E, 4 días). El cartel y las demostraciones los preparan personas distintas, así que pueden ir a la vez. La jornada (F, 1 día) se celebra cuando se han enviado las invitaciones y las demostraciones están preparadas. Por supuesto, no puede celebrarse sin un programa.
+
+Su tabla depurada tiene seis actividades: B, C y E siguen a A; D sigue a B y a C; F sigue a D y a E. El proyecto dura 8 días, y el camino crítico es A C D F. A E F se queda a 1 día y A B D F, a 2.
+
+## El taller {#sec-taller-taller}
+
+El taller es la pestaña para escribir una tabla cualquiera y resolverla con las mismas herramientas que la ruta guiada.
+
+1. Abre la pestaña **Taller**. Se abre con Mecánicas cargada; para empezar de cero, pulsa **Vaciar**.
+2. En «Escribe las precedencias como», elige **Predecesoras** (B va después de A) o **Posteriores** (A precede a D, E y G), según venga la tabla de tus apuntes. Con «Mostrar la columna calculada», el taller escribe al lado la otra forma.
+3. Escribe una fila por actividad, cada dato en su casilla: identificador, nombre, duración y precedencias. Las precedencias se separan con espacios o comas. «+ Añadir actividad» añade una fila.
+4. O pega la tabla desde una hoja de cálculo: despliega **Más opciones: pegar, MS Project y ProjectLibre**, pulsa **Pegar desde una hoja de cálculo**, pega las filas con sus cuatro columnas (actividad, nombre, duración y precedencias, separadas por tabuladores, como salen de la hoja de cálculo, o por «;») y pulsa **Añadir**. Las filas se añaden al final de la tabla: para empezar de cero, pulsa antes **Vaciar**.
+5. Lee la validación, a la derecha. Los **errores** impiden calcular: un ciclo, una precedencia que no es una actividad de la tabla, un identificador repetido o no válido, una duración negativa o que no es un número. Los **avisos**, no: una precedencia redundante «sobra», pero no cambia los resultados (capítulo [](#sec-enunciado-validar){.capitulo}).
+6. Con «Tabla correcta», los botones llevan la tabla a **Paso a paso** (la ruta guiada de los capítulos [](#sec-roy){.capitulo} a [](#sec-holguras){.capitulo}, con sus mismos pasos y el modo predicción), **Resultados**, **Comparar métodos** y **Reto de ficticias** (capítulo [](#sec-pert-comprobar){.capitulo}). Debajo están la red ROY y la PERT, la matriz, el **Reto ROY** y «Exportar».
+
+![La jornada de puertas abiertas en el taller, con las predecesoras escritas a mano y las posteriores calculadas; a la derecha, la validación: «Tabla correcta: 6 actividades, duración 8». Captura del portal, generada con `figuras/16-capturas.cjs`.](figuras/16-taller.png){#fig-taller-tabla fig-alt="Pestaña Taller. Arriba, Cargar un ejemplo, Vaciar, Practicar desde un enunciado (M0) y Tabla al azar con su nivel; debajo, plegado, Más opciones: pegar, MS Project y ProjectLibre. Una tabla de seis filas con Actividad, Nombre, Duración, Predecesoras y Posteriores calculadas: A Definir el programa 2, sin predecesoras, posteriores B, C, E; B Reservar el salón 1, A; C Diseñar el cartel 3, A; D Enviar las invitaciones 2, B C; E Preparar las demostraciones 4, A; F Celebrar la jornada 1, D E. A la derecha, en verde, Tabla correcta: 6 actividades, duración 8, con los botones Paso a paso, Resultados, Comparar métodos y Reto de ficticias."}
+
+::: {.callout-note .en-app title="En el portal · Taller, «La jornada en el taller»"}
+[Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+
+Pulsa **Paso a paso** y recorre la red ROY hasta el camino crítico A C D F. Después cambia a la red PERT: ¿cuántas ficticias pone? Prueba a escribir A también en las predecesoras de F y mira el aviso.
+
+<details>
+<summary>**Ver la respuesta**</summary>
+
+Una ficticia, de unicidad: B y C van los dos del final de A al comienzo de D.
+</details>
+:::
+
+Hay algunos límites, todos con su mensaje:
+
+- como mucho, **30 actividades**;
+- identificadores de **1 a 4 letras o cifras**; INI, FIN, START, END y PRIN están reservados para los nodos de inicio y fin;
+- una tabla **sin ninguna duración** se puede construir, pero no calcular: «Se puede construir su red PERT; para calcular tiempos, escribe todas las duraciones». Siguen el paso a paso de la construcción, el comparador y los retos.
+
+Dos atajos más. **Cargar un ejemplo** pone cualquiera de las tablas del portal, y **Tabla al azar** pone una tabla nueva del nivel elegido, como las de «Ejercicios». Después de una tabla al azar, «Atrás», en el navegador, recupera la que había antes. Después de **Cargar un ejemplo** o de **Vaciar**, no: la tabla anterior se pierde, así que conviene copiar antes su enlace.
+
+## Una tabla, varias pestañas {#sec-taller-pestanas}
+
+La tabla del taller llega a las demás pestañas del laboratorio, pero no igual a todas. A la ruta guiada, la red PERT, el comparador y los retos llega directamente, con los botones de la validación. A «Duraciones inciertas» y a las tres extensiones llega con el botón **Partir del taller**, que copia lo que la tabla tiene y deja vacío lo que no tiene:
+
+| Pestaña | Lo que copia «Partir del taller» | Lo que queda por escribir |
+|---|---|---|
+| Duraciones inciertas (M5 a M7) | Actividades, predecesoras y a = m = b = la duración | Las estimaciones a y b |
+| Extensiones → Desfases | Todas las relaciones, de fin a comienzo sin desfase | Nada para calcular; si se quieren, otros tipos de relación y desfases |
+| Extensiones → Coste–tiempo | Actividades, predecesoras y duraciones, como normales | La duración urgente y los costes |
+| Extensiones → Recursos | Actividades, predecesoras y duraciones, con un «Recurso 1» | El nombre y la disponibilidad del recurso y los usos |
+
+: Lo que copia «Partir del taller» en cada pestaña. {#tbl-taller-partir}
+
+Coste–tiempo y Recursos solo admiten duraciones enteras: una tabla con decimales llega con errores que hay que corregir allí. La copia es independiente: lo que cambies en la otra pestaña no cambia el taller, y al revés. Cada pestaña guarda su tabla propia en su enlace.
+
+::: {.callout-note .en-app title="En el portal · Duraciones inciertas, «Partir del taller»"}
+[Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+
+Con la jornada en el taller, ve a **Duraciones inciertas** y pulsa **Partir del taller**. La pestaña avisa: «Tabla propia con la estructura del taller y a = m = b = la duración. El taller no cambia». Da a E unas estimaciones de 3, 4 y 11 días: las medias de A C D F y de A E F empatan a 8 días. ¿Cuál toma M6 como camino crítico, y por qué? (capítulo [](#sec-tcl-plazo){.capitulo}).
+
+<details>
+<summary>**Ver la respuesta**</summary>
+
+A E F, el de mayor varianza: 64/36, frente a 0 de A C D F, cuyas duraciones son fijas.
+</details>
+:::
+
+::: {.callout-caution .ojo title="Ojo"}
+La tabla propia **no llega** a «Ejercicios» ni a los bancos de Moodle, que generan sus propias tablas a partir de una semilla. El examen imprimible sí la admite, en «Tu tabla», con 16 actividades como mucho: se escribe, se pega desde una hoja de cálculo, se carga desde un enlace del taller, de «Duraciones inciertas» o de «Desfases», o se abre un archivo .xml. Es el modelo A del examen; los demás modelos son tablas generadas (capítulo [](#sec-examen){.capitulo}).
+:::
+
+## Un enunciado propio {#sec-taller-enunciado}
+
+El capítulo [](#sec-enunciado-leer){.capitulo} enseña a pasar un enunciado a una tabla con los once enunciados del portal. Con **Preparar un enunciado**, el profesorado escribe el suyo, con su solución, y lo comparte con un enlace. Así se preparó el de la jornada:
+
+1. En **Del enunciado a la tabla**, pulsa **Preparar un enunciado**.
+2. Pega el texto (hasta 3000 caracteres), elige el **Idioma del texto** y pulsa **Usar este texto**.
+3. Subraya, como en «Practicar», las actividades con su letra, las duraciones, las frases de dependencia con las precedencias que dan y las frases que no dan ninguna. Lo que subrayes es la solución del subrayado.
+4. Escribe la **Tabla de referencia (la solución)**, como lista o como matriz. Conviene que sea la tabla depurada, sin redundancias.
+5. En **Compartir**, copia los dos enlaces: **Copiar enlace para el alumno**, con el texto sin subrayar y la tabla vacía, y **Copiar enlace con la solución**, para proyectarla después.
+
+![«Preparar un enunciado» con la jornada: a la izquierda, el texto con sus subrayados (actividades, duraciones, precedencias y una frase que no da precedencia); a la derecha, la tabla de referencia, la validación y «Compartir». Captura del portal, generada con `figuras/16-capturas.cjs`.](figuras/16-preparar.png){#fig-taller-preparar fig-alt="Pestaña Del enunciado a la tabla en el modo Preparar un enunciado. A la izquierda, el texto de la jornada con subrayados: cada actividad con su letra en una etiqueta, cada duración con su valor, cada frase de dependencia con sus precedencias (A→B A→C; C→D B→D; A→E; D→F E→F; A→F) y la frase de que el cartel y las demostraciones pueden ir a la vez con la etiqueta no da precedencia. A la derecha, la tabla de referencia de seis filas, la validación (sin ciclos ni precedencias redundantes; iniciales A, finales F) y el recuadro Compartir con Listo para compartir y los botones Copiar enlace para el alumno y Copiar enlace con la solución."}
+
+El portal comprueba que el subrayado y la tabla digan lo mismo. Unas cosas son avisos, y el enlace se puede copiar igual; otras impiden compartirlo hasta que se corrigen:
+
+| Situación | Qué hace el portal |
+|---|---|
+| Una precedencia redundante en la tabla (por ejemplo, A también antes que F) | Avisa: «A → F es redundante (A → E → F): es un aviso, el ejercicio se puede compartir igual» |
+| Una precedencia de la tabla que no sale de ninguna frase subrayada | Avisa: vale para corregir, pero no aparece en la ruta paso a paso |
+| Un ciclo o un error en la tabla | No deja compartir |
+| Un subrayado que nombra una actividad que no está en la tabla, que da una duración distinta o una precedencia que la tabla no tiene, ni siquiera por un camino | No deja compartir, y dice qué subrayado es |
+| Una casilla de la tabla demasiado larga | No deja compartir |
+| Sin tabla de referencia | Deja compartir, pero el ejercicio no tendrá corrección, ruta paso a paso ni enlace con la solución |
+| Un enlace de más de 8000 caracteres | No deja compartir: hay que acortar el texto o los nombres |
+
+: Avisos y bloqueos al compartir un enunciado propio. {#tbl-taller-compartir}
+
+La jornada tiene dos frases pensadas para clase. «El cartel y las demostraciones… pueden ir a la vez» no da ninguna precedencia, y está subrayada como tal. «Por supuesto, no puede celebrarse sin un programa» da A → F, que es redundante: A ya precede a F por E, y también por C y D. El portal cita el primer camino: «A → F es redundante (A → E → F)». Por eso la frase está subrayada, pero A → F no está en la tabla de referencia. Si un estudiante la escribe en su tabla, el portal le avisa de que sobra.
+
+<!-- EN: reescribir: los dos enlaces own= llevan el enunciado de la jornada en español con sus subrayados; en inglés hay que preparar el enunciado traducido en «Prepare a statement» del portal, subrayarlo de nuevo y copiar los dos enlaces. La captura 16-preparar, igual -->
+
+::: {.callout-note .en-app title="En el portal · Del enunciado a la tabla, «La jornada como enunciado propio»"}
+[Abrir: preparar el enunciado de la jornada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpzEUDJhhEEFMZ1MpshRvORnMJuNJ6hR1N0KNUSjZkhRkMogOEOOR0MJzEBhMRpMsnlIuEBMN8kORpNsvmsFEEiMxpixyhZsmxvM5yMJthQoIIsEAynrDVspFMyIZvN1DotHpMhMs_ixkN9ONBhPIgOMOEBygsvOxhoUPEBzMJsYazrMilZjOhvlQoIVOGNRqYpEFnMhpOZlYaxuFaMdwOlyFBDpwzwlUmUJlVAOxplBjNNYnkKNl-EFAOZ00B1vt_IlOqBkqVUucjMpuO21rMNitiyGSuUFOjDUIgNmKvuHrV0u14tdtOVvsUyIu9OsV5eLEBjrBvMe4ohwOVGpFKp2nlUQMUSMN9m-o8hlOFwitzOsqkRtvx0pGiaRfxFU4NGZHNVQgEVRGRSdclnRB-hlfxq3_aMbk8epNn0fZWRwS8c1YSlPXKUBKBzU5KVSWhaklGVIlZGlQmmQodhlHpm0cR4YUgCAKBGYJmWGdx4RsGUYlId12RucB3FlVluWfjtNYQalumgGGAIXSqD4ift_YVgFC2rcaHVsfVSEgHNMhQRJ-ItatYwgG5NYtXqRJGUgcncHNQAgRpW3nGELkHCJBxuHUbBsCyh6JCwWxbCIQaEDKhKEERX1AjFWnkeZXQiF2jgiEKhAxoSkkDFJ0lvXFRHOXcbqfqEQ6EDOpqWYpjGOqx3XCGysaQESk6EEIIKzQN15RUKVGeleWUFr8IhFoQNK2QMUJmfaypdhKX5Yhaz6gpARqkpaCaEEND54Y9EAgR0ckfGGn6gCJ8xkqQMQtDEMw6GEOlNDENb5DYOhkv4OgyCwMQ3C0MgwDocA6xEQQ8EIK8TZYMgzwwN78DpgQyDkLQzw7BRCDpAgzDLIg0x1lgzDbIscwUQw6DMLAzDgLQ0DLHWxDQNM6DXBA6ETBwsDTMA1wPEMREMPBECsQtPCwNcLDbPNMv4PIDDbAQ2xy_dcyEN8kDoRQ6DQLA3vgOMDG4LA4wsOA4x2Pw5DALQ5DHQxGycLA5yoMQwyzWREDwRgrEXh8JDDAQxDHWMR1q4xdQA&mm=prepare&nota=en){.abrir target="_blank"}
+[Abrir: el enlace para el alumno](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpzEUDJhhEEFMZ1MpshRvORnMJuNJ6hR1N0KNUSjZkhRkMogOEOOR0MJzEBhMRpMsnlIuEBMN8kORpNsvmsFEEiMxpixyhZsmxvM5yMJthQoIIsEAynrDVspFMyIZvN1DotHpMhMs_ixkN9ONBhPIgOMOEBygsvOxhoUPEBzMJsYazrMilZjOhvlQoIVOGNRqYpEFnMhpOZlYaxuFaMdwOlyFBDpwzwlUmUJlVAOxplBjNNYnkKNl-EFAOZ00B1vt_IlOqBkqVUucjMpuO21rMNitiyGSuUFOjDUIgNmKvuHrV0u14tdtOVvsUyIu9OsV5eLEBjrBvMe4ohwOVGpFKp2nlUQMUSMN9m-o8hlOFwitzOsqkRtvx0pGiaRfxFU4NGZHNVQgEVRGRSdclnRB-hlfxq3_aMbk8epNn0fZWRwS8c1YSlPXKUBKBzU5KVSWhaklGVIlZGlQmmQodhlHpm0cR4YUgCAKBGYJmWGdx4RsGUYlId12RucB3FlVluWfjtNYQalumgGGAIXSqD4ift_YVgFC2rcaHVsfVSEgHNMhQRJ-ItatYwgG5NYtXqRJGUgcncHNQAgRpW3nGELkHCIMQxC0MQzDoYQ6U0MQ1ogNg6GSjQ6DILAxDcLQyDAOhwDqoBBDwQgrqJlgyDOmw3osOmBDIOQtDOnaUEIOkCDMMqxDSrGWDMNqxqulBDDoMwsDMOAtDQMqsbENA0skNaTDoRKWCwNK_DWkqfqAQw8EQKxCt4LA1poNrLtujQ8gMNqQDaq6MuusA3rMOhFDoNAsDehw4pIbgsDimg4DirI_DkMAtDkMbSEatgsDmuQxDCu7oEQPBGCsRcWpgMKQoa56gukRqEfMZEHFsWwiEGhAyoShBEV9QIxVp5HmV0IhdCzKBCoQMaEypAxSdJb1xURzl3G7N85CIQ6EDPPsuYpjGO0R3XCGzScoETK6EEIINMQN15RUKVGeleWUF1gIhFoQNNPQMUJmfbY5dhKX5YhbaM4yjIkDz1AxEgmhBDQ-eGPRAIEdHJHxhzfOBuHUbBsQPJEH4_kRdQA&nota=en){.abrir target="_blank"}
+
+El primer botón abre el enunciado tal como se preparó, con los subrayados y la tabla. El segundo, lo que recibe el alumnado: resuélvelo, escribe A también en las predecesoras de F y pulsa **Comprobar**. Después prueba la **Ruta paso a paso**, que recorre las frases subrayadas.
+:::
+
+Si no hace falta un texto propio, hay dos alternativas. **Enunciado al azar**, en el selector de enunciados, escribe uno nuevo a partir de una tabla generada, con cuatro contextos y tres niveles (capítulo [](#sec-enunciado-ampliaciones){.capitulo}). Y en «Ejercicios», **Dar el proyecto como enunciado** da el texto en lugar de la tabla.
+
+::: {.callout-caution .ojo title="Ojo"}
+- **No es un modo examen.** El enlace para el alumno lleva también la tabla de referencia, para poder corregir: quien sepa leer la dirección puede sacar la solución. Sirve para practicar.
+- **Prepáralo en la web publicada.** Si abres el portal como archivo de tu equipo, el enlace apunta a ese archivo y solo se abre en él; el portal lo avisa. En una copia servida en tu propio equipo, el enlace tampoco sirve fuera de él, y no hay aviso.
+:::
+
+## Compartir por enlace {#sec-taller-enlace}
+
+El taller lo recuerda junto a la validación: «El enlace de la barra de direcciones guarda siempre tu tabla: puedes recargar o compartirlo». Para compartir una tabla, basta con copiar la dirección y pegarla en el aula virtual o en un correo (sección [-@sec-portal-enlace]).
+
+El enlace tiene un tamaño máximo, y cada campo de la tabla también (las cifras, en el apéndice -@sec-direcciones); lo que pase de ahí se corta, sin aviso, al recargar o compartir. Una tabla de 30 actividades cabe si los nombres son cortos; con 30 nombres largos, ya no.
+
+::: {.callout-caution .ojo title="Ojo"}
+- Si la tabla deja de caber, el portal avisa de que **la dirección ya no recoge los últimos cambios**. Un enlace copiado entonces está desfasado: acorta los nombres o quita filas antes de compartirlo.
+- Lo que guarda la dirección, qué pasa con un enlace dañado y la privacidad de lo que va en él valen para todo el portal: están en la sección [-@sec-portal-enlace].
+:::
+
+## Otros programas {#sec-taller-programas}
+
+El taller, «Desfases» y «Recursos» intercambian proyectos con Microsoft Project y ProjectLibre en el formato XML que guardan los dos programas. En el taller, los dos botones están en **Más opciones: pegar, MS Project y ProjectLibre**.
+
+- **Exportar.** **Exportar a MS Project o ProjectLibre (.xml)** pide una fecha de inicio, la del instante 0 de la red, y descarga el archivo. En él, todos los días son laborables, de 8:00 a 17:00, y cada tarea se llama «A. Nombre», con su identificador delante. En «Desfases» pregunta además el programa de destino, porque ProjectLibre admite una sola relación entre dos actividades: si hay dos, la segunda pasa por un hito auxiliar. El botón no se activa si la tabla tiene errores o le falta alguna duración.
+- **Abrir.** **Abrir .xml** carga un proyecto guardado como XML desde cualquiera de los dos programas. Los archivos .mpp (Microsoft Project) y .pod (ProjectLibre) no se abren: hay que guardarlos antes con «Guardar como» y el tipo XML. El portal elige la pestaña: el taller, si todas las relaciones son fin–comienzo sin desfase y no hay recursos; «Desfases», si hay otras relaciones, aunque haya recursos, que entonces se pierden; «Recursos», si hay recursos con usos y todas las relaciones son fin–comienzo. Cada tarea toma su identificador del nombre, si tiene la forma «A. Nombre»; si no, el portal pone letras nuevas y lo dice. Después enumera lo que ha cambiado al abrir: tareas de resumen o inactivas descartadas, duraciones redondeadas, restricciones de fecha descartadas, desfases en porcentaje pasados a días.
+
+::: {.callout-caution .ojo title="Ojo"}
+- Caben 30 actividades, 120 relaciones y 3 recursos de trabajo.
+- El portal calcula las fechas solo con las precedencias: las restricciones de fecha y la programación manual del programa se pierden al abrir.
+- Abrir un archivo reemplaza la tabla propia de la pestaña. El portal lo pregunta antes.
+:::
+
+::: {.callout-note .en-app title="En el portal · Taller, «Ida y vuelta en XML»"}
+[Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+
+Sin tener ninguno de los dos programas se puede probar el intercambio. En **Más opciones**, pulsa **Exportar a MS Project o ProjectLibre (.xml)**, elige una fecha y descarga el archivo. Después pulsa **Vaciar**, y abre el archivo con **Abrir .xml**: el portal dice «Abierto mi-proyecto-taller.xml: 6 actividades, en el taller», con la misma tabla. Si tienes MS Project o ProjectLibre, abre allí el archivo y mira cómo se llama cada tarea.
+:::
+
+## Resumen {.unnumbered #resumen}
+
+- El taller resuelve cualquier tabla de hasta 30 actividades, escrita o pegada desde una hoja de cálculo, por predecesoras o por posteriores, con la misma ruta, las mismas redes y los mismos retos que los ejemplos del portal.
+- «Partir del taller» lleva la tabla a «Duraciones inciertas» y a las extensiones, y deja por escribir lo que cada una necesita. No llega a «Ejercicios» ni a Moodle; al examen, sí, como modelo A.
+- «Preparar un enunciado» guarda el texto, los subrayados y la tabla de referencia, y da un enlace para el alumnado y otro con la solución. Sirve para practicar, no para examinar.
+- Todo viaja en el enlace, con un límite de unos 8000 caracteres.
+
+**Puedes seguir cuando** sepas llevar una red de tus apuntes al taller, pasarla a otra pestaña y compartir un enunciado propio con su solución.
+
+::: {.callout-note .mas-portal title="Más en el portal"}
+- **Exportar figuras:** el menú «Exportar», junto a la red del taller, da la red ROY, la PERT o el Gantt de tu tabla en SVG, PNG o TikZ, en blanco o resuelta (sección [-@sec-portal-exportar]).
+- **Reto ROY y Reto de ficticias:** con la tabla del taller, el alumnado construye la red y el portal la corrige (capítulos [](#sec-roy-comprobar){.capitulo} y [](#sec-pert-comprobar){.capitulo}).
+- **Del taller a «Del enunciado a la tabla»:** el botón «Practicar desde un enunciado (M0)» abre la pestaña de los enunciados para practicar. No convierte tu tabla en un enunciado: para eso, la sección [-@sec-taller-enunciado].
+:::

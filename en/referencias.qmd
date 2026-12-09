@@ -1,0 +1,6 @@
+# Referencias {.unnumbered #sec-referencias}
+
+Todas las obras citadas en el libro. Cada capítulo da, además, las suyas al final.
+
+::: {#refs}
+:::

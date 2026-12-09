@@ -1,0 +1,166 @@
+# Direcciones, exportaciones y qué hay en cada herramienta {#sec-direcciones}
+
+Este apéndice reúne tres cosas que la Parte II cuenta por partes: qué significa cada parámetro de las direcciones del portal, qué se puede sacar del portal y en qué formato, y qué contenidos hay en «Ejercicios», en los bancos de Moodle y en el examen imprimible. Las direcciones se escriben solas al usar el portal; editarlas a mano solo hace falta para preparar un enlace concreto, como los de este libro. Cómo funciona el enlace, qué pasa con uno dañado y qué viaja en él está en la sección -@sec-portal-enlace.
+
+## Cómo es una dirección {#sec-direcciones-forma}
+
+Una dirección del laboratorio es la página, `cpm.html`, seguida de `#` y de parámetros `clave=valor` separados por `&`:
+
+```
+cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
+```
+
+- Un parámetro que no se escribe toma su **valor de partida**. Un valor que el portal no entiende se sustituye por el de partida, y el portal avisa de que el enlace estaba incompleto o dañado.
+- `step` cuenta **desde 0**: `step=11` es el «Paso 12» del contador.
+- Los textos (una tabla propia, un enunciado propio, los costes o los recursos) van **empaquetados**: no se escriben a mano, sino que se copian del portal.
+- **Límites.** La dirección admite unos 8000 caracteres. En una tabla propia del taller, cada nombre admite hasta 80 caracteres, cada duración 12 y cada lista de precedencias 200; un enunciado propio, 3000. Lo que pase de ahí se corta, sin aviso, al recargar o compartir.
+- Las tablas recogen los parámetros que usan los enlaces del libro y los que conviene conocer para escribir uno; el portal guarda otros (posiciones del dibujo, estados intermedios) que escribe solo y no se listan.
+- Los enlaces de este libro llevan siempre `nota=en`, porque el libro usa la notación anglosajona (la comprobación del libro lo exige).<!-- EN: reescribir: en inglés es el valor por defecto; los enlaces lo llevan igual, para no depender de él -->
+
+## Parámetros comunes {#sec-direcciones-comunes}
+
+| Parámetro | Valores | Qué hace |
+|:--|:--|:--|
+| `v` | `route`, `work`, `m0`, `ex`, `unc`, `gpr`, `ct`, `rs` | La pestaña: ruta guiada, taller, «Del enunciado a la tabla», «Ejercicios», «Duraciones inciertas» y las tres extensiones (desfases, coste–tiempo y recursos). Por defecto, `route` |
+| `lang` | `es`, `en` | El idioma. Sin él, el del navegador |
+| `nota` | `en`, `es` | La notación: anglosajona (ES, EF, TF…) o española (tᵢ, fᵢ, HT…). Sin ella, la del idioma |
+| `box` | `7`, `4`, `c` | La caja de la red ROY: de 7 campos, de 4 o compacta |
+| `step` | 0, 1, 2… | El paso del reproductor, contando desde 0 |
+| `pred` | `1` | Modo predicción |
+
+## Ruta guiada y taller {#sec-direcciones-ruta}
+
+| Parámetro | Valores | Qué hace |
+|:--|:--|:--|
+| `ex` | `ej6` (Mecánicas del Sureste, por defecto), `ej1`, `ej2`, `ej3`, `ej4`, `ej7`, `roy10`, `roy6`, `klastorin`, `hillier`, `kim2008`, `cs2007`, `syslo1981`, `tipo` | El ejemplo de la ruta guiada |
+| `t` | empaquetado | La tabla propia del taller |
+| `mode` | `pred`, `succ` | La tabla del taller por predecesoras (por defecto) o por sucesoras |
+| `rl` | `1`, `2` | La numeración de los pasos de ahora: `1` en la red ROY, `2` en la PERT. Sin ella, el portal toma el enlace por uno antiguo y lo lleva al paso equivalente |
+| `graph` | `aon`, `aoa` | Red ROY (por defecto) o PERT |
+| `m` | `rules`, `prog` | Cómo se construye la red PERT: reglas de los conjuntos (por defecto) o dibujo progresivo |
+| `view` | `net`, `matrix`, `side`, `cmp`, `reto` | La red, la matriz de encadenamiento, las dos redes lado a lado, el comparador de métodos o el reto: con `graph=aoa`, el de ficticias; con `graph=aon`, el reto ROY |
+| `pair`, `ms` | métodos separados por comas | En el comparador, los dos métodos que se comparan y los que se ven |
+| `wi` | `C:5` | «¿Y si…?»: la actividad y su nueva duración |
+
+## Del enunciado a la tabla {#sec-direcciones-m0}
+
+| Parámetro | Valores | Qué hace |
+|:--|:--|:--|
+| `st` | `ej5` (Electrona, por defecto), `ej1`… `ej7`, `cocina`, `congreso`, `mudanza`, `lanzamiento`, `gen`, `own` | El enunciado: uno del portal, uno al azar (`gen`) o uno propio (`own`, con el texto empaquetado en `own`) |
+| `mm` | `practice`, `route`, `prepare` | «Practicar», «Ruta paso a paso» o «Preparar un enunciado» |
+| `tv` | `list`, `matrix` | La tabla como lista o como matriz de precedencias |
+
+## Ejercicios {#sec-direcciones-ejercicios}
+
+| Parámetro | Valores | Qué hace |
+|:--|:--|:--|
+| `xk` | `calc`, `roy`, `pert`, `det`, `tcl`, `mc`, `lag` | El tipo: Cálculo, Construir el ROY, Construir el PERT, Detective, Probabilidad (TCL), Montecarlo o Desfases |
+| `lv` | `easy`, `medium`, `hard`, `custom` | El nivel (`custom`, el nivel a medida, lleva sus parámetros empaquetados en `gp`, que escribe el portal) |
+| `sd` | número | La semilla |
+| `gv` | número | La versión del generador con la que se hizo el enlace (sección -@sec-portal-enlace) |
+| `lgv` | número | En Desfases, la versión de su propio generador |
+| `xm` | `practice`, `exam` | Modo Practicar o Examen |
+| `ask` | letras: `t`, `e`, `f`, `s`, `c` | En Cálculo, qué se pide: tiempos, sucesos, holguras, holgura de seguridad y caminos críticos |
+| `xt`, `sv` | `1`; número | En Cálculo, el proyecto como enunciado y la versión del enunciado |
+| `dg`, `dk` | `aon`, `aoa`; `net`, `calc`, `all` | En el detective, la red y el tipo de errores |
+| `mv` | `read`, `disc`, `rep` | En Montecarlo: leer una simulación, discretas a mano o réplicas a mano |
+| `xo` | `1` | En Probabilidad, con «La otra ruta» |
+
+Lo que el estudiante escribe (sus respuestas y, en el detective, sus marcas) también va en la dirección; el portal lo guarda solo.
+
+## Duraciones inciertas {#sec-direcciones-inciertas}
+
+| Parámetro | Valores | Qué hace |
+|:--|:--|:--|
+| `um` | `m5`, `m6`, `m7` | El apartado: tres tiempos, el TCL o Montecarlo e índices |
+| `ue`, `ut` | `mec` (Mecánicas, por defecto), `elec` (Electrona), `kl`, `hl`, `tr`, `pa`, `kd`, `wa`… `wd`, `own`; empaquetado | El proyecto: Mecánicas o Electrona con los tres tiempos del libro, los ejemplos de Klastorin, Hillier y Lieberman, Williams… o una tabla propia (`ue=own`, con la tabla en `ut`) |
+| `ua` | letra de una actividad | En M5, la actividad cuyas curvas se ven |
+| `uc` | `1` | En M5, con la beta clásica |
+| `uw` | `1` | Paso a paso (en M5 y en el cálculo del PERT de M6) |
+| `ux` | `exam`, `merge`, `few`, `skew`, `corr`, `proj` | En M6, el caso: el cálculo del PERT, la fusión de caminos, pocas actividades, la asimetría, la correlación o el proyecto entero |
+| `ud`, `up` | número | El plazo, o la probabilidad para la que se busca el plazo |
+| `uk` | empaquetado | En M6, la posición de los deslizadores de los casos |
+| `uy` | `dist`, `idx`, `rep`, `conv` | En M7, la vista: duración del proyecto, índices, réplica a réplica o convergencia |
+| `ug` | `pert`, `classic`, `tri`, `unif`, `norm`, `logn` | En M7, la curva de todas las actividades |
+| `ur` | `2` a `5` | En M7, 10², 10³, 10⁴ o 10⁵ réplicas (por defecto, 10⁴) |
+| `us` | número | En M7, la semilla de la simulación |
+| `uv` | número | En M7, el percentil que se marca |
+| `uo` | `p`, `s` | En M7, la crucialidad con Pearson o con Spearman |
+| `ui` | `cr`, `cu`, `si` | En M7, el color de la red: criticidad, crucialidad o significación |
+| `uz` | `c`, `u` | En M7, el tornado ordenado por criticidad o por crucialidad |
+| `uh` | `t`, `p` | En «Réplica a réplica» con predicción, qué se predice: la duración o el camino crítico |
+
+## Extensiones {#sec-direcciones-extensiones}
+
+| Parámetro | Valores | Qué hace |
+|:--|:--|:--|
+| `qe`, `qt` | `fc`, `cc`, `n16`, `rb`, `rv`, `cl`, `own`; empaquetado | Desfases: el ejemplo o la tabla propia |
+| `qn` | `roy`, `pert`, `both` | Desfases: qué redes se ven |
+| `qg` | `0`, `1`, `2` | Desfases: sin Gantt, a fechas tempranas o a fechas tardías |
+| `qr` | número | Desfases: la relación resaltada |
+| `qw` | `I:4` | Desfases: «¿Y si…?», la actividad y su nueva duración |
+| `ke`, `kt` | `kl`, `ni`, `nip`, `rf`, `own`; empaquetado | Coste–tiempo: el ejemplo o la tabla propia |
+| `kc` | empaquetado | Coste–tiempo: los costes del proyecto (indirectos, plazo, penalización y prima) |
+| `kd` | número | Coste–tiempo: la duración elegida en la tabla de compresión |
+| `kn`, `kg`, `ka` | `roy`, `pert`, `both`; `1`; `1` | Coste–tiempo: qué redes se ven, el Gantt y el atajo de Nicholas |
+| `we`, `wt` | `k81`, `k85`, `lg`, `lgi`, `gb`, `n723`, `ns74`, `mec6`, `own`; empaquetado | Recursos: el ejemplo o la tabla propia |
+| `wr` | `Operarios:6` | Recursos: el nombre y el límite de cada recurso (sin número, sin límite) |
+| `wm` | `lev`, `lim` | Recursos: nivelar o recursos limitados |
+| `wk` | `0`, `1`, `2` | Recursos, al nivelar: qué recurso se nivela, por su orden (por defecto, el primero) |
+| `wc` | `es`, `ls`, `man`, `bur`, `min`, `sgs`, `opt` | Recursos: el calendario (temprano, tardío, a mano, Burgess, mínima suma de cuadrados, el de la regla u óptimo) |
+| `ws` | `sf`, `sb`, `pf`, `pb` | Recursos: el esquema de la regla (en serie o en paralelo, hacia delante o hacia atrás) |
+| `wp` | `slk`, `lft`, `spt`, `res`, `act`, `esf`, `lsf` | Recursos: la regla de prioridad |
+| `wq` | `D:4;C:1` | Recursos, calendario a mano: el comienzo que se da a cada actividad movida |
+| `wb`, `wf`, `wn` | `1`; `half`, `rss`; número | Colchones: activarlos, cómo se dimensionan (la mitad o la raíz de la suma de cuadrados) y la cadena elegida |
+
+## El examen imprimible y el banco de Moodle {#sec-direcciones-examen}
+
+El examen, `examen.html`, tiene sus propios parámetros, detrás de `#`:
+
+| Parámetro | Valores | Qué hace |
+|:--|:--|:--|
+| `lang`, `nota` | como en el laboratorio | El idioma y la notación |
+| `ep` | partes separadas por `-`: `stmt`, `roy`, `pert`, `det`, `times`, `floats`, `minDummy`, `succ`, `tcl`, `read`, `disc`, `rep`, `lag` | Las partes del examen (por defecto, `times-floats`) |
+| `lv`, `sd`, `em` | nivel; número; número | El nivel, la semilla y cuántos modelos |
+| `eq` | `parte.apartado`, separados por `-` | Los apartados que cambian respecto a la propuesta: se quitan (`floats.sf`) o, en «La otra ruta», se ponen (`tcl.route`) |
+| `ee`, `et` | un ejemplo del portal, `own`; empaquetado | El proyecto del modelo A: un ejemplo o una tabla propia |
+| `dv` | `s`, `o`, `r` | El documento a la vista: enunciado, solución o rúbrica |
+| `ed` | `aon`, `aoa` | En la parte del detective, la red: ROY (por defecto) o PERT |
+| `mi` | número | El modelo a la vista, contando desde 0 (el A) |
+
+La cabecera, los extras, el papel, la escala y los puntos también viajan en el enlace (`eh`, `ea`, `pp`, `es`, `pt`): se eligen en la página. La escala, `es`, vale `10` (sin el parámetro), `20` o `100`. El banco de Moodle, `moodle.html`, solo lee de su dirección `v=moodle`, `lang` y `nota`; lo demás se elige en la página.
+
+## Lo que se puede exportar {#sec-direcciones-exportar}
+
+| Qué | Dónde | Formato | Sección |
+|:--|:--|:--|:--|
+| Un enlace a lo que se ve | Cualquier pestaña | La dirección de la página | -@sec-portal-enlace |
+| Las redes ROY y PERT y el Gantt | **Exportar**, junto a cada red | SVG, PNG (al doble de tamaño), TikZ para copiar o un archivo .tex | -@sec-portal-exportar |
+| La tabla del taller, de Desfases y de Recursos | Taller → **Más opciones**; en Desfases y en Recursos, bajo el título de la tabla o bajo «Pegar desde una hoja de cálculo» | XML de Microsoft Project y ProjectLibre, con las relaciones y los desfases o con los recursos (y se abre un .xml de esos programas, también en «Tu tabla» del examen) | -@sec-taller-programas |
+| Un banco de preguntas | `moodle.html` | Moodle XML | -@sec-moodle-generar |
+| Un examen | `examen.html` | Impresión del navegador (también a PDF) y su enlace | -@sec-examen-imprimir |
+| El proyecto de M7 y su simulación | Duraciones inciertas → M7, **Descargar** | Proyecto en JSON y código en Python que repite el Montecarlo | -@sec-mc-ampliaciones |
+
+## Qué hay en Ejercicios, Moodle y el examen {#sec-direcciones-cobertura}
+
+Las tres herramientas comparten el generador: la semilla de una pregunta de Moodle o de un modelo del examen abre el mismo proyecto en «Ejercicios» (Desfases tiene su propio generador). Estos son los contenidos que trae cada una:
+
+| Contenido | Ejercicios (tipo) | Moodle (etapa) | Examen (parte) |
+|:--|:--|:--|:--|
+| Del enunciado a la tabla | — (en «Del enunciado a la tabla») | 0 | Del enunciado a la tabla |
+| Precedencias redundantes | — | 9 | — |
+| Construir la red ROY | Construir el ROY | — | Construir la red ROY |
+| Construir la red PERT | Construir el PERT | 7 (mínimo de ficticias), 8 (sucesores de cada suceso) | Construir la red PERT, Mínimo de ficticias, Sucesores de cada suceso |
+| Detective | Detective | 10 | Detective |
+| Tiempos de las actividades | Cálculo | 1, 2 | Tiempos |
+| Tiempos y holgura de los sucesos | Cálculo | 5, 6 | Tiempos |
+| Holguras | Cálculo | 3 | Holguras y caminos críticos |
+| Actividades y caminos críticos | Cálculo | 4a, 4b | Holguras y caminos críticos |
+| Probabilidad con el TCL | Probabilidad (TCL) | 11 a 14 | Probabilidad (TCL) |
+| Leer una simulación | Montecarlo | 15 | Leer una simulación |
+| Discretas a mano | Montecarlo | 16 | Discretas a mano |
+| Réplicas a mano | Montecarlo | 17 | Réplicas a mano |
+| Desfases | Desfases | 18 a 22 | Desfases |
+| Coste–tiempo, recursos y colchones | — | — | — |
+
+Coste–tiempo, recursos y colchones se practican en sus pestañas de «Extensiones», con los ejemplos y el modo predicción, pero no tienen ejercicios generados ni preguntas.

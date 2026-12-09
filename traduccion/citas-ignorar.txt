@@ -1,0 +1,2 @@
+# Citas entre “ ” de en/*.qmd que no son textos de la interfaz del portal (términos, frases de autores, títulos,
+# frases de los enunciados). Una por línea, tal como aparece entre las comillas. Lo lee traduccion/en-citas.cjs.
