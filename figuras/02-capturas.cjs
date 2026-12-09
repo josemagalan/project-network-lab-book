@@ -8,6 +8,7 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 
 (async () => {
@@ -15,7 +16,7 @@ const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/projec
   const errores = [];
   const pagina = await navegador.newPage({ viewport: { width: 1280, height: 760 }, deviceScaleFactor: 2, colorScheme: 'light' });
   pagina.on('pageerror', (e) => errores.push(e.message));
-  await pagina.goto(`${BASE}cpm.html?lang=es#v=m0&st=mudanza&mm=route&step=12&nota=en`);
+  await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#v=m0&st=mudanza&mm=route&step=12&nota=en`);
   const fig = pagina.locator('#m0View');
   await fig.waitFor();
   await pagina.waitForTimeout(800);
@@ -25,7 +26,7 @@ const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/projec
     const fondo = Math.max(...[...document.querySelectorAll('#m0View .m0-grid > *')].map((e) => e.getBoundingClientRect().bottom));
     return { x: g.x, y: g.y, width: g.width, height: fondo - g.y + 2 };
   });
-  await pagina.screenshot({ path: '02-ruta.png', clip: caja });
+  await pagina.screenshot({ path: I.salida('02-ruta.png'), clip: caja });
   console.log('02-ruta.png');
   await navegador.close();
   if (errores.length) { console.error(errores.join('\n')); process.exit(1); }

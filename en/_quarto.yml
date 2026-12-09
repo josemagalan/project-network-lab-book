@@ -20,7 +20,7 @@ project:
 book:
   title: "Projects Made Visible"
   subtitle: "PERT, CPM and Network Diagrams in an Interactive Lab"
-  cover-image: figuras/portada.svg      # hasta T3, la portada española (filtros/figuras-en.py)
+  cover-image: figuras/portada.svg      # PNL_LANG=en python3 figuras/portada.py
   cover-image-alt: "Cover of Projects Made Visible. PERT, CPM and Network Diagrams in an Interactive Lab: a laboratory panel with a precedence table, the same network as activity-on-node and activity-on-arrow diagrams with the critical path in purple, a Gantt chart and the deadline risk."
   favicon: ../favicon.svg
   site-url: https://josemagalan.github.io/project-network-lab-book/en/

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<text x="434.0" y="18.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">chapter</text>
+<text x="265.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">1</text>
+<text x="291.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">2</text>
+<text x="317.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">3</text>
+<text x="343.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">4</text>
+<text x="369.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">5</text>
+<text x="395.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">6</text>
+<text x="421.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">7</text>
+<text x="447.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">8</text>
+<text x="473.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">9</text>
+<text x="499.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">10</text>
+<text x="525.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">11</text>
+<text x="551.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">12</text>
+<text x="577.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">13</text>
+<text x="603.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#222222">14</text>
+<text x="660.0" y="40.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">hours</text>
+<rect x="10" y="56.0" width="700" height="32" fill="#f6f4f0"/>
+<text x="240.0" y="77.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Organization (short block)</text>
+<circle cx="265.0" cy="72.0" r="9" fill="#1f5f8b"/>
+<circle cx="291.0" cy="72.0" r="9" fill="#1f5f8b"/>
+<circle cx="317.0" cy="72.0" r="9" fill="#1f5f8b"/>
+<circle cx="343.0" cy="72.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="369.0" cy="72.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 369.0 63.0 A 9 9 0 0 0 369.0 81.0 Z" fill="#1f5f8b"/>
+<circle cx="395.0" cy="72.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 395.0 63.0 A 9 9 0 0 0 395.0 81.0 Z" fill="#1f5f8b"/>
+<circle cx="421.0" cy="72.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 421.0 63.0 A 9 9 0 0 0 421.0 81.0 Z" fill="#1f5f8b"/>
+<circle cx="447.0" cy="72.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 447.0 63.0 A 9 9 0 0 0 447.0 81.0 Z" fill="#1f5f8b"/>
+<circle cx="499.0" cy="72.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 499.0 63.0 A 9 9 0 0 0 499.0 81.0 Z" fill="#1f5f8b"/>
+<circle cx="551.0" cy="72.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<text x="660.0" y="77.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">8–12</text>
+<text x="240.0" y="109.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Operations research</text>
+<circle cx="291.0" cy="104.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 291.0 95.0 A 9 9 0 0 0 291.0 113.0 Z" fill="#1f5f8b"/>
+<circle cx="317.0" cy="104.0" r="9" fill="#1f5f8b"/>
+<circle cx="343.0" cy="104.0" r="9" fill="#1f5f8b"/>
+<circle cx="369.0" cy="104.0" r="9" fill="#1f5f8b"/>
+<circle cx="395.0" cy="104.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 395.0 95.0 A 9 9 0 0 0 395.0 113.0 Z" fill="#1f5f8b"/>
+<circle cx="421.0" cy="104.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 421.0 95.0 A 9 9 0 0 0 421.0 113.0 Z" fill="#1f5f8b"/>
+<circle cx="447.0" cy="104.0" r="9" fill="#1f5f8b"/>
+<circle cx="473.0" cy="104.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 473.0 95.0 A 9 9 0 0 0 473.0 113.0 Z" fill="#1f5f8b"/>
+<circle cx="525.0" cy="104.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="551.0" cy="104.0" r="9" fill="#1f5f8b"/>
+<circle cx="577.0" cy="104.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 577.0 95.0 A 9 9 0 0 0 577.0 113.0 Z" fill="#1f5f8b"/>
+<circle cx="603.0" cy="104.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 603.0 95.0 A 9 9 0 0 0 603.0 113.0 Z" fill="#1f5f8b"/>
+<text x="660.0" y="109.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">14–20</text>
+<rect x="10" y="120.0" width="700" height="32" fill="#f6f4f0"/>
+<text x="240.0" y="141.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Project management in engineering</text>
+<circle cx="265.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="291.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="317.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="343.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="369.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="395.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="421.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="447.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="473.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="499.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="525.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="551.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<circle cx="577.0" cy="136.0" r="9" fill="#1f5f8b"/>
+<text x="660.0" y="141.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">15–20</text>
+<text x="240.0" y="173.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Systems and product development</text>
+<circle cx="265.0" cy="168.0" r="9" fill="#1f5f8b"/>
+<circle cx="317.0" cy="168.0" r="9" fill="#1f5f8b"/>
+<circle cx="369.0" cy="168.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 369.0 159.0 A 9 9 0 0 0 369.0 177.0 Z" fill="#1f5f8b"/>
+<circle cx="395.0" cy="168.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 395.0 159.0 A 9 9 0 0 0 395.0 177.0 Z" fill="#1f5f8b"/>
+<circle cx="421.0" cy="168.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 421.0 159.0 A 9 9 0 0 0 421.0 177.0 Z" fill="#1f5f8b"/>
+<circle cx="473.0" cy="168.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 473.0 159.0 A 9 9 0 0 0 473.0 177.0 Z" fill="#1f5f8b"/>
+<circle cx="525.0" cy="168.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="577.0" cy="168.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 577.0 159.0 A 9 9 0 0 0 577.0 177.0 Z" fill="#1f5f8b"/>
+<text x="660.0" y="173.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">6–8</text>
+<rect x="10" y="184.0" width="700" height="32" fill="#f6f4f0"/>
+<text x="240.0" y="205.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Software</text>
+<circle cx="265.0" cy="200.0" r="9" fill="#1f5f8b"/>
+<circle cx="291.0" cy="200.0" r="9" fill="#1f5f8b"/>
+<circle cx="317.0" cy="200.0" r="9" fill="#1f5f8b"/>
+<circle cx="343.0" cy="200.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="369.0" cy="200.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 369.0 191.0 A 9 9 0 0 0 369.0 209.0 Z" fill="#1f5f8b"/>
+<circle cx="395.0" cy="200.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 395.0 191.0 A 9 9 0 0 0 395.0 209.0 Z" fill="#1f5f8b"/>
+<circle cx="421.0" cy="200.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 421.0 191.0 A 9 9 0 0 0 421.0 209.0 Z" fill="#1f5f8b"/>
+<circle cx="473.0" cy="200.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 473.0 191.0 A 9 9 0 0 0 473.0 209.0 Z" fill="#1f5f8b"/>
+<circle cx="525.0" cy="200.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 525.0 191.0 A 9 9 0 0 0 525.0 209.0 Z" fill="#1f5f8b"/>
+<circle cx="577.0" cy="200.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 577.0 191.0 A 9 9 0 0 0 577.0 209.0 Z" fill="#1f5f8b"/>
+<text x="660.0" y="205.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">8–10</text>
+<text x="240.0" y="237.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Construction and infrastructure</text>
+<circle cx="317.0" cy="232.0" r="9" fill="#1f5f8b"/>
+<circle cx="343.0" cy="232.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="369.0" cy="232.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 369.0 223.0 A 9 9 0 0 0 369.0 241.0 Z" fill="#1f5f8b"/>
+<circle cx="395.0" cy="232.0" r="9" fill="#1f5f8b"/>
+<circle cx="421.0" cy="232.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="447.0" cy="232.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="473.0" cy="232.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="525.0" cy="232.0" r="9" fill="#1f5f8b"/>
+<circle cx="551.0" cy="232.0" r="9" fill="#1f5f8b"/>
+<circle cx="577.0" cy="232.0" r="9" fill="#1f5f8b"/>
+<text x="660.0" y="237.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">15–20</text>
+<rect x="10" y="248.0" width="700" height="32" fill="#f6f4f0"/>
+<text x="240.0" y="269.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Business and MBA</text>
+<circle cx="265.0" cy="264.0" r="9" fill="#1f5f8b"/>
+<circle cx="291.0" cy="264.0" r="9" fill="#1f5f8b"/>
+<circle cx="317.0" cy="264.0" r="9" fill="#1f5f8b"/>
+<circle cx="369.0" cy="264.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 369.0 255.0 A 9 9 0 0 0 369.0 273.0 Z" fill="#1f5f8b"/>
+<circle cx="395.0" cy="264.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 395.0 255.0 A 9 9 0 0 0 395.0 273.0 Z" fill="#1f5f8b"/>
+<circle cx="421.0" cy="264.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 421.0 255.0 A 9 9 0 0 0 421.0 273.0 Z" fill="#1f5f8b"/>
+<circle cx="447.0" cy="264.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="473.0" cy="264.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 473.0 255.0 A 9 9 0 0 0 473.0 273.0 Z" fill="#1f5f8b"/>
+<circle cx="499.0" cy="264.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 499.0 255.0 A 9 9 0 0 0 499.0 273.0 Z" fill="#1f5f8b"/>
+<circle cx="551.0" cy="264.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 551.0 255.0 A 9 9 0 0 0 551.0 273.0 Z" fill="#1f5f8b"/>
+<circle cx="577.0" cy="264.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 577.0 255.0 A 9 9 0 0 0 577.0 273.0 Z" fill="#1f5f8b"/>
+<text x="660.0" y="269.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">8–10</text>
+<text x="240.0" y="301.0" text-anchor="end" font-size="13" font-weight="400" fill="#222222">Certifications (PMI, IPMA, PRINCE2)</text>
+<circle cx="265.0" cy="296.0" r="9" fill="#1f5f8b"/>
+<circle cx="317.0" cy="296.0" r="9" fill="#1f5f8b"/>
+<circle cx="343.0" cy="296.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="369.0" cy="296.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 369.0 287.0 A 9 9 0 0 0 369.0 305.0 Z" fill="#1f5f8b"/>
+<circle cx="395.0" cy="296.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 395.0 287.0 A 9 9 0 0 0 395.0 305.0 Z" fill="#1f5f8b"/>
+<circle cx="421.0" cy="296.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 421.0 287.0 A 9 9 0 0 0 421.0 305.0 Z" fill="#1f5f8b"/>
+<circle cx="447.0" cy="296.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 447.0 287.0 A 9 9 0 0 0 447.0 305.0 Z" fill="#1f5f8b"/>
+<circle cx="473.0" cy="296.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="525.0" cy="296.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<circle cx="551.0" cy="296.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 551.0 287.0 A 9 9 0 0 0 551.0 305.0 Z" fill="#1f5f8b"/>
+<circle cx="577.0" cy="296.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 577.0 287.0 A 9 9 0 0 0 577.0 305.0 Z" fill="#1f5f8b"/>
+<text x="660.0" y="301.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">self-study</text>
+<circle cx="40.0" cy="341.0" r="9" fill="#1f5f8b"/>
+<text x="56.0" y="346.0" text-anchor="start" font-size="13" font-weight="400" fill="#222222">whole basic track</text>
+<circle cx="250.0" cy="341.0" r="9" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<path d="M 250.0 332.0 A 9 9 0 0 0 250.0 350.0 Z" fill="#1f5f8b"/>
+<text x="266.0" y="346.0" text-anchor="start" font-size="13" font-weight="400" fill="#222222">some sections</text>
+<circle cx="460.0" cy="341.0" r="8" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.6"/>
+<text x="476.0" y="346.0" text-anchor="start" font-size="13" font-weight="400" fill="#222222">recommended or optional</text>
+</svg>

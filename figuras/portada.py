@@ -2,6 +2,8 @@
 
 Uso: python3 figuras/portada.py
 Solo biblioteca estándar. Los SVG se escriben junto a este archivo.
+En inglés («Projects Made Visible»): PNL_LANG=en python3 figuras/portada.py → en/figuras/portada.svg (solo la
+vertical: la edición inglesa no usa la horizontal).
 Misma composición que la portada de «Evolución a la vista» (libro hermano de algoritmos genéticos), con el violeta
 del Real Valladolid como color principal. Ilustración editorial original: la tabla, las redes, el Gantt y el
 histograma son esquemáticos, no capturas del portal; la red sí es coherente (ver portada.md).
@@ -12,6 +14,8 @@ from html import escape
 from math import exp
 from pathlib import Path
 
+from idioma import t, salida, LANG
+
 
 INK = "#2b1630"          # tinta oscura con un punto de violeta
 MUTED = "#6a5d6c"
@@ -21,7 +25,8 @@ PALE_VIOLET = "#f3e6f1"
 PALE_BLUE = "#e3ecf7"
 PAPER = "#f7f5f2"
 LINE = "#ddd5db"
-TITLE = "Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo"
+TITLE = t("Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo",
+          "Projects Made Visible. PERT, CPM and Network Diagrams in an Interactive Lab")
 AUTHORS = [
     "José Manuel Galán", "Silvia Díaz-de la Fuente", "Virginia Ahedo",
     "María Pereda", "José Ignacio Santos",
@@ -117,6 +122,7 @@ ROY_ARCOS = [("Inicio", "A"), ("Inicio", "B"), ("A", "C"), ("A", "D"), ("B", "D"
 NODO_W, NODO_H = 50, 46
 HITO_W = 46
 HITOS = {"Inicio", "Fin"}
+NOMBRE_HITO = {"Inicio": t("Inicio", "Start"), "Fin": t("Fin", "End")}
 
 
 def ancho(n):
@@ -139,7 +145,7 @@ def roy():
     for a, (x, y) in ROY.items():
         if a in HITOS:
             out.append(rect(x, y, HITO_W, NODO_H, "#ffffff", 8, INK, 2))
-            out.append(text(x + HITO_W / 2, y + 28, a, 12.5, INK, 600, 'text-anchor="middle"'))
+            out.append(text(x + HITO_W / 2, y + 28, NOMBRE_HITO[a], 12.5, INK, 600, 'text-anchor="middle"'))
             continue
         crit = a in CRITICAS
         out.append(rect(x, y, NODO_W, NODO_H, VIOLET if crit else "#ffffff", 8, VIOLET if crit else BLUE, 2.5))
@@ -181,10 +187,10 @@ def pert():
 
 def gantt(x, y):
     """Diagrama de Gantt de la red a fechas tempranas (03 / CALCULA)."""
-    out = [text(x, y, "Calendario", 22, INK, 500)]
+    out = [text(x, y, t("Calendario", "Schedule"), 22, INK, 500)]
     escala = 256 / 12
-    for t in (0, 3, 6, 9, 12):
-        out.append(line(x + t * escala, y + 23, x + t * escala, y + 134, "#ece7eb", 1))
+    for dia in (0, 3, 6, 9, 12):
+        out.append(line(x + dia * escala, y + 23, x + dia * escala, y + 134, "#ece7eb", 1))
     out.extend([line(x, y + 23, x, y + 134, LINE, 1.5), line(x, y + 134, x + 256, y + 134, LINE, 1.5)])
     for i, (a, _, _) in enumerate(ACTS):
         es, ef = FECHAS[a]
@@ -199,7 +205,7 @@ def gantt(x, y):
 
 def riesgo(x, y):
     """Duración del proyecto: histograma y normal esquemáticos, con el plazo (03 / CALCULA)."""
-    out = [text(x, y, "Riesgo del plazo", 22, INK, 500)]
+    out = [text(x, y, t("Riesgo del plazo", "Deadline risk"), 22, INK, 500)]
     for yy in (y + 35, y + 76, y + 117):
         out.append(line(x, yy, x + 256, yy, "#ece7eb", 1))
     out.extend([line(x, y + 23, x, y + 134, LINE, 1.5), line(x, y + 134, x + 256, y + 134, LINE, 1.5)])
@@ -216,7 +222,7 @@ def riesgo(x, y):
         pts.append(f"{x + u:.1f} {y + 134 - 104 * exp(-z * z / 2):.1f}")
     out.append(path("M " + " L ".join(pts), VIOLET, 3.5))
     out.append(line(x + 170, y + 23, x + 170, y + 134, INK, 2, 'stroke-dasharray="5 4"'))
-    out.append(text(x + 176, y + 40, "plazo", 15, INK, 600))
+    out.append(text(x + 176, y + 40, t("plazo", "deadline"), 15, INK, 600))
     return "".join(out)
 
 
@@ -227,7 +233,7 @@ def panel():
         rect(0, 0, 1020, 730, "#ffffff", 25, LINE, 2),
         path("M 25 0 H 995 Q 1020 0 1020 25 V 72 H 0 V 25 Q 0 0 25 0", INK, 0, INK),
         circle(35, 36, 5, "#d9a6d3"),
-        label(56, 42, "LABORATORIO / REDES DE PROYECTOS", "#ffffff", 16),
+        label(56, 42, t("LABORATORIO / REDES DE PROYECTOS", "LAB / PROJECT NETWORKS"), "#ffffff", 16),
         # Pequeña marca: una red de tres nudos.
         line(936, 36, 958, 24, "#ffffff", 2), line(936, 36, 958, 48, "#ffffff", 2),
         line(958, 24, 980, 36, "#ffffff", 2), line(958, 48, 980, 36, "#ffffff", 2),
@@ -238,29 +244,37 @@ def panel():
         tabla(43, 175),
         rect(43, 493, 193, 58, VIOLET, 9),
         path("M 63 511 L 63 533 L 80 522 Z", "none", 0, "#ffffff"),
-        text(98, 531, "Calcula", 24, "#ffffff", 600),
+        text(98, 531, t("Calcula", "Calculate"), 24, "#ffffff", 600),
         # Un círculo con interrogación: el modo predicción del portal.
         circle(114, 624, 20, "none", MUTED, 2),
         text(114, 632, "?", 22, MUTED, 600, 'text-anchor="middle"'),
-        text(149, 630, "Predice", 20, MUTED),
-        label(302, 130, "02 / DIBUJA", BLUE, 16),
-        text(302, 172, "Una red, dos lenguajes", 30, INK, 600),
-        label(302, 220, "ROY", MUTED, 13),
-        label(774, 220, "PERT", MUTED, 13),
+        text(149, 630, t("Predice", "Predict"), 20, MUTED),
+        label(302, 130, t("02 / DIBUJA", "02 / DRAW"), BLUE, 16),
+        text(302, 172, t("Una red, dos lenguajes", "One network, two languages"), 30, INK, 600),
+        label(302, 220, t("ROY", "AON"), MUTED, 13),
+        label(774, 220, t("PERT", "AOA"), MUTED, 13),
         line(762, 214, 762, 418, "#d8cfd6", 1.5, 'stroke-dasharray="4 5"'),
         roy(),
         pert(),
         line(302, 449, 975, 449, LINE, 1.5),
-        label(302, 488, "03 / CALCULA", VIOLET, 16),
+        label(302, 488, t("03 / CALCULA", "03 / CALCULATE"), VIOLET, 16),
         gantt(302, 533),
         riesgo(650, 533),
         # Leyenda: crítica (violeta) y con holgura (azul).
         rect(822, 476, 16, 12, VIOLET, 3),
-        text(844, 487, "crítica", 15, MUTED),
+        text(844, 487, t("crítica", "critical"), 15, MUTED),
         rect(905, 476, 16, 12, BLUE, 3),
-        text(927, 487, "con holgura", 15, MUTED),
+        text(927, 487, t("con holgura", "with float"), 15, MUTED),
     ]
     return "".join(out)
+
+
+METADATOS = t("Ilustración editorial original, adaptada de la portada de «Evolución a la vista» con asistencia de Claude, "
+              "2026-11-27. Contenido CC BY 4.0. Tabla, redes, Gantt e histograma esquemáticos; la red es coherente. "
+              "Texto editable; fuentes de sistema.",
+              "Original editorial illustration, adapted from the cover of “Evolution Made Visible” with assistance from "
+              "Claude, 2026-11-27. Content CC BY 4.0. Schematic table, networks, Gantt chart, and histogram; the network "
+              "is consistent. Editable text; system fonts.")
 
 
 def svg_document(width, height, body, description):
@@ -269,7 +283,7 @@ def svg_document(width, height, body, description):
 <svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="cover-title cover-desc">
 <title id="cover-title">{escape(TITLE)}</title>
 <desc id="cover-desc">{escape(description)}</desc>
-<metadata>Ilustración editorial original, adaptada de la portada de «Evolución a la vista» con asistencia de Claude, 2026-11-27. Contenido CC BY 4.0. Tabla, redes, Gantt e histograma esquemáticos; la red es coherente. Texto editable; fuentes de sistema.</metadata>
+<metadata>{METADATOS}</metadata>
 <g font-family="Arial, Helvetica, sans-serif">{body}</g>
 </svg>
 '''
@@ -279,28 +293,32 @@ def portrait():
     out = [
         rect(0, 0, 1200, 1800, PAPER),
         rect(0, 0, 16, 1800, VIOLET),
-        label(90, 99, "DEFINE · DIBUJA · CALCULA", VIOLET, 19),
+        label(90, 99, t("DEFINE · DIBUJA · CALCULA", "DEFINE · DRAW · CALCULATE"), VIOLET, 19),
         line(90, 134, 1110, 134, LINE, 2),
-        text(83, 273, "Proyectos", 132, INK, 700, 'letter-spacing="-6"'),
-        text(83, 410, "a la vista.", 132, INK, 700, 'letter-spacing="-6"'),
-        text(90, 508, "Redes PERT, CPM y ROY", 66, VIOLET, 600, 'letter-spacing="-2"'),
-        text(90, 567, "en un laboratorio interactivo", 43, INK, 400, 'letter-spacing="-0.5"'),
+        text(83, 273, t("Proyectos", "Projects"), 132, INK, 700, 'letter-spacing="-6"'),
+        text(83, 410, t("a la vista.", "Made Visible."), 132, INK, 700, 'letter-spacing="-6"'),
+        text(90, 508, t("Redes PERT, CPM y ROY", "PERT, CPM and Network Diagrams"), t(66, 58), VIOLET, 600,
+             'letter-spacing="-2"'),
+        text(90, 567, t("en un laboratorio interactivo", "in an Interactive Lab"), 43, INK, 400, 'letter-spacing="-0.5"'),
         '<g transform="translate(90 654)">' + panel() + '</g>',
         line(90, 1451, 150, 1451, VIOLET, 3),
-        text(173, 1461, "Predice. Calcula. Comprende.", 34, INK, 500),
+        text(173, 1461, t("Predice. Calcula. Comprende.", "Predict. Calculate. Understand."), 34, INK, 500),
         line(90, 1545, 1110, 1545, LINE, 2),
-        label(90, 1597, "AUTORES", MUTED, 16),
+        label(90, 1597, t("AUTORES", "AUTHORS"), MUTED, 16),
         text(90, 1648, "José Manuel Galán · Silvia Díaz-de la Fuente", 30, INK, 500),
         text(90, 1694, "Virginia Ahedo · María Pereda · José Ignacio Santos", 30, INK, 500),
-        label(90, 1760, "PROJECT NETWORK LAB · PERT · CPM · ROY", VIOLET, 16),
+        label(90, 1760, t("PROJECT NETWORK LAB · PERT · CPM · ROY", "PROJECT NETWORK LAB · PERT · CPM · AON · AOA"), VIOLET, 16),
         rect(1005, 1735, 28, 28, VIOLET, 5),
         rect(1043, 1735, 28, 28, BLUE, 5),
         rect(1081, 1735, 28, 28, PALE_VIOLET, 5),
     ]
-    return svg_document(1200, 1800, "".join(out),
+    return svg_document(1200, 1800, "".join(out), t(
         "Portada con el título completo y los cinco autores. Un panel de laboratorio conecta una tabla de "
         "precedencias, la misma red dibujada en ROY y en PERT con el camino crítico en violeta, un diagrama de "
-        "Gantt y un histograma de la duración con la normal y el plazo.")
+        "Gantt y un histograma de la duración con la normal y el plazo.",
+        "Cover with the full title and the five authors. A laboratory panel connects a precedence table, the "
+        "same network drawn as activity-on-node and activity-on-arrow diagrams with the critical path in purple, "
+        "a Gantt chart, and a histogram of the duration with the normal and the deadline."))
 
 
 def landscape():
@@ -329,6 +347,11 @@ def landscape():
 
 
 if __name__ == "__main__":
+    if LANG == "en":                     # la edición inglesa solo usa la vertical
+        target = Path(salida("portada.svg"))
+        target.write_text(portrait(), encoding="utf-8", newline="\n")
+        print(target)
+        raise SystemExit
     folder = Path(__file__).resolve().parent
     for name, content in (("portada.svg", portrait()), ("portada-horizontal.svg", landscape())):
         target = folder / name

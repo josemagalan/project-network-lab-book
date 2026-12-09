@@ -3,10 +3,12 @@
 Cada barra va del comienzo temprano al fin temprano de la actividad (los del portal, ruta guiada,
 ejemplo ej6). No marca el camino crítico ni las dependencias: es el Gantt «de barras» de la
 sección 1.2. Uso, desde figuras/: python3 01-gantt.py  →  01-gantt.svg
+(en inglés: PNL_LANG=en python3 01-gantt.py  →  ../en/figuras/01-gantt.svg)
 """
 import matplotlib
 matplotlib.use('svg')
 import matplotlib.pyplot as plt
+from idioma import t, salida, LANG
 
 plt.rcParams['svg.fonttype'] = 'none'        # texto como texto, no como trazos
 plt.rcParams['svg.hashsalt'] = 'pnl-01-gantt'  # identificadores estables entre ejecuciones
@@ -30,11 +32,11 @@ ax.set_yticks(range(len(TABLA)), [a for a, _, _ in TABLA])
 ax.invert_yaxis()
 ax.set_xlim(0, 13)
 ax.set_xticks(range(0, 14))
-ax.set_xlabel('Día')
+ax.set_xlabel(t('Día', 'Day'))
 ax.grid(axis='x', color='#dddddd', linewidth=0.6)
 ax.set_axisbelow(True)
 for lado in ('top', 'right'):
     ax.spines[lado].set_visible(False)
 fig.tight_layout()
-fig.savefig('01-gantt.svg', metadata={'Date': None})
-print('01-gantt.svg')
+fig.savefig(salida('01-gantt.svg'), metadata={'Date': None})
+print(salida('01-gantt.svg'))

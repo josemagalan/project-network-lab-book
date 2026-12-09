@@ -10,12 +10,13 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const KT = 'LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA';
 const FIGS = [
-  ['12-compresion.png', `v=ct&step=0&nota=en&ke=own&kt=${KT}&kc=%2C5%2C%2C%2C`, 'Compresión: la regla y el óptimo'],
-  ['12-curva.png', `v=ct&step=0&nota=en&ke=own&kt=${KT}&kc=%2C5%2C%2C%2C`, 'Curva de costes'],
-  ['12-gantt.png', `v=ct&step=0&nota=en&ke=own&kt=${KT}&kd=9&kn=roy&kg=1`, 'Gantt a 9'],
+  ['12-compresion.png', `v=ct&step=0&nota=en&ke=own&kt=${KT}&kc=%2C5%2C%2C%2C`, I.t('Compresión: la regla y el óptimo', 'Crashing: the rule and the optimum')],
+  ['12-curva.png', `v=ct&step=0&nota=en&ke=own&kt=${KT}&kc=%2C5%2C%2C%2C`, I.t('Curva de costes', 'Cost curve')],
+  ['12-gantt.png', `v=ct&step=0&nota=en&ke=own&kt=${KT}&kd=9&kn=roy&kg=1`, I.t('Gantt a 9', 'Gantt at 9')],
 ];
 
 (async () => {
@@ -25,7 +26,7 @@ const FIGS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, titulo] of FIGS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const tarjeta = pagina.locator('section.ct-card', { hasText: titulo }).first();
     await tarjeta.waitFor();
     await pagina.waitForTimeout(1200);
@@ -35,9 +36,9 @@ const FIGS = [
       const caja = await tarjeta.boundingBox();
       const dibujo = await tarjeta.locator('svg').first().boundingBox();
       const ancho = Math.min(caja.width, dibujo.x + dibujo.width - caja.x + 24);
-      await pagina.screenshot({ path: archivo, clip: { x: caja.x, y: caja.y, width: ancho, height: caja.height } });
+      await pagina.screenshot({ path: I.salida(archivo), clip: { x: caja.x, y: caja.y, width: ancho, height: caja.height } });
     } else {
-      await tarjeta.screenshot({ path: archivo });
+      await tarjeta.screenshot({ path: I.salida(archivo) });
     }
     console.log(archivo);
   }

@@ -10,8 +10,11 @@ simular y sin depender de NumPy ni de SciPy. Comprueba la media y la varianza de
 beta-PERT: √(7/5) ≈ 1,18 con una actividad, 0,68 con tres y 0,37 con diez (se divide por √n).
 Se escribe el SVG a mano para que el texto quede como texto y el archivo no cambie entre ejecuciones.
 Uso, desde figuras/: python3 08-sumas.py  →  08-sumas.svg
+En inglés: PNL_LANG=en python3 08-sumas.py  →  ../en/figuras/08-sumas.svg
 """
 from math import comb, exp, pi, sqrt
+
+from idioma import t, salida, LANG
 
 H = 0.05                       # paso de la rejilla (semanas)
 NS = (1, 2, 3, 10)
@@ -81,7 +84,7 @@ ANCHO, ALTO = 900, 588
 IZQ, ARR = 150, 46            # margen para el nombre de cada fila y para los títulos de columna
 CW, CH = 180, 140             # caja de cada panel
 GX, GY = 10, 32
-f2 = lambda v: f'{v:.2f}'.replace('.', ',')
+f2 = lambda v: t(f'{v:.2f}'.replace('.', ','), f'{v:.2f}')
 
 s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {ALTO}" width="{ANCHO}" height="{ALTO}" '
      f'font-family="{FUENTE}">']
@@ -97,12 +100,12 @@ def normal(x, m, v):
 
 
 FILAS = [
-    ('Uniforme', 'entre 0 y 12', 'uniforme', 6, 12),
-    ('Dos valores', '6 o 10, al 50 %', 'dos', 8, 4),
+    (t('Uniforme', 'Uniform'), t('entre 0 y 12', 'between 0 and 12'), 'uniforme', 6, 12),
+    (t('Dos valores', 'Two values'), t('6 o 10, al 50 %', '6 or 10, at 50%'), 'dos', 8, 4),
     ('Beta-PERT', '(0, 0, 12)', 'beta', 2, 20 / 7),
 ]
 for c, n in enumerate(NS):
-    texto(IZQ + c * (CW + GX) + CW / 2, ARR - 18, '1 actividad' if n == 1 else f'suma de {n}', 14, 700)
+    texto(IZQ + c * (CW + GX) + CW / 2, ARR - 18, t('1 actividad', '1 activity') if n == 1 else t(f'suma de {n}', f'sum of {n}'), 14, 700)
 for r, (nombre, detalle, clave, mu1, v1) in enumerate(FILAS):
     y0 = ARR + r * (CH + GY) + CH           # base del panel
     texto(IZQ - 14, y0 - CH / 2 - 4, nombre, 14, 700, TINTA, 'end')
@@ -141,15 +144,16 @@ for r, (nombre, detalle, clave, mu1, v1) in enumerate(FILAS):
         texto(x0 + 4, y0 + 15, f'{lo:.0f}', 11, 400, SUAVE, 'start')
         texto(x0 + CW - 4, y0 + 15, f'{hi:.0f}', 11, 400, SUAVE, 'end')
         if clave == 'beta':
-            texto(x0 + CW - 6, y0 - CH + 16, f'asimetría {f2(ASIM[n])}', 11, 400, SUAVE, 'end')
+            texto(x0 + CW - 6, y0 - CH + 16, t(f'asimetría {f2(ASIM[n])}', f'skewness {f2(ASIM[n])}'), 11, 400, SUAVE, 'end')
 # leyenda
 yl = ALTO - 18
 s.append(f'<line x1="{IZQ}" y1="{yl - 4}" x2="{IZQ + 28}" y2="{yl - 4}" stroke="{AZUL}" stroke-width="2.2"/>')
-texto(IZQ + 34, yl, 'suma de duraciones independientes (las de dos valores, en barras)', 12, 400, TINTA, 'start')
+texto(IZQ + 34, yl, t('suma de duraciones independientes (las de dos valores, en barras)',
+                           'sum of independent durations (for two values, as bars)'), 12, 400, TINTA, 'start')
 s.append(f'<line x1="{IZQ + 470}" y1="{yl - 4}" x2="{IZQ + 498}" y2="{yl - 4}" stroke="{NARANJA}" stroke-width="1.6" '
          f'stroke-dasharray="5 4"/>')
-texto(IZQ + 504, yl, 'normal de la misma media y varianza', 12, 400, TINTA, 'start')
+texto(IZQ + 504, yl, t('normal de la misma media y varianza', 'normal with the same mean and variance'), 12, 400, TINTA, 'start')
 s.append('</svg>')
-with open('08-sumas.svg', 'w', encoding='utf-8') as f:
+with open(salida('08-sumas.svg'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(s) + '\n')
 print('08-sumas.svg', ' '.join(f'n={n}: {f2(ASIM[n])}' for n in NS))

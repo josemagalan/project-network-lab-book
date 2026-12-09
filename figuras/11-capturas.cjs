@@ -10,6 +10,7 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const QT = 'LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA';
 const FIGS = [
@@ -25,11 +26,11 @@ const FIGS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, sel] of FIGS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const fig = pagina.locator(sel);
     await fig.waitFor();
     await pagina.waitForTimeout(800);
-    await fig.screenshot({ path: archivo });
+    await fig.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

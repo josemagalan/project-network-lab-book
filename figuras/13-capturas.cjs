@@ -13,14 +13,15 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const WT = 'LYxFhbLYiIIiFgihAiGULGMLiEJERdgYiIUREQzhcNiUdhUUgpDjEcjMYiEgEREjA4hcaj0nipFhZBFggi8JGkbk0SlBGhc3ksJh8vnkVI8_msihMkocKl8oJELIs1n1Ch07j8VJNSqk1o9Lq9ErMFJULrcJlwipsmlBLhZEmpImtlq1orETLpdgA';
 const MEC = `v=rs&step=0&nota=en&we=own&wt=${WT}`;
 const FIGS = [
-  ['13-temprano.png', `${MEC}&wr=Operarios%3A&wm=lev`, 'Gantt y perfil'],
-  ['13-burgess.png', `${MEC}&wr=Operarios%3A&wm=lev&wc=bur`, 'Gantt y perfil'],
-  ['13-limitados.png', `${MEC}&wr=Operarios%3A6&wm=lim&wc=sgs&ws=pf`, 'menor holgura total: 14'],
-  ['13-colchones.png', 'v=rs&step=0&nota=en&we=ns74', 'Fecha comprometida'],
+  ['13-temprano.png', `${MEC}&wr=Operarios%3A&wm=lev`, I.t('Gantt y perfil', 'Gantt chart and profile')],
+  ['13-burgess.png', `${MEC}&wr=Operarios%3A&wm=lev&wc=bur`, I.t('Gantt y perfil', 'Gantt chart and profile')],
+  ['13-limitados.png', `${MEC}&wr=Operarios%3A6&wm=lim&wc=sgs&ws=pf`, I.t('menor holgura total: 14', 'least total float: 14')],
+  ['13-colchones.png', 'v=rs&step=0&nota=en&we=ns74', I.t('Fecha comprometida', 'Committed date')],
 ];
 
 (async () => {
@@ -30,11 +31,11 @@ const FIGS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, titulo] of FIGS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const tarjeta = pagina.locator('section.rs-card', { hasText: titulo }).first();
     await tarjeta.waitFor();
     await pagina.waitForTimeout(1200);
-    await tarjeta.screenshot({ path: archivo });
+    await tarjeta.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

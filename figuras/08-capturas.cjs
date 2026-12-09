@@ -8,6 +8,7 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 // La misma tabla propia del capítulo 7 (07-capturas.cjs): Mecánicas con a, m y b, empaquetada con js/core/urlstate.js.
 const UT = 'LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0cgcVlUPoktnBHk1IEVKjVCktFhhIqMDk8Qh5FoVHrAiJNbEUpEU1nNhoVQsZKqVUnsDstjJdmrtdIlCJFCuE3LpdgA';
@@ -22,12 +23,12 @@ const CAPTURAS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, selector] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
-    await pagina.getByText('Simulación terminada', { exact: false }).first().waitFor({ timeout: 60000 });
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.getByText(I.t('Simulación terminada', 'Simulation finished'), { exact: false }).first().waitFor({ timeout: 60000 });
     const zona = pagina.locator(selector).first();
     await zona.waitFor();
     await pagina.waitForTimeout(800);
-    await zona.screenshot({ path: archivo });
+    await zona.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

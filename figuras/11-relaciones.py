@@ -3,11 +3,13 @@
 Para cada relación, la predecesora i (arriba) y la sucesora j (abajo) en su calendario más temprano, con el desfase
 l marcado entre el punto de salida (comienzo o fin de i) y el punto donde actúa (comienzo o fin de j). Duraciones y
 desfases inventados para que se vea bien: d(i) = 6, d(j) = 4, l = 2; i empieza en 3. Uso, desde figuras/: python3 11-relaciones.py
-→ 11-relaciones.svg
+→ 11-relaciones.svg. En inglés: PNL_LANG=en python3 11-relaciones.py → ../en/figuras/11-relaciones.svg
 """
 import matplotlib
 matplotlib.use('svg')
 import matplotlib.pyplot as plt
+
+from idioma import t, salida, LANG
 
 plt.rcParams['svg.fonttype'] = 'none'
 plt.rcParams['svg.hashsalt'] = 'pnl-11-relaciones'
@@ -16,8 +18,8 @@ plt.rcParams['font.family'] = 'sans-serif'
 DI, DJ, L = 6, 4, 2
 I0 = 3   # comienzo de i, para que en la comienzo–fin j no empiece antes de 0
 # (sigla, nombre, punto de salida en i, punto donde actúa en j)
-RELS = [('FS', 'fin–comienzo', 'F', 'S'), ('SS', 'comienzo–comienzo', 'S', 'S'),
-        ('FF', 'fin–fin', 'F', 'F'), ('SF', 'comienzo–fin', 'S', 'F')]
+RELS = [('FS', t('fin–comienzo', 'finish-to-start'), 'F', 'S'), ('SS', t('comienzo–comienzo', 'start-to-start'), 'S', 'S'),
+        ('FF', t('fin–fin', 'finish-to-finish'), 'F', 'F'), ('SF', t('comienzo–fin', 'start-to-finish'), 'S', 'F')]
 I_COL, I_BORDE = '#9fb8d6', '#1f4e79'
 J_COL, J_BORDE = '#e3c48f', '#7a5410'
 FLECHA = '#921b88'
@@ -49,5 +51,5 @@ for ax, (sig, nombre, p, q) in zip(axes.flat, RELS):
     for lado in ('top', 'right', 'left'):
         ax.spines[lado].set_visible(False)
 fig.tight_layout()
-fig.savefig('11-relaciones.svg', metadata={'Date': None})
+fig.savefig(salida('11-relaciones.svg'), metadata={'Date': None})
 print('11-relaciones.svg')

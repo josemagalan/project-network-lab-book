@@ -10,8 +10,9 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
-const CONGRESO = 'lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3';
+const CONGRESO = `lang=${I.LANG}&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3`;
 
 (async () => {
   const navegador = await chromium.launch();
@@ -20,22 +21,22 @@ const CONGRESO = 'lang=es&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&e
   pagina.on('pageerror', (e) => errores.push(e.message));
 
   await pagina.goto(`${BASE}examen.html#${CONGRESO}`);
-  await pagina.getByText('Modelo A · semilla 21 · 9 páginas en A4').waitFor();
+  await pagina.getByText(I.t('Modelo A · semilla 21 · 9 páginas en A4', 'Form A · seed 21 · 9 pages on A4')).waitFor();
   await pagina.waitForTimeout(800);
-  await pagina.screenshot({ path: '18-examen.png', clip: { x: 0, y: 0, width: 1440, height: 900 } });
+  await pagina.screenshot({ path: I.salida('18-examen.png'), clip: { x: 0, y: 0, width: 1440, height: 900 } });
   console.log('18-examen.png');
 
   await pagina.setViewportSize({ width: 1440, height: 1400 });
   await pagina.goto('about:blank');
   await pagina.goto(`${BASE}examen.html#${CONGRESO}&dv=r`);
-  await pagina.getByText('Modelo A · semilla 21 · 3 páginas en A4').waitFor();
+  await pagina.getByText(I.t('Modelo A · semilla 21 · 3 páginas en A4', 'Form A · seed 21 · 3 pages on A4')).waitFor();
   await pagina.waitForTimeout(800);
   const hoja = pagina.locator('.xm-pagebox').nth(1);
   await hoja.evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await pagina.waitForTimeout(300);
   const caja = await hoja.boundingBox();
   // Solo la mitad de arriba de la hoja: lo de abajo está en blanco.
-  await pagina.screenshot({ path: '18-rubrica.png', clip: { x: caja.x, y: caja.y, width: caja.width, height: Math.round(caja.height * 0.58) } });
+  await pagina.screenshot({ path: I.salida('18-rubrica.png'), clip: { x: caja.x, y: caja.y, width: caja.width, height: Math.round(caja.height * 0.58) } });
   console.log('18-rubrica.png');
 
   await navegador.close();

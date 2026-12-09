@@ -42,3 +42,17 @@ Sobre el español ya revisado (9-12-2026) da 664 citas: 446 exactas, 14 con otra
 
 - `node comprobaciones/html.cjs en`: el HTML de `_book/en/`, como el español, y además que tiene las mismas páginas y anclas que la edición española y que no enlaza páginas de la española. Mientras se traduce, lista en `untranslated` las páginas que siguen en español; con `--estricto`, falla si queda alguna.
 - `node comprobaciones/comprobar.cjs en`: las direcciones del portal de `en/` (todas con `lang=en` y `nota=en`), los apéndices y, cuando el portal la enlace (`EDITIONS.en`, T6), los títulos ingleses de su mapa del libro.
+
+## Las figuras en inglés (T3)
+
+Los mismos guiones de `figuras/`, con `PNL_LANG=en`, escriben la versión inglesa en `en/figuras/` con el mismo nombre; sin él, la española, igual que antes (byte a byte). Lo comparten `figuras/idioma.py` (`t(es, en)`, `salida()`, `num()`) y `figuras/idioma.cjs` (además, `estado()`: los nombres de `t=` y `wr=` en inglés, con la tabla de `en-enlaces.py`).
+
+```bash
+cd figuras
+PNL_LANG=en python3 06-holguras.py      # → ../en/figuras/06-holguras.svg
+PNL_LANG=en python3 portada.py          # → ../en/figuras/portada.svg (solo la vertical)
+PNL_LANG=en NODE_PATH=… PLAYWRIGHT_BROWSERS_PATH=… node 05-capturas.cjs   # → ../en/figuras/05-roy.png… (portal en inglés)
+python3 ../filtros/figuras-en.py en --lista   # las que siguen siendo copias del español
+```
+
+Siguen siendo copias, a propósito, las seis imágenes de archivo (Clark, Polaris, Priestley, el casino, Metropolis, Ulam y von Neumann), `09-boleto.svg` y `11-gantt.png`, que no tienen texto, y `16-preparar.png`, que espera a los dos enlaces `own=` del cap. 16: cuando estén, `PNL_PREP_EN=<estado de «Prepare a statement»> PNL_LANG=en node 16-capturas.cjs`. `15-portada.png` muestra hoy «Read the book (in Spanish)»: se repite en T6, cuando el portal enlace la edición inglesa.

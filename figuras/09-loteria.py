@@ -12,9 +12,12 @@ Los valores exactos se calculan sin simular: la diagonal, por inclusión y exclu
 1 − C(44, 6)/C(49, 6) = 0,4952. La simulación usa random.Random(2026), así que el archivo no cambia entre ejecuciones.
 Se escribe el SVG a mano para que el texto quede como texto, como en 08-sumas.py.
 Uso, desde figuras/: python3 09-loteria.py  →  09-boleto.svg y 09-loteria.svg
+En inglés: PNL_LANG=en python3 09-loteria.py  →  ../en/figuras/09-boleto.svg y ../en/figuras/09-loteria.svg
 """
 import random
 from math import comb, log10, sqrt
+
+from idioma import t, salida, LANG
 
 TOTAL = comb(49, 6)
 
@@ -36,9 +39,9 @@ def diagonales():
 
 DIAG = diagonales()
 assert len(DIAG) == 47
-for t in DIAG:                                   # las tres casillas, en filas y columnas seguidas
-    (f0, c0), (f1, c1), (f2, c2) = map(pos, t)
-    assert c1 == c0 + 1 and c2 == c0 + 2 and abs(f1 - f0) == 1 and f2 - f1 == f1 - f0 and max(t) <= 49
+for tr in DIAG:                                  # las tres casillas, en filas y columnas seguidas
+    (f0, c0), (f1, c1), (f2, c2) = map(pos, tr)
+    assert c1 == c0 + 1 and c2 == c0 + 2 and abs(f1 - f0) == 1 and f2 - f1 == f1 - f0 and max(tr) <= 49
 
 
 def exacta_diagonal():
@@ -85,9 +88,9 @@ FINAL = {k: v[-1][1] for k, v in serie.items()}
 
 AZUL, NARANJA, TINTA, SUAVE, BANDA, REJA = '#1f5f8b', '#b4561d', '#222222', '#6b6862', '#dbe7f0', '#e3e0da'
 FUENTE = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-f3 = lambda v: f'{v:.3f}'.replace('.', ',')
-f4 = lambda v: f'{v:.4f}'.replace('.', ',')
-miles = lambda n: f'{n:,}'.replace(',', ' ')
+f3 = lambda v: t(f'{v:.3f}'.replace('.', ','), f'{v:.3f}')
+f4 = lambda v: t(f'{v:.4f}'.replace('.', ','), f'{v:.4f}')
+miles = lambda n: t(f'{n:,}'.replace(',', ' '), f'{n:,}')
 
 
 def svg(ancho, alto):
@@ -116,7 +119,7 @@ for f in range(10):
                  f'stroke="{color or "#c9c4bb"}" stroke-width="1.2"/>')
         texto(s, x + LADO / 2, y + LADO / 2 + 5, str(n), 15, 700 if color else 400, '#ffffff' if color else TINTA)
 s.append('</svg>')
-with open('09-boleto.svg', 'w', encoding='utf-8') as fh:
+with open(salida('09-boleto.svg'), 'w', encoding='utf-8') as fh:
     fh.write('\n'.join(s) + '\n')
 
 # ---------- la convergencia ----------
@@ -124,8 +127,8 @@ ANCHO, ALTO = 940, 380
 PW, PH, IZQ, ARR, GX = 360, 250, 70, 50, 90
 s = svg(ANCHO, ALTO)
 PANELES = [
-    ('Tres números en diagonal', 'diag', P_DIAG, 0.0, 0.15, (0, 0.05, 0.10, 0.15)),
-    ('Dos números consecutivos', 'cons', P_CONS, 0.3, 0.7, (0.3, 0.4, 0.5, 0.6, 0.7)),
+    (t('Tres números en diagonal', 'Three numbers on a diagonal'), 'diag', P_DIAG, 0.0, 0.15, (0, 0.05, 0.10, 0.15)),
+    (t('Dos números consecutivos', 'Two consecutive numbers'), 'cons', P_CONS, 0.3, 0.7, (0.3, 0.4, 0.5, 0.6, 0.7)),
 ]
 lx = lambda n, x0: x0 + (log10(n) - 1) / 5 * PW
 for k, (titulo, clave, p, ylo, yhi, marcas_y) in enumerate(PANELES):
@@ -148,18 +151,19 @@ for k, (titulo, clave, p, ylo, yhi, marcas_y) in enumerate(PANELES):
         texto(s, x, ARR + PH + 20, miles(10 ** e), 11, 400, SUAVE)
     for v in marcas_y:
         s.append(f'<line x1="{x0}" y1="{sy(v):.1f}" x2="{x0 + PW}" y2="{sy(v):.1f}" stroke="{REJA}"/>')
-        texto(s, x0 - 8, sy(v) + 4, f'{v:.2f}'.replace('.', ','), 11, 400, SUAVE, 'end')
-    texto(s, x0 + PW - 6, sy(p) - 8, f'exacta {f4(p)}', 12, 400, NARANJA, 'end')
-    texto(s, x0 + PW / 2, ARR + PH + 40, 'sorteos simulados (escala logarítmica)', 12, 400, SUAVE)
+        texto(s, x0 - 8, sy(v) + 4, t(f'{v:.2f}'.replace('.', ','), f'{v:.2f}'), 11, 400, SUAVE, 'end')
+    texto(s, x0 + PW - 6, sy(p) - 8, t(f'exacta {f4(p)}', f'exact {f4(p)}'), 12, 400, NARANJA, 'end')
+    texto(s, x0 + PW / 2, ARR + PH + 40, t('sorteos simulados (escala logarítmica)', 'simulated draws (logarithmic scale)'), 12, 400, SUAVE)
 yl = ALTO - 14
 s.append(f'<line x1="{IZQ}" y1="{yl - 4}" x2="{IZQ + 28}" y2="{yl - 4}" stroke="{AZUL}" stroke-width="2"/>')
-texto(s, IZQ + 34, yl, 'estimación (proporción de sorteos en que pasa)', 12, 400, TINTA, 'start')
+texto(s, IZQ + 34, yl, t('estimación (proporción de sorteos en que pasa)',
+                            'estimate (share of draws in which it happens)'), 12, 400, TINTA, 'start')
 s.append(f'<rect x="{IZQ + 340}" y="{yl - 11}" width="28" height="12" fill="{BANDA}"/>')
-texto(s, IZQ + 374, yl, 'banda al 95 % alrededor del valor exacto', 12, 400, TINTA, 'start')
+texto(s, IZQ + 374, yl, t('banda al 95 % alrededor del valor exacto', '95% band around the exact value'), 12, 400, TINTA, 'start')
 s.append('</svg>')
-with open('09-loteria.svg', 'w', encoding='utf-8') as fh:
+with open(salida('09-loteria.svg'), 'w', encoding='utf-8') as fh:
     fh.write('\n'.join(s) + '\n')
 
 for clave, p in (('diag', P_DIAG), ('cons', P_CONS)):
     marcas = {n: v for n, v in serie[clave] if n in (10, 100, 1000, 10 ** 4, 10 ** 5, 10 ** 6)}
-    print(clave, 'exacta', f4(p), ' '.join(f'{miles(n)}: {f4(v)}' for n, v in marcas.items()))
+    print(clave, t('exacta', 'exact'), f4(p), ' '.join(f'{miles(n)}: {f4(v)}' for n, v in marcas.items()))

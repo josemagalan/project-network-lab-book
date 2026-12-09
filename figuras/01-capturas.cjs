@@ -10,6 +10,7 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const CAPTURAS = [
   ['01-roy.png', 'v=route&ex=ej6&step=6&rl=1'],
@@ -23,11 +24,11 @@ const CAPTURAS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const red = pagina.locator('#netView svg.net');
     await red.waitFor();
     await pagina.waitForTimeout(500);
-    await red.screenshot({ path: archivo });
+    await red.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

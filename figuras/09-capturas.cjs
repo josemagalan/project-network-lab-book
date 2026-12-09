@@ -10,13 +10,14 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 // La misma tabla propia de los capítulos 7 y 8 (07-capturas.cjs, 08-capturas.cjs).
 const UT = 'LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0cgcVlUPoktnBHk1IEVKjVCktFhhIqMDk8Qh5FoVHrAiJNbEUpEU1nNhoVQsZKqVUnsDstjJdmrtdIlCJFCuE3LpdgA';
 const CAPTURAS = [
   // [archivo, estado, texto que indica que ha terminado, CSS extra]
-  ['09-duracion.png', `v=unc&um=m7&ue=own&ut=${UT}`, 'Resultados', ''],
-  ['09-indices.png', `v=unc&um=m7&ue=own&ut=${UT}&uy=idx&ui=cr`, 'Caminos y su criticidad',
+  ['09-duracion.png', `v=unc&um=m7&ue=own&ut=${UT}`, I.t('Resultados', 'Results'), ''],
+  ['09-indices.png', `v=unc&um=m7&ue=own&ut=${UT}&uy=idx&ui=cr`, I.t('Caminos y su criticidad', 'Paths and their criticality'),
     '.m7-idx, .unc-pathscard { display: none !important; }'],
 ];
 
@@ -27,14 +28,14 @@ const CAPTURAS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, listo, css] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
-    await pagina.getByText(/\d réplicas simuladas/).first().waitFor({ timeout: 60000 });
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.getByText(I.t(/\d réplicas simuladas/, /\d replications simulated/)).first().waitFor({ timeout: 60000 });
     await pagina.getByText(listo, { exact: false }).first().waitFor({ timeout: 60000 });
     await pagina.waitForTimeout(1500);   // los índices se calculan a trozos después de la simulación
     if (css) await pagina.addStyleTag({ content: css });
     await pagina.waitForTimeout(500);
     const zona = pagina.locator('section.unc .unc-main').first();
-    await zona.screenshot({ path: archivo });
+    await zona.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

@@ -5,11 +5,13 @@ actividad no crítica, un tramo relleno claro marca su holgura libre (lo que pue
 sucesora) y uno de trazos, lo que le queda hasta la holgura total (sin retrasar el proyecto, pero retrasando a
 alguna sucesora). En C se ven las dos: 1 día de libre y 3 de total; en G coinciden (2 y 2). Fechas comprobadas
 aquí con una pasada hacia delante y otra hacia atrás. Uso, desde figuras/: python3 06-holguras.py → 06-holguras.svg
+(en inglés: PNL_LANG=en python3 06-holguras.py  →  ../en/figuras/06-holguras.svg)
 """
 import matplotlib
 matplotlib.use('svg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
+from idioma import t, salida, LANG
 
 plt.rcParams['svg.fonttype'] = 'none'
 plt.rcParams['svg.hashsalt'] = 'pnl-06-holguras'
@@ -47,16 +49,16 @@ for i, (a, d, _) in enumerate(TABLA):
         ax.add_patch(Rectangle((es[a] + d + ff[a], i - 0.3), tf[a] - ff[a], 0.6, fill=False, edgecolor=NORMAL_BORDE,
                                linewidth=0.8, linestyle=(0, (3, 2))))
     if tf[a]:
-        ax.text(es[a] + d + tf[a] + 0.15, i, f'libre {ff[a]} · total {tf[a]}', va='center', fontsize=8.5, color='#333333')
+        ax.text(es[a] + d + tf[a] + 0.15, i, t(f'libre {ff[a]} · total {tf[a]}', f'free {ff[a]} · total {tf[a]}'), va='center', fontsize=8.5, color='#333333')
 ax.set_yticks(range(len(TABLA)), [a for a, _, _ in TABLA])
 ax.invert_yaxis()
 ax.set_xlim(0, T + 3.2)
 ax.set_xticks(range(0, T + 1))
-ax.set_xlabel('Instante (días desde el comienzo)')
+ax.set_xlabel(t('Instante (días desde el comienzo)', 'Time (days from the start)'))
 ax.grid(axis='x', color='#dddddd', linewidth=0.6)
 ax.set_axisbelow(True)
 for lado in ('top', 'right'):
     ax.spines[lado].set_visible(False)
 fig.tight_layout()
-fig.savefig('06-holguras.svg', metadata={'Date': None})
-print('06-holguras.svg')
+fig.savefig(salida('06-holguras.svg'), metadata={'Date': None})
+print(salida('06-holguras.svg'))

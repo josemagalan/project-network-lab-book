@@ -3,8 +3,9 @@
 Lineal, convergente, divergente y convergente-divergente, en cuatro paneles, con cajas y flechas
 del mismo estilo que las redes del portal. Se escribe el SVG a mano para que el texto quede como
 texto y el archivo no cambie entre ejecuciones. Uso, desde figuras/: python3 03-prelaciones.py
-→  03-prelaciones.svg
+→  03-prelaciones.svg (en inglés: PNL_LANG=en python3 03-prelaciones.py  →  ../en/figuras/03-prelaciones.svg)
 """
+from idioma import t, salida, LANG
 
 GRIS = '#8a8781'      # bordes y flechas, como en el portal
 TINTA = '#222222'
@@ -16,13 +17,13 @@ ARRIBA, MEDIO, ABAJO = 88, 135, 182   # centros verticales
 
 # (título, relaciones, cajas {letra: (columna, y)}, flechas [(origen, destino)])
 PANELES = [
-    ('Lineal', 'A → B',
+    (t('Lineal', 'Linear'), 'A → B',
      {'A': (X1, MEDIO), 'B': (X2, MEDIO)}, [('A', 'B')]),
-    ('Convergente', 'A → C · B → C',
+    (t('Convergente', 'Convergent'), 'A → C · B → C',
      {'A': (X1, ARRIBA), 'B': (X1, ABAJO), 'C': (X2, MEDIO)}, [('A', 'C'), ('B', 'C')]),
-    ('Divergente', 'A → B · A → C',
+    (t('Divergente', 'Divergent'), 'A → B · A → C',
      {'A': (X1, MEDIO), 'B': (X2, ARRIBA), 'C': (X2, ABAJO)}, [('A', 'B'), ('A', 'C')]),
-    ('Convergente-divergente', 'A y B → C y D',
+    (t('Convergente-divergente', 'Convergent-divergent'), t('A y B → C y D', 'A and B → C and D'),
      {'A': (X1, ARRIBA), 'B': (X1, ABAJO), 'C': (X2, ARRIBA), 'D': (X2, ABAJO)},
      [('A', 'C'), ('A', 'D'), ('B', 'C'), ('B', 'D')]),
 ]
@@ -50,6 +51,6 @@ for i, (titulo, rel, cajas, flechas) in enumerate(PANELES):
                  f'font-weight="700" fill="{TINTA}">{letra}</text>')
 s.append('</svg>')
 
-with open('03-prelaciones.svg', 'w', encoding='utf-8') as f:
+with open(salida('03-prelaciones.svg'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(s) + '\n')
-print('03-prelaciones.svg')
+print(salida('03-prelaciones.svg'))

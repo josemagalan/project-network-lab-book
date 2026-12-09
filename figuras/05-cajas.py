@@ -5,7 +5,9 @@ LS a la derecha y duración abajo) y compacta (ES / d / LS sobre el nodo), con e
 Las cifras se comprueban con las de la ruta guiada (js/core/cpm.js, portal 74055bb). Se escribe el SVG a mano para
 que el texto quede como texto y el archivo no cambie entre ejecuciones.
 Uso, desde figuras/: python3 05-cajas.py  →  05-cajas.svg
+(en inglés: PNL_LANG=en python3 05-cajas.py  →  ../en/figuras/05-cajas.svg)
 """
+from idioma import t, salida, LANG
 
 GRIS = '#8a8781'      # bordes, como en el portal
 TINTA = '#222222'
@@ -23,21 +25,21 @@ s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho} {alto}" widt
      f'font-family="{FUENTE}">']
 
 
-def texto(x, y, t, tam=15, peso=400, color=TINTA, ancla='middle'):
+def texto(x, y, txt, tam=15, peso=400, color=TINTA, ancla='middle'):
     s.append(f'<text x="{x}" y="{y}" text-anchor="{ancla}" font-size="{tam}" font-weight="{peso}" '
-             f'fill="{color}">{t}</text>')
+             f'fill="{color}">{txt}</text>')
 
 
-def titulo(i, t, sub):
+def titulo(i, txt, sub):
     cx = i * PANEL + PANEL / 2
-    texto(cx, 28, t, 15, 600)
+    texto(cx, 28, txt, 15, 600)
     texto(cx, 48, sub, 12.5, 400, SUAVE)
     if i:
         s.append(f'<line x1="{i * PANEL}" y1="14" x2="{i * PANEL}" y2="{alto - 14}" stroke="#e2e0da" stroke-width="1"/>')
 
 
 # --- 7 campos: tres filas; arriba ES · d · EF, en medio la actividad, abajo LS · TF · LF ---
-titulo(0, '7 campos', 'el formato por defecto del portal')
+titulo(0, t('7 campos', '7 fields'), t('el formato por defecto del portal', 'the portal’s default format'))
 w, h = 132, 96
 x, y = (PANEL - w) / 2, 92
 s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#ffffff" stroke="{GRIS}" stroke-width="1.6"/>')
@@ -55,7 +57,7 @@ for k, campo in enumerate(('LS', 'TF', 'LF')):
     texto(x + w / 6 + k * w / 3, y + h + 20, campo, 12, 400, SUAVE)
 
 # --- 4 campos: actividad arriba, ES (t) a la izquierda, LS (T) a la derecha, duración abajo ---
-titulo(1, '4 campos', 'actividad, ES, LS y duración')
+titulo(1, t('4 campos', '4 fields'), t('actividad, ES, LS y duración', 'activity, ES, LS, and duration'))
 w, h = 112, 96
 x, y = PANEL + (PANEL - w) / 2, 92
 s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#ffffff" stroke="{GRIS}" stroke-width="1.6"/>')
@@ -71,7 +73,7 @@ texto(x + w + 10, y + h / 2 + 5, 'LS', 12, 400, SUAVE, 'start')
 texto(x + w / 2, y + h + 20, 'd', 12, 400, SUAVE)
 
 # --- compacta: nodo redondeado con ES / d / LS encima ---
-titulo(2, 'Compacta', 'tres cifras sobre el nodo')
+titulo(2, t('Compacta', 'Compact'), t('tres cifras sobre el nodo', 'three figures above the node'))
 w, h = 64, 40
 x, y = 2 * PANEL + (PANEL - w) / 2, 120
 s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="#ffffff" stroke="{GRIS}" stroke-width="1.6"/>')
@@ -80,6 +82,6 @@ texto(x + w / 2, y - 10, f"{F['ES']}/{F['d']}/{F['LS']}")
 texto(x + w / 2, y - 32, 'ES / d / LS', 12, 400, SUAVE)
 
 s.append('</svg>')
-with open('05-cajas.svg', 'w', encoding='utf-8') as f:
+with open(salida('05-cajas.svg'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(s) + '\n')
-print('05-cajas.svg')
+print(salida('05-cajas.svg'))

@@ -7,6 +7,7 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 // Tabla propia de M5 (ut): Mecánicas con a, m y b (A 1 2 3, B 2 3 8, C 1 2 9, D 6 8 16, E 3 4 5, F 2 3 9, G 1 2 3,
 // H 1 1 1, I 1 2 6, J 2 3 4, K 1 1 1), empaquetada con js/core/urlstate.js del portal.
@@ -22,11 +23,11 @@ const CAPTURAS = [
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, selector] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const zona = pagina.locator(selector);
     await zona.waitFor();
     await pagina.waitForTimeout(800);
-    await zona.screenshot({ path: archivo });
+    await zona.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

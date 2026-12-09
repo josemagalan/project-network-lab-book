@@ -8,8 +8,10 @@ y 0,440. La beta clásica tiene moda m y varianza (b − a)²/36; sus parámetro
 portal. Las distribuciones se integran aquí (regla de Simpson) para no depender de SciPy.
 Se escribe el SVG a mano para que el texto quede como texto y el archivo no cambie entre ejecuciones.
 Uso, desde figuras/: python3 07-tres-curvas.py  →  07-tres-curvas.svg
+(en inglés: PNL_LANG=en python3 07-tres-curvas.py  →  ../en/figuras/07-tres-curvas.svg, con punto decimal)
 """
 from math import exp, lgamma, log
+from idioma import t, salida, LANG, num
 
 A, M, B = 2, 6, 14
 W = B - A
@@ -52,7 +54,7 @@ AL_P, BE_P = 1 + 4 * P, 1 + 4 * (1 - P)
 AL_C, BE_C = clasica(P)
 CURVAS = [  # nombre, densidad, media, varianza
     ('beta-PERT', beta_pdf(AL_P, BE_P), A + W * AL_P / (AL_P + BE_P), W * W * bvar(AL_P, BE_P)),
-    ('beta clásica', beta_pdf(AL_C, BE_C), A + W * AL_C / (AL_C + BE_C), W * W * bvar(AL_C, BE_C)),
+    (t('beta clásica', 'classic beta'), beta_pdf(AL_C, BE_C), A + W * AL_C / (AL_C + BE_C), W * W * bvar(AL_C, BE_C)),
     ('triangular', tri_pdf, (A + M + B) / 3, (A * A + M * M + B * B - A * M - A * B - M * B) / 18),
 ]
 FILAS = [(n, mu, v, cdf(f, M), cdf(f, MEDIA_PERT)) for n, f, mu, v in CURVAS]
@@ -61,22 +63,22 @@ for (n, mu, v, pm, pmu), (e1, e2, e3, e4) in zip(FILAS, ESPERADO):
     assert (round(mu, 2), round(v, 2), round(pm, 3), round(pmu, 3)) == (e1, e2, e3, e4), (n, mu, v, pm, pmu)
 
 AZUL, GRIS, OCRE, TINTA, SUAVE = '#1f5f8b', '#8a8680', '#b9770e', '#222222', '#6b6862'
-ESTILO = {'beta-PERT': (AZUL, '0', 2.6), 'beta clásica': (GRIS, '6 4', 2), 'triangular': (OCRE, '0', 2)}
+ESTILO = {'beta-PERT': (AZUL, '0', 2.6), t('beta clásica', 'classic beta'): (GRIS, '6 4', 2), 'triangular': (OCRE, '0', 2)}
 FUENTE = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 ANCHO, ALTO = 720, 430
 X0, X1, Y0, Y1 = 60, 690, 270, 40
 YMAX = max(f(A + k * W / 1200) for _, f, _, _ in CURVAS for k in range(1, 1200)) * 1.1
 sx = lambda x: X0 + (x - A) / W * (X1 - X0)
 sy = lambda y: Y0 - y / YMAX * (Y0 - Y1)
-c2 = lambda v: f'{v:.2f}'.replace('.', ',')
-c3 = lambda v: f'{v:.3f}'.replace('.', ',')
+c2 = lambda v: num(v, 2)                    # coma decimal en español; punto en inglés
+c3 = lambda v: num(v, 3)
 s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {ALTO}" width="{ANCHO}" height="{ALTO}" '
      f'font-family="{FUENTE}">']
 
 
-def texto(x, y, t, tam=14, peso=400, color=TINTA, ancla='middle'):
+def texto(x, y, txt, tam=14, peso=400, color=TINTA, ancla='middle'):
     s.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{ancla}" font-size="{tam}" font-weight="{peso}" '
-             f'fill="{color}">{t}</text>')
+             f'fill="{color}">{txt}</text>')
 
 
 def linea(x1, y1, x2, y2, color=SUAVE, ancho=1, trazo='0'):
@@ -93,16 +95,16 @@ linea(X0, Y0, X1, Y0)
 for d in range(A, B + 1):
     linea(sx(d), Y0, sx(d), Y0 + 5)
     texto(sx(d), Y0 + 21, d, 13, 400, SUAVE)
-texto((X0 + X1) / 2, Y0 + 42, 'duración de A (semanas)', 13, 400, SUAVE)
+texto((X0 + X1) / 2, Y0 + 42, t('duración de A (semanas)', 'duration of A (weeks)'), 13, 400, SUAVE)
 linea(sx(M), Y0, sx(M), Y1 - 4, TINTA, 1.3)
 texto(sx(M) - 6, Y1 + 6, 'm = 6', 13, 600, TINTA, 'end')
 linea(sx(MEDIA_PERT), Y0, sx(MEDIA_PERT), Y1 + 16, TINTA, 1.3, '5 4')
-texto(sx(MEDIA_PERT) + 6, Y1 + 26, 'media del PERT, 6,67', 13, 600, TINTA, 'start')
+texto(sx(MEDIA_PERT) + 6, Y1 + 26, t('media del PERT, 6,67', 'PERT mean, 6.67'), 13, 600, TINTA, 'start')
 # tabla debajo
 TY = Y0 + 70
-cols = [(250, 'media'), (350, 'varianza'), (470, 'P(≤ m)'), (600, 'P(≤ 6,67)')]
-for x, t in cols:
-    texto(x, TY, t, 13, 600, SUAVE)
+cols = [(250, t('media', 'mean')), (350, t('varianza', 'variance')), (470, 'P(≤ m)'), (600, t('P(≤ 6,67)', 'P(≤ 6.67)'))]
+for x, cab in cols:
+    texto(x, TY, cab, 13, 600, SUAVE)
 for i, (n, mu, v, pm, pmu) in enumerate(FILAS):
     y = TY + 26 + i * 24
     color, trazo, ancho = ESTILO[n]
@@ -111,6 +113,6 @@ for i, (n, mu, v, pm, pmu) in enumerate(FILAS):
     for (x, _), val in zip(cols, (c2(mu), c2(v), c3(pm), c3(pmu))):
         texto(x, y, val, 13, 400, TINTA)
 s.append('</svg>')
-with open('07-tres-curvas.svg', 'w', encoding='utf-8') as fh:
+with open(salida('07-tres-curvas.svg'), 'w', encoding='utf-8') as fh:
     fh.write('\n'.join(s) + '\n')
-print('07-tres-curvas.svg', [(n, c2(mu), c2(v), c3(pm), c3(pmu)) for n, mu, v, pm, pmu in FILAS])
+print(salida('07-tres-curvas.svg'), [(n, c2(mu), c2(v), c3(pm), c3(pmu)) for n, mu, v, pm, pmu in FILAS])

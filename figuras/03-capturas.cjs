@@ -6,6 +6,7 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const T = 'A%2C3%2C%2CInventario%3BB%2C2%2CA%2CEmbalar%2520el%2520vidrio%3BC%2C2%2CA%2CEmbalar%2520equipos%3BD%2C5%2C%2CPreparar%2520el%2520laboratorio%3BE%2C1%2CB%252C%2520C%252C%2520D%2CTransporte%3BF%2C3%2CE%252C%2520H%2CInstalar%2520equipos%3BG%2C1%2CE%2CDesembalar%2520el%2520vidrio%3BH%2C1%2CD%2CRevisar%2520la%2520seguridad';
 const CAPTURAS = [['03-roy-mudanza.png', `v=work&t=${T}&step=5&rl=1`]];
@@ -17,11 +18,11 @@ const CAPTURAS = [['03-roy-mudanza.png', `v=work&t=${T}&step=5&rl=1`]];
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const red = pagina.locator('#netView svg.net');
     await red.waitFor();
     await pagina.waitForTimeout(500);
-    await red.screenshot({ path: archivo });
+    await red.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

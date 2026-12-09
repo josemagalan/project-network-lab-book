@@ -7,6 +7,7 @@
  */
 'use strict';
 const { chromium } = require('playwright');
+const I = require('./idioma.cjs');   // PNL_LANG=en: portal en inglés y salida en ../en/figuras/
 const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/project-network-lab/';
 const CAPTURAS = [['04-tipo-comparador.png', 'v=route&ex=tipo&graph=aoa&view=cmp&pair=rules,min', '.cmp-grid.pair']];
 
@@ -17,11 +18,11 @@ const CAPTURAS = [['04-tipo-comparador.png', 'v=route&ex=tipo&graph=aoa&view=cmp
   pagina.on('pageerror', (e) => errores.push(e.message));
   for (const [archivo, estado, selector] of CAPTURAS) {
     await pagina.goto('about:blank');
-    await pagina.goto(`${BASE}cpm.html?lang=es#${estado}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
+    await pagina.goto(`${BASE}cpm.html?lang=${I.LANG}#${I.estado(estado)}${/(^|&)nota=/.test(estado) ? '' : '&nota=en'}`);
     const zona = pagina.locator(selector);
     await zona.waitFor();
     await pagina.waitForTimeout(800);
-    await zona.screenshot({ path: archivo });
+    await zona.screenshot({ path: I.salida(archivo) });
     console.log(archivo);
   }
   await navegador.close();

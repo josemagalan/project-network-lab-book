@@ -27,7 +27,7 @@ Dates are **instants**, measured from the start of the project at instant 0: an 
 
 The portal draws each activity of the activity-on-node network in one of three formats, also in **Settings** (Figure [-@fig-notaciones-cajas]): the **7 fields** box (ES · d · EF on top, the activity in the middle, LS · TF · LF at the bottom), which is the one in this book; the **4 fields** box (the activity on top, ES on the left, LS on the right, and the duration at the bottom); and the **Compact** one (ES / d / LS above the node).
 
-![The box of activity F of Mecánicas del Sureste in the portal's three formats. Original figure, generated with `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-notaciones-cajas fig-alt="Three panels with the same activity F of Mecánicas del Sureste. On the left, the 7-field box: on top 3, 3, and 6 (ES, d, and EF); in the middle, F; at the bottom 4, 1, and 7 (LS, TF, and LF). In the center, the 4-field box: F on top, 3 on the left (ES), 4 on the right (LS), and 3 at the bottom (duration). On the right, the compact node with 3 / 3 / 4 above it (ES, d, and LS)."}
+![The box of activity F of Mecánicas del Sureste in the portal's three formats. Original figure, generated with `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-notaciones-cajas fig-alt="Three panels with the same activity F of Mecánicas del Sureste. On the left, the 7-field box: on top 3, 3, and 6 (ES, d, and EF); in the middle, F; at the bottom 4, 1, and 7 (LS, TF, and LF). In the center, the 4-field box: F on top, 3 on the left (ES), 4 on the right (LS), and 3 at the bottom (duration). On the right, the compact node with 3/3/4 above it (ES, d, and LS)."}
 
 ## Relationships with lags {#sec-notaciones-desfases}
 

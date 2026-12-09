@@ -4,9 +4,10 @@ A la izquierda, A → B y B → E ya implican A → E, que sobra (de trazos): no
 la derecha, A → C, C → B y B → A vuelven al punto de partida: ninguna de las tres puede empezar, y es un error.
 Son los dos ejemplos de la sección «Validar y depurar la tabla». Cajas y flechas del estilo de 03-prelaciones.py;
 el SVG se escribe a mano para que el texto quede como texto. Uso, desde figuras/: python3 02-redundancia.py
-→  02-redundancia.svg
+→  02-redundancia.svg (en inglés: PNL_LANG=en python3 02-redundancia.py  →  ../en/figuras/02-redundancia.svg)
 """
 import math
+from idioma import t, salida, LANG
 
 GRIS = '#8a8781'
 TINTA = '#222222'
@@ -46,24 +47,24 @@ s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho} {alto}" widt
      '</defs>']
 # Redundancia
 cx = PANEL / 2
-s.append(f'<text x="{cx}" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="{TINTA}">Precedencia redundante</text>')
-s.append(f'<text x="{cx}" y="48" text-anchor="middle" font-size="12.5" fill="{SUAVE}">A → B y B → E ya implican A → E</text>')
+s.append(f'<text x="{cx}" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="{TINTA}">{t('Precedencia redundante', 'Redundant precedence')}</text>')
+s.append(f'<text x="{cx}" y="48" text-anchor="middle" font-size="12.5" fill="{SUAVE}">{t('A → B y B → E ya implican A → E', 'A → B and B → E already imply A → E')}</text>')
 A, B, E = (60, 150), (165, 105), (270, 150)
 flecha(s, A, B); flecha(s, B, E)
 flecha(s, A, E, trazos=True, curva=55)
-s.append(f'<text x="{cx}" y="226" text-anchor="middle" font-size="12.5" fill="{SUAVE}">sobra, pero no es un error</text>')
+s.append(f'<text x="{cx}" y="226" text-anchor="middle" font-size="12.5" fill="{SUAVE}">{t('sobra, pero no es un error', 'superfluous, but not an error')}</text>')
 for p, l in ((A, 'A'), (B, 'B'), (E, 'E')): caja(s, *p, l)
 # Ciclo
 x0 = PANEL
 s.append(f'<line x1="{x0}" y1="14" x2="{x0}" y2="{alto - 14}" stroke="#e2e0da" stroke-width="1"/>')
 cx = x0 + PANEL / 2
-s.append(f'<text x="{cx}" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="{TINTA}">Ciclo</text>')
-s.append(f'<text x="{cx}" y="48" text-anchor="middle" font-size="12.5" fill="{SUAVE}">A → C, C → B y B → A</text>')
+s.append(f'<text x="{cx}" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="{TINTA}">{t('Ciclo', 'Cycle')}</text>')
+s.append(f'<text x="{cx}" y="48" text-anchor="middle" font-size="12.5" fill="{SUAVE}">{t('A → C, C → B y B → A', 'A → C, C → B, and B → A')}</text>')
 A2, C2, B2 = (x0 + 165, 92), (x0 + 255, 178), (x0 + 75, 178)
 flecha(s, A2, C2, ROJO); flecha(s, C2, B2, ROJO); flecha(s, B2, A2, ROJO)
-s.append(f'<text x="{cx}" y="226" text-anchor="middle" font-size="12.5" fill="{ROJO}">ninguna puede empezar: es un error</text>')
+s.append(f'<text x="{cx}" y="226" text-anchor="middle" font-size="12.5" fill="{ROJO}">{t('ninguna puede empezar: es un error', 'none can start: it is an error')}</text>')
 for p, l in ((A2, 'A'), (C2, 'C'), (B2, 'B')): caja(s, *p, l, ROJO)
 s.append('</svg>')
-with open('02-redundancia.svg', 'w', encoding='utf-8') as f:
+with open(salida('02-redundancia.svg'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(s) + '\n')
-print('02-redundancia.svg')
+print(salida('02-redundancia.svg'))
