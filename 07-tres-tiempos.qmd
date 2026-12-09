@@ -360,7 +360,7 @@ Con las medias triangulares, Mecánicas dura 16 días, y el camino crítico es *
 
 **Otras distribuciones.** El apartado «Montecarlo e índices» del portal permite elegir, actividad a actividad, otras curvas además de la beta-PERT y la triangular: uniforme, normal truncada, lognormal y discreta. Se ven en el capítulo [](#sec-montecarlo){.capitulo}.
 
-**Las fuentes de los ejemplos.** El portal cita la traducción española de Klastorin (2010) y la edición de 2015 de Hillier y Lieberman (tablas 22.4 y 22.6). Este libro cita la edición original de Klastorin [-@klastorin2004] y la de 2001 de Hillier y Lieberman, cuya tabla 10.4 [-@hillier2001, p. 488] tiene los mismos datos que el ejemplo «Reliable Construction Co.» del portal.
+**Las fuentes de los ejemplos.** El portal y este libro citan a Klastorin por la edición original [-@klastorin2004]; el portal da la figura de cada ejemplo, que tiene el mismo número en la traducción española. De Hillier y Lieberman, el portal cita la edición de 2015 (tablas 22.4 y 22.6) y este libro la de 2001, cuya tabla 10.4 [-@hillier2001, p. 488] tiene los mismos datos que el ejemplo «Reliable Construction Co.» del portal.
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
 - **Tres tiempos (M5)**, en la pestaña Duraciones inciertas: la curva beta-PERT y la triangular de cada actividad, con la beta clásica superpuesta si se quiere; la tabla que compara la media y la varianza de cada curva; el paso a paso con predicción, que reconoce los errores frecuentes; y la red con las medias y su camino crítico.
