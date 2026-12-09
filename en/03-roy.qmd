@@ -63,7 +63,7 @@ Applied to a node, these blocks say how many arrows come in and how many go out:
 
 ![The four building blocks of an activity-on-node network. Original figure, generated with `figuras/03-prelaciones.py`.](figuras/03-prelaciones.svg){#fig-roy-prelaciones fig-alt="Four panels with boxes and arrows from left to right. Linear: A goes to B. Convergent: A and B go to C. Divergent: A goes to B and to C. Convergent-divergent: A goes to C and to D, and B also goes to C and to D, with two arrows that cross."}
 
-These blocks are more than a curiosity of vocabulary. The PMI guide speaks of **path convergence** when an activity has several predecessors and of **path divergence** when it has several successors, and warns that they carry the most risk: a convergent activity can be delayed by any of its predecessors, and a divergent one delays all its successors [@pmi2025, guide, p. 127]. Convergence will come up again in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}, when durations are uncertain.
+These blocks are more than a curiosity of vocabulary. The PMI guide speaks of **path convergence** when an activity has several predecessors and of **path divergence** when it has several successors, and warns that they are at greater risk: a convergent activity can be delayed by any of its predecessors, and a divergent one delays all its successors [@pmi2025, guide, p. 127]. Convergence will come up again in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}, when durations are uncertain.
 
 To classify the nodes, we will not count the arrows from Start or to End: they belong to the network, not to the project.
 

@@ -2,16 +2,17 @@
 
 <!-- Generado por traduccion/en-citas.cjs; se reescribe en cada ejecución. -->
 
-656 citas entre “ ”: 493 exactas, 8 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 154 que no están en el portal (3458 textos del portal en «en»).
+674 citas entre “ ”: 499 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 165 que no están en el portal (3458 textos del portal en «en»).
 
 ## Con otras mayúsculas
 
 Si es un texto de la interfaz, copiarlo como está en el portal.
 
 - `en/02-enunciado.qmd:95` “In parallel”
-- `en/02-enunciado.qmd:241` “In parallel”
+- `en/02-enunciado.qmd:241` “In parallel,”
 - `en/05-tiempos.qmd:434` “Small”
 - `en/13-recursos.qmd:62` “Workers”
+- `en/13-recursos.qmd:152` “the conditional nature of slack when resources are limited”
 - `en/17-ejercicios.qmd:161` “The project as a statement”
 - `en/20-asignatura.qmd:90` “3 B”
 - `en/actividades.qmd:166` “The project as a statement”
@@ -21,6 +22,8 @@ Si es un texto de la interfaz, copiarlo como está en el portal.
 
 Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, una frase de un autor, un título), apuntarlo en traduccion/citas-ignorar.txt.
 
+- `en/01-redes.qmd:191` “main chain”
+- `en/01-redes.qmd:191` “main chain”
 - `en/02-enunciado.qmd:50` “Obviously, the move cannot start before the inventory”
 - `en/02-enunciado.qmd:51` “As soon as the new laboratory is ready, someone has to check its safety”
 - `en/02-enunciado.qmd:53` “Before the equipment is installed, the safety check must be done”
@@ -46,8 +49,8 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/02-enunciado.qmd:172` “The launch is the last task”
 - `en/02-enunciado.qmd:172` “First, someone has to take an inventory of the equipment”
 - `en/02-enunciado.qmd:194` “the move cannot start before the inventory”
-- `en/02-enunciado.qmd:202` “superfluous, but not an error”
-- `en/02-enunciado.qmd:202` “none can start: it is an error”
+- `en/02-enunciado.qmd:202` “superfluous, but not an error.”
+- `en/02-enunciado.qmd:202` “none can start: it is an error.”
 - `en/02-enunciado.qmd:233` “Everything starts with A”
 - `en/02-enunciado.qmd:233` “G is the last task”
 - `en/03-roy.qmd:139` “the table puts A before B, but your arc goes from B to A”
@@ -59,6 +62,7 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/04-pert.qmd:430` “Kim, Table 1”
 - `en/05-tiempos.qmd:33` “ES = 3”
 - `en/05-tiempos.qmd:33` “ES = 3”
+- `en/05-tiempos.qmd:430` “an order of magnitude greater than the weights on the other variables,”
 - `en/06-holguras.qmd:155` “stored”
 - `en/06-holguras.qmd:179` “free x · total y”
 - `en/06-holguras.qmd:185` “stored”
@@ -69,8 +73,13 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/07-tres-tiempos.qmd:164` “Mecánicas with three-point estimates”
 - `en/08-tcl.qmd:82` “Mecánicas with three-point estimates”
 - `en/08-tcl.qmd:91` “Near-critical: B–F–I–J–K (14)”
+- `en/08-tcl.qmd:115` “is rather difficult.”
 - `en/08-tcl.qmd:189` “Near-critical: B–F–I–J–K (14)”
 - `en/08-tcl.qmd:200` “A single critical path?”
+- `en/08-tcl.qmd:366` “fatter”
+- `en/09-montecarlo.qmd:40` “just had to go to Monte Carlo”
+- `en/09-montecarlo.qmd:40` “a completely intractable task,”
+- `en/09-montecarlo.qmd:55` “‘Monte Carlo’ a PERT network”
 - `en/09-montecarlo.qmd:57` “by simulating.”
 - `en/09-montecarlo.qmd:99` “Mecánicas with three-point estimates”
 - `en/09-montecarlo.qmd:171` “With a 90 % probability the project finishes in 16.69 days or less”
@@ -83,19 +92,22 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/11-desfases.qmd:28` “I FF+1”
 - `en/11-desfases.qmd:45` “at most 5 days later”
 - `en/11-desfases.qmd:49` “FS−1”
-- `en/11-desfases.qmd:131` “J can start 1 day after I starts”
+- `en/11-desfases.qmd:131` “J can start 1 day after I starts,”
 - `en/11-desfases.qmd:271` “Time–cost trade-off”
 - `en/11-desfases.qmd:298` “Predict the class of I”
-- `en/11-desfases.qmd:362` “perverse”
-- `en/11-desfases.qmd:383` “they start at the same time”
+- `en/11-desfases.qmd:362` “perverse,”
+- `en/11-desfases.qmd:383` “they start at the same time,”
 - `en/11-desfases.qmd:387` “j starts at most 5 days after i”
-- `en/11-desfases.qmd:391` “j finishes at most n days after i”
+- `en/11-desfases.qmd:391` “j finishes at most n days after i,”
 - `en/11-desfases.qmd:393` “the latest the predecessor can finish”
 - `en/11-desfases.qmd:396` “ROSEBUD project with generalized precedences”
 - `en/12-coste-tiempo.qmd:33` “1 day less”
 - `en/12-coste-tiempo.qmd:33` “€7,000 more”
+- `en/13-recursos.qmd:150` “dependency can be the result of a resource”
 - `en/13-recursos.qmd:252` “Recap”
 - `en/13-recursos.qmd:288` “Smoothing one resource (Klastorin)”
+- `en/13-recursos.qmd:294` “one of the most intractable problems in Operations Research”
+- `en/13-recursos.qmd:298` “the parallel method cannot be generally considered as superior”
 - `en/13-recursos.qmd:366` “Machine”
 - `en/14-recapitulacion.qmd:25` “When it applies”
 - `en/14-recapitulacion.qmd:45` “The project takes 13 days; the critical path is B → E → I → J → K; with a 90% probability it finishes in 16 days.”
@@ -141,7 +153,7 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/20-asignatura.qmd:75` “Further reading”
 - `en/20-asignatura.qmd:90` “13.6”
 - `en/20-asignatura.qmd:116` “By the end of the basic track of this chapter, you will be able to:”
-- `en/a-notaciones.qmd:24` “the duration or the deadline”
+- `en/a-notaciones.qmd:24` “the duration or the deadline,”
 - `en/actividades.qmd:11` “In the portal”
 - `en/actividades.qmd:22` “The open day as your own statement”
 - `en/actividades.qmd:26` “In the portal”
