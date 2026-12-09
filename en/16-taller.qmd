@@ -1,166 +1,164 @@
-# Trabajar con tu propia red {#sec-taller}
+# Working with your own network {#sec-taller}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestañas [Taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en){target="_blank"} y [Del enunciado a la tabla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&mm=prepare&st=own&nota=en){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), tabs [Workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&nota=en){target="_blank"} and [From statement to table](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&mm=prepare&st=own&nota=en){target="_blank"}.
 
-::: {.callout-note .para-que title="Para qué sirve"}
-Para llevar al laboratorio la red de tus apuntes, de un examen o de un caso propio, y usarla en sus pestañas. Al terminar sabrás escribir o pegar una tabla en el taller, pasarla a las demás pestañas, preparar un enunciado con su solución y compartirlo todo con un enlace.
+::: {.callout-note .para-que title="What it is for"}
+To bring the network from your notes, from an exam, or from a case of your own into the lab, and use it in its tabs. By the end you will know how to type or paste a table in the workshop, pass it on to the other tabs, prepare a statement with its solution, and share it all with a link.
 :::
 
-La primera parte del libro trabaja con las redes que trae el portal: Mecánicas del Sureste, Electrona y los demás ejemplos. Una asignatura tiene las suyas. Este capítulo las lleva al portal con un caso pequeño escrito para la ocasión, la jornada de puertas abiertas de una escuela:
+The first part of the book works with the networks that come with the portal: Mecánicas del Sureste, Electrona, and the other examples. A course has its own. This chapter brings them into the portal with a small case written for the occasion, a school's open day:
 
-> La escuela organiza una jornada de puertas abiertas. Lo primero es definir el programa (A, 2 días). Con el programa definido, hay que reservar el salón de actos (B, 1 día) y diseñar el cartel (C, 3 días). Las invitaciones a los institutos (D, 2 días) se envían cuando el cartel está listo y el salón reservado. En cuanto se conoce el programa, los laboratorios preparan sus demostraciones (E, 4 días). El cartel y las demostraciones los preparan personas distintas, así que pueden ir a la vez. La jornada (F, 1 día) se celebra cuando se han enviado las invitaciones y las demostraciones están preparadas. Por supuesto, no puede celebrarse sin un programa.
+> The school is organizing an open day. The first thing is to define the program (A, 2 days). With the program defined, they have to book the hall (B, 1 day) and design the poster (C, 3 days). They send the invitations to the high schools (D, 2 days) when the poster is ready and the hall is booked. As soon as the program is known, the labs prepare the demonstrations (E, 4 days). The poster and the demonstrations are prepared by different people, so they can go on at the same time. They hold the open day (F, 1 day) once the invitations have been sent and the demonstrations are ready. Of course, it cannot be held without a program.
 
-Su tabla depurada tiene seis actividades: B, C y E siguen a A; D sigue a B y a C; F sigue a D y a E. El proyecto dura 8 días, y el camino crítico es A C D F. A E F se queda a 1 día y A B D F, a 2.
+Its cleaned table has six activities: B, C, and E follow A; D follows B and C; F follows D and E. The project takes 8 days, and the critical path is A C D F. A E F is 1 day short of it, and A B D F, 2 days.
 
-## El taller {#sec-taller-taller}
+## The workshop {#sec-taller-taller}
 
-El taller es la pestaña para escribir una tabla cualquiera y resolverla con las mismas herramientas que la ruta guiada.
+The workshop is the tab for typing in any table and solving it with the same tools as the guided tour.
 
-1. Abre la pestaña **Taller**. Se abre con Mecánicas cargada; para empezar de cero, pulsa **Vaciar**.
-2. En «Escribe las precedencias como», elige **Predecesoras** (B va después de A) o **Posteriores** (A precede a D, E y G), según venga la tabla de tus apuntes. Con «Mostrar la columna calculada», el taller escribe al lado la otra forma.
-3. Escribe una fila por actividad, cada dato en su casilla: identificador, nombre, duración y precedencias. Las precedencias se separan con espacios o comas. «+ Añadir actividad» añade una fila.
-4. O pega la tabla desde una hoja de cálculo: despliega **Más opciones: pegar, MS Project y ProjectLibre**, pulsa **Pegar desde una hoja de cálculo**, pega las filas con sus cuatro columnas (actividad, nombre, duración y precedencias, separadas por tabuladores, como salen de la hoja de cálculo, o por «;») y pulsa **Añadir**. Las filas se añaden al final de la tabla: para empezar de cero, pulsa antes **Vaciar**.
-5. Lee la validación, a la derecha. Los **errores** impiden calcular: un ciclo, una precedencia que no es una actividad de la tabla, un identificador repetido o no válido, una duración negativa o que no es un número. Los **avisos**, no: una precedencia redundante «sobra», pero no cambia los resultados (capítulo [](#sec-enunciado-validar){.capitulo}).
-6. Con «Tabla correcta», los botones llevan la tabla a **Paso a paso** (la ruta guiada de los capítulos [](#sec-roy){.capitulo} a [](#sec-holguras){.capitulo}, con sus mismos pasos y el modo predicción), **Resultados**, **Comparar métodos** y **Reto de ficticias** (capítulo [](#sec-pert-comprobar){.capitulo}). Debajo están la red ROY y la PERT, la matriz, el **Reto ROY** y «Exportar».
+1. Open the **Workshop** tab. It opens with Mecánicas loaded; to start from scratch, press **Clear**.
+2. Under “Write the precedences as”, choose **Predecessors** (B comes after A) or **Successors** (A precedes D, E and G), depending on how the table in your notes is given. With “Show the computed column”, the workshop writes the other form next to it.
+3. Type one row per activity, each piece of data in its cell: identifier, name, duration, and precedences. The precedences are separated with spaces or commas. “+ Add activity” adds a row.
+4. Or paste the table from a spreadsheet: open **More options: paste, MS Project and ProjectLibre**, press **Paste from a spreadsheet**, paste the rows with their four columns (activity, name, duration, and precedences, separated by tabs, as they come out of the spreadsheet, or by “;”), and press **Add**. The rows are added at the end of the table: to start from scratch, press **Clear** first.
+5. Read the validation, on the right. **Errors** prevent the calculation: a cycle, a precedence that is not an activity in the table, a repeated or invalid identifier, a duration that is negative or not a number. **Warnings** do not: a redundant precedence is flagged as redundant, but it does not change the results (Chapter [](#sec-enunciado-validar){.capitulo}).
+6. With “The table is correct”, the buttons take the table to **Step by step** (the guided tour of Chapters [](#sec-roy){.capitulo} to [](#sec-holguras){.capitulo}, with the same steps and prediction mode), **Results**, **Compare methods**, and **Dummy challenge** (Chapter [](#sec-pert-comprobar){.capitulo}). Below are the AON and the AOA network, the matrix, the **AON challenge**, and “Export”.
 
-![La jornada de puertas abiertas en el taller, con las predecesoras escritas a mano y las posteriores calculadas; a la derecha, la validación: «Tabla correcta: 6 actividades, duración 8». Captura del portal, generada con `figuras/16-capturas.cjs`.](figuras/16-taller.png){#fig-taller-tabla fig-alt="Pestaña Taller. Arriba, Cargar un ejemplo, Vaciar, Practicar desde un enunciado (M0) y Tabla al azar con su nivel; debajo, plegado, Más opciones: pegar, MS Project y ProjectLibre. Una tabla de seis filas con Actividad, Nombre, Duración, Predecesoras y Posteriores calculadas: A Definir el programa 2, sin predecesoras, posteriores B, C, E; B Reservar el salón 1, A; C Diseñar el cartel 3, A; D Enviar las invitaciones 2, B C; E Preparar las demostraciones 4, A; F Celebrar la jornada 1, D E. A la derecha, en verde, Tabla correcta: 6 actividades, duración 8, con los botones Paso a paso, Resultados, Comparar métodos y Reto de ficticias."}
+![The open day in the workshop, with the predecessors typed by hand and the successors computed; on the right, the validation: “The table is correct: 6 activities, duration 8”. Portal screenshot, generated with `figuras/16-capturas.cjs`.](figuras/16-taller.png){#fig-taller-tabla fig-alt="Workshop tab. At the top, Load an example, Clear, Practice from a statement (M0), and Random table with its level; below, folded, More options: paste, MS Project and ProjectLibre. A six-row table with Activity, Name, Duration, Predecessors, and computed Successors: A Define the program 2, no predecessors, successors B, C, E; B Book the hall 1, A; C Design the poster 3, A; D Send the invitations 2, B C; E Prepare the demonstrations 4, A; F Hold the open day 1, D E. On the right, in green, The table is correct: 6 activities, duration 8, with the buttons Step by step, Results, Compare methods, and Dummy challenge."}
 
-::: {.callout-note .en-app title="En el portal · Taller, «La jornada en el taller»"}
-[Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+::: {.callout-note .en-app title="In the portal · Workshop, “The open day in the workshop”"}
+[Open: the open day in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}
 
-Pulsa **Paso a paso** y recorre la red ROY hasta el camino crítico A C D F. Después cambia a la red PERT: ¿cuántas ficticias pone? Prueba a escribir A también en las predecesoras de F y mira el aviso.
+Press **Step by step** and go through the AON network up to the critical path A C D F. Then switch to the AOA network: how many dummies does it use? Try also typing A in the predecessors of F and look at the warning.
 
 <details>
-<summary>**Ver la respuesta**</summary>
+<summary>**Show the answer**</summary>
 
-Una ficticia, de unicidad: B y C van los dos del final de A al comienzo de D.
+One, a uniqueness dummy: B and C both go from the end of A to the start of D.
 </details>
 :::
 
-Hay algunos límites, todos con su mensaje:
+There are a few limits, all with their message:
 
-- como mucho, **30 actividades**;
-- identificadores de **1 a 4 letras o cifras**; INI, FIN, START, END y PRIN están reservados para los nodos de inicio y fin;
-- una tabla **sin ninguna duración** se puede construir, pero no calcular: «Se puede construir su red PERT; para calcular tiempos, escribe todas las duraciones». Siguen el paso a paso de la construcción, el comparador y los retos.
+- at most **30 activities**;
+- identifiers of **1 to 4 letters or digits**; INI, FIN, START, END, and PRIN are reserved for the start and end nodes;
+- a table **without any duration** can be built, but not calculated: “Its activity-on-arrow network can be built; to compute times, enter every duration.” The step by step of the construction, the comparison, and the challenges still work.
 
-Dos atajos más. **Cargar un ejemplo** pone cualquiera de las tablas del portal, y **Tabla al azar** pone una tabla nueva del nivel elegido, como las de «Ejercicios». Después de una tabla al azar, «Atrás», en el navegador, recupera la que había antes. Después de **Cargar un ejemplo** o de **Vaciar**, no: la tabla anterior se pierde, así que conviene copiar antes su enlace.
+Two more shortcuts. **Load an example** loads any of the portal's tables, and **Random table** loads a new table of the chosen level, like those in “Exercises”. After a random table, the browser's “Back” brings back the one you had before. After **Load an example** or **Clear**, it does not: the previous table is lost, so it is worth copying its link first.
 
-## Una tabla, varias pestañas {#sec-taller-pestanas}
+## One table, several tabs {#sec-taller-pestanas}
 
-La tabla del taller llega a las demás pestañas del laboratorio, pero no igual a todas. A la ruta guiada, la red PERT, el comparador y los retos llega directamente, con los botones de la validación. A «Duraciones inciertas» y a las tres extensiones llega con el botón **Partir del taller**, que copia lo que la tabla tiene y deja vacío lo que no tiene:
+The workshop table reaches the other tabs of the lab, but not all in the same way. It reaches the guided tour, the AOA network, the comparison, and the challenges directly, with the validation buttons. It reaches “Uncertain durations” and the three extensions with the **Start from the workshop** button, which copies what the table has and leaves empty what it does not have:
 
-| Pestaña | Lo que copia «Partir del taller» | Lo que queda por escribir |
+| Tab | What “Start from the workshop” copies | What is left to fill in |
 |---|---|---|
-| Duraciones inciertas (M5 a M7) | Actividades, predecesoras y a = m = b = la duración | Las estimaciones a y b |
-| Extensiones → Desfases | Todas las relaciones, de fin a comienzo sin desfase | Nada para calcular; si se quieren, otros tipos de relación y desfases |
-| Extensiones → Coste–tiempo | Actividades, predecesoras y duraciones, como normales | La duración urgente y los costes |
-| Extensiones → Recursos | Actividades, predecesoras y duraciones, con un «Recurso 1» | El nombre y la disponibilidad del recurso y los usos |
+| Uncertain durations (M5 to M7) | Activities, predecessors, and a = m = b = the duration | The estimates a and b |
+| Extensions → Lags | All the relationships, as finish-to-start with no lag | Nothing, for the calculation; if wanted, other types of relationship and lags |
+| Extensions → Time–cost | Activities, predecessors, and durations, as normal durations | The crash duration and the costs |
+| Extensions → Resources | Activities, predecessors, and durations, with a “Resource 1” | The name and availability of the resource and the usages |
 
-: Lo que copia «Partir del taller» en cada pestaña. {#tbl-taller-partir}
+: What “Start from the workshop” copies in each tab. {#tbl-taller-partir}
 
-Coste–tiempo y Recursos solo admiten duraciones enteras: una tabla con decimales llega con errores que hay que corregir allí. La copia es independiente: lo que cambies en la otra pestaña no cambia el taller, y al revés. Cada pestaña guarda su tabla propia en su enlace.
+Time–cost and Resources only accept whole-number durations: a table with decimals arrives with errors that have to be corrected there. The copy is independent: what you change in the other tab does not change the workshop, and vice versa. Each tab keeps its own table in its link.
 
-::: {.callout-note .en-app title="En el portal · Duraciones inciertas, «Partir del taller»"}
-[Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+::: {.callout-note .en-app title="In the portal · Uncertain durations, “Start from the workshop”"}
+[Open: the open day in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}
 
-Con la jornada en el taller, ve a **Duraciones inciertas** y pulsa **Partir del taller**. La pestaña avisa: «Tabla propia con la estructura del taller y a = m = b = la duración. El taller no cambia». Da a E unas estimaciones de 3, 4 y 11 días: las medias de A C D F y de A E F empatan a 8 días. ¿Cuál toma M6 como camino crítico, y por qué? (capítulo [](#sec-tcl-plazo){.capitulo}).
+With the open day in the workshop, go to **Uncertain durations** and press **Start from the workshop**. The tab warns: “Your own table with the workshop structure and a = m = b = the duration. The workshop does not change.” Give E estimates of 3, 4, and 11 days: the means of A C D F and of A E F tie at 8 days. Which one does M6 take as the critical path, and why? (Chapter [](#sec-tcl-plazo){.capitulo}).
 
 <details>
-<summary>**Ver la respuesta**</summary>
+<summary>**Show the answer**</summary>
 
-A E F, el de mayor varianza: 64/36, frente a 0 de A C D F, cuyas duraciones son fijas.
+A E F, the one with the larger variance: 64/36, against 0 for A C D F, whose durations are fixed.
 </details>
 :::
 
-::: {.callout-caution .ojo title="Ojo"}
-La tabla propia **no llega** a «Ejercicios» ni a los bancos de Moodle, que generan sus propias tablas a partir de una semilla. El examen imprimible sí la admite, en «Tu tabla», con 16 actividades como mucho: se escribe, se pega desde una hoja de cálculo, se carga desde un enlace del taller, de «Duraciones inciertas» o de «Desfases», o se abre un archivo .xml. Es el modelo A del examen; los demás modelos son tablas generadas (capítulo [](#sec-examen){.capitulo}).
+::: {.callout-caution .ojo title="Watch out"}
+Your own table **does not reach** “Exercises” or the Moodle banks, which generate their own tables from a seed. The printable exam does accept it, in “Your table”, with at most 16 activities: you type it, paste it from a spreadsheet, load it from a link of the workshop, of “Uncertain durations”, or of “Lags”, or open an .xml file. It is Form A of the exam; the other forms are generated tables (Chapter [](#sec-examen){.capitulo}).
 :::
 
-## Un enunciado propio {#sec-taller-enunciado}
+## A statement of your own {#sec-taller-enunciado}
 
-El capítulo [](#sec-enunciado-leer){.capitulo} enseña a pasar un enunciado a una tabla con los once enunciados del portal. Con **Preparar un enunciado**, el profesorado escribe el suyo, con su solución, y lo comparte con un enlace. Así se preparó el de la jornada:
+Chapter [](#sec-enunciado-leer){.capitulo} shows how to turn a statement into a table with the portal's eleven statements. With **Prepare a statement**, teachers write their own, with its solution, and share it with a link. This is how the open day statement was prepared:
 
-1. En **Del enunciado a la tabla**, pulsa **Preparar un enunciado**.
-2. Pega el texto (hasta 3000 caracteres), elige el **Idioma del texto** y pulsa **Usar este texto**.
-3. Subraya, como en «Practicar», las actividades con su letra, las duraciones, las frases de dependencia con las precedencias que dan y las frases que no dan ninguna. Lo que subrayes es la solución del subrayado.
-4. Escribe la **Tabla de referencia (la solución)**, como lista o como matriz. Conviene que sea la tabla depurada, sin redundancias.
-5. En **Compartir**, copia los dos enlaces: **Copiar enlace para el alumno**, con el texto sin subrayar y la tabla vacía, y **Copiar enlace con la solución**, para proyectarla después.
+1. In **From statement to table**, press **Prepare a statement**.
+2. Paste the text (up to 3,000 characters), choose the **Language of the text**, and press **Use this text**.
+3. Underline, as in “Practice”, the activities with their letter, the durations, the dependency phrases with the precedences they give, and the phrases that give none. What you underline is the solution of the underlining.
+4. Write the **Reference table (the solution)**, as a list or as a matrix. It should be the cleaned table, with no redundancies.
+5. Under **Share**, copy the two links: **Copy link for students**, with the text not underlined and the table empty, and **Copy link with the solution**, to present it afterward.
 
-![«Preparar un enunciado» con la jornada: a la izquierda, el texto con sus subrayados (actividades, duraciones, precedencias y una frase que no da precedencia); a la derecha, la tabla de referencia, la validación y «Compartir». Captura del portal, generada con `figuras/16-capturas.cjs`.](figuras/16-preparar.png){#fig-taller-preparar fig-alt="Pestaña Del enunciado a la tabla en el modo Preparar un enunciado. A la izquierda, el texto de la jornada con subrayados: cada actividad con su letra en una etiqueta, cada duración con su valor, cada frase de dependencia con sus precedencias (A→B A→C; C→D B→D; A→E; D→F E→F; A→F) y la frase de que el cartel y las demostraciones pueden ir a la vez con la etiqueta no da precedencia. A la derecha, la tabla de referencia de seis filas, la validación (sin ciclos ni precedencias redundantes; iniciales A, finales F) y el recuadro Compartir con Listo para compartir y los botones Copiar enlace para el alumno y Copiar enlace con la solución."}
+![“Prepare a statement” with the open day: on the left, the text with its underlines (activities, durations, precedences, and a phrase that gives no precedence); on the right, the reference table, the validation, and “Share”. Portal screenshot, generated with `figuras/16-capturas.cjs`.](figuras/16-preparar.png){#fig-taller-preparar fig-alt="From statement to table tab in Prepare a statement mode. On the left, the open day text with underlines: each activity with its letter in a tag, each duration with its value, each dependency phrase with its precedences (A→B A→C; C→D B→D; A→E; D→F E→F; A→F), and the phrase saying that the poster and the demonstrations can go on at the same time with the tag no precedence. On the right, the six-row reference table, the validation (no cycles and no redundant precedences; start A, end F), and the Share box with Ready to share and the buttons Copy link for students and Copy link with the solution."}
 
-El portal comprueba que el subrayado y la tabla digan lo mismo. Unas cosas son avisos, y el enlace se puede copiar igual; otras impiden compartirlo hasta que se corrigen:
+The portal checks that the underlining and the table say the same thing. Some things are warnings, and the link can be copied anyway; others prevent sharing until they are corrected:
 
-| Situación | Qué hace el portal |
+| Situation | What the portal does |
 |---|---|
-| Una precedencia redundante en la tabla (por ejemplo, A también antes que F) | Avisa: «A → F es redundante (A → E → F): es un aviso, el ejercicio se puede compartir igual» |
-| Una precedencia de la tabla que no sale de ninguna frase subrayada | Avisa: vale para corregir, pero no aparece en la ruta paso a paso |
-| Un ciclo o un error en la tabla | No deja compartir |
-| Un subrayado que nombra una actividad que no está en la tabla, que da una duración distinta o una precedencia que la tabla no tiene, ni siquiera por un camino | No deja compartir, y dice qué subrayado es |
-| Una casilla de la tabla demasiado larga | No deja compartir |
-| Sin tabla de referencia | Deja compartir, pero el ejercicio no tendrá corrección, ruta paso a paso ni enlace con la solución |
-| Un enlace de más de 8000 caracteres | No deja compartir: hay que acortar el texto o los nombres |
+| A redundant precedence in the table (for example, A also before F) | It warns: “A → F is redundant (A → E → F): this is a warning, the exercise can be shared anyway” |
+| A precedence in the table that does not come from any underlined phrase | It warns: it counts for marking, but it does not appear in the step-by-step tour |
+| A cycle or an error in the table | It does not allow sharing |
+| An underline that names an activity that is not in the table, that gives a different duration, or a precedence that the table does not have, not even through a path | It does not allow sharing, and it says which underline it is |
+| A table cell that is too long | It does not allow sharing |
+| No reference table | It allows sharing, but the exercise will have no marking, no step-by-step tour, and no link with the solution |
+| A link of more than 8,000 characters | It does not allow sharing: the text or the names have to be shortened |
 
-: Avisos y bloqueos al compartir un enunciado propio. {#tbl-taller-compartir}
+: Warnings and blocks when sharing your own statement. {#tbl-taller-compartir}
 
-La jornada tiene dos frases pensadas para clase. «El cartel y las demostraciones… pueden ir a la vez» no da ninguna precedencia, y está subrayada como tal. «Por supuesto, no puede celebrarse sin un programa» da A → F, que es redundante: A ya precede a F por E, y también por C y D. El portal cita el primer camino: «A → F es redundante (A → E → F)». Por eso la frase está subrayada, pero A → F no está en la tabla de referencia. Si un estudiante la escribe en su tabla, el portal le avisa de que sobra.
+The open day has two phrases designed for class. “The poster and the demonstrations… can go on at the same time” gives no precedence, and it is underlined as such. “Of course, it cannot be held without a program” gives A → F, which is redundant: A already precedes F through E, and also through C and D. The portal cites the first path: “A → F is redundant (A → E → F)”. That is why the phrase is underlined, but A → F is not in the reference table. If a student writes it in their table, the portal warns them that it is redundant.
 
-<!-- EN: reescribir: los dos enlaces own= llevan el enunciado de la jornada en español con sus subrayados; en inglés hay que preparar el enunciado traducido en «Prepare a statement» del portal, subrayarlo de nuevo y copiar los dos enlaces. La captura 16-preparar, igual -->
+::: {.callout-note .en-app title="In the portal · From statement to table, “The open day as your own statement”"}
+[Open: preparing the open day statement](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpzEUDJhhEEFMZ1MpshRvORnMJuNJ6hR1N0KNUSjZkhRkMogOEOOR0MJzEBhMRpMsnlIuEBMN8kORpNsvmsFEEiMxpixyhZsmxvM5yMJthQoIIsEAynrDVspFMyIZvN1DotHpMhMs_ixkN9ONBhPIgOMOEBygsvOxhoUPEBzMJsYazrMilZjOhvlQoIVOGNRqYpEFnMhpOZlYaxuFaMdwOlyFBDpwzwlUmUJlVAOxplBjNNYnkKNl-EFAOZ00B1vt_IlOqBkqVUucjMpuO21rMNitiyGSuUFOjDUIgNmKvuHrV0u14tdtOVvsUyIu9OsV5eLEBjrBvMe4ohwOVGpFKp2nlUQMUSMN9m-o8hlOFwitzOsqkRtvx0pGiaRfxFU4NGZHNVQgEVRGRSdclnRB-hlfxq3_aMbk8epNn0fZWRwS8c1YSlPXKUBKBzU5KVSWhaklGVIlZGlQmmQodhlHpm0cR4YUgCAKBGYJmWGdx4RsGUYlId12RucB3FlVluWfjtNYQalumgGGAIXSqD4ift_YVgFC2rcaHVsfVSEgHNMhQRJ-ItatYwgG5NYtXqRJGUgcncHNQAgRpW3nGELkHCJBxuHUbBsCyh6JCwWxbCIQaEDKhKEERX1AjFWnkeZXQiF2jgiEKhAxoSkkDFJ0lvXFRHOXcbqfqEQ6EDOpqWYpjGOqx3XCGysaQESk6EEIIKzQN15RUKVGeleWUFr8IhFoQNK2QMUJmfaypdhKX5Yhaz6gpARqkpaCaEEND54Y9EAgR0ckfGGn6gCJ8xkqQMQtDEMw6GEOlNDENb5DYOhkv4OgyCwMQ3C0MgwDocA6xEQQ8EIK8TZYMgzwwN78DpgQyDkLQzw7BRCDpAgzDLIg0x1lgzDbIscwUQw6DMLAzDgLQ0DLHWxDQNM6DXBA6ETBwsDTMA1wPEMREMPBECsQtPCwNcLDbPNMv4PIDDbAQ2xy_dcyEN8kDoRQ6DQLA3vgOMDG4LA4wsOA4x2Pw5DALQ5DHQxGycLA5yoMQwyzWREDwRgrEXh8JDDAQxDHWMR1q4xdQA&mm=prepare&nota=en){.abrir target="_blank"}
+[Open: the link for students](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpzEUDJhhEEFMZ1MpshRvORnMJuNJ6hR1N0KNUSjZkhRkMogOEOOR0MJzEBhMRpMsnlIuEBMN8kORpNsvmsFEEiMxpixyhZsmxvM5yMJthQoIIsEAynrDVspFMyIZvN1DotHpMhMs_ixkN9ONBhPIgOMOEBygsvOxhoUPEBzMJsYazrMilZjOhvlQoIVOGNRqYpEFnMhpOZlYaxuFaMdwOlyFBDpwzwlUmUJlVAOxplBjNNYnkKNl-EFAOZ00B1vt_IlOqBkqVUucjMpuO21rMNitiyGSuUFOjDUIgNmKvuHrV0u14tdtOVvsUyIu9OsV5eLEBjrBvMe4ohwOVGpFKp2nlUQMUSMN9m-o8hlOFwitzOsqkRtvx0pGiaRfxFU4NGZHNVQgEVRGRSdclnRB-hlfxq3_aMbk8epNn0fZWRwS8c1YSlPXKUBKBzU5KVSWhaklGVIlZGlQmmQodhlHpm0cR4YUgCAKBGYJmWGdx4RsGUYlId12RucB3FlVluWfjtNYQalumgGGAIXSqD4ift_YVgFC2rcaHVsfVSEgHNMhQRJ-ItatYwgG5NYtXqRJGUgcncHNQAgRpW3nGELkHCIMQxC0MQzDoYQ6U0MQ1ogNg6GSjQ6DILAxDcLQyDAOhwDqoBBDwQgrqJlgyDOmw3osOmBDIOQtDOnaUEIOkCDMMqxDSrGWDMNqxqulBDDoMwsDMOAtDQMqsbENA0skNaTDoRKWCwNK_DWkqfqAQw8EQKxCt4LA1poNrLtujQ8gMNqQDaq6MuusA3rMOhFDoNAsDehw4pIbgsDimg4DirI_DkMAtDkMbSEatgsDmuQxDCu7oEQPBGCsRcWpgMKQoa56gukRqEfMZEHFsWwiEGhAyoShBEV9QIxVp5HmV0IhdCzKBCoQMaEypAxSdJb1xURzl3G7N85CIQ6EDPPsuYpjGO0R3XCGzScoETK6EEIINMQN15RUKVGeleWUF1gIhFoQNNPQMUJmfbY5dhKX5YhbaM4yjIkDz1AxEgmhBDQ-eGPRAIEdHJHxhzfOBuHUbBsQPJEH4_kRdQA&nota=en){.abrir target="_blank"}
 
-::: {.callout-note .en-app title="En el portal · Del enunciado a la tabla, «La jornada como enunciado propio»"}
-[Abrir: preparar el enunciado de la jornada](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpzEUDJhhEEFMZ1MpshRvORnMJuNJ6hR1N0KNUSjZkhRkMogOEOOR0MJzEBhMRpMsnlIuEBMN8kORpNsvmsFEEiMxpixyhZsmxvM5yMJthQoIIsEAynrDVspFMyIZvN1DotHpMhMs_ixkN9ONBhPIgOMOEBygsvOxhoUPEBzMJsYazrMilZjOhvlQoIVOGNRqYpEFnMhpOZlYaxuFaMdwOlyFBDpwzwlUmUJlVAOxplBjNNYnkKNl-EFAOZ00B1vt_IlOqBkqVUucjMpuO21rMNitiyGSuUFOjDUIgNmKvuHrV0u14tdtOVvsUyIu9OsV5eLEBjrBvMe4ohwOVGpFKp2nlUQMUSMN9m-o8hlOFwitzOsqkRtvx0pGiaRfxFU4NGZHNVQgEVRGRSdclnRB-hlfxq3_aMbk8epNn0fZWRwS8c1YSlPXKUBKBzU5KVSWhaklGVIlZGlQmmQodhlHpm0cR4YUgCAKBGYJmWGdx4RsGUYlId12RucB3FlVluWfjtNYQalumgGGAIXSqD4ift_YVgFC2rcaHVsfVSEgHNMhQRJ-ItatYwgG5NYtXqRJGUgcncHNQAgRpW3nGELkHCJBxuHUbBsCyh6JCwWxbCIQaEDKhKEERX1AjFWnkeZXQiF2jgiEKhAxoSkkDFJ0lvXFRHOXcbqfqEQ6EDOpqWYpjGOqx3XCGysaQESk6EEIIKzQN15RUKVGeleWUFr8IhFoQNK2QMUJmfaypdhKX5Yhaz6gpARqkpaCaEEND54Y9EAgR0ckfGGn6gCJ8xkqQMQtDEMw6GEOlNDENb5DYOhkv4OgyCwMQ3C0MgwDocA6xEQQ8EIK8TZYMgzwwN78DpgQyDkLQzw7BRCDpAgzDLIg0x1lgzDbIscwUQw6DMLAzDgLQ0DLHWxDQNM6DXBA6ETBwsDTMA1wPEMREMPBECsQtPCwNcLDbPNMv4PIDDbAQ2xy_dcyEN8kDoRQ6DQLA3vgOMDG4LA4wsOA4x2Pw5DALQ5DHQxGycLA5yoMQwyzWREDwRgrEXh8JDDAQxDHWMR1q4xdQA&mm=prepare&nota=en){.abrir target="_blank"}
-[Abrir: el enlace para el alumno](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpzEUDJhhEEFMZ1MpshRvORnMJuNJ6hR1N0KNUSjZkhRkMogOEOOR0MJzEBhMRpMsnlIuEBMN8kORpNsvmsFEEiMxpixyhZsmxvM5yMJthQoIIsEAynrDVspFMyIZvN1DotHpMhMs_ixkN9ONBhPIgOMOEBygsvOxhoUPEBzMJsYazrMilZjOhvlQoIVOGNRqYpEFnMhpOZlYaxuFaMdwOlyFBDpwzwlUmUJlVAOxplBjNNYnkKNl-EFAOZ00B1vt_IlOqBkqVUucjMpuO21rMNitiyGSuUFOjDUIgNmKvuHrV0u14tdtOVvsUyIu9OsV5eLEBjrBvMe4ohwOVGpFKp2nlUQMUSMN9m-o8hlOFwitzOsqkRtvx0pGiaRfxFU4NGZHNVQgEVRGRSdclnRB-hlfxq3_aMbk8epNn0fZWRwS8c1YSlPXKUBKBzU5KVSWhaklGVIlZGlQmmQodhlHpm0cR4YUgCAKBGYJmWGdx4RsGUYlId12RucB3FlVluWfjtNYQalumgGGAIXSqD4ift_YVgFC2rcaHVsfVSEgHNMhQRJ-ItatYwgG5NYtXqRJGUgcncHNQAgRpW3nGELkHCIMQxC0MQzDoYQ6U0MQ1ogNg6GSjQ6DILAxDcLQyDAOhwDqoBBDwQgrqJlgyDOmw3osOmBDIOQtDOnaUEIOkCDMMqxDSrGWDMNqxqulBDDoMwsDMOAtDQMqsbENA0skNaTDoRKWCwNK_DWkqfqAQw8EQKxCt4LA1poNrLtujQ8gMNqQDaq6MuusA3rMOhFDoNAsDehw4pIbgsDimg4DirI_DkMAtDkMbSEatgsDmuQxDCu7oEQPBGCsRcWpgMKQoa56gukRqEfMZEHFsWwiEGhAyoShBEV9QIxVp5HmV0IhdCzKBCoQMaEypAxSdJb1xURzl3G7N85CIQ6EDPPsuYpjGO0R3XCGzScoETK6EEIINMQN15RUKVGeleWUF1gIhFoQNNPQMUJmfbY5dhKX5YhbaM4yjIkDz1AxEgmhBDQ-eGPRAIEdHJHxhzfOBuHUbBsQPJEH4_kRdQA&nota=en){.abrir target="_blank"}
-
-El primer botón abre el enunciado tal como se preparó, con los subrayados y la tabla. El segundo, lo que recibe el alumnado: resuélvelo, escribe A también en las predecesoras de F y pulsa **Comprobar**. Después prueba la **Ruta paso a paso**, que recorre las frases subrayadas.
+The first button opens the statement as it was prepared, with the underlines and the table. The second, what the students receive: solve it, type A also in the predecessors of F, and press **Check**. Then try **Step by step**, which goes through the underlined phrases.
 :::
 
-Si no hace falta un texto propio, hay dos alternativas. **Enunciado al azar**, en el selector de enunciados, escribe uno nuevo a partir de una tabla generada, con cuatro contextos y tres niveles (capítulo [](#sec-enunciado-ampliaciones){.capitulo}). Y en «Ejercicios», **Dar el proyecto como enunciado** da el texto en lugar de la tabla.
+If you do not need a text of your own, there are two alternatives. **Random statement**, in the statement selector, writes a new one from a generated table, with four contexts and three levels (Chapter [](#sec-enunciado-ampliaciones){.capitulo}). And in “Exercises”, **Give the project as a statement** gives the text instead of the table.
 
-::: {.callout-caution .ojo title="Ojo"}
-- **No es un modo examen.** El enlace para el alumno lleva también la tabla de referencia, para poder corregir: quien sepa leer la dirección puede sacar la solución. Sirve para practicar.
-- **Prepáralo en la web publicada.** Si abres el portal como archivo de tu equipo, el enlace apunta a ese archivo y solo se abre en él; el portal lo avisa. En una copia servida en tu propio equipo, el enlace tampoco sirve fuera de él, y no hay aviso.
+::: {.callout-caution .ojo title="Watch out"}
+- **It is not an exam mode.** The link for students also carries the reference table, so that answers can be marked: anyone who can read the address can get the solution out of it. It is for practice.
+- **Prepare it on the published website.** If you open the portal as a file on your computer, the link points to that file and only opens there; the portal warns about it. In a copy served from your own computer, the link does not work outside it either, and there is no warning.
 :::
 
-## Compartir por enlace {#sec-taller-enlace}
+## Sharing by link {#sec-taller-enlace}
 
-El taller lo recuerda junto a la validación: «El enlace de la barra de direcciones guarda siempre tu tabla: puedes recargar o compartirlo». Para compartir una tabla, basta con copiar la dirección y pegarla en el aula virtual o en un correo (sección [-@sec-portal-enlace]).
+The workshop reminds you of this next to the validation: “The link in the address bar always holds your table: reload or share it.” To share a table, just copy the address and paste it in the virtual classroom or in an email (Section [-@sec-portal-enlace]).
 
-El enlace tiene un tamaño máximo, y cada campo de la tabla también (las cifras, en el apéndice -@sec-direcciones); lo que pase de ahí se corta, sin aviso, al recargar o compartir. Una tabla de 30 actividades cabe si los nombres son cortos; con 30 nombres largos, ya no.
+The link has a maximum size, and so does each field of the table (the figures are in Appendix -@sec-direcciones); whatever goes beyond them is cut off, without warning, when reloading or sharing. A table of 30 activities fits if the names are short; with 30 long names, it no longer does.
 
-::: {.callout-caution .ojo title="Ojo"}
-- Si la tabla deja de caber, el portal avisa de que **la dirección ya no recoge los últimos cambios**. Un enlace copiado entonces está desfasado: acorta los nombres o quita filas antes de compartirlo.
-- Lo que guarda la dirección, qué pasa con un enlace dañado y la privacidad de lo que va en él valen para todo el portal: están en la sección [-@sec-portal-enlace].
+::: {.callout-caution .ojo title="Watch out"}
+- If the table no longer fits, the portal warns that **the page address does not keep your latest changes**. A link copied then is out of date: shorten the names or remove rows before sharing it.
+- What the address stores, what happens with a damaged link, and the privacy of what goes in it apply to the whole portal: they are in Section [-@sec-portal-enlace].
 :::
 
-## Otros programas {#sec-taller-programas}
+## Other software {#sec-taller-programas}
 
-El taller, «Desfases» y «Recursos» intercambian proyectos con Microsoft Project y ProjectLibre en el formato XML que guardan los dos programas. En el taller, los dos botones están en **Más opciones: pegar, MS Project y ProjectLibre**.
+The workshop, “Lags”, and “Resources” exchange projects with Microsoft Project and ProjectLibre in the XML format that both programs save. In the workshop, the two buttons are in **More options: paste, MS Project and ProjectLibre**.
 
-- **Exportar.** **Exportar a MS Project o ProjectLibre (.xml)** pide una fecha de inicio, la del instante 0 de la red, y descarga el archivo. En él, todos los días son laborables, de 8:00 a 17:00, y cada tarea se llama «A. Nombre», con su identificador delante. En «Desfases» pregunta además el programa de destino, porque ProjectLibre admite una sola relación entre dos actividades: si hay dos, la segunda pasa por un hito auxiliar. El botón no se activa si la tabla tiene errores o le falta alguna duración.
-- **Abrir.** **Abrir .xml** carga un proyecto guardado como XML desde cualquiera de los dos programas. Los archivos .mpp (Microsoft Project) y .pod (ProjectLibre) no se abren: hay que guardarlos antes con «Guardar como» y el tipo XML. El portal elige la pestaña: el taller, si todas las relaciones son fin–comienzo sin desfase y no hay recursos; «Desfases», si hay otras relaciones, aunque haya recursos, que entonces se pierden; «Recursos», si hay recursos con usos y todas las relaciones son fin–comienzo. Cada tarea toma su identificador del nombre, si tiene la forma «A. Nombre»; si no, el portal pone letras nuevas y lo dice. Después enumera lo que ha cambiado al abrir: tareas de resumen o inactivas descartadas, duraciones redondeadas, restricciones de fecha descartadas, desfases en porcentaje pasados a días.
+- **Export.** **Export to MS Project or ProjectLibre (.xml)** asks for a start date, that of time 0 of the network, and downloads the file. In it, every day is a working day, from 8:00 to 17:00, and each task is called “A. Name”, with its identifier in front. In “Lags” it also asks for the target program, because ProjectLibre allows only one relation between two activities: if there are two, the second one goes through an auxiliary milestone. The button is not enabled if the table has errors or is missing a duration.
+- **Open.** **Open .xml** loads a project saved as XML from either of the two programs. The .mpp (Microsoft Project) and .pod (ProjectLibre) files do not open: they have to be saved first with “Save as” and the XML type. The portal chooses the tab: the workshop, if all relationships are finish-to-start with no lag and there are no resources; “Lags”, if there are other relationships, even if there are resources, which are then lost; “Resources”, if there are resources with usage and all relationships are finish-to-start. Each task takes its identifier from its name, if it has the form “A. Name”; if not, the portal assigns new letters and says so. Then it lists what changed on opening: summary or inactive tasks dropped, durations rounded, date constraints dropped, percentage lags converted to days.
 
-::: {.callout-caution .ojo title="Ojo"}
-- Caben 30 actividades, 120 relaciones y 3 recursos de trabajo.
-- El portal calcula las fechas solo con las precedencias: las restricciones de fecha y la programación manual del programa se pierden al abrir.
-- Abrir un archivo reemplaza la tabla propia de la pestaña. El portal lo pregunta antes.
+::: {.callout-caution .ojo title="Watch out"}
+- It takes 30 activities, 120 relations, and 3 work resources.
+- The portal calculates the dates from the precedences only: the date constraints and the program's manual scheduling are lost on opening.
+- Opening a file replaces the tab's own table. The portal asks first.
 :::
 
-::: {.callout-note .en-app title="En el portal · Taller, «Ida y vuelta en XML»"}
-[Abrir: la jornada en el taller](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}<!-- EN: el enlace lleva en t= los nombres de las actividades en español: traducirlos -->
+::: {.callout-note .en-app title="In the portal · Workshop, “A round trip in XML”"}
+[Open: the open day in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}
 
-Sin tener ninguno de los dos programas se puede probar el intercambio. En **Más opciones**, pulsa **Exportar a MS Project o ProjectLibre (.xml)**, elige una fecha y descarga el archivo. Después pulsa **Vaciar**, y abre el archivo con **Abrir .xml**: el portal dice «Abierto mi-proyecto-taller.xml: 6 actividades, en el taller», con la misma tabla. Si tienes MS Project o ProjectLibre, abre allí el archivo y mira cómo se llama cada tarea.
+You can try the exchange without having either program. In **More options**, press **Export to MS Project or ProjectLibre (.xml)**, choose a date, and download the file. Then press **Clear** and open the file with **Open .xml**: the portal says “Opened my-project-workshop.xml: 6 activities, in the workshop”, with the same table. If you have MS Project or ProjectLibre, open the file there and see what each task is called.
 :::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- El taller resuelve cualquier tabla de hasta 30 actividades, escrita o pegada desde una hoja de cálculo, por predecesoras o por posteriores, con la misma ruta, las mismas redes y los mismos retos que los ejemplos del portal.
-- «Partir del taller» lleva la tabla a «Duraciones inciertas» y a las extensiones, y deja por escribir lo que cada una necesita. No llega a «Ejercicios» ni a Moodle; al examen, sí, como modelo A.
-- «Preparar un enunciado» guarda el texto, los subrayados y la tabla de referencia, y da un enlace para el alumnado y otro con la solución. Sirve para practicar, no para examinar.
-- Todo viaja en el enlace, con un límite de unos 8000 caracteres.
+- The workshop solves any table of up to 30 activities, typed or pasted from a spreadsheet, by predecessors or by successors, with the same tour, the same networks, and the same challenges as the portal's examples.
+- “Start from the workshop” takes the table to “Uncertain durations” and to the extensions, and leaves to be filled in what each of them needs. It does not reach “Exercises” or Moodle; it does reach the exam, as Form A.
+- “Prepare a statement” stores the text, the underlines, and the reference table, and gives one link for the students and another with the solution. It is for practice, not for exams.
+- Everything travels in the link, with a limit of about 8,000 characters.
 
-**Puedes seguir cuando** sepas llevar una red de tus apuntes al taller, pasarla a otra pestaña y compartir un enunciado propio con su solución.
+**You can move on when** you can bring a network from your notes into the workshop, pass it on to another tab, and share your own statement with its solution.
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Exportar figuras:** el menú «Exportar», junto a la red del taller, da la red ROY, la PERT o el Gantt de tu tabla en SVG, PNG o TikZ, en blanco o resuelta (sección [-@sec-portal-exportar]).
-- **Reto ROY y Reto de ficticias:** con la tabla del taller, el alumnado construye la red y el portal la corrige (capítulos [](#sec-roy-comprobar){.capitulo} y [](#sec-pert-comprobar){.capitulo}).
-- **Del taller a «Del enunciado a la tabla»:** el botón «Practicar desde un enunciado (M0)» abre la pestaña de los enunciados para practicar. No convierte tu tabla en un enunciado: para eso, la sección [-@sec-taller-enunciado].
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Exporting figures:** the “Export” menu, next to the workshop network, gives the AON network, the AOA network, or the Gantt chart of your table in SVG, PNG, or TikZ, blank or solved (Section [-@sec-portal-exportar]).
+- **AON challenge and Dummy challenge:** with the workshop table, the students build the network and the portal marks it (Chapters [](#sec-roy-comprobar){.capitulo} and [](#sec-pert-comprobar){.capitulo}).
+- **From the workshop to “From statement to table”:** the “Practice from a statement (M0)” button opens the statements tab for practice. It does not turn your table into a statement: for that, see Section [-@sec-taller-enunciado].
 :::

@@ -1,192 +1,192 @@
-# Los ejercicios del portal {#sec-ejercicios}
+# The portal's exercises {#sec-ejercicios}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), pestaña [Ejercicios](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=easy&sd=7&nota=en&gv=1){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), tab [Exercises](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=easy&sd=7&nota=en&gv=1){target="_blank"}.
 
-::: {.callout-note .para-que title="Para qué sirve"}
-Para dar a cada estudiante ejercicios nuevos, corregidos al momento, sin preparar nada. Al terminar sabrás generar un ejercicio de cualquiera de los siete tipos, elegir su nivel, compartirlo con su semilla, distinguir el modo Practicar del modo Examen y leer la corrección con error consecuente.
+::: {.callout-note .para-que title="What it is for"}
+To give each student new exercises, marked instantly, without preparing anything. By the end you will know how to generate an exercise of any of the seven types, choose its level, share it with its seed, tell Practice mode from Exam mode, and read the marking with errors carried forward.
 :::
 
-Los ejemplos de la primera parte del libro son fijos: Mecánicas, Electrona y las demás tablas del portal. La pestaña **Ejercicios** las inventa. Cada ejercicio sale de un número, la **semilla**, de un tipo y de un nivel: con los mismos datos sale siempre el mismo ejercicio, en cualquier navegador. Por eso un ejercicio se comparte con un enlace, y hay casi un millón de semillas.
+The examples in the first part of the book are fixed: Mecánicas, Electrona, and the other tables in the portal. The **Exercises** tab invents them. Each exercise comes from a number, the **seed**, from a type, and from a level: the same data always give the same exercise, in any browser. That is why an exercise is shared with a link, and there are almost a million seeds.
 
-## Generar un ejercicio {#sec-ejercicios-generar}
+## Generating an exercise {#sec-ejercicios-generar}
 
-1. Abre la pestaña **Ejercicios**. Si el enlace no trae una semilla, el portal sortea una.
-2. Elige el **Tipo**: Cálculo, Construir el ROY, Construir el PERT, Detective, Probabilidad (TCL), Montecarlo o Desfases (sección [-@sec-ejercicios-tipos]).
-3. Elige el **Nivel**: Fácil, Media o Difícil. Al lado, una línea resume lo que da ese nivel (tabla -@tbl-ejercicios-niveles); en el detective, en su lugar, van los mandos de la red y de los errores.
-4. Elige el **Modo**: Practicar o Examen (sección [-@sec-ejercicios-modos]).
-5. **Otro ejercicio** sortea otra semilla. Si ya has escrito algo, el portal pregunta antes, porque el ejercicio nuevo lo borra.
+1. Open the **Exercises** tab. If the link does not bring a seed, the portal draws one.
+2. Choose the **Type**: Calculation, Build the AON, Build the AOA, Detective, Probability (CLT), Monte Carlo, or Lags (Section [-@sec-ejercicios-tipos]).
+3. Choose the **Level**: Easy, Medium, or Hard. Next to it, a line sums up what that level gives (Table -@tbl-ejercicios-niveles); in the detective, the network and error controls go there instead.
+4. Choose the **Mode**: Practice or Exam (Section [-@sec-ejercicios-modos]).
+5. **New exercise** draws another seed. If you have already typed something, the portal asks first, because the new exercise clears it.
 
-Cambiar el nivel, el modo o el tipo conserva la semilla, pero empieza de cero: lo escrito se pierde, y el portal también lo pregunta. Cambiar el idioma o la notación no cambia el ejercicio.
+Changing the level, the mode, or the type keeps the seed, but starts from scratch: what was typed is lost, and the portal asks about this too. Changing the language or the notation does not change the exercise.
 
-El desplegable **Más opciones** tiene el resto, y su rótulo dice lo que trae en cada tipo: en Cálculo, «Más opciones: semilla, Personalizar, qué se pide y enunciado»; en Probabilidad, «semilla, Personalizar y qué se pide»; en Desfases, solo «semilla»; en los demás, «semilla y Personalizar».
+The **More options** drop-down has the rest, and its label says what it holds for each type: in Calculation, “More options: seed, Customize, what to find and statement”; in Probability, “seed, Customize and what to find”; in Lags, only “seed”; in the others, “seed and Customize”.
 
-- **Semilla**, para escribir una concreta, de 1 a 999 999. Es la forma de que dos personas vean el mismo ejercicio sin pasarse un enlace.
-- **Personalizar**, en todos los tipos menos Desfases, para fijar los parámetros de la tabla en lugar de un nivel: de 4 a 30 actividades, de 1,0 a 3,0 predecesoras por actividad de media al sortear la tabla (después se quitan las redundantes, así que la tabla final tiene menos: en Difícil, alrededor de 1,4 en lugar de 2), las ficticias de la red PERT mínima (solo hasta 16 actividades, y como mucho un tercio de ellas), de 1 a 3 caminos críticos y una duración máxima entera de 2 a 30. **Generar** busca una tabla así. Si los valores no casan entre sí, el portal lo dice antes de buscar; si no encuentra ninguna, dice qué ha fallado más y qué conviene relajar.
-- **Qué se pide**, en Cálculo: tiempos de actividad, tiempos de suceso, holguras, holgura de seguridad y caminos críticos. Por defecto, tiempos de actividad, holguras (total, libre e independiente) y caminos críticos. En Probabilidad, este grupo solo trae **La otra ruta** (sección [-@sec-ejercicios-tipos]).
-- **Dar el proyecto como enunciado**, solo en Cálculo y con un nivel: el ejercicio da un texto con el mismo proyecto, en uno de cuatro contextos (una reforma, un lanzamiento, un congreso o una mudanza), que sale de la semilla, y con una redacción que sigue el nivel: en Difícil, en prosa y sin letras. La tabla queda plegada bajo **Ver la tabla**, para comprobar la lectura. Es lo mismo que «Enunciado al azar» de M0 (capítulo [](#sec-enunciado-ampliaciones){.capitulo}).
+- **Seed**, to type a specific one, from 1 to 999,999. It is the way for two people to see the same exercise without passing each other a link.
+- **Customize**, in every type except Lags, to set the parameters of the table instead of a level: from 4 to 30 activities, from 1.0 to 3.0 predecessors per activity on average when drawing the table (the redundant ones are removed afterward, so the final table has fewer: at Hard, about 1.4 instead of 2), the dummies of the minimum AOA network (only up to 16 activities, and at most a third of them), from 1 to 3 critical paths, and a whole-number maximum duration from 2 to 30. **Generate** looks for a table like that. If the values do not fit together, the portal says so before searching; if it finds none, it says what failed most and what it is best to relax.
+- **What to find**, in Calculation: activity times, event times, floats, safety float, and critical paths. By default, activity times, floats (total, free, and independent), and critical paths. In Probability, this group only has **The other route** (Section [-@sec-ejercicios-tipos]).
+- **Give the project as a statement**, only in Calculation and with a level: the exercise gives a text with the same project, in one of four contexts (a refurbishment, a launch, a conference, or a move), which comes from the seed, and with wording that follows the level: at Hard, in prose and without letters. The table stays folded under **Show the table**, to check your reading. It is the same as “Random statement” in M0 (Chapter [](#sec-enunciado-ampliaciones){.capitulo}).
 
-| Tipo | Fácil | Media | Difícil |
+| Type | Easy | Medium | Hard |
 |:--|:--|:--|:--|
-| Cálculo, Construir el ROY, Construir el PERT y Detective | 6–7 actividades, 1,2 predecesoras de media al sortear, 0–1 ficticias, 1 camino crítico, d de 1 a 9 | 9–10 actividades, 1,6 predecesoras, 2–3 ficticias, 1–2 caminos críticos, d de 1 a 12 | 12–14 actividades, 2 predecesoras, 3–5 ficticias, 2–3 caminos críticos, d de 1 a 15 |
-| Detective: errores sembrados | 1 | 2 | 3 |
-| Probabilidad (TCL) | 6–7 actividades, 1 camino crítico, un 30 % de duraciones fijas (a = m = b) | 9–10 actividades, 1–2 caminos críticos, un 20 % fijas | 12–14 actividades, 2–3 caminos críticos, un 15 % fijas |
-| Montecarlo: Leer una simulación | Una red de ese nivel, con la beta-PERT en todas las actividades y 10 000 réplicas | Ídem | Ídem |
-| Montecarlo: Discretas a mano | 2 actividades discretas, 4 combinaciones | 2 o 3 discretas, 8 o 9 combinaciones | 3 o 4 discretas, de 12 a 36 combinaciones |
-| Montecarlo: Réplicas a mano | 5 réplicas | 8 réplicas | 10 réplicas |
-| Desfases | 5–6 actividades, FS y SS, desfases de 0 a 5 | 7–8 actividades, las cuatro relaciones, desfases de 0 a 5 | 9–10 actividades, las cuatro relaciones, desfases de −3 a 5, un par de actividades con dos relaciones |
+| Calculation, Build the AON, Build the AOA, and Detective | 6–7 activities, 1.2 predecessors on average when drawing, 0–1 dummies, 1 critical path, d from 1 to 9 | 9–10 activities, 1.6 predecessors, 2–3 dummies, 1–2 critical paths, d from 1 to 12 | 12–14 activities, 2 predecessors, 3–5 dummies, 2–3 critical paths, d from 1 to 15 |
+| Detective: planted errors | 1 | 2 | 3 |
+| Probability (CLT) | 6–7 activities, 1 critical path, 30% of durations fixed (a = m = b) | 9–10 activities, 1–2 critical paths, 20% fixed | 12–14 activities, 2–3 critical paths, 15% fixed |
+| Monte Carlo: Read a simulation | A network of that level, with the beta-PERT on every activity and 10,000 replications | Same | Same |
+| Monte Carlo: Discrete by hand | 2 discrete activities, 4 combinations | 2 or 3 discrete, 8 or 9 combinations | 3 or 4 discrete, from 12 to 36 combinations |
+| Monte Carlo: Replications by hand | 5 replications | 8 replications | 10 replications |
+| Lags | 5–6 activities, FS and SS, lags from 0 to 5 | 7–8 activities, the four relationships, lags from 0 to 5 | 9–10 activities, the four relationships, lags from −3 to 5, one pair of activities with two relationships |
 
-: Lo que da cada nivel, como lo resume la página (el número de errores del detective se lee sobre su red). Las ficticias son las de la red PERT mínima. {#tbl-ejercicios-niveles}
+: What each level gives, as the page sums it up (the detective's number of errors is read on its network). The dummies are those of the minimum AOA network. {#tbl-ejercicios-niveles}
 
-Las tablas generadas tienen algunas propiedades fijas: las actividades se llaman A, B, C… en orden topológico, y no hay precedencias redundantes. Los cuatro primeros tipos de la tabla comparten generador: con la misma semilla y el mismo nivel, Cálculo, las dos construcciones y el detective trabajan sobre el **mismo proyecto**. Probabilidad y Montecarlo parten también de esa tabla, que da las duraciones más probables; Desfases tiene su propio generador. Si la tabla de una semilla no le sirve a un tipo, el portal usa la de otra semilla y lo dice. El detective, cuando no puede sembrar en ella errores del grupo elegido: «La tabla de la semilla 5 no admite errores de este grupo: se usa la de la semilla 6» (PERT, errores de la red, fácil). Probabilidad, Montecarlo y Desfases, con otro mensaje: «Se usa la tabla de la semilla 4: la de la semilla 3 no sirve para este ejercicio» (Discretas a mano, media). En esos casos, el proyecto ya no es el de Cálculo.
+The generated tables have some fixed properties: the activities are called A, B, C… in topological order, and there are no redundant precedences. The first four types in the table share a generator: with the same seed and the same level, Calculation, the two constructions, and the detective work on the **same project**. Probability and Monte Carlo also start from that table, which gives the most likely durations; Lags has its own generator. If the table of a seed does not suit a type, the portal uses that of another seed and says so. The detective, when it cannot plant errors of the chosen group in it: “The table of seed 5 does not admit errors of this group: the table of seed 6 is used instead” (AOA, errors in the network, easy). Probability, Monte Carlo, and Lags, with another message: “The table of seed 4 is used: the one of seed 3 does not work for this exercise” (Discrete by hand, medium). In those cases, the project is no longer the one in Calculation.
 
-::: {.callout-note .en-app title="En el portal · Ejercicios, «Un proyecto, varios ejercicios»"}
-[Abrir: Cálculo, fácil, semilla 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
-[Abrir: Construir el ROY con la misma semilla](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=roy&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
+::: {.callout-note .en-app title="In the portal · Exercises, “One project, several exercises”"}
+[Open: Calculation, easy, seed 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
+[Open: Build the AON with the same seed](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=roy&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
 
-Seis actividades, de A a F, con un solo camino crítico. Abre los dos enlaces y compara las tablas: son la misma. Después pulsa **Construir el PERT**, que abre otra vez el mismo proyecto (si has dibujado algo, el portal pregunta antes, porque se perdería). ¿Hará falta alguna ficticia?
+Six activities, from A to F, with a single critical path. Open both links and compare the tables: they are the same. Then press **Build the AOA**, which opens the same project again (if you have drawn something, the portal asks first, because it would be lost). Will any dummy be needed?
 
 <details>
-<summary>**Ver la respuesta**</summary>
+<summary>**Show the answer**</summary>
 
-Sí, una: E depende solo de A, y C, de A y de B.
+Yes, one: E depends only on A, and C, on A and B.
 </details>
 :::
 
-## Los siete tipos {#sec-ejercicios-tipos}
+## The seven types {#sec-ejercicios-tipos}
 
-Cada tipo practica lo que enseña un capítulo de la primera parte, y cada capítulo lo recuerda en su caja «Más en el portal». Esta sección dice qué se hace en cada uno; cómo se corrige, en la siguiente. **Aprende más**, en la pestaña, tiene una sección por tipo con el detalle de su corrección.
+Each type practices what a chapter in the first part teaches, and each chapter mentions it in its “More in the portal” box. This section says what you do in each one; how it is marked, in the next one. **Learn more**, in the tab, has a section per type with the details of its marking.
 
-| Tipo | Qué se hace | Capítulos |
+| Type | What you do | Chapters |
 |:--|:--|:-:|
-| Cálculo | Rellenar la tabla de respuestas: ES, EF, LS y LF, la duración, las holguras, las críticas y los caminos críticos; si se piden, también los tiempos de los sucesos, en la red PERT de las reglas | 5 y 6 |
-| Construir el ROY | Dibujar la red de actividades en los nodos en un lienzo, con el ratón o con el teclado, o escribirla en «Tu red como tabla» | 3 |
-| Construir el PERT | Dibujar la red de actividades en las flechas, con el menor número de ficticias, en el lienzo o en la tabla de sucesos | 4 |
-| Detective | Encontrar los errores sembrados en una red ya hecha, ROY o PERT: en la red, en los cálculos (tiempos, holguras y críticas) o en las dos cosas | 3 a 6 |
-| Probabilidad (TCL) | Con tres duraciones por actividad: tₑ y σ², el camino crítico de las medias, la probabilidad de un plazo y el plazo de una probabilidad | 7 y 8 |
-| Montecarlo | Tres variantes: leer una simulación de 10 000 réplicas, enumerar a mano las combinaciones de unas duraciones discretas, o resolver a mano unas pocas réplicas ya sorteadas | 9 |
-| Desfases | Con relaciones FS, SS, FF y SF y sus desfases: tiempos, holguras total y libre, actividades y relaciones críticas, y la clase de cada crítica | 11 |
+| Calculation | Fill in the answer table: ES, EF, LS, and LF, the duration, the floats, the critical activities, and the critical paths; if asked, also the event times, in the AOA network of the rules | 5 and 6 |
+| Build the AON | Draw the activity-on-node network on a canvas, with the mouse or the keyboard, or write it in “Your network as a table” | 3 |
+| Build the AOA | Draw the activity-on-arrow network, with the fewest dummies, on the canvas or in the event table | 4 |
+| Detective | Find the errors planted in a ready-made network, AON or AOA: in the network, in the calculations (times, floats, and critical activities), or in both | 3 to 6 |
+| Probability (CLT) | With three durations per activity: tₑ and σ², the critical path of the means, the probability for a deadline, and the deadline for a probability | 7 and 8 |
+| Monte Carlo | Three variants: read a simulation of 10,000 replications, list by hand the combinations of some discrete durations, or solve by hand a few replications already drawn | 9 |
+| Lags | With FS, SS, FF, and SF relationships and their lags: times, total and free floats, critical activities and relationships, and the class of each critical activity | 11 |
 
-: Los siete tipos de ejercicio. {#tbl-ejercicios-tipos}
+: The seven types of exercise. {#tbl-ejercicios-tipos}
 
-Algunos tipos tienen sus propios mandos, junto al nivel. El **detective** elige la red (ROY o PERT) y los errores (de la red, de cálculo o todos), y dice cuántos ha sembrado: «Esta red tiene 2 errores. Encuéntralos y di qué les pasa». Se pulsa el elemento que está mal y se elige qué le pasa; lo que falta, como un arco, se marca en uno de sus dos extremos. **Montecarlo** elige la variante. **Probabilidad**, con **La otra ruta**, añade un camino sin actividades en común con el crítico, y pide la probabilidad de que lleguen a tiempo los dos; trae también una **Tabla de la normal**. Si dos caminos empatan con las medias, el crítico es el de mayor varianza, y el ejercicio lo recuerda.
+Some types have their own controls, next to the level. The **detective** chooses the network (AON or AOA) and the errors (in the network, in the calculations, or all), and says how many it has planted: “This network has 2 errors. Find them and say what is wrong.” You click the element that is wrong and choose what is wrong with it; what is missing, such as an arc, is marked on one of its two ends. **Monte Carlo** chooses the variant. **Probability**, with **The other route**, adds a path with no activities in common with the critical one, and asks for the probability that both arrive on time; it also has a **Normal table**. If two paths tie on the means, the critical one is the one with the larger variance, and the exercise reminds you of this.
 
-## Practicar y Examen {#sec-ejercicios-modos}
+## Practice and Exam {#sec-ejercicios-modos}
 
-Los dos modos dan el mismo ejercicio. Cambia lo que se ve mientras se resuelve.
+Both modes give the same exercise. What changes is what you see while solving it.
 
-| | Practicar | Examen |
+| | Practice | Exam |
 |:--|:--|:--|
-| Corregir | **Comprobar**, cuantas veces se quiera, con nota. Al cambiar una casilla, las marcas desaparecen hasta volver a comprobar. En las dos construcciones, **Comprobar** da una lista de lo que hay que corregir, sin nota | **Entregar**, una sola vez. Antes, el portal pide confirmación; en Cálculo, Probabilidad, Montecarlo y Desfases, dice cuántas casillas quedan vacías |
-| La solución | A un clic: **Ver la solución paso a paso**, **Ver la red correcta**, **Ver una solución**, **Ver los errores**, **Ver la solución en M6** o **en M7**, **Ver la solución paso a paso en «Desfases»**, según el tipo | Nada hasta entregar |
-| Después | Se sigue resolviendo | Lo hecho se bloquea, y se ven la nota, la corrección y la solución o el botón que lleva a ella. El enlace guarda la entrega: al recargarlo, se ve la misma corrección |
+| Marking | **Check**, as many times as you like, with a score. When you change a cell, the marks disappear until you check again. In the two constructions, **Check** gives a list of what needs correcting, without a score | **Hand in**, only once. Before that, the portal asks for confirmation; in Calculation, Probability, Monte Carlo, and Lags, it says how many cells are still empty |
+| The solution | One click away: **See the solution step by step**, **See the correct network**, **See a solution**, **See the errors**, **See the solution in M6** or **in M7**, **See the step-by-step solution in “Lags”**, depending on the type | Nothing until you hand in |
+| Afterward | You keep solving | What has been done is locked, and you see the score, the marking, and the solution or the button that leads to it. The link keeps the hand-in: reloading it shows the same marking |
 
-: Lo que se ve en cada modo. {#tbl-ejercicios-modos}
+: What you see in each mode. {#tbl-ejercicios-modos}
 
-**Ver la solución paso a paso**, en Cálculo, abre la tabla del ejercicio en la ruta guiada, como si viniera del taller, con su reproductor, el modo predicción y **Proyectar** (sección [-@sec-portal-reproductor]). Empieza en la tabla y pasa por la construcción de la red antes de llegar a los tiempos. Si se piden a la vez los tiempos de actividad y los de suceso, las respuestas tienen dos pestañas, «Actividades» y «Sucesos»; con «Sucesos», la red de al lado es la red PERT de las reglas y el paso a paso se abre en ella. En Probabilidad y Montecarlo, **Ver la solución en M6** y **en M7** abren el proyecto en «Duraciones inciertas»; en Desfases, **Ver la solución paso a paso en «Desfases»** lo abre en esa extensión. En Construir el PERT, después de entregar, **Ver la red mínima** y **Ver la red de las reglas** enseñan dos soluciones correctas. En el detective, **Comprobar** en Practicar enseña también los errores que no se han encontrado, con su explicación: es casi ver la solución.
+**See the solution step by step**, in Calculation, opens the exercise table in the guided tour, as if it came from the workshop, with its player, prediction mode, and **Present** (Section [-@sec-portal-reproductor]). It starts with the table and goes through the construction of the network before reaching the times. If activity and event times are asked for at the same time, the answers have two tabs, “Activities” and “Events”; with “Events”, the network next to it is the AOA network of the rules, and the step by step opens in it. In Probability and Monte Carlo, **See the solution in M6** and **in M7** open the project in “Uncertain durations”; in Lags, **See the step-by-step solution in “Lags”** opens it in that extension. In Build the AOA, after handing in, **See the minimum network** and **See the network of the rules** show two correct solutions. In the detective, **Check** in Practice also shows the errors that have not been found, with their explanation: it is almost seeing the solution.
 
-::: {.callout-caution .ojo title="Ojo: el modo Examen es una autoevaluación"}
-- En Cálculo, Probabilidad, Montecarlo y Desfases, el portal lo dice en la propia página: no hay marcas, pistas ni enlace a la solución hasta entregar, pero **la semilla reproduce el ejercicio**. Vale igual para los demás tipos. Con la misma semilla en Practicar se ve la solución, y el botón **Practicar** abre el mismo ejercicio, vacío.
-- **Un enlace «entregado» se puede fabricar.** El modo, lo escrito y la entrega van en la dirección. Quien sepa leerla puede preparar un enlace con todo bien y la marca de entregado, sin haber resuelto nada.
-- Por eso un enlace de «Ejercicios» **nunca vale como prueba para una nota**. Para una nota, un cuestionario de Moodle (capítulo [](#sec-moodle){.capitulo}) o un examen en papel (capítulo [](#sec-examen){.capitulo}).
+::: {.callout-caution .ojo title="Watch out: Exam mode is a self-assessment"}
+- In Calculation, Probability, Monte Carlo, and Lags, the portal says so on the page itself: there are no marks, hints, or solution link until you hand in, but **the seed reproduces the exercise**. The same goes for the other types. With the same seed in Practice you see the solution, and the **Practice** button opens the same exercise, empty.
+- **A “handed-in” link can be forged.** The mode, what was typed, and the hand-in go in the address. Anyone who can read it can prepare a link with everything right and the handed-in mark, without having solved anything.
+- That is why a link from “Exercises” **never counts as evidence for a grade**. For a grade, use a Moodle quiz (Chapter [](#sec-moodle){.capitulo}) or a paper exam (Chapter [](#sec-examen){.capitulo}).
 :::
 
-## Cómo corrige {#sec-ejercicios-corregir}
+## How it marks {#sec-ejercicios-corregir}
 
-### El error consecuente
+### Errors carried forward
 
-En un cálculo encadenado, un solo error temprano estropea todo lo que viene detrás. Si ES(C) está mal, también lo están EF(C), los tiempos de las posteriores de C, la duración y, en la pasada hacia atrás, casi todo lo demás, aunque cada cuenta esté bien hecha. Corregir solo contra la solución penalizaría ese error muchas veces.
+In a chained calculation, a single early error spoils everything that comes after it. If ES(C) is wrong, so are EF(C), the times of C's successors, the duration and, in the backward pass, almost everything else, even if each sum is done correctly. Marking only against the solution would penalize that error many times.
 
-Por eso Cálculo, Probabilidad, Montecarlo (en las dos variantes a mano) y Desfases juzgan cada casilla **dos veces**: contra la solución, y contra la fórmula del método aplicada a lo que el estudiante ha escrito antes. Hay tres resultados:
+That is why Calculation, Probability, Monte Carlo (in the two by-hand variants), and Lags judge each cell **twice**: against the solution, and against the formula of the method applied to what the student has written before. There are three outcomes:
 
-- **Correcta**: coincide con la solución.
-- **Error consecuente**: no coincide con la solución, pero sale bien de los datos del estudiante. Cuenta como buena.
-- **Incorrecta**: no sale ni de la solución ni de sus datos.
+- **Correct**: it matches the solution.
+- **Error carried forward**: it does not match the solution, but it follows correctly from the student's data. It counts as right.
+- **Wrong**: it follows neither from the solution nor from their data.
 
-Un error se penaliza una sola vez, en la casilla donde empieza, y la explicación de cada casilla dice dónde empezó.
+An error is penalized only once, in the cell where it starts, and the explanation of each cell says where it started.
 
-**Un ejemplo.** El ejercicio de Cálculo fácil con la semilla 7, pidiendo solo los tiempos de actividad. C sigue a A y a B. A acaba en 5 y B en 7, así que ES(C) = 7. El proyecto dura 23 días, y su camino crítico es B C D F. Un estudiante toma la predecesora que acaba antes, escribe ES(C) = 5 y sigue con ese dato, sin más errores: EF(C) = 6, D de 6 a 15, F de 15 a 21, una duración de 21 y, hacia atrás, unos tiempos tardíos que encajan con ella. Al comprobar, el portal da «Nota: 96 % (24 de 25) 1 incorrecta · 18 con error consecuente». Al pulsar cada casilla, explica la corrección (figura -@fig-ejercicios-corregir):
+**An example.** The easy Calculation exercise with seed 7, asking only for the activity times. C follows A and B. A finishes at 5 and B at 7, so ES(C) = 7. The project takes 23 days, and its critical path is B C D F. A student takes the predecessor that finishes first, writes ES(C) = 5, and carries on with that figure, with no other errors: EF(C) = 6, D from 6 to 15, F from 15 to 21, a duration of 21 and, backward, late times that fit with it. On checking, the portal gives “Score: 96% (24 of 25) 1 wrong · 18 with an error carried forward”. When you click each cell, it explains the marking (Figure -@fig-ejercicios-corregir):
 
-- ES de C, incorrecta: «Has escrito 5. Con tus datos esperaba 7: ES de C = máx(EF de A = 5, EF de B = 7) = 7».
-- EF de C, error consecuente: «Has escrito 6, que sale bien de tus datos: EF de C = ES de C + d de C = 5 + 1 = 6. No coincide con la solución porque arrastra un error anterior (empieza en ES de C): no se penaliza». Primero va la fórmula y después las cifras.
-- La duración, error consecuente: «duración del proyecto = máx(EF de E = 10, EF de F = 21) = 21», con el mismo error de origen.
+- ES of C, wrong: “You wrote 5. With your data I expected 7: ES of C = max(EF of A = 5, EF of B = 7) = 7.”
+- EF of C, error carried forward: “You wrote 6, which follows from your data: EF of C = ES of C + d of C = 5 + 1 = 6. It differs from the solution because it carries forward an earlier error (it starts at ES of C): not penalized.” The formula comes first, then the figures.
+- The duration, error carried forward: “project duration = max(EF of E = 10, EF of F = 21) = 21”, with the same original error.
 
-![La corrección del ejemplo: la tabla de respuestas con sus marcas (correcta, error consecuente, incorrecta) y, a la derecha, la nota y la explicación de la casilla ES de C. Captura del portal, generada con `figuras/17-capturas.cjs`.](figuras/17-corregir.png){#fig-ejercicios-corregir fig-alt="Pestaña Ejercicios, tipo Cálculo, nivel Fácil, modo Practicar. A la izquierda, los datos del proyecto (A 5; B 7; C 1, con A y B; D 9, con C; E 5, con A; F 6, con D) y la red ROY sin cifras. En el centro, la tabla de respuestas con ES, EF, LS y LF: las casillas de A, B y E en los tiempos tempranos llevan la marca de correcta; ES de C, con un 5, la de incorrecta; todas las demás, la de error consecuente, entre ellas LS de B con −2. A la derecha, Nota: 96 % (24 de 25), 1 incorrecta, 18 con error consecuente; la leyenda de las marcas; la duración del proyecto, 21, con error consecuente; y el recuadro Incorrecta · ES de C: Has escrito 5. Con tus datos esperaba 7: ES de C = máx(EF de A = 5, EF de B = 7) = 7."}
+![The marking of the example: the answer table with its marks (correct, error carried forward, wrong) and, on the right, the score and the explanation of the ES of C cell. Portal screenshot, generated with `figuras/17-capturas.cjs`.](figuras/17-corregir.png){#fig-ejercicios-corregir fig-alt="Exercises tab, Calculation type, Easy level, Practice mode. On the left, the project data (A 5; B 7; C 1, after A and B; D 9, after C; E 5, after A; F 6, after D) and the AON network without figures. In the center, the answer table with ES, EF, LS, and LF: the cells of A, B, and E in the early times carry the correct mark; ES of C, with a 5, the wrong mark; all the others, the error carried forward mark, among them LS of B with −2. On the right, Score: 96% (24 of 25), 1 wrong, 18 with an error carried forward; the legend of the marks; the project duration, 21, with an error carried forward; and the box Wrong · ES of C: You wrote 5. With your data I expected 7: ES of C = max(EF of A = 5, EF of B = 7) = 7."}
 
-El ejemplo enseña algo más. Con sus datos, el estudiante obtiene LS(B) = 5 − 7 = −2, y el portal lo da por bueno como error consecuente: sale bien de sus números. Un comienzo tardío negativo es la pista de que algo falló antes. El error consecuente no esconde el error: lo cuenta una vez y deja que el resto del ejercicio se lea con los números del estudiante.
+The example shows something else. With their data, the student gets LS(B) = 5 − 7 = −2, and the portal accepts it as an error carried forward: it follows correctly from their numbers. A negative late start is the clue that something went wrong earlier. Carrying errors forward does not hide the error: it counts it once and lets the rest of the exercise be read with the student's numbers.
 
-::: {.callout-note .en-app title="En el portal · Ejercicios, «Un error, una casilla»"}
-[Abrir: el ejemplo, con las respuestas escritas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&sd=7&lv=easy&ask=t&ans=LYxFh7ERBEQ6LYiGAiFgiGsMhUQh8NiEVihdhpCg8JhcNG8QFoyiUWEUkEUYERDjcOiA2kcNl0UmUli8NIkrmIiGMTEU5ncmmcnhpFlc8GMdnU5GQxoE0ksoI0rn8NpcQqYiqtBoJdPtUpkDrpbjFiLsA&nota=en&gv=1){.abrir target="_blank"}
+::: {.callout-note .en-app title="In the portal · Exercises, “One error, one cell”"}
+[Open: the example, with the answers typed in](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&sd=7&lv=easy&ask=t&ans=LYxFh7ERBEQ6LYiGAiFgiGsMhUQh8NiEVihdhpCg8JhcNG8QFoyiUWEUkEUYERDjcOiA2kcNl0UmUli8NIkrmIiGMTEU5ncmmcnhpFlc8GMdnU5GQxoE0ksoI0rn8NpcQqYiqtBoJdPtUpkDrpbjFiLsA&nota=en&gv=1){.abrir target="_blank"}
 
-Pulsa **Comprobar** y recorre las casillas. Después cambia ES(C) a 7 y vuelve a comprobar: la nota sigue en el 96 %. ¿Qué casilla es ahora la incorrecta, y por qué las de detrás siguen sin penalizar? Corrige la cadena hasta el 100 %, con **Ver la solución paso a paso** si hace falta.
+Press **Check** and go through the cells. Then change ES(C) to 7 and check again: the score stays at 96%. Which cell is now the wrong one, and why are the ones after it still not penalized? Correct the chain up to 100%, with **See the solution step by step** if needed.
 
 <details>
-<summary>**Ver la respuesta**</summary>
+<summary>**Show the answer**</summary>
 
-La incorrecta pasa a ser EF de C: con ES(C) = 7, tendría que ser 8, no 6. Las de detrás salen bien de ese 6, así que siguen como error consecuente.
+The wrong one is now EF of C: with ES(C) = 7, it should be 8, not 6. The ones after it follow correctly from that 6, so they remain errors carried forward.
 </details>
 :::
 
-Tres detalles de la corrección de Cálculo:
+Three details of the marking in Calculation:
 
-- **Una casilla vacía** cuenta como sin contestar, y no arrastra a nadie: las casillas que dependen de ella se juzgan con el valor correcto.
-- **Las críticas** se juzgan con las holguras totales del estudiante, si las ha escrito: una actividad es crítica si su holgura total es 0.
-- **Los caminos críticos** se juzgan con las críticas marcadas y la duración del estudiante: valen tantos puntos como caminos salen de sus marcas, y dejar uno sin escribir también baja la nota. Cada camino que no es crítico, repetido o mal escrito resta uno, sin bajar de cero.
+- **An empty cell** counts as not answered, and it carries nothing forward: the cells that depend on it are judged with the correct value.
+- **The critical activities** are judged with the student's total floats, if they have written them: an activity is critical if its total float is 0.
+- **The critical paths** are judged with the critical activities checked and the student's duration: they are worth as many marks as there are paths that follow from their checks, and leaving one unwritten also lowers the score. Each path that is not critical, repeated, or badly written loses one mark, without going below zero.
 
-::: {.callout-caution .ojo title="Ojo"}
-Una casilla **Crítica** sin marcar es una respuesta: «no es crítica». Quien deja la columna vacía tiene bien las no críticas y mal las críticas. Si solo se quiere practicar los tiempos, desmarca **Holguras** y **Caminos críticos** en **Qué se pide**. En Desfases pasa lo mismo con las casillas de actividad crítica y de relación crítica.
+::: {.callout-caution .ojo title="Watch out"}
+An unchecked **Critical** box is an answer: “not critical”. Whoever leaves the column empty gets the non-critical activities right and the critical ones wrong. If you only want to practice the times, uncheck **Floats** and **Critical paths** in **What to find**. In Lags the same happens with the critical activity and critical relationship boxes.
 :::
 
-### Los demás tipos
+### The other types
 
-| Tipo | Cómo se corrige |
+| Type | How it is marked |
 |:--|:--|
-| Construir el ROY | Al entregar, en Examen. Compara la red con la tabla, sin mirar dónde están los nodos. Suma cada precedencia inmediata representada por un arco o por un camino de arcos, y cada unión bien hecha con Inicio y Fin. Un arco falso o al revés resta uno; un ciclo deja la nota en el 50 % como mucho; un arco redundante solo da un aviso |
-| Construir el PERT | Al entregar, en Examen. Correcta con el mínimo de ficticias, 100; con k ficticias de más, 100 − 5k, sin bajar de 80; incorrecta, el porcentaje de precedencias inmediatas que representa, con un máximo de 60 (sección [-@sec-pert-comprobar]) |
-| Detective | Cada marca en el elemento del error y con su tipo vale 1; en el elemento, con otro tipo, ½; en un elemento sin error, −½. La nota es la suma sobre los errores sembrados, sin bajar de cero |
-| Probabilidad (TCL) | Con error consecuente. Tolerancias: ±0,01 en medias, varianzas y z (en μ y σ² del proyecto, ±0,01 por actividad sumada); la probabilidad, la de la tabla, con cuatro decimales, o la exacta; el plazo, ±0,05. Para el 95 %, valen z = 1,64, 1,645 y 1,65 |
-| Montecarlo | Al leer la simulación, un tiempo vale con ± una clase del histograma y una probabilidad o un índice con ±0,05. A mano, las cifras con ±0,001 (las probabilidades, también como fracción: 2/27), y la duración y las críticas de cada réplica, exactas; con error consecuente en E[T], la probabilidad y la criticidad |
-| Desfases | Con error consecuente, como Cálculo, en los tiempos, las holguras y las críticas. La clase de una crítica se juzga solo en las actividades críticas de verdad, sin error consecuente |
+| Build the AON | On handing in, in Exam. It compares the network with the table, without looking at where the nodes are. It adds up each immediate precedence represented by an arc or by a path of arcs, and each correct link to Start and End. A false or reversed arc loses one; a cycle caps the score at 50%; a redundant arc only gives a warning |
+| Build the AOA | On handing in, in Exam. Correct with the minimum number of dummies, 100; with k extra dummies, 100 − 5k, not below 80; incorrect, the percentage of immediate precedences it represents, up to a maximum of 60 (Section [-@sec-pert-comprobar]) |
+| Detective | Each mark on the element with the error and with its type is worth 1; on the element, with another type, ½; on an element with no error, −½. The score is the sum over the planted errors, not below zero |
+| Probability (CLT) | With errors carried forward. Tolerances: ±0.01 for means, variances, and z (for the project's μ and σ², ±0.01 per activity added); the probability, the one from the table, with four decimal places, or the exact one; the deadline, ±0.05. For 95%, z = 1.64, 1.645, and 1.65 are all accepted |
+| Monte Carlo | When reading the simulation, a time is accepted within ± one histogram bin, and a probability or an index within ±0.05. By hand, the figures within ±0.001 (probabilities, also as a fraction: 2/27), and the duration and the critical activities of each replication, exact; with errors carried forward in E[T], the probability, and the criticality |
+| Lags | With errors carried forward, like Calculation, in the times, the floats, and the critical activities. The class of a critical activity is judged only on the truly critical activities, without errors carried forward |
 
-: La corrección de los demás tipos. {#tbl-ejercicios-notas}
+: The marking of the other types. {#tbl-ejercicios-notas}
 
-## En una asignatura {#sec-ejercicios-asignatura}
+## In a course {#sec-ejercicios-asignatura}
 
-Lo que da «Ejercicios» a un curso es práctica sin límite y corregida al momento. Algunas formas de usarlo:
+What “Exercises” gives a course is unlimited practice, marked instantly. Some ways to use it:
 
-1. **Un mismo ejercicio para toda la clase.** Elige tipo, nivel y semilla, y comparte el enlace. En clase, cada uno lo resuelve en Practicar, y después se proyecta la solución con **Ver la solución paso a paso** y **Proyectar**, parando en las casillas donde más se han equivocado.
-2. **Un ejercicio distinto para cada estudiante.** Basta con que cada uno pulse **Otro ejercicio**. Si quieres poder reproducir el de cada uno, asigna tú la semilla (por ejemplo, el número de lista) y que la escriban en **Más opciones**: con el tipo, el nivel y la semilla (y, en el detective, Montecarlo y Probabilidad, sus mandos), abres el mismo ejercicio cuando alguien pregunte.
-3. **Un proyecto, varios pasos.** Con la misma semilla y el mismo nivel, Construir el ROY, Construir el PERT, Cálculo y el detective trabajan sobre la misma tabla, salvo que el detective avise de otra semilla: una secuencia de tareas sobre un único proyecto, como la ruta guiada, pero sin ejemplos conocidos.
-4. **Del texto a los números.** **Dar el proyecto como enunciado** añade la lectura del enunciado (capítulo [](#sec-enunciado){.capitulo}) antes del cálculo.
+1. **The same exercise for the whole class.** Choose the type, level, and seed, and share the link. In class, everyone solves it in Practice, and then the solution is presented with **See the solution step by step** and **Present**, stopping at the cells where most people went wrong.
+2. **A different exercise for each student.** It is enough for each one to press **New exercise**. If you want to be able to reproduce each student's exercise, assign the seed yourself (for example, their number on the class list) and have them type it in **More options**: with the type, the level, and the seed (and, in the detective, Monte Carlo, and Probability, their controls), you can open the same exercise when someone asks.
+3. **One project, several steps.** With the same seed and the same level, Build the AON, Build the AOA, Calculation, and the detective work on the same table, unless the detective warns of another seed: a sequence of tasks on a single project, like the guided tour, but with no known examples.
+4. **From text to numbers.** **Give the project as a statement** adds the reading of the statement (Chapter [](#sec-enunciado){.capitulo}) before the calculation.
 
-::: {.callout-note .en-app title="En el portal · Ejercicios, «El proyecto como enunciado»"}
-[Abrir: Cálculo, media, semilla 3, con el proyecto como enunciado](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=medium&sd=3&xt=1&sv=2&nota=en&gv=1){.abrir target="_blank"}
+::: {.callout-note .en-app title="In the portal · Exercises, “The project as a statement”"}
+[Open: Calculation, medium, seed 3, with the project as a statement](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=medium&sd=3&xt=1&sv=2&nota=en&gv=1){.abrir target="_blank"}
 
-Una pequeña empresa quiere lanzar un producto nuevo, y el ejercicio da sus diez tareas como un texto. Escribe la tabla en un papel antes de abrir **Ver la tabla** o **Mostrar la red**. Una de las frases dice que B y E pueden hacerse a la vez: ¿qué precedencia da?
+A small company wants to launch a new product, and the exercise gives its ten tasks as a text. Write the table on paper before opening **Show the table** or **Show the network**. One of the sentences says that B and E can be done at the same time: what precedence does it give?
 
 <details>
-<summary>**Ver la respuesta**</summary>
+<summary>**Show the answer**</summary>
 
-Ninguna: dice que no hay precedencia entre B y E.
+None: it says that there is no precedence between B and E.
 </details>
 :::
 
-::: {.callout-caution .ojo title="Ojo"}
-- **La notación del curso.** Pon `nota=es` o `nota=en` en los enlaces que compartas, para que la tabla de respuestas use las mismas siglas que tus apuntes (sección [-@sec-portal-ajustes]).
-- **La versión del generador.** El enlace que copias de «Ejercicios» la lleva (`gv`). Si algún día cambia el generador, ese enlace abrirá el ejercicio de la versión nueva, que no será el mismo, y el portal lo dirá (sección [-@sec-portal-enlace]). Si escribes un enlace a mano, añade tú `gv=1`; en Desfases, que tiene su propio generador, `lgv=1`. Para un material que vaya a durar varios cursos, guarda también la tabla del ejercicio, por ejemplo con la red en blanco de **Exportar**, que lleva las duraciones.
-- **Lo escrito va en el enlace.** Si un estudiante te manda el suyo para que lo mires, te manda también sus respuestas; y quien lo vea en un foro, también (sección [-@sec-portal-enlace]).
+::: {.callout-caution .ojo title="Watch out"}
+- **The course's notation.** Put `nota=es` or `nota=en` in the links you share, so that the answer table uses the same abbreviations as your notes (Section [-@sec-portal-ajustes]).
+- **The generator version.** The link you copy from “Exercises” carries it (`gv`). If the generator changes some day, that link will open the exercise of the new version, which will not be the same, and the portal will say so (Section [-@sec-portal-enlace]). If you write a link by hand, add `gv=1` yourself; in Lags, which has its own generator, `lgv=1`. For material that is going to last several years, also keep the exercise table, for example with the blank network from **Export**, which includes the durations.
+- **What was typed goes in the link.** If a student sends you theirs for you to look at, they also send you their answers; and so does anyone who sees it in a forum (Section [-@sec-portal-enlace]).
 :::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- «Ejercicios» genera ejercicios nuevos de siete tipos, de Cálculo a Desfases, a partir de una semilla y un nivel. La misma semilla y el mismo nivel dan siempre el mismo ejercicio, y el enlace lo comparte.
-- Los niveles fijan el tamaño y la dificultad de la tabla; **Personalizar** fija sus parámetros a mano, en todos los tipos menos Desfases.
-- En Practicar se comprueba cuantas veces se quiera y la solución está a un clic. En Examen se entrega una vez, y la solución llega después. Es una autoevaluación: el enlace no prueba nada.
-- Cálculo, Probabilidad, Montecarlo a mano y Desfases corrigen con **error consecuente**: cada error cuenta una vez, en la casilla donde empieza.
+- “Exercises” generates new exercises of seven types, from Calculation to Lags, from a seed and a level. The same seed and the same level always give the same exercise, and the link shares it.
+- The levels set the size and difficulty of the table; **Customize** sets its parameters by hand, in every type except Lags.
+- In Practice you check as many times as you like and the solution is one click away. In Exam you hand in once, and the solution comes afterward. It is a self-assessment: the link proves nothing.
+- Calculation, Probability, Monte Carlo by hand, and Lags mark with **errors carried forward**: each error counts once, in the cell where it starts.
 
-**Puedes seguir cuando** sepas preparar un enlace a un ejercicio de cualquier tipo y nivel para tu clase, y explicar a un estudiante por qué una casilla con un número que no es el de la solución puede contar como buena.
+**You can move on when** you can prepare a link to an exercise of any type and level for your class, and explain to a student why a cell with a number that is not the one in the solution can count as right.
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Exportar:** junto a la red, en todos los tipos menos Montecarlo y Desfases, el menú «Exportar» da la red del ejercicio en blanco (en las dos construcciones, el dibujo del estudiante), en SVG, PNG o TikZ, para una hoja de problemas; «Resuelta» aparece al comprobar, al entregar o al pedir la solución (sección [-@sec-portal-exportar]).
-- **Ver como tabla de arcos:** en Cálculo, con las respuestas de los sucesos, la red PERT sin cifras también como tabla, para leerla sin el dibujo.
-- **Moodle y el examen:** el «Aprende más» de la pestaña enlaza con los bancos de Moodle y con el examen imprimible, que usan los mismos niveles.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Export:** next to the network, in every type except Monte Carlo and Lags, the “Export” menu gives the exercise network blank (in the two constructions, the student's drawing), in SVG, PNG, or TikZ, for a problem sheet; “Solved” appears when you check, hand in, or ask for the solution (Section [-@sec-portal-exportar]).
+- **View as an arc table:** in Calculation, with the event answers, the AOA network without figures also as a table, to read it without the drawing.
+- **Moodle and the exam:** the tab's “Learn more” links to the Moodle banks and to the printable exam, which use the same levels.
 :::

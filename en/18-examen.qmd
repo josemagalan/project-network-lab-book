@@ -1,184 +1,184 @@
-# Exámenes imprimibles {#sec-examen}
+# Printable exams {#sec-examen}
 
-**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), página [Examen imprimible](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3){target="_blank"}.
+**Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), page [Printable exam](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3){target="_blank"}.
 
-::: {.callout-note .para-que title="Para qué sirve"}
-Para preparar en unos minutos un examen en papel con su solución y su rúbrica, y varios modelos a la vez. Al terminar sabrás elegir las partes y sus puntos, generar varios modelos o usar tu propia tabla, imprimir sin que la hoja delate la solución y corregir con la rúbrica aplicando el error consecuente.
+::: {.callout-note .para-que title="What it is for"}
+To prepare, in a few minutes, a paper exam with its solution and its marking guide, in several forms at once. By the end you will know how to choose the parts and their marks, generate several forms or use your own table, print without the sheet giving away the solution, and mark with the marking guide, applying error carried forward.
 :::
 
-Los ejercicios del portal sirven para practicar, pero no para poner una nota (capítulo [](#sec-ejercicios-modos){.capitulo}). Para eso hay dos caminos: un cuestionario de Moodle (capítulo [](#sec-moodle){.capitulo}) o un examen en papel. La página **Examen imprimible** (`examen.html`) prepara el segundo. Se abre desde la barra de abajo del laboratorio («examen imprimible») o desde la página del profesorado (**Preparar un examen**).
+The portal's exercises are for practice, not for grading (Chapter [](#sec-ejercicios-modos){.capitulo}). For grading there are two ways: a Moodle quiz (Chapter [](#sec-moodle){.capitulo}) or a paper exam. The **Printable exam** page (`examen.html`) prepares the second. It opens from the bar at the bottom of the lab (“printable exam”) or from the teachers' page (**Prepare an exam**).
 
-## Qué da {#sec-examen-que-da}
+## What it gives {#sec-examen-que-da}
 
-Un examen del portal trata de **un solo proyecto**, de principio a fin (solo Desfases y, a veces, el detective usan otro), y sale de tres datos: el nivel, la semilla y las partes elegidas. Con ellos, la página escribe tres documentos, que se ven en sus pestañas sobre la vista previa:
+A portal exam is about **a single project**, from start to finish (only Lags and, sometimes, the detective use another), and it comes from three pieces of data: the level, the seed, and the parts chosen. With them, the page writes three documents, which you see in their tabs above the preview:
 
-- **Enunciado**: lo que recibe el alumno, con las tablas en blanco para responder en la propia hoja.
-- **Solución**: todas las cifras, calculadas con el mismo núcleo que el laboratorio, y las redes resueltas.
-- **Rúbrica**: los puntos de cada apartado, cómo se corrige y un ejemplo de error consecuente sacado del propio modelo.
+- **Statement**: what the student receives, with blank tables to answer on the sheet itself.
+- **Solution**: every figure, calculated with the same core as the lab, and the solved networks.
+- **Marking guide**: the marks for each item, how it is marked, and an example of error carried forward taken from the form itself.
 
-Al abrir la página sin un enlace, el portal sortea una semilla, y cada examen nuevo es distinto. Empieza con el nivel Media, un modelo, papel A4, dos partes marcadas, **Tiempos** y **Holguras y caminos críticos**, y la notación del idioma: en español, la española (tᵢ, fᵢ, HT…). Los enlaces de este libro llevan la anglosajona (ES, EF, TF…), y el selector **Notación** de la cabecera cambia de una a otra (sección [-@sec-portal-ajustes]). Debajo de la vista previa, una línea de estado resume lo que se ve; en el examen del congreso del capítulo [](#sec-caso){.capitulo}, «Modelo A · semilla 21 · 9 páginas en A4». Con un ejemplo o con una tabla propia, la línea de estado y los pies dicen su nombre en lugar de la semilla: «Modelo A · tabla del profesor · 4 páginas en A4».
+When you open the page without a link, the portal draws a seed at random, and each new exam is different. It starts with the Medium level, one form, A4 paper, two parts checked, **Times** and **Floats and critical paths**, and the notation of the language: in English, ES, EF, TF…; in Spanish, the Spanish notation (tᵢ, fᵢ, HT…). The links in this book always carry the English notation, and the **Notation** selector in the header switches from one to the other (Section [-@sec-portal-ajustes]). Below the preview, a status line sums up what you see; in the conference exam of Chapter [](#sec-caso){.capitulo}, “Form A · seed 21 · 9 pages on A4”. With an example or with your own table, the status line and the footers give its name instead of the seed: “Form A · teacher's table · 4 pages on A4”.
 
-La semilla no sale en el enunciado: el pie de sus hojas dice solo «Modelo A · Enunciado» y la página. Sí sale en el pie de la solución y de la rúbrica («Modelo A · semilla 21 · Solución»), para que el profesor sepa siempre qué examen tiene delante.
+The seed does not appear in the statement: the footer of its sheets says only “Form A · Statement” and the page. It does appear in the footer of the solution and of the marking guide (“Form A · seed 21 · Solution”), so that the teacher always knows which exam they have in front of them.
 
-![La página del examen con el examen del congreso del capítulo [](#sec-caso){.capitulo}, en tres modelos. A la izquierda, el enlace a este capítulo, el nivel, la semilla, los modelos, la escala, el proyecto y las partes con sus puntos; a la derecha, las pestañas de los tres documentos, los botones y la primera hoja del enunciado. Captura del portal, generada con `figuras/18-capturas.cjs`.](figuras/18-examen.png){#fig-examen-pagina fig-alt="Página Examen imprimible. A la izquierda, bajo la entrada, el enlace «Cómo preparar y corregir un examen, en el capítulo 18 del libro»; después, Nivel Media, Semilla 21, Modelos 3, Escala Sobre 10 y Proyecto Tabla generada con la semilla; debajo, Partes, apartados y puntos, con Del enunciado a la tabla (0,5), Tiempos (1), Holguras y caminos críticos (1, con Holgura de seguridad desmarcada), Construir la red ROY (1), Construir la red PERT (1), sin marcar Mínimo de ficticias, Sucesores de cada suceso ni Detective, Probabilidad (TCL) (3,25, con La otra ruta desmarcada) y Leer una simulación (2,25). A la derecha, las pestañas Enunciado, Solución y Rúbrica, los botones Modelo A, B y C, Imprimir, Imprimir todos los enunciados y Copiar enlace, y la primera hoja: la cabecera con Nombre y apellidos e Identificación, la Parte 1, Del enunciado a la tabla, con el texto del congreso y la tabla de las estimaciones optimista y pesimista."}
+![The exam page with the conference exam of Chapter [](#sec-caso){.capitulo}, in three forms. On the left, the link to this chapter, the level, the seed, the forms, the scale, the project, and the parts with their points; on the right, the tabs of the three documents, the buttons, and the first sheet of the statement. Portal screenshot, generated with `figuras/18-capturas.cjs`.](figuras/18-examen.png){#fig-examen-pagina fig-alt="Printable exam page. On the left, below the introduction, the link “How to prepare and mark an exam, in chapter 18 of the book”; then Level Medium, Seed 21, Forms 3, Scale Out of 10, and Project Table generated from the seed; below, Parts, items and points, with From statement to table (0.5), Times (1), Floats and critical paths (1, with Safety float unchecked), Build the AON network (1), Build the AOA network (1), Fewest dummies, What leaves each event, and Detective unchecked, Probability (CLT) (3.25, with The other route unchecked), and Read a simulation (2.25). On the right, the tabs Statement, Solution, and Marking guide, the buttons Form A, B, and C, Print, Print all statements, and Copy link, and the first sheet: the header with Full name and ID, and Part 1, From statement to table, with the conference text and the table of the optimistic and pessimistic estimates."}
 
-## Elegir las partes {#sec-examen-partes}
+## Choosing the parts {#sec-examen-partes}
 
-La tabla **Partes, apartados y puntos** agrupa las trece partes en cinco grupos. En el examen salen en el orden del recorrido: del enunciado a las redes, el detective, los tiempos y las holguras, la probabilidad y, al final, Desfases. Cada parte se marca con su casilla; las que tienen apartados los enseñan al lado, y un apartado se quita desmarcándolo.
+The **Parts, items and points** table arranges the thirteen parts in five groups. In the exam they appear in the order of the course: from the statement to the networks, the detective, the times and the floats, the probability and, at the end, Lags. Each part is checked with its checkbox; the parts that have items show them alongside, and an item is removed by unchecking it.
 
-| Grupo | Partes y apartados | Capítulos |
+| Group | Parts and items | Chapters |
 |:--|:--|:-:|
-| Lo determinista | **Del enunciado a la tabla** · **Tiempos** (de las actividades, de los sucesos) · **Holguras y caminos críticos** (holguras, holgura de seguridad, actividades y caminos críticos) · **Mínimo de ficticias** · **Sucesores de cada suceso** | 2, 4, 5 y 6 |
-| Construir las redes | **Construir la red ROY** · **Construir la red PERT** | 3 y 4 |
-| Detective | **Detective** | 3 a 6 |
-| Probabilidad y Montecarlo | **Probabilidad (TCL)** (medias y varianzas, camino crítico, μ y σ² del proyecto, z y probabilidad del plazo, plazo de una probabilidad, la otra ruta) · **Leer una simulación** (percentil, probabilidad del plazo, índice de criticidad, preguntas de interpretación) · **Discretas a mano** (combinaciones, E[T], probabilidad del plazo, índice de criticidad) · **Réplicas a mano** (duración de cada réplica, críticas de cada réplica, probabilidad del plazo, índice de criticidad) | 7 a 9 |
-| Precedencias generalizadas | **Desfases** (tiempos y duración, holguras total y libre, actividades y relaciones críticas, clase de cada crítica) | 11 |
+| Deterministic | **From statement to table** · **Times** (activity times, event times) · **Floats and critical paths** (floats, safety float, critical activities and paths) · **Fewest dummies** · **What leaves each event** | 2, 4, 5, and 6 |
+| Build the networks | **Build the AON network** · **Build the AOA network** | 3 and 4 |
+| Detective | **Detective** | 3 to 6 |
+| Probability and Monte Carlo | **Probability (CLT)** (means and variances, critical path, project μ and σ², z and probability of the deadline, deadline for a probability, the other route) · **Read a simulation** (percentile, probability of the deadline, criticality index, interpretation questions) · **Discrete by hand** (combinations, E[T], probability of the deadline, criticality index) · **Replications by hand** (duration of each replication, critical activities of each replication, probability of the deadline, criticality index) | 7 to 9 |
+| Generalised precedences | **Lags** (times and duration, total and free floats, critical activities and relations, class of each critical activity) | 11 |
 
-: Las partes del examen. «La otra ruta», del TCL, empieza desmarcada. {#tbl-examen-partes}
+: The parts of the exam. The CLT's “The other route” starts unchecked. {#tbl-examen-partes}
 
-### Un proyecto encadenado
+### One chained project
 
-Todas las partes trabajan sobre el mismo proyecto, salvo Desfases y, en algunas combinaciones, el detective (ver más abajo), y **ninguna da lo que pide una anterior**. Si el examen pide construir la red PERT, ninguna parte posterior la enseña. Si pide leer el enunciado, la tabla de precedencias no aparece en ninguna otra hoja. El portal busca una semilla con la que valgan todas las partes marcadas a la vez, a partir de la elegida («Buscando un proyecto que valga para todas las partes…»); si no la encuentra, lo dice y propone otra semilla o quitar alguna parte.
+All the parts work on the same project, except Lags and, in some combinations, the detective (see below), and **no part gives what an earlier one asks for**. If the exam asks for the AOA network to be built, no later part shows it. If it asks for the statement to be read, the precedence table does not appear on any other sheet. The portal looks for a seed that works for all the checked parts at once, starting from the one chosen (“Looking for a project that works for every part…”); if it does not find one, it says so and suggests another seed or removing a part.
 
-Algunas combinaciones cambian lo que se pide:
+Some combinations change what is asked:
 
-- **Con el TCL**, los tiempos y las holguras se calculan con las medias tₑ de dos decimales, y las medias y varianzas pasan a ser una parte propia, justo después de la tabla («Probabilidad (TCL): medias y varianzas»). El resto del TCL va después de las holguras.
-- **Tiempos de los sucesos** necesita una red PERT. Si el examen pide construirla, o pide «Del enunciado a la tabla» (una red dada daría la tabla), cada alumno calcula los sucesos **sobre su propia red**, y la página lo avisa. Con «Construir la red PERT»: «cada alumno numera su propia red: sus sucesos se corrigen con su red, examen a examen»; con «Del enunciado a la tabla» y sin construir la red: «cada alumno dibuja y numera la red PERT de su propia tabla». Si no, el enunciado da la red de las reglas de los conjuntos como tabla de arcos o, con «Sucesores de cada suceso», remite a la numeración de esa parte. **Sucesores de cada suceso** sigue la misma regla: sobre la red del alumno, o sobre la de las reglas, dada por lo que llega a cada suceso.
-- **El detective** no puede enseñar la red que otra parte pide construir. Con «Construir la red ROY», los errores van en la red PERT; con «Construir la red PERT», en la red ROY; sin ninguna, se elige en **Red del detective**. Con las dos construcciones (la red con errores daría una de ellas) o con «Del enunciado a la tabla» (daría la tabla), el detective usa otro proyecto, con su propia tabla, y la página lo avisa. Con Tiempos u Holguras en el examen, solo siembra errores de la red: los de cálculo darían esas respuestas. El número de errores sigue el nivel, como en «Ejercicios».
-- **Desfases** tiene su propio generador y su propia tabla (la solución dice de qué semilla sale), y va siempre la última.
+- **With the CLT**, the times and the floats are calculated with the means tₑ to two decimals, and the means and variances become a part of their own, right after the table (“Probability (CLT): means and variances”). The rest of the CLT comes after the floats.
+- **Event times** needs an AOA network. If the exam asks for it to be built, or asks for “From statement to table” (a given network would give away the table), each student calculates the events **on their own network**, and the page warns about it. With “Build the AOA network”: “each student numbers their own network: their events are marked against it, exam by exam”; with “From statement to table” and without building the network: “each student draws and numbers the AOA network of their own table”. Otherwise, the statement gives the network of the set rules as a table of arcs or, with “What leaves each event”, refers to the numbering of that part. **What leaves each event** follows the same rule: on the student's network, or on the one from the rules, given by what arrives at each event.
+- **The detective** cannot show the network that another part asks to be built. With “Build the AON network”, the errors go in the AOA network; with “Build the AOA network”, in the AON network; with neither, it is chosen in **Detective network**. With both constructions (the network with errors would give away one of them) or with “From statement to table” (it would give away the table), the detective uses another project, with its own table, and the page warns about it. With Times or Floats in the exam, it only plants network errors: calculation errors would give away those answers. The number of errors follows the level, as in “Exercises”.
+- **Lags** has its own generator and its own table (the solution says which seed it comes from), and it always goes last.
 
-### Los puntos
+### The marks
 
-El desplegable **Escala** decide sobre cuánto es la nota: **Sobre 10**, el de partida, **Sobre 20** o **Sobre 100**. Al marcar las partes, cada una recibe una **propuesta** de puntos que suma la escala: se reparten según los apartados que quedan marcados, con «Del enunciado a la tabla», el mínimo de ficticias y los sucesores como un apartado, y las dos construcciones y el detective como dos. Dentro de una parte, sus puntos se reparten entre los apartados según el trabajo de cada uno, las columnas que hay que rellenar. Los pasos dependen de la escala: cuartos de punto sobre 10, medios puntos sobre 20 y puntos enteros sobre 100.
+The **Scale** drop-down decides what the grade is out of: **Out of 10**, the default, **Out of 20**, or **Out of 100**. As you check the parts, each one receives a **proposal** of marks that adds up to the scale: they are shared out according to the items that remain checked, with “From statement to table”, the fewest dummies, and what leaves each event counting as one item, and the two constructions and the detective as two. Within a part, its marks are shared among the items according to the work in each one, the columns to be filled in. The steps depend on the scale: quarter marks out of 10, half marks out of 20, and whole marks out of 100.
 
-Cada parte tiene su casilla de puntos, de 0 a la escala y en esos mismos pasos. Si los puntos no suman la escala, la página avisa («Los puntos suman 9,5, no 10. Puedes imprimir igual»), y **Volver a la propuesta** deshace los cambios. Cambiar de escala también vuelve a la propuesta.
+Each part has its own marks box, from 0 to the scale and in those same steps. If the marks do not add up to the scale, the page warns about it (“The points add up to 9.5, not 10. You can still print”), and **Back to the proposal** undoes the changes. Changing the scale also goes back to the proposal.
 
-## El proyecto {#sec-examen-proyecto}
+## The project {#sec-examen-proyecto}
 
-El desplegable **Proyecto** decide de dónde sale el proyecto del modelo A. Hay tres posibilidades.
+The **Project** drop-down decides where the project of Form A comes from. There are three possibilities.
 
-1. **Tabla generada con la semilla**, la opción de partida: el generador de «Ejercicios», con el nivel elegido (tabla -@tbl-ejercicios-niveles).
-2. **Un ejemplo del portal**: Nave almacén, los dos de actividades sin duraciones (trece y catorce), Nueve actividades con duraciones, el Proyecto industrial, Mecánicas del Sureste y los tres de los libros (Klastorin y Hillier y Lieberman). Solo se pueden marcar las partes que permiten sus datos: Nave almacén y los dos de actividades sin duraciones, solo las de estructura (el enunciado, las redes, el detective, el mínimo de ficticias y los sucesores); los que tienen duraciones, también Tiempos y Holguras; los dos de tres tiempos, todas menos «Del enunciado a la tabla», «Leer una simulación» y las discretas; el de duraciones discretas, las dos redes y las discretas a mano. Desfases, con su propia tabla, vale con todos. Con un ejemplo o con una tabla propia, «La otra ruta» del TCL no se puede marcar.
-3. **Tabla propia**: abre el editor **Tu tabla**.
+1. **Table generated from the seed**, the default option: the generator of “Exercises”, with the level chosen (Table -@tbl-ejercicios-niveles).
+2. **One of the portal's examples**: Warehouse, the two with activities and no durations (thirteen and fourteen), Nine activities with durations, the Industrial project, Mecánicas del Sureste, and the three from the textbooks (Klastorin, and Hillier and Lieberman). Only the parts its data allow can be checked: Warehouse and the two with activities and no durations, only the structural ones (the statement, the networks, the detective, the fewest dummies, and what leaves each event); those with durations, Times and Floats as well; the two with three-point estimates, all except “From statement to table”, “Read a simulation”, and the discrete ones; the one with discrete durations, the two networks and the discrete ones by hand. Lags, with its own table, works with all of them. With an example or with your own table, the CLT's “The other route” cannot be checked.
+3. **Your own table**: opens the **Your table** editor.
 
-Con un ejemplo o con la tabla propia, el modelo A es esa tabla, y los demás modelos son tablas generadas (sección [-@sec-examen-modelos]).
+With an example or with your own table, Form A is that table, and the other forms are generated tables (Section [-@sec-examen-modelos]).
 
-### Tu tabla
+### Your table
 
-El editor admite **hasta 16 actividades**, con duraciones enteras de 0 a 99. Si se escriben a, m y b en todas las filas, la duración de cada actividad es su media tₑ y el examen puede llevar el TCL y las réplicas a mano. La tabla se escribe fila a fila o se trae de tres sitios:
+The editor takes **up to 16 activities**, with whole durations from 0 to 99. If a, m, and b are filled in on every row, the duration of each activity is its mean tₑ, and the exam can include the CLT and the replications by hand. The table is typed row by row or brought in from three places:
 
-- **Pegar desde una hoja de cálculo**: actividad, duración y predecesoras, o actividad, a, m, b y predecesoras.
-- **Desde un enlace del laboratorio**: el de una tabla del taller, de «Duraciones inciertas» o de «Desfases» (capítulo [](#sec-taller-pestanas){.capitulo}). Los de Recursos y de Coste–tiempo no se traen.
-- **Abrir .xml de MS Project o ProjectLibre** (capítulo [](#sec-taller-programas){.capitulo}).
+- **Paste from a spreadsheet**: activity, duration, and predecessors, or activity, a, m, b, and predecessors.
+- **From a lab link**: the link of a table from the workshop, from “Uncertain durations”, or from “Lags” (Chapter [](#sec-taller-pestanas){.capitulo}). Links from Resources and Time–cost are not loaded.
+- **Open an MS Project or ProjectLibre .xml** (Chapter [](#sec-taller-programas){.capitulo}).
 
-Al pegar, **Añadir** pone las filas detrás de las que ya hay, como en el taller; si la tabla es la del principio (solo la fila «A», vacía), la sustituye. Si con las nuevas se pasa de 16, entran las primeras y el portal lo avisa. Cargar un enlace o un .xml, en cambio, sustituye la tabla entera, y antes pregunta si tiene datos. Al cargarla, el portal avisa de lo que quita: los nombres de las actividades no salen en el examen, ni los recursos. Una tabla de «Desfases» solo se carga si todas sus relaciones son fin–comienzo sin desfase; si no, el portal dice cuáles sobran. Las partes que la tabla no permite quedan sin poder marcarse, con la razón debajo: «Hace falta a, m y b en la tabla», «Con tabla propia no hay simulación que leer», «Con tabla propia no hay duraciones discretas». También puede faltar el mínimo de ficticias, si no está demostrado cuál es, o una red que no cabe en una hoja con letra de 8 puntos. El TCL tiene sus propias razones: un camino crítico sin incertidumbre, dos caminos que empatan en media y en varianza, o unas críticas que cambian al redondear las medias.
+When you paste, **Add** puts the rows after the ones already there, as in the workshop; if the table is the initial one (only row “A”, empty), it replaces it. If the new ones take it past 16, the first ones go in and the portal warns about it. Loading a link or an .xml, on the other hand, replaces the whole table, and asks first if it has data. On loading, the portal warns about what it removes: activity names are not used in the exam, and neither are resources. A table from “Lags” is only loaded if all its relations are finish-to-start with no lag; if not, the portal says which ones do not fit. The parts that the table does not allow cannot be checked, with the reason below: “Needs a, m and b in the table”, “There is no simulation to read with your own table”, “There are no discrete durations with your own table”. The fewest dummies may also be missing, if which one is the minimum is not proven, or a network that does not fit on a sheet with 8-point type. The CLT has its own reasons: a critical path with no uncertainty, two paths that tie in mean and variance, or critical activities that change when the means are rounded.
 
-Con **Del enunciado a la tabla**, el portal escribe un enunciado para tu tabla con uno de sus contextos y tus duraciones (para el enunciado, ninguna puede ser 0 y, con a, m y b, cada m tiene que ser un entero de 1 en adelante). La jornada del capítulo [](#sec-taller-enunciado){.capitulo}, cargada desde su enlace del taller, sale como un congreso que se organiza en semanas: las precedencias son las tuyas, el texto es del portal. Un enunciado escrito por ti, como el de ese capítulo, no llega al examen.
+With **From statement to table**, the portal writes a statement for your table with one of its contexts and your durations (for the statement, none can be 0 and, with a, m, and b, each m must be a whole number from 1 up). The open day of Chapter [](#sec-taller-enunciado){.capitulo}, loaded from its workshop link, comes out as a conference organized in weeks: the precedences are yours, the text is the portal's. A statement written by you, like the one in that chapter, does not reach the exam.
 
-::: {.callout-note .en-app title="En el portal · Examen imprimible, «Tu tabla»"}
-[Abrir: la jornada como tabla propia, con «Del enunciado a la tabla»](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-pert-times-floats&sd=21&ee=own&et=A,2;B,1,A;C,3,A;D,2,B%20C;E,4,A;F,1,D%20E){.abrir target="_blank"}
+::: {.callout-note .en-app title="In the portal · Printable exam, “Your table”"}
+[Open: the open day as your own table, with “From statement to table”](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-pert-times-floats&sd=21&ee=own&et=A,2;B,1,A;C,3,A;D,2,B%20C;E,4,A;F,1,D%20E){.abrir target="_blank"}
 
-Lee el enunciado que ha escrito el portal y compáralo con la tabla del editor: ¿qué frase da la precedencia de D? Desmarca después «Del enunciado a la tabla» y mira qué cambia en la primera hoja. Prueba también a marcar el TCL: ¿qué tendrías que añadir a la tabla para poder hacerlo?
+Read the statement the portal has written and compare it with the table in the editor: which sentence gives the precedence of D? Then uncheck “From statement to table” and see what changes on the first sheet. Also try checking the CLT: what would you have to add to the table to be able to do it?
 :::
 
-## Varios modelos {#sec-examen-modelos}
+## Several forms {#sec-examen-modelos}
 
-El desplegable **Modelos** va de 1 a 8, con las letras de la A a la H. Todos tienen las mismas partes, los mismos apartados y los mismos puntos, pero cada uno trata de un proyecto distinto. El modelo A sale de la semilla elegida y cada uno de los siguientes de otra, a 7919 de la anterior. Si esa semilla no vale para todas las partes, o su tabla repite la de un modelo anterior, el portal sigue buscando, y la línea de estado lo dice. Con la semilla 21 y tres modelos:
+The **Forms** drop-down goes from 1 to 8, with the letters A to H. All of them have the same parts, the same items, and the same marks, but each one is about a different project. Form A comes from the seed chosen and each of the following ones from another, 7919 above the previous one. If that seed does not work for all the parts, or its table repeats that of an earlier form, the portal keeps searching, and the status line says so. With seed 21 and three forms:
 
-- «Modelo A · semilla 21 · 9 páginas en A4»
-- «Modelo B · semilla 7940 · 9 páginas en A4»
-- «Modelo C · semilla 15859 (usada: 15860) · 9 páginas en A4»
+- “Form A · seed 21 · 9 pages on A4”
+- “Form B · seed 7940 · 9 pages on A4”
+- “Form C · seed 15859 (used: 15860) · 9 pages on A4”
 
-Los botones **Modelo A**, **Modelo B**… cambian el modelo de la vista previa, con sus tres documentos. **Imprimir todos los enunciados** prepara los de todos los modelos, cada uno desde una hoja nueva, y los manda a la vez a la impresora; mientras tanto, enseña el progreso («Preparando los enunciados: 2 de 3 modelos…»). La solución y la rúbrica se imprimen modelo a modelo, con **Imprimir**.
+The **Form A**, **Form B**… buttons change the form in the preview, with its three documents. **Print all statements** prepares those of all the forms, each starting on a new sheet, and sends them to the printer at once; meanwhile, it shows the progress (“Preparing the statements: 2 of 3 forms…”). The solution and the marking guide are printed form by form, with **Print**.
 
-Los modelos tienen el mismo nivel y piden lo mismo, pero no son idénticos en dificultad: un proyecto puede tener dos caminos críticos y otro uno, o una ficticia más. Si eso importa, mira la solución de cada modelo antes de imprimir y cambia la semilla del examen hasta tener unos modelos parecidos.
+The forms have the same level and ask for the same things, but they are not identical in difficulty: one project may have two critical paths and another one, or one more dummy. If that matters, look at the solution of each form before printing and change the exam's seed until you have similar forms.
 
-## Cabecera, extras y papel {#sec-examen-cabecera}
+## Header, extras and paper {#sec-examen-cabecera}
 
-El desplegable **Cabecera, extras y papel** tiene el resto de las opciones.
+The **Header, extras and paper** drop-down holds the rest of the options.
 
-**Cabecera del enunciado.** Asignatura, Convocatoria, Fecha y Duración salen en el recuadro de arriba de la primera hoja: la asignatura en negrita y las otras tres en una línea. **Instrucciones** sustituye al texto de partida («Responde en el propio examen y justifica los resultados. Puedes usar calculadora.»). Entre todos los campos caben 600 caracteres, y un contador lo va diciendo.
+**Statement header.** Course, Session, Date, and Duration appear in the box at the top of the first sheet: the course in bold and the other three on one line. **Instructions** replaces the default text (“Answer on the exam itself and show your working. You may use a calculator.”). All the fields together hold 600 characters, and a counter keeps track.
 
-**Extras del enunciado.** Los tres primeros empiezan marcados:
+**Statement extras.** The first three start checked:
 
-- **Casillas para el nombre y la identificación**: «Nombre y apellidos» e «Identificación», en un recuadro sobre la primera parte.
-- **Tabla de la normal (con probabilidad)**: la tabla de Φ(z), en una hoja al final. Solo sale con el TCL.
-- **Hojas para dibujar**: una rejilla de puntos al final, si alguna parte dibuja o marca sobre una red: las construcciones, el detective o la red PERT propia del alumno. Las dos partes de construir llevan además su propia rejilla.
-- **Enlace y código QR para repasarlo**: empieza desmarcado, y tiene sus riesgos (sección [-@sec-examen-enlaces]).
+- **Boxes for name and ID**: “Full name” and “ID”, in a box above the first part.
+- **Normal table (with probability)**: the table of Φ(z), on a sheet at the end. It only appears with the CLT.
+- **Drawing sheets**: a dot grid at the end, if any part draws or marks on a network: the constructions, the detective, or the student's own AOA network. The two construction parts also have their own grid.
+- **Link and QR code to review it**: starts unchecked, and has its risks (Section [-@sec-examen-enlaces]).
 
-**Papel**: A4 o carta. La vista previa y la cuenta de páginas son las del papel elegido. Una red o una rejilla que no cabe a lo ancho va en su propia página girada, y el pie lo dice: «Gira la hoja para leer esta página». La hoja se imprime en vertical igual que las demás.
+**Paper**: A4 or Letter. The preview and the page count are those of the paper chosen. A network or a grid that does not fit across the width goes on its own rotated page, and the footer says so: “Turn the sheet to read this page”. The sheet is printed in portrait like the others.
 
-## Imprimir {#sec-examen-imprimir}
+## Printing {#sec-examen-imprimir}
 
-1. Elige el documento (Enunciado, Solución o Rúbrica) y el modelo.
-2. Pulsa **Imprimir**, o **Imprimir todos los enunciados**.
-3. En el diálogo del navegador, elige la impresora o **Guardar como PDF**, el mismo papel que en la página, orientación vertical, márgenes **predeterminados** y escala al 100 % (o la predeterminada).
-4. Comprueba en la vista previa del navegador que el número de páginas coincide con el de la línea de estado.
+1. Choose the document (Statement, Solution, or Marking guide) and the form.
+2. Click **Print**, or **Print all statements**.
+3. In the browser's dialog, choose the printer or **Save as PDF**, the same paper as on the page, portrait orientation, **Default** margins, and 100% scale (or the default).
+4. Check in the browser's print preview that the number of pages matches the one in the status line.
 
-Solo se imprimen las hojas del documento: los controles y la cabecera de la página no salen.
+Only the sheets of the document are printed: the controls and the page header do not appear.
 
-::: {.callout-caution .ojo title="Ojo: el pie del navegador"}
-La dirección de la página lleva la semilla, y con ella la solución. Por eso el examen pide al navegador una página sin márgenes (los suyos van dentro de la hoja), donde el navegador no tiene sitio para su encabezado y su pie con la fecha y la dirección. Si cambias los márgenes en el diálogo de impresión y marcas **Encabezados y pies de página**, la dirección saldrá impresa en cada hoja. Deja los márgenes predeterminados.
+::: {.callout-caution .ojo title="Watch out: the browser's footer"}
+The page's address carries the seed, and with it the solution. That is why the exam asks the browser for a page with no margins (its own margins are inside the sheet), where the browser has no room for its header and its footer with the date and the address. If you change the margins in the print dialog and check **Headers and footers**, the address will be printed on every sheet. Leave the margins at their default.
 :::
 
-En la vista previa, cada red del documento tiene su botón **Exportar**: en el enunciado, la red tal como la ve el alumno (la del detective, con sus errores, o la de Desfases); en la solución, resuelta. La rúbrica no lleva redes. Exporta en SVG, PNG o TikZ, por si quieres llevarla a un examen propio en LaTeX o a unas transparencias de la corrección (sección [-@sec-portal-exportar]). El botón no se imprime.
+In the preview, each network in the document has its own **Export** button: in the statement, the network as the student sees it (the detective's, with its errors, or the Lags one); in the solution, solved. The marking guide has no networks. It exports in SVG, PNG, or TikZ, in case you want to take it to an exam of your own in LaTeX or to slides for going over the marking (Section [-@sec-portal-exportar]). The button is not printed.
 
-## Dos enlaces {#sec-examen-enlaces}
+## Two links {#sec-examen-enlaces}
 
-**Copiar enlace** copia la dirección de la página, con todo lo elegido: idioma y notación, nivel, semilla, partes, apartados, escala y puntos, proyecto o tabla propia, modelos, cabecera, extras, papel, y el documento y el modelo que se ven. Es para el profesorado: abre el mismo examen, con sus soluciones, en cualquier navegador y en cualquier momento. Sirve para guardar un examen ya puesto o para pasárselo a un compañero de la asignatura. Lo que no guarda es el portal de hoy: si algún día cambia el generador, la misma semilla dará otro proyecto. Para el archivo de la asignatura, guarda también los PDF.
+**Copy link** copies the page's address, with everything chosen: language and notation, level, seed, parts, items, scale and marks, project or own table, forms, header, extras, paper, and the document and form on screen. It is for teachers: it opens the same exam, with its solutions, in any browser and at any time. It is useful for keeping an exam that has already been set or for passing it on to a colleague on the course. What it does not keep is today's portal: if the generator ever changes, the same seed will give another project. For the course records, keep the PDFs too.
 
-**El enlace del alumno** es otra cosa. Con **Enlace y código QR para repasarlo** marcado, el enunciado lleva, tras la última parte y antes de la tabla de la normal y las hojas para dibujar, este texto, el enlace escrito y su código QR: «Después del examen, repasa este mismo proyecto en el laboratorio, con la solución paso a paso». El enlace abre el proyecto del modelo en el laboratorio: en «Ejercicios», con la misma semilla, en los tipos Cálculo, Probabilidad (TCL) o Montecarlo según las partes; con un ejemplo, en la ruta guiada o en «Duraciones inciertas»; con la tabla propia, en la ruta guiada, o en «Duraciones inciertas» si lleva a, m y b. Si el enlace de la tabla no cabe en un código QR, el enunciado lleva solo el enlace escrito, y la página lo avisa. Con Desfases, el enunciado lleva un segundo enlace a esa parte. Con la tabla propia y «Del enunciado a la tabla», el enlace llevaría la tabla, así que va en la solución y no en el enunciado.
+**The student's link** is something else. With **Link and QR code to review it** checked, the statement carries, after the last part and before the normal table and the drawing sheets, this text, the written link, and its QR code: “After the exam, review this same project in the lab, with the step-by-step solution”. The link opens the form's project in the lab: in “Exercises”, with the same seed, in the Calculation, Probability (CLT), or Monte Carlo types depending on the parts; with an example, in the guided tour or in “Uncertain durations”; with your own table, in the guided tour, or in “Uncertain durations” if it has a, m, and b. If the table's link does not fit in a QR code, the statement only carries the written link, and the page warns about it. With Lags, the statement carries a second link to that part. With your own table and “From statement to table”, the link would carry the table, so it goes in the solution and not in the statement.
 
-::: {.callout-caution .ojo title="Ojo: el QR lleva la solución"}
-- El enlace del QR lleva la semilla, y con ella **la solución paso a paso**. Un móvil en el aula basta para leerlo. Por eso empieza desmarcado.
-- Márcalo solo si el examen se hace sin móviles o si el enunciado se entrega después, para repasar. Una forma sencilla: imprime el examen sin el QR y, para la revisión, imprime otra vez el enunciado con él.
-- **Copiar enlace** tampoco es para el alumnado: abre el examen con la solución y la rúbrica a un clic.
+::: {.callout-caution .ojo title="Watch out: the QR code carries the solution"}
+- The QR code's link carries the seed, and with it **the step-by-step solution**. A phone in the classroom is enough to read it. That is why it starts unchecked.
+- Check it only if the exam is taken without phones or if the statement is handed out afterward, for review. A simple way: print the exam without the QR code and, for the review, print the statement again with it.
+- **Copy link** is not for students either: it opens the exam with the solution and the marking guide one click away.
 :::
 
-::: {.callout-note .en-app title="En el portal · Examen imprimible, «El congreso, en tres modelos»"}
-[Abrir: el enunciado](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3){.abrir target="_blank"}
-[Abrir: la solución](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3&dv=o){.abrir target="_blank"}
-[Abrir: la rúbrica](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3&dv=r){.abrir target="_blank"}
+::: {.callout-note .en-app title="In the portal · Printable exam, “The conference, in three forms”"}
+[Open: the statement](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3){.abrir target="_blank"}
+[Open: the solution](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3&dv=o){.abrir target="_blank"}
+[Open: the marking guide](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3&dv=r){.abrir target="_blank"}
 
-Es el examen del congreso del capítulo [](#sec-caso-practica){.capitulo}, ahora en tres modelos. Compara la primera hoja de los modelos A y B: ¿cuántas actividades tiene cada uno? Mira después sus caminos críticos en la solución. Por último, abre **Cabecera, extras y papel**, marca **Enlace y código QR para repasarlo** y busca en qué hoja aparece y adónde lleva.
+This is the conference exam of Chapter [](#sec-caso-practica){.capitulo}, now in three forms. Compare the first sheet of Forms A and B: how many activities does each one have? Then look at their critical paths in the solution. Finally, open **Header, extras and paper**, check **Link and QR code to review it**, and find on which sheet it appears and where it leads.
 :::
 
-## Corregir con la rúbrica {#sec-examen-corregir}
+## Marking with the marking guide {#sec-examen-corregir}
 
-La rúbrica de cada modelo empieza con dos reglas generales: cómo se reparten los puntos y qué es el **error consecuente**: «un valor que usa un dato equivocado del propio alumno, pero está bien calculado con ese dato, cuenta como bueno». Después, parte a parte y apartado a apartado, da sus puntos, el criterio y, debajo, los números: cuánto vale cada casilla, cada actividad, cada suceso o cada error (figura -@fig-examen-rubrica). En las partes de cálculo, un recuadro trae un **ejemplo de este modelo**: un error sembrado en una casilla y las casillas que, por arrastrarlo, se dan por buenas.
+The marking guide of each form starts with two general rules: how the marks are shared out and what **error carried forward** is: “a value that uses a wrong figure of the student's own, but is correctly worked out from it, counts as right”. Then, part by part and item by item, it gives the marks, the criterion and, below, the numbers: what each cell, each activity, each event, or each error is worth (Figure -@fig-examen-rubrica). In the calculation parts, a box gives an **Example from this form**: an error planted in a cell and the cells that, by carrying it forward, count as right.
 
-![La segunda hoja de la rúbrica del modelo A del congreso: los apartados de Tiempos y de Holguras y caminos críticos, con su criterio, lo que vale cada casilla y el ejemplo de error consecuente del modelo. Captura del portal, generada con `figuras/18-capturas.cjs`.](figuras/18-rubrica.png){#fig-examen-rubrica fig-alt="Hoja de la rúbrica. Parte 5, Tiempos (1 punto): Tiempos de las actividades (0,5 puntos), celda a celda con error consecuente, cada casilla vale aproximadamente 0,012 (0,5 entre 41 casillas); Tiempos de los sucesos (0,5 puntos), con la red PERT del alumno, 30 casillas con la red de referencia. Recuadro: Ejemplo de este modelo: si el alumno escribe 22,5 en EF de F (lo correcto es 21,5) y sigue bien con sus datos, se dan por buenas, con error consecuente: ES de G, EF de G, TF de G, FF de G. Parte 6, Holguras y caminos críticos (1 punto): Holguras (0,75 puntos), cada casilla vale 0,025 (0,75 entre 30 casillas); Actividades y caminos críticos (0,25 puntos)."}
+![The second sheet of the marking guide of Form A of the conference: the items of Times and of Floats and critical paths, with their criterion, what each cell is worth, and the form's example of error carried forward. Portal screenshot, generated with `figuras/18-capturas.cjs`.](figuras/18-rubrica.png){#fig-examen-rubrica fig-alt="Sheet of the marking guide. Part 5, Times (1 point): Activity times (0.5 points), cell by cell with errors carried forward, each cell is worth about 0.012 (0.5 over 41 cells); Event times (0.5 points), with the student's AOA network, 30 cells with the reference network. Box: Example from this form: if the student writes 22.5 in EF of F (the right value is 21.5) and carries on correctly with their own figures, these count as right with error carried forward: ES of G, EF of G, TF of G, FF of G. Part 6, Floats and critical paths (1 point): Floats (0.75 points), each cell is worth 0.025 (0.75 over 30 cells); Critical activities and paths (0.25 points)."}
 
-**El ejemplo del congreso.** En el modelo A, F empieza en 8,33 y dura 13,17 semanas, así que EF(F) = 21,5. Un alumno suma mal y escribe 22,5. A partir de ahí sigue bien con su dato:
+**The conference example.** In Form A, F starts at 8.33 and lasts 13.17 weeks, so EF(F) = 21.5. A student adds wrongly and writes 22.5. From there on, they carry on correctly with their own figure:
 
-1. G espera a E y a F: ES(G) = máx(16,33; 22,5) = 22,5, y EF(G) = 22,5 + 5,67 = 28,17.
-2. La duración no cambia: I y J siguen acabando en 29,5. Hacia atrás, nada cambia tampoco: LS(G) = 23,83.
-3. Las holguras de G: TF(G) = 23,83 − 22,5 = 1,33 y FF(G) = 29,5 − 28,17 = 1,33 (G es una actividad final). La solución dice 2,33 en las dos.
+1. G waits for E and F: ES(G) = max(16.33, 22.5) = 22.5, and EF(G) = 22.5 + 5.67 = 28.17.
+2. The duration does not change: I and J still finish at 29.5. In the backward pass, nothing changes either: LS(G) = 23.83.
+3. The floats of G: TF(G) = 23.83 − 22.5 = 1.33 and FF(G) = 29.5 − 28.17 = 1.33 (G is a final activity). The solution says 2.33 for both.
 
-Corregido contra la solución, el alumno tendría mal cinco casillas. Con la rúbrica, tiene mal **una**, EF(F), donde empezó el error; ES(G), EF(G), TF(G) y FF(G) cuentan como buenas, porque salen bien de sus números. Es lo mismo que hace «Ejercicios» (capítulo [](#sec-ejercicios-corregir){.capitulo}), pero hecho a mano: para cada casilla que no coincide con la solución, rehaz la cuenta con los datos que escribió el alumno en la misma hoja.
+Marked against the solution, the student would have five cells wrong. With the marking guide, they have **one** wrong, EF(F), where the error started; ES(G), EF(G), TF(G), and FF(G) count as right, because they follow correctly from their figures. It is what “Exercises” does (Chapter [](#sec-ejercicios-corregir){.capitulo}), but done by hand: for each cell that does not match the solution, redo the calculation with the figures the student wrote on the same sheet.
 
-Tres consejos para la corrección:
+Three tips for marking:
 
-- **Corrige por apartados, no por hojas.** Con la tabla de la solución al lado, marca primero las casillas que coinciden; después, en las que no coinciden, busca la primera de cada cadena y comprueba las demás con los números del alumno.
-- **Cuenta casillas, y redondea al final.** Una casilla puede valer 0,012 puntos. Cuenta las incorrectas de cada apartado, multiplica por lo que vale cada una y redondea la nota del examen, no la de cada casilla.
-- **Mira los criterios que no son de casillas.** La red ROY se puntúa con una fórmula (aciertos menos arcos falsos, entre las precedencias y las uniones con Inicio y Fin); la red PERT, entera con el mínimo de ficticias, y cada ficticia de más resta un 5 %, hasta un 20 %; el detective da cada error entero o la mitad, y resta la mitad por cada falsa alarma. El TCL admite ±0,01 por actividad sumada y, para el 95 %, z = 1,64, 1,645 o 1,65; la lectura de la simulación, ± una clase del histograma o ±0,05. La rúbrica de cada modelo da las cifras exactas.
+- **Mark by items, not by sheets.** With the solution table alongside, first check the cells that match; then, among those that do not, find the first one in each chain and check the rest with the student's figures.
+- **Count cells, and round at the end.** A cell may be worth 0.012 marks. Count the incorrect ones in each item, multiply by what each one is worth, and round the grade of the exam, not that of each cell.
+- **Look at the criteria that are not about cells.** The AON network is marked with a formula (hits minus false arcs, over the precedences and the links with Start and End); the AOA network, as a whole with the fewest dummies, and each extra dummy loses 5%, up to 20%; the detective gives each error in full or half, and takes away half for each false alarm. The CLT accepts ±0.01 per activity added and, for 95%, z = 1.64, 1.645, or 1.65; the reading of the simulation, ± one histogram class or ±0.05. The marking guide of each form gives the exact figures.
 
-::: {.callout-caution .ojo title="Ojo: el papel y Moodle no corrigen igual"}
-En las series de Moodle, un error temprano se paga en todas las preguntas que dependen de él, porque Moodle corrige cada hueco contra la solución (capítulo [](#sec-moodle-series){.capitulo}). La rúbrica del examen, en cambio, aplica el error consecuente. Si una asignatura usa las dos cosas, conviene decírselo al alumnado: el mismo error no cuesta lo mismo en un cuestionario que en el papel.
+::: {.callout-caution .ojo title="Watch out: paper and Moodle do not mark the same way"}
+In Moodle series, an early error is paid for in every question that depends on it, because Moodle marks each blank against the solution (Chapter [](#sec-moodle-series){.capitulo}). The exam's marking guide, on the other hand, applies error carried forward. If a course uses both, it is worth telling the students: the same error does not cost the same in a quiz as on paper.
 :::
 
-## Resumen {.unnumbered #resumen}
+## Summary {.unnumbered #resumen}
 
-- `examen.html` genera, con una semilla, un examen en papel sobre un solo proyecto: el enunciado, la solución y la rúbrica.
-- Se eligen hasta trece partes, con sus apartados y sus puntos. Ninguna parte da lo que pide otra anterior, y los puntos propuestos suman la escala elegida (10, 20 o 100).
-- El proyecto del modelo A puede ser una tabla generada, un ejemplo del portal o una tabla propia de hasta 16 actividades. Hasta ocho modelos, cada uno con su proyecto.
-- El enunciado no lleva la semilla. El enlace y el QR para repasar sí, y con ella la solución: empiezan desmarcados.
-- La rúbrica aplica el error consecuente: cada error se penaliza una vez, en la casilla donde empieza.
+- `examen.html` generates, from a seed, a paper exam on a single project: the statement, the solution, and the marking guide.
+- You choose up to thirteen parts, with their items and their marks. No part gives what an earlier one asks for, and the proposed marks add up to the scale chosen (10, 20, or 100).
+- The project of Form A can be a generated table, one of the portal's examples, or your own table of up to 16 activities. Up to eight forms, each with its own project.
+- The statement does not carry the seed. The review link and QR code do, and with it the solution: they start unchecked.
+- The marking guide applies error carried forward: each error is penalized once, in the cell where it starts.
 
-**Puedes seguir cuando** sepas preparar un examen con tres modelos y tu propia cabecera, imprimir sus enunciados sin que la hoja lleve la dirección, y explicar con la rúbrica por qué un alumno que se equivoca en una sola suma pierde una casilla y no cinco.
+**You can move on when** you can prepare an exam with three forms and your own header, print its statements without the sheet carrying the address, and explain with the marking guide why a student who makes a mistake in a single addition loses one cell and not five.
 
-::: {.callout-note .mas-portal title="Más en el portal"}
-- **Desfases en el examen:** la parte **Desfases** lleva su propia tabla generada, con relaciones de los cuatro tipos (no siempre salen todas) y la clase de cada crítica (capítulo [](#sec-desfases-clases){.capitulo}). [Abrir: un examen solo con Desfases](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=lag&sd=21){target="_blank"}.
-- **En inglés:** el selector **Idioma** de la cabecera escribe el examen entero en inglés, con la misma semilla y el mismo proyecto; **Notación** cambia las siglas de las tablas.
-- **La página del profesorado** (`profesorado.html`) enlaza con el examen y con los bancos de Moodle, y propone un guion de dos clases con el laboratorio.
+::: {.callout-note .mas-portal title="More in the portal"}
+- **Lags in the exam:** the **Lags** part has its own generated table, with relations of the four types (not all of them always appear) and the class of each critical activity (Chapter [](#sec-desfases-clases){.capitulo}). [Open: an exam with Lags only](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=lag&sd=21){target="_blank"}.
+- **In Spanish:** the **Language** selector in the header writes the whole exam in Spanish, with the same seed and the same project; **Notation** changes the abbreviations in the tables.
+- **The teachers' page** (`profesorado.html`) links to the exam and to the Moodle banks, and proposes a plan for two classes with the lab.
 :::

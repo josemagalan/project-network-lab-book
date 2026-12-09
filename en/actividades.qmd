@@ -19,7 +19,7 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [Example 2.4](02-enunciado.qmd#ejemplo-enunciado-mudanza-depurar) | The lab move's redundancy | [2.4](02-enunciado.qmd#sec-enunciado-validar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 2.6](02-enunciado.qmd#ejercicio-enunciado-electrona) | Electrona | [2.6](02-enunciado.qmd#sec-enunciado-ampliaciones) | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 | [Example 10.1](10-caso.qmd#ejemplo-caso-tabla) | Electrona, sentence by sentence | [10.1](10-caso.qmd#sec-caso-tabla) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](16-taller.qmd#sec-taller-enunciado) | «La jornada como enunciado propio» | [16.3](16-taller.qmd#sec-taller-enunciado) |  |
+| [In the portal](16-taller.qmd#sec-taller-enunciado) | “The open day as your own statement” | [16.3](16-taller.qmd#sec-taller-enunciado) |  |
 
 ### Guided tour {.unnumbered #h-route}
 
@@ -55,8 +55,8 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [Example 6.4](06-holguras.qmd#ejemplo-holguras-retrasos) | What if C takes longer? | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [In the portal](06-holguras.qmd#sec-holguras-retrasos) | “Floats” | [6.4](06-holguras.qmd#sec-holguras-retrasos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Example 6.6](06-holguras.qmd#ejemplo-holguras-sucesos) | The floats of “Nine activities with durations” | [6.6](06-holguras.qmd#sec-holguras-sucesos) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [In the portal](15-portal.qmd#sec-portal-ajustes) | «Las dos notaciones» | [15.3](15-portal.qmd#sec-portal-ajustes) |  |
-| [In the portal](15-portal.qmd#sec-portal-reproductor) | «Un error a propósito» | [15.4](15-portal.qmd#sec-portal-reproductor) |  |
+| [In the portal](15-portal.qmd#sec-portal-ajustes) | “The two notations” | [15.3](15-portal.qmd#sec-portal-ajustes) |  |
+| [In the portal](15-portal.qmd#sec-portal-reproductor) | “A deliberate mistake” | [15.4](15-portal.qmd#sec-portal-reproductor) |  |
 
 ### Workshop {.unnumbered #h-work}
 
@@ -73,9 +73,9 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [Example 6.5](06-holguras.qmd#ejemplo-holguras-cuatro) | A smaller independent float | [6.5](06-holguras.qmd#sec-holguras-cuatro) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Example 10.2](10-caso.qmd#ejemplo-caso-redes) | The rules in Electrona | [10.2](10-caso.qmd#sec-caso-redes) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Example 10.3](10-caso.qmd#ejemplo-caso-fechas) | What if making X takes 10 days? | [10.3](10-caso.qmd#sec-caso-fechas) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) |  |
-| [In the portal](16-taller.qmd#sec-taller-pestanas) | «Partir del taller» | [16.2](16-taller.qmd#sec-taller-pestanas) |  |
-| [In the portal](16-taller.qmd#sec-taller-programas) | «Ida y vuelta en XML» | [16.5](16-taller.qmd#sec-taller-programas) |  |
+| [In the portal](16-taller.qmd#sec-taller-taller) | “The open day in the workshop” | [16.1](16-taller.qmd#sec-taller-taller) |  |
+| [In the portal](16-taller.qmd#sec-taller-pestanas) | “Start from the workshop” | [16.2](16-taller.qmd#sec-taller-pestanas) |  |
+| [In the portal](16-taller.qmd#sec-taller-programas) | “A round trip in XML” | [16.5](16-taller.qmd#sec-taller-programas) |  |
 
 ### Extensions {.unnumbered #h-ext}
 
@@ -100,18 +100,18 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [In the portal](12-coste-tiempo.qmd#sec-coste-indirectos) | “Time–cost” | [12.4](12-coste-tiempo.qmd#sec-coste-indirectos) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Example 12.5](12-coste-tiempo.qmd#ejemplo-coste-rf) | The rule stays above | [12.5](12-coste-tiempo.qmd#sec-coste-optimo) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Example 12.6](12-coste-tiempo.qmd#ejemplo-coste-atajo) | The shortcut in Mecánicas | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | El perfil de Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, paso a paso | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un solo técnico | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Colchones en Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](13-recursos.qmd#sec-recursos-colchones) | «Recursos» | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona con una máquina | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
+| [Example 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | The profile of Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, step by step | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Moving without lowering the peak | [13.2](13-recursos.qmd#sec-recursos-nivelar) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Six workers | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Five workers | [13.3](13-recursos.qmd#sec-recursos-limitados) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | A single technician | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Buffers in Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](13-recursos.qmd#sec-recursos-colchones) | “Resources” | [13.4](13-recursos.qmd#sec-recursos-colchones) | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.5](13-recursos.qmd#ejemplo-recursos-294) | Better than Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin cannot go below 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparing rules with five workers | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona with one machine | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 
 ### Uncertain durations {.unnumbered #h-unc}
 
@@ -161,9 +161,9 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [Exercise 8.3](08-tcl.qmd#ejercicio-tcl-fusion) | Paths in parallel | [8.3](08-tcl.qmd#sec-tcl-fusion) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 9.1](09-montecarlo.qmd#ejercicio-mc-simular) | Replications and combinations by hand | [9.1](09-montecarlo.qmd#sec-mc-simular) | [[B]{.corto}]{.nivel .basico .solo-corto} |
 | [Exercise 9.5](09-montecarlo.qmd#ejercicio-mc-crucialidad) | Reading the indices | [9.5](09-montecarlo.qmd#sec-mc-crucialidad) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](17-ejercicios.qmd#sec-ejercicios-generar) | «Un proyecto, varios ejercicios» | [17.1](17-ejercicios.qmd#sec-ejercicios-generar) |  |
-| [In the portal](17-ejercicios.qmd#sec-ejercicios-corregir) | «Un error, una casilla» | [17.4](17-ejercicios.qmd#sec-ejercicios-corregir) |  |
-| [In the portal](17-ejercicios.qmd#sec-ejercicios-asignatura) | «El proyecto como enunciado» | [17.5](17-ejercicios.qmd#sec-ejercicios-asignatura) |  |
+| [In the portal](17-ejercicios.qmd#sec-ejercicios-generar) | “One project, several exercises” | [17.1](17-ejercicios.qmd#sec-ejercicios-generar) |  |
+| [In the portal](17-ejercicios.qmd#sec-ejercicios-corregir) | “One error, one cell” | [17.4](17-ejercicios.qmd#sec-ejercicios-corregir) |  |
+| [In the portal](17-ejercicios.qmd#sec-ejercicios-asignatura) | “The project as a statement” | [17.5](17-ejercicios.qmd#sec-ejercicios-asignatura) |  |
 
 ### Printable exam {.unnumbered #h-examen}
 
@@ -172,8 +172,8 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | Activity | Title | Section | Level |
 |---|---|:-:|:-:|
 | [Exercise 10.8](10-caso.qmd#ejercicio-caso-practica) | The conference, from start to finish | [10.8](10-caso.qmd#sec-caso-practica) | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](18-examen.qmd#sec-examen-proyecto) | «Tu tabla» | [18.3](18-examen.qmd#sec-examen-proyecto) |  |
-| [In the portal](18-examen.qmd#sec-examen-enlaces) | «El congreso, en tres modelos» | [18.7](18-examen.qmd#sec-examen-enlaces) |  |
+| [In the portal](18-examen.qmd#sec-examen-proyecto) | “Your table” | [18.3](18-examen.qmd#sec-examen-proyecto) |  |
+| [In the portal](18-examen.qmd#sec-examen-enlaces) | “The conference, in three forms” | [18.7](18-examen.qmd#sec-examen-enlaces) |  |
 
 ### Question banks for Moodle {.unnumbered #h-moodle}
 
@@ -181,7 +181,7 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 
 | Activity | Title | Section | Level |
 |---|---|:-:|:-:|
-| [In the portal](19-moodle.qmd#sec-moodle-generar) | «Vista previa» | [19.2](19-moodle.qmd#sec-moodle-generar) |  |
+| [In the portal](19-moodle.qmd#sec-moodle-generar) | “Preview” | [19.2](19-moodle.qmd#sec-moodle-generar) |  |
 
 ### For teachers {.unnumbered #h-profesorado}
 
@@ -190,7 +190,7 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | Activity | Title | Section | Level |
 |---|---|:-:|:-:|
 | [In the portal](20-asignatura.qmd#sec-asignatura-itinerarios) | Free exploration | [20.3](20-asignatura.qmd#sec-asignatura-itinerarios) |  |
-| [In the portal](20-asignatura.qmd#sec-asignatura-sesion) | «Dos clases con el laboratorio» | [20.5](20-asignatura.qmd#sec-asignatura-sesion) |  |
+| [In the portal](20-asignatura.qmd#sec-asignatura-sesion) | “Two classes with the lab” | [20.5](20-asignatura.qmd#sec-asignatura-sesion) |  |
 
 ## By chapter {.unnumbered #por-capitulo}
 
@@ -405,75 +405,75 @@ Here are all the activity boxes in the book. The **reproducible examples** open 
 | [Exercise 12.6](12-coste-tiempo.qmd#ejercicio-coste-atajo) | A shortcut that fails | [12.6](12-coste-tiempo.qmd#sec-coste-mas) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
 | [Exercise 12.7](12-coste-tiempo.qmd#ejercicio-coste-electrona) | Electrona with costs | [12.7](12-coste-tiempo.qmd#sec-coste-ampliaciones) | — | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 
-### 13. Recursos {.unnumbered #a-cap-13}
+### 13. Resources {.unnumbered #a-cap-13}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [Example 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | El perfil de Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 13.1](13-recursos.qmd#ejercicio-recursos-tardio) | El perfil tardío | [13.1](13-recursos.qmd#sec-recursos-perfil) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, paso a paso | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Mover sin bajar el pico | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Seis operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Cinco operarios | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | Un solo técnico | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Colchones en Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [In the portal](13-recursos.qmd#sec-recursos-colchones) | «Recursos» | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Example 13.5](13-recursos.qmd#ejemplo-recursos-294) | Mejor que Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin no baja de 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Example 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparar reglas con cinco operarios | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 13.6](13-recursos.qmd#ejercicio-recursos-atras) | ¿Mejor hacia atrás? | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
-| [Exercise 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona con una máquina | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | Extensions | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
+| [Example 13.1](13-recursos.qmd#ejemplo-recursos-perfil) | The profile of Mecánicas | [13.1](13-recursos.qmd#sec-recursos-perfil) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 13.1](13-recursos.qmd#ejercicio-recursos-tardio) | The late profile | [13.1](13-recursos.qmd#sec-recursos-perfil) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.2](13-recursos.qmd#ejemplo-recursos-burgess) | Burgess, step by step | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 13.2](13-recursos.qmd#ejercicio-recursos-mover) | Moving without lowering the peak | [13.2](13-recursos.qmd#sec-recursos-nivelar) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.3](13-recursos.qmd#ejemplo-recursos-paralelo) | Six workers | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 13.3](13-recursos.qmd#ejercicio-recursos-cinco) | Five workers | [13.3](13-recursos.qmd#sec-recursos-limitados) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.4](13-recursos.qmd#ejemplo-recursos-colchones) | A single technician | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 13.4](13-recursos.qmd#ejercicio-recursos-colchones) | Buffers in Mecánicas | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [In the portal](13-recursos.qmd#sec-recursos-colchones) | “Resources” | [13.4](13-recursos.qmd#sec-recursos-colchones) | Extensions | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Example 13.5](13-recursos.qmd#ejemplo-recursos-294) | Better than Burgess | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 13.5](13-recursos.qmd#ejercicio-recursos-k81) | Klastorin cannot go below 16 | [13.5](13-recursos.qmd#sec-recursos-nivelar-a) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Example 13.6](13-recursos.qmd#ejemplo-recursos-reglas) | Comparing rules with five workers | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | Extensions | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 13.6](13-recursos.qmd#ejercicio-recursos-atras) | Better backward? | [13.6](13-recursos.qmd#sec-recursos-limitados-a) | — | [[A]{.corto}]{.nivel .avanzado .solo-corto} |
+| [Exercise 13.8](13-recursos.qmd#ejercicio-recursos-electrona) | Electrona with one machine | [13.8](13-recursos.qmd#sec-recursos-ampliaciones) | Extensions | [[+]{.corto}]{.nivel .saber-mas .solo-corto} |
 
-### 14. Recapitulación {.unnumbered #a-cap-14}
-
-| Activity | Title | Section | Tab | Level |
-|---|---|:-:|---|:-:|
-| [Exercise 14.1](14-recapitulacion.qmd#ejercicio-recap-informe) | Un informe incompleto | [14.1](14-recapitulacion.qmd#sec-recap-preguntas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 14.2](14-recapitulacion.qmd#ejercicio-recap-redes) | Un solape en las dos redes | [14.2](14-recapitulacion.qmd#sec-recap-redes) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 14.3](14-recapitulacion.qmd#ejercicio-recap-afirmaciones) | ¿Cuándo es verdad? | [14.3](14-recapitulacion.qmd#sec-recap-estocastico) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 14.4](14-recapitulacion.qmd#ejercicio-recap-errores) | Una solución con errores | [14.4](14-recapitulacion.qmd#sec-recap-errores) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-| [Exercise 14.5](14-recapitulacion.qmd#ejercicio-recap-sintesis) | El informe de Electrona, otra vez | [14.5](14-recapitulacion.qmd#sec-recap-receta) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
-
-### 15. Un recorrido por el portal {.unnumbered #a-cap-15}
+### 14. Recap {.unnumbered #a-cap-14}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [In the portal](15-portal.qmd#sec-portal-ajustes) | «Las dos notaciones» | [15.3](15-portal.qmd#sec-portal-ajustes) | Guided tour |  |
-| [In the portal](15-portal.qmd#sec-portal-reproductor) | «Un error a propósito» | [15.4](15-portal.qmd#sec-portal-reproductor) | Guided tour |  |
+| [Exercise 14.1](14-recapitulacion.qmd#ejercicio-recap-informe) | An incomplete report | [14.1](14-recapitulacion.qmd#sec-recap-preguntas) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 14.2](14-recapitulacion.qmd#ejercicio-recap-redes) | An overlap in both networks | [14.2](14-recapitulacion.qmd#sec-recap-redes) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 14.3](14-recapitulacion.qmd#ejercicio-recap-afirmaciones) | When is it true? | [14.3](14-recapitulacion.qmd#sec-recap-estocastico) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 14.4](14-recapitulacion.qmd#ejercicio-recap-errores) | A solution with mistakes | [14.4](14-recapitulacion.qmd#sec-recap-errores) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
+| [Exercise 14.5](14-recapitulacion.qmd#ejercicio-recap-sintesis) | The Electrona report, again | [14.5](14-recapitulacion.qmd#sec-recap-receta) | — | [[B]{.corto}]{.nivel .basico .solo-corto} |
 
-### 16. Trabajar con tu propia red {.unnumbered #a-cap-16}
-
-| Activity | Title | Section | Tab | Level |
-|---|---|:-:|---|:-:|
-| [In the portal](16-taller.qmd#sec-taller-taller) | «La jornada en el taller» | [16.1](16-taller.qmd#sec-taller-taller) | Workshop |  |
-| [In the portal](16-taller.qmd#sec-taller-pestanas) | «Partir del taller» | [16.2](16-taller.qmd#sec-taller-pestanas) | Workshop |  |
-| [In the portal](16-taller.qmd#sec-taller-enunciado) | «La jornada como enunciado propio» | [16.3](16-taller.qmd#sec-taller-enunciado) | From statement to table |  |
-| [In the portal](16-taller.qmd#sec-taller-programas) | «Ida y vuelta en XML» | [16.5](16-taller.qmd#sec-taller-programas) | Workshop |  |
-
-### 17. Los ejercicios del portal {.unnumbered #a-cap-17}
+### 15. A tour of the portal {.unnumbered #a-cap-15}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [In the portal](17-ejercicios.qmd#sec-ejercicios-generar) | «Un proyecto, varios ejercicios» | [17.1](17-ejercicios.qmd#sec-ejercicios-generar) | Exercises |  |
-| [In the portal](17-ejercicios.qmd#sec-ejercicios-corregir) | «Un error, una casilla» | [17.4](17-ejercicios.qmd#sec-ejercicios-corregir) | Exercises |  |
-| [In the portal](17-ejercicios.qmd#sec-ejercicios-asignatura) | «El proyecto como enunciado» | [17.5](17-ejercicios.qmd#sec-ejercicios-asignatura) | Exercises |  |
+| [In the portal](15-portal.qmd#sec-portal-ajustes) | “The two notations” | [15.3](15-portal.qmd#sec-portal-ajustes) | Guided tour |  |
+| [In the portal](15-portal.qmd#sec-portal-reproductor) | “A deliberate mistake” | [15.4](15-portal.qmd#sec-portal-reproductor) | Guided tour |  |
 
-### 18. Exámenes imprimibles {.unnumbered #a-cap-18}
-
-| Activity | Title | Section | Tab | Level |
-|---|---|:-:|---|:-:|
-| [In the portal](18-examen.qmd#sec-examen-proyecto) | «Tu tabla» | [18.3](18-examen.qmd#sec-examen-proyecto) | Printable exam |  |
-| [In the portal](18-examen.qmd#sec-examen-enlaces) | «El congreso, en tres modelos» | [18.7](18-examen.qmd#sec-examen-enlaces) | Printable exam |  |
-
-### 19. Bancos de preguntas para Moodle {.unnumbered #a-cap-19}
+### 16. Working with your own network {.unnumbered #a-cap-16}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
-| [In the portal](19-moodle.qmd#sec-moodle-generar) | «Vista previa» | [19.2](19-moodle.qmd#sec-moodle-generar) | Question banks for Moodle |  |
+| [In the portal](16-taller.qmd#sec-taller-taller) | “The open day in the workshop” | [16.1](16-taller.qmd#sec-taller-taller) | Workshop |  |
+| [In the portal](16-taller.qmd#sec-taller-pestanas) | “Start from the workshop” | [16.2](16-taller.qmd#sec-taller-pestanas) | Workshop |  |
+| [In the portal](16-taller.qmd#sec-taller-enunciado) | “The open day as your own statement” | [16.3](16-taller.qmd#sec-taller-enunciado) | From statement to table |  |
+| [In the portal](16-taller.qmd#sec-taller-programas) | “A round trip in XML” | [16.5](16-taller.qmd#sec-taller-programas) | Workshop |  |
 
-### 20. Preparar una asignatura {.unnumbered #a-cap-20}
+### 17. The portal's exercises {.unnumbered #a-cap-17}
+
+| Activity | Title | Section | Tab | Level |
+|---|---|:-:|---|:-:|
+| [In the portal](17-ejercicios.qmd#sec-ejercicios-generar) | “One project, several exercises” | [17.1](17-ejercicios.qmd#sec-ejercicios-generar) | Exercises |  |
+| [In the portal](17-ejercicios.qmd#sec-ejercicios-corregir) | “One error, one cell” | [17.4](17-ejercicios.qmd#sec-ejercicios-corregir) | Exercises |  |
+| [In the portal](17-ejercicios.qmd#sec-ejercicios-asignatura) | “The project as a statement” | [17.5](17-ejercicios.qmd#sec-ejercicios-asignatura) | Exercises |  |
+
+### 18. Printable exams {.unnumbered #a-cap-18}
+
+| Activity | Title | Section | Tab | Level |
+|---|---|:-:|---|:-:|
+| [In the portal](18-examen.qmd#sec-examen-proyecto) | “Your table” | [18.3](18-examen.qmd#sec-examen-proyecto) | Printable exam |  |
+| [In the portal](18-examen.qmd#sec-examen-enlaces) | “The conference, in three forms” | [18.7](18-examen.qmd#sec-examen-enlaces) | Printable exam |  |
+
+### 19. Question banks for Moodle {.unnumbered #a-cap-19}
+
+| Activity | Title | Section | Tab | Level |
+|---|---|:-:|---|:-:|
+| [In the portal](19-moodle.qmd#sec-moodle-generar) | “Preview” | [19.2](19-moodle.qmd#sec-moodle-generar) | Question banks for Moodle |  |
+
+### 20. Planning a course {.unnumbered #a-cap-20}
 
 | Activity | Title | Section | Tab | Level |
 |---|---|:-:|---|:-:|
 | [In the portal](20-asignatura.qmd#sec-asignatura-itinerarios) | Free exploration | [20.3](20-asignatura.qmd#sec-asignatura-itinerarios) | For teachers |  |
-| [In the portal](20-asignatura.qmd#sec-asignatura-sesion) | «Dos clases con el laboratorio» | [20.5](20-asignatura.qmd#sec-asignatura-sesion) | For teachers |  |
+| [In the portal](20-asignatura.qmd#sec-asignatura-sesion) | “Two classes with the lab” | [20.5](20-asignatura.qmd#sec-asignatura-sesion) | For teachers |  |

@@ -1,50 +1,50 @@
-# Agradecimientos y avisos {.unnumbered #sec-avisos}
+# Acknowledgments and notices {.unnumbered #sec-avisos}
 
-## Cómo citar este libro {#como-citar}
+## How to cite this book {#como-citar}
 
-Este libro es un borrador (versión {{< meta libro-version >}}). La forma de citarlo y su DOI se publicarán con la primera edición, que se archivará en Zenodo junto con la versión del portal que usa.
+This book is a draft (version {{< meta libro-version >}}). How to cite it and its DOI will be published with the first edition, which will be archived in Zenodo together with the version of the portal it uses.
 
-## Agradecimientos {#agradecimientos}
+## Acknowledgments {#agradecimientos}
 
-Los autores agradecen el apoyo del plan Claude Team para científicos de Anthropic.
+The authors are grateful for the support of Anthropic's Claude Team plan for scientists.
 
-## Uso de asistentes de IA {#uso-ia}
+## Use of AI assistants {#uso-ia}
 
-En la elaboración de este material se han utilizado asistentes de inteligencia artificial. Los contenidos originales y de partida —el portal, los materiales docentes y las publicaciones— son obra de los autores. Los autores revisan, corrigen y verifican todos los materiales y son los responsables de esta publicación.
+Artificial intelligence assistants have been used in preparing this material. The original and starting content—the portal, the teaching materials, and the publications—is the work of the authors. The authors review, correct, and verify all the materials and are responsible for this publication.
 
-## Licencia {#licencia}
+## License {#licencia}
 
-El texto, las figuras propias y los ejercicios se distribuyen con la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es){target="_blank"}: puedes copiarlos, adaptarlos y redistribuirlos, también con fines comerciales, siempre que cites la autoría. El código del repositorio (los guiones de las figuras, los filtros y las comprobaciones) tiene licencia MIT. La biblioteca KaTeX, el estilo de citas y el portal enlazado conservan su propia licencia; el detalle está en el [repositorio del libro](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
+The text, the original figures, and the exercises are distributed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/){target="_blank"} license: you may copy, adapt, and redistribute them, also for commercial purposes, as long as you credit the authors. The code in the repository (the figure scripts, the filters, and the checks) is under the MIT license. The KaTeX library, the citation style, and the linked portal keep their own licenses; the details are in the [book's repository](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
 
-## Créditos de los retratos del capítulo 9 {#creditos-retratos-mc}
+## Credits for the portraits in Chapter 9 {#creditos-retratos-mc}
 
-Las tres fotografías se atribuyen al **Los Alamos National Laboratory (LANL)**. Se reproducen sin modificaciones a partir de los archivos descargados por los autores. Las fichas de Wikimedia Commons indican su procedencia y permiten su uso con atribución y reproducción del aviso de LANL:
+The three photographs are attributed to **Los Alamos National Laboratory (LANL)**. They are reproduced without modification from the files downloaded by the authors. The Wikimedia Commons file pages state their source and allow their use with attribution and reproduction of the LANL notice:
 
 - [Stanislaw Ulam](https://commons.wikimedia.org/wiki/File:Ulam-stanislaw_m.jpg).
 - [John von Neumann](https://commons.wikimedia.org/wiki/File:JohnvonNeumann-LosAlamos.gif).
 - [Nicholas Metropolis](https://commons.wikimedia.org/wiki/File:Nicholas_Metropolis_Los_Alamos_identity_badge_photo.jpg).
 
 <details>
-<summary>Aviso de uso de LANL (texto original)</summary>
+<summary>LANL use notice (original text)</summary>
 
 > Unless otherwise indicated, this information has been authored by an employee or employees of the Los Alamos National Security, LLC (LANS), operator of the Los Alamos National Laboratory under Contract No. DE-AC52-06NA25396 with the U.S. Department of Energy. The U.S. Government has rights to use, reproduce, and distribute this information. The public may copy and use this information without charge, provided that this Notice and any statement of authorship are reproduced on all copies. Neither the Government nor LANS makes any warranty, express or implied, or assumes any liability or responsibility for the use of this information.
 
 </details>
 
-## Estadísticas de uso {#estadisticas}
+## Usage statistics {#estadisticas}
 
-Para saber si este material resulta útil, el libro cuenta las páginas vistas con [GoatCounter](https://www.goatcounter.com/){target="_blank"}, un servicio de código abierto. No usa cookies ni identifica a los visitantes: todas las páginas del libro cuentan juntas, en una sola ruta, y se registran además datos generales como el navegador, el país aproximado y la página de procedencia. El total aparece en el pie de cada página y el [panel de estadísticas](https://josemagalan.goatcounter.com/){target="_blank"} es público.
+To know whether this material is useful, the book counts page views with [GoatCounter](https://www.goatcounter.com/){target="_blank"}, an open-source service. It does not use cookies or identify visitors: all the pages of the book count together, as a single path, and general data such as the browser, the approximate country, and the referring page are also recorded. The total appears in the footer of each page, and the [statistics dashboard](https://josemagalan.goatcounter.com/){target="_blank"} is public.
 
-## Comentarios y contacto {#contacto}
+## Comments and contact {#contacto}
 
-Nos ayuda mucho saber qué falla: una errata, un resultado que no coincide con el del libro, un enlace o un botón que no funciona. Al final de cada página, y en el índice lateral, está el enlace **Enviar un comentario sobre esta página**. Abre un formulario de GitHub con la página y la versión del libro ya rellenas.
+It helps us a lot to know what is wrong: a typo, a result that does not match the book's, a link or a button that does not work. At the end of each page, and in the sidebar, there is a link, **Send a comment about this page**. It opens a GitHub form with the page and the version of the book already filled in.
 
-Si no tienes cuenta de GitHub, puedes escribir a cualquiera de los autores a través de su página:
+If you do not have a GitHub account, you can write to any of the authors through their page:
 
-- [José Manuel Galán](https://sites.google.com/site/josemagalan/){target="_blank"}\*. ORCID: [0000-0003-3360-7602](https://orcid.org/0000-0003-3360-7602){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, España.
-- [Silvia Díaz-de la Fuente](https://produccioncientifica.usal.es/investigadores/2300823/detalle){target="_blank"}. ORCID: [0000-0002-5961-3368](https://orcid.org/0000-0002-5961-3368){target="_blank"}. Departamento de Cartografía e Ingeniería del Terreno, Escuela Politécnica Superior de Ávila, Universidad de Salamanca. Hornos Caleros 50, 05003 Ávila, España.
-- [Virginia Ahedo](https://investigacion.ubu.es/investigadores/34947/detalle){target="_blank"}. ORCID: [0000-0002-9812-388X](https://orcid.org/0000-0002-9812-388X){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, España.
-- [María Pereda](https://portalcientifico.upm.es/es/ipublic/researcher/331932){target="_blank"}. ORCID: [0000-0002-6151-1176](https://orcid.org/0000-0002-6151-1176){target="_blank"}. Grupo de investigación Ingeniería de Organización y Logística (IOL), Escuela Técnica Superior de Ingenieros Industriales, Universidad Politécnica de Madrid. C/ José Gutiérrez Abascal 2, 28006 Madrid, España; y Grupo Interdisciplinar de Sistemas Complejos, Madrid, España.
-- [José Ignacio Santos](https://investigacion.ubu.es/investigadores/35543/detalle){target="_blank"}. ORCID: [0000-0002-6653-043X](https://orcid.org/0000-0002-6653-043X){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, España.
+- [José Manuel Galán](https://sites.google.com/site/josemagalan/){target="_blank"}\*. ORCID: [0000-0003-3360-7602](https://orcid.org/0000-0003-3360-7602){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, Spain.
+- [Silvia Díaz-de la Fuente](https://produccioncientifica.usal.es/investigadores/2300823/detalle){target="_blank"}. ORCID: [0000-0002-5961-3368](https://orcid.org/0000-0002-5961-3368){target="_blank"}. Departamento de Cartografía e Ingeniería del Terreno, Escuela Politécnica Superior de Ávila, Universidad de Salamanca. Hornos Caleros 50, 05003 Ávila, Spain.
+- [Virginia Ahedo](https://investigacion.ubu.es/investigadores/34947/detalle){target="_blank"}. ORCID: [0000-0002-9812-388X](https://orcid.org/0000-0002-9812-388X){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, Spain.
+- [María Pereda](https://portalcientifico.upm.es/es/ipublic/researcher/331932){target="_blank"}. ORCID: [0000-0002-6151-1176](https://orcid.org/0000-0002-6151-1176){target="_blank"}. Research group Ingeniería de Organización y Logística (IOL), Escuela Técnica Superior de Ingenieros Industriales, Universidad Politécnica de Madrid. C/ José Gutiérrez Abascal 2, 28006 Madrid, Spain; and Grupo Interdisciplinar de Sistemas Complejos, Madrid, Spain.
+- [José Ignacio Santos](https://investigacion.ubu.es/investigadores/35543/detalle){target="_blank"}. ORCID: [0000-0002-6653-043X](https://orcid.org/0000-0002-6653-043X){target="_blank"}. Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos. Edificio A1, Avda. Cantabria s/n, 09006 Burgos, Spain.
 
-\* Autor de correspondencia.
+\* Corresponding author.

@@ -1,0 +1,177 @@
+# Citas de la interfaz frente al portal (en)
+
+<!-- Generado por traduccion/en-citas.cjs; se reescribe en cada ejecución. -->
+
+656 citas entre “ ”: 493 exactas, 8 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 154 que no están en el portal (3458 textos del portal en «en»).
+
+## Con otras mayúsculas
+
+Si es un texto de la interfaz, copiarlo como está en el portal.
+
+- `en/02-enunciado.qmd:95` “In parallel”
+- `en/02-enunciado.qmd:241` “In parallel”
+- `en/05-tiempos.qmd:434` “Small”
+- `en/13-recursos.qmd:62` “Workers”
+- `en/17-ejercicios.qmd:161` “The project as a statement”
+- `en/20-asignatura.qmd:90` “3 B”
+- `en/actividades.qmd:166` “The project as a statement”
+- `en/actividades.qmd:459` “The project as a statement”
+
+## No están en el portal
+
+Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, una frase de un autor, un título), apuntarlo en traduccion/citas-ignorar.txt.
+
+- `en/02-enunciado.qmd:50` “Obviously, the move cannot start before the inventory”
+- `en/02-enunciado.qmd:51` “As soon as the new laboratory is ready, someone has to check its safety”
+- `en/02-enunciado.qmd:53` “Before the equipment is installed, the safety check must be done”
+- `en/02-enunciado.qmd:79` “A is followed by B.”
+- `en/02-enunciado.qmd:80` “B is preceded by A.”
+- `en/02-enunciado.qmd:81` “B cannot start until A has finished.”
+- `en/02-enunciado.qmd:82` “B starts when A finishes.”
+- `en/02-enunciado.qmd:83` “A must be done before B.”
+- `en/02-enunciado.qmd:84` “As soon as A finishes, B can start.”
+- `en/02-enunciado.qmd:85` “Once A is finished, B can be done.”
+- `en/02-enunciado.qmd:86` “B depends on A.”
+- `en/02-enunciado.qmd:87` “B cannot start without knowing the result of A.”
+- `en/02-enunciado.qmd:89` “B is preceded by A”
+- `en/02-enunciado.qmd:89` “A is followed by B”
+- `en/02-enunciado.qmd:89` “B cannot start until A has finished”
+- `en/02-enunciado.qmd:89` “A must be done before B”
+- `en/02-enunciado.qmd:91` “Once the kitchen is empty, the electrician can rewire the kitchen”
+- `en/02-enunciado.qmd:102` “The campaign cannot start without knowing the price.”
+- `en/02-enunciado.qmd:107` “As soon as the kitchen has been stripped out, the painter can paint the ceiling in 1 day.”
+- `en/02-enunciado.qmd:117` “once the kitchen is empty”
+- `en/02-enunciado.qmd:127` “the launch is the last task”
+- `en/02-enunciado.qmd:172` “the launch is the last task”
+- `en/02-enunciado.qmd:172` “The launch is the last task”
+- `en/02-enunciado.qmd:172` “First, someone has to take an inventory of the equipment”
+- `en/02-enunciado.qmd:194` “the move cannot start before the inventory”
+- `en/02-enunciado.qmd:202` “superfluous, but not an error”
+- `en/02-enunciado.qmd:202` “none can start: it is an error”
+- `en/02-enunciado.qmd:233` “Everything starts with A”
+- `en/02-enunciado.qmd:233` “G is the last task”
+- `en/03-roy.qmd:139` “the table puts A before B, but your arc goes from B to A”
+- `en/03-roy.qmd:140` “the arc A → B makes B wait for A, which the table does not ask for”
+- `en/03-roy.qmd:144` “The arc A → C is already implied by A → B → C: it is redundant, but costs nothing”
+- `en/04-pert.qmd:238` “False precedence: the network makes B wait for A, which the table does not ask for”
+- `en/04-pert.qmd:241` “Dummy F4 is not needed: deleting it leaves the network with the same precedences”
+- `en/04-pert.qmd:302` “Calculating the times”
+- `en/04-pert.qmd:430` “Kim, Table 1”
+- `en/05-tiempos.qmd:33` “ES = 3”
+- `en/05-tiempos.qmd:33` “ES = 3”
+- `en/06-holguras.qmd:155` “stored”
+- `en/06-holguras.qmd:179` “free x · total y”
+- `en/06-holguras.qmd:185` “stored”
+- `en/06-holguras.qmd:281` “Uncertain durations: three estimates”
+- `en/06-holguras.qmd:384` “Floaters.”
+- `en/07-tres-tiempos.qmd:18` “it depends”
+- `en/07-tres-tiempos.qmd:37` “Mecánicas with three-point estimates”
+- `en/07-tres-tiempos.qmd:164` “Mecánicas with three-point estimates”
+- `en/08-tcl.qmd:82` “Mecánicas with three-point estimates”
+- `en/08-tcl.qmd:91` “Near-critical: B–F–I–J–K (14)”
+- `en/08-tcl.qmd:189` “Near-critical: B–F–I–J–K (14)”
+- `en/08-tcl.qmd:200` “A single critical path?”
+- `en/09-montecarlo.qmd:57` “by simulating.”
+- `en/09-montecarlo.qmd:99` “Mecánicas with three-point estimates”
+- `en/09-montecarlo.qmd:171` “With a 90 % probability the project finishes in 16.69 days or less”
+- `en/09-montecarlo.qmd:454` “A complete case: Electrona”
+- `en/09-montecarlo.qmd:474` “16.7 days”
+- `en/10-caso.qmd:73` “carrying X cannot start before the set-up.”
+- `en/10-caso.qmd:137` “stored”
+- `en/10-caso.qmd:173` “several manufacturing trials”
+- `en/10-caso.qmd:397` “Precedences with lags”
+- `en/11-desfases.qmd:28` “I FF+1”
+- `en/11-desfases.qmd:45` “at most 5 days later”
+- `en/11-desfases.qmd:49` “FS−1”
+- `en/11-desfases.qmd:131` “J can start 1 day after I starts”
+- `en/11-desfases.qmd:271` “Time–cost trade-off”
+- `en/11-desfases.qmd:298` “Predict the class of I”
+- `en/11-desfases.qmd:362` “perverse”
+- `en/11-desfases.qmd:383` “they start at the same time”
+- `en/11-desfases.qmd:387` “j starts at most 5 days after i”
+- `en/11-desfases.qmd:391` “j finishes at most n days after i”
+- `en/11-desfases.qmd:393` “the latest the predecessor can finish”
+- `en/11-desfases.qmd:396` “ROSEBUD project with generalized precedences”
+- `en/12-coste-tiempo.qmd:33` “1 day less”
+- `en/12-coste-tiempo.qmd:33` “€7,000 more”
+- `en/13-recursos.qmd:252` “Recap”
+- `en/13-recursos.qmd:288` “Smoothing one resource (Klastorin)”
+- `en/13-recursos.qmd:366` “Machine”
+- `en/14-recapitulacion.qmd:25` “When it applies”
+- `en/14-recapitulacion.qmd:45` “The project takes 13 days; the critical path is B → E → I → J → K; with a 90% probability it finishes in 16 days.”
+- `en/14-recapitulacion.qmd:53` “16 days with 90%”
+- `en/14-recapitulacion.qmd:85` “start-to-start +1”
+- `en/14-recapitulacion.qmd:137` “F has float, so it does not matter.”
+- `en/14-recapitulacion.qmd:139` “If a critical activity gets longer, the project gets longer.”
+- `en/14-recapitulacion.qmd:158` “B starts when A finishes”
+- `en/14-recapitulacion.qmd:184` “Since D is not critical, that is the probability that the project finishes in 12 days.”
+- `en/15-portal.qmd:33` “← M2 · M3 Computing times · M4 →”
+- `en/15-portal.qmd:46` “← M2, M3 Computing times, M4 →, Home”
+- `en/15-portal.qmd:46` “The one that finishes last decides: B”
+- `en/15-portal.qmd:60` “The two notations”
+- `en/15-portal.qmd:72` “Forward pass · 5 of 12”
+- `en/15-portal.qmd:82` “A deliberate mistake”
+- `en/16-taller.qmd:26` “The table is correct: 6 activities, duration 8”
+- `en/16-taller.qmd:28` “The open day in the workshop”
+- `en/16-taller.qmd:95` “A → F is redundant (A → E → F): this is a warning, the exercise can be shared anyway”
+- `en/16-taller.qmd:105` “Of course, it cannot be held without a program”
+- `en/16-taller.qmd:105` “A → F is redundant (A → E → F)”
+- `en/16-taller.qmd:107` “The open day as your own statement”
+- `en/16-taller.qmd:145` “A round trip in XML”
+- `en/16-taller.qmd:148` “Opened my-project-workshop.xml: 6 activities, in the workshop”
+- `en/17-ejercicios.qmd:42` “One project, several exercises”
+- `en/17-ejercicios.qmd:57` “More in the portal”
+- `en/17-ejercicios.qmd:89` “handed-in”
+- `en/17-ejercicios.qmd:111` “project duration = max(EF of E = 10, EF of F = 21) = 21”
+- `en/17-ejercicios.qmd:117` “One error, one cell”
+- `en/18-examen.qmd:54` “The points add up to 9.5, not 10. You can still print”
+- `en/18-examen.qmd:138` “The conference, in three forms”
+- `en/19-moodle.qmd:71` “Not enough distinct instances were found for…”
+- `en/19-moodle.qmd:76` “Project networks / 1 · Early times / Medium”
+- `en/19-moodle.qmd:80` “… course question bank”
+- `en/19-moodle.qmd:81` “Choose a file...”
+- `en/19-moodle.qmd:82` “Importing 6 questions from file”
+- `en/19-moodle.qmd:102` “Project networks / Series / <stages> / <level>”
+- `en/19-moodle.qmd:102` “Project networks / Series / 0-1-3-11-12-13 / Medium”
+- `en/19-moodle.qmd:116` “Series 0-1-3-11-12-13 · medium · n=10 · s=72656 · gv=1 · pg=1 · sv=2”
+- `en/20-asignatura.qmd:25` “Organización de la producción”
+- `en/20-asignatura.qmd:27` “Gestión de proyectos”
+- `en/20-asignatura.qmd:31` “Gestión de proyectos”
+- `en/20-asignatura.qmd:37` “Dirección de la producción y de proyectos”
+- `en/20-asignatura.qmd:75` “Further reading”
+- `en/20-asignatura.qmd:90` “13.6”
+- `en/20-asignatura.qmd:116` “By the end of the basic track of this chapter, you will be able to:”
+- `en/a-notaciones.qmd:24` “the duration or the deadline”
+- `en/actividades.qmd:11` “In the portal”
+- `en/actividades.qmd:22` “The open day as your own statement”
+- `en/actividades.qmd:26` “In the portal”
+- `en/actividades.qmd:58` “The two notations”
+- `en/actividades.qmd:59` “A deliberate mistake”
+- `en/actividades.qmd:63` “In the portal”
+- `en/actividades.qmd:76` “The open day in the workshop”
+- `en/actividades.qmd:78` “A round trip in XML”
+- `en/actividades.qmd:82` “In the portal”
+- `en/actividades.qmd:118` “In the portal”
+- `en/actividades.qmd:152` “In the portal”
+- `en/actividades.qmd:164` “One project, several exercises”
+- `en/actividades.qmd:165` “One error, one cell”
+- `en/actividades.qmd:170` “In the portal”
+- `en/actividades.qmd:176` “The conference, in three forms”
+- `en/actividades.qmd:180` “In the portal”
+- `en/actividades.qmd:188` “In the portal”
+- `en/actividades.qmd:441` “The two notations”
+- `en/actividades.qmd:442` “A deliberate mistake”
+- `en/actividades.qmd:448` “The open day in the workshop”
+- `en/actividades.qmd:450` “The open day as your own statement”
+- `en/actividades.qmd:451` “A round trip in XML”
+- `en/actividades.qmd:457` “One project, several exercises”
+- `en/actividades.qmd:458` “One error, one cell”
+- `en/actividades.qmd:466` “The conference, in three forms”
+- `en/c-direcciones.qmd:14` “Step 12”
+- `en/index.qmd:9` “Basic”
+- `en/index.qmd:62` “On this page”
+- `en/index.qmd:65` “Recap,”
+- `en/index.qmd:69` “In the portal”
+- `en/indice.qmd:5` “Further reading”
+- `en/indice.qmd:5` “The portal in class,”
+- `en/indice.qmd:7` “In the portal”

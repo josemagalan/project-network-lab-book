@@ -22,14 +22,14 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 | [10. A complete case: Electrona](10-caso.qmd) | 8 | 1 | 1 | 7 | 0 | 9 |
 | [11. Precedences with lags](11-desfases.qmd) | 4 | 3 | 1 | 7 | 0 | 8 |
 | [12. Time–cost trade-off](12-coste-tiempo.qmd) | 4 | 2 | 1 | 6 | 1 | 7 |
-| [13. Recursos](13-recursos.qmd) | 4 | 3 | 1 | 6 | 1 | 7 |
-| [14. Recapitulación](14-recapitulacion.qmd) | 5 | 1 | 1 | 0 | 0 | 5 |
-| [15. Un recorrido por el portal](15-portal.qmd) | — | — | — | 0 | 2 | 0 |
-| [16. Trabajar con tu propia red](16-taller.qmd) | — | — | — | 0 | 4 | 0 |
-| [17. Los ejercicios del portal](17-ejercicios.qmd) | — | — | — | 0 | 3 | 0 |
-| [18. Exámenes imprimibles](18-examen.qmd) | — | — | — | 0 | 2 | 0 |
-| [19. Bancos de preguntas para Moodle](19-moodle.qmd) | — | — | — | 0 | 1 | 0 |
-| [20. Preparar una asignatura](20-asignatura.qmd) | — | — | — | 0 | 2 | 0 |
+| [13. Resources](13-recursos.qmd) | 4 | 3 | 1 | 6 | 1 | 7 |
+| [14. Recap](14-recapitulacion.qmd) | 5 | 1 | 1 | 0 | 0 | 5 |
+| [15. A tour of the portal](15-portal.qmd) | — | — | — | 0 | 2 | 0 |
+| [16. Working with your own network](16-taller.qmd) | — | — | — | 0 | 4 | 0 |
+| [17. The portal's exercises](17-ejercicios.qmd) | — | — | — | 0 | 3 | 0 |
+| [18. Printable exams](18-examen.qmd) | — | — | — | 0 | 2 | 0 |
+| [19. Question banks for Moodle](19-moodle.qmd) | — | — | — | 0 | 1 | 0 |
+| [20. Planning a course](20-asignatura.qmd) | — | — | — | 0 | 2 | 0 |
 | **Total** | **67** | **25** | **14** | **69** | **25** | **90** |
 
 ## 1. Projects, activities, and networks {.unnumbered #cap-1}
@@ -159,79 +159,79 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 - [12.6 More on the time–cost trade-off](12-coste-tiempo.qmd#sec-coste-mas) [[A]{.corto}]{.nivel .avanzado .solo-corto}
 - [12.7 Further topics](12-coste-tiempo.qmd#sec-coste-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 13. Recursos {.unnumbered #cap-13}
+## 13. Resources {.unnumbered #cap-13}
 
-- [13.1 El perfil de un recurso](13-recursos.qmd#sec-recursos-perfil) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [13.2 Nivelar sin alargar el proyecto](13-recursos.qmd#sec-recursos-nivelar) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [13.3 Cuando no hay más operarios](13-recursos.qmd#sec-recursos-limitados) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [13.4 Colchones](13-recursos.qmd#sec-recursos-colchones) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [13.5 Nivelar a fondo](13-recursos.qmd#sec-recursos-nivelar-a) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [13.6 Recursos limitados a fondo](13-recursos.qmd#sec-recursos-limitados-a) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [13.7 La cadena crítica y sus colchones](13-recursos.qmd#sec-recursos-cadena) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [13.8 Ampliaciones](13-recursos.qmd#sec-recursos-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [13.1 The resource profile](13-recursos.qmd#sec-recursos-perfil) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [13.2 Smoothing without lengthening the project](13-recursos.qmd#sec-recursos-nivelar) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [13.3 When there are no more workers](13-recursos.qmd#sec-recursos-limitados) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [13.4 Buffers](13-recursos.qmd#sec-recursos-colchones) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [13.5 Smoothing in depth](13-recursos.qmd#sec-recursos-nivelar-a) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [13.6 Limited resources in depth](13-recursos.qmd#sec-recursos-limitados-a) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [13.7 The critical chain and its buffers](13-recursos.qmd#sec-recursos-cadena) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [13.8 Further topics](13-recursos.qmd#sec-recursos-ampliaciones) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 14. Recapitulación {.unnumbered #cap-14}
+## 14. Recap {.unnumbered #cap-14}
 
-- [14.1 Las preguntas, de un vistazo](14-recapitulacion.qmd#sec-recap-preguntas) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [14.2 ROY frente a PERT, después de todo el libro](14-recapitulacion.qmd#sec-recap-redes) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [14.3 De lo determinista a lo estocástico, y a las extensiones](14-recapitulacion.qmd#sec-recap-estocastico) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [14.4 Errores frecuentes](14-recapitulacion.qmd#sec-recap-errores) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [14.5 Planificar un proyecto de principio a fin](14-recapitulacion.qmd#sec-recap-receta) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [14.6 Un mismo problema de fondo](14-recapitulacion.qmd#sec-recap-fondo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
-- [14.7 Lo que queda fuera](14-recapitulacion.qmd#sec-recap-fuera) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
+- [14.1 The questions at a glance](14-recapitulacion.qmd#sec-recap-preguntas) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [14.2 AON versus AOA, after the whole book](14-recapitulacion.qmd#sec-recap-redes) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [14.3 From deterministic to stochastic, and to the extensions](14-recapitulacion.qmd#sec-recap-estocastico) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [14.4 Common mistakes](14-recapitulacion.qmd#sec-recap-errores) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [14.5 Planning a project from start to finish](14-recapitulacion.qmd#sec-recap-receta) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [14.6 One underlying problem](14-recapitulacion.qmd#sec-recap-fondo) [[A]{.corto}]{.nivel .avanzado .solo-corto}
+- [14.7 What is left out](14-recapitulacion.qmd#sec-recap-fuera) [[+]{.corto}]{.nivel .saber-mas .solo-corto}
 
-## 15. Un recorrido por el portal {.unnumbered #cap-15}
+## 15. A tour of the portal {.unnumbered #cap-15}
 
-- [15.1 Las páginas del portal](15-portal.qmd#sec-portal-paginas)
-- [15.2 Las pestañas del laboratorio](15-portal.qmd#sec-portal-pestanas)
-- [15.3 Ajustes](15-portal.qmd#sec-portal-ajustes)
-- [15.4 El reproductor y la predicción](15-portal.qmd#sec-portal-reproductor)
-- [15.5 Todo cabe en un enlace](15-portal.qmd#sec-portal-enlace)
-- [15.6 Exportar figuras](15-portal.qmd#sec-portal-exportar)
+- [15.1 The portal's pages](15-portal.qmd#sec-portal-paginas)
+- [15.2 The lab's tabs](15-portal.qmd#sec-portal-pestanas)
+- [15.3 Settings](15-portal.qmd#sec-portal-ajustes)
+- [15.4 The player and prediction](15-portal.qmd#sec-portal-reproductor)
+- [15.5 Everything fits in a link](15-portal.qmd#sec-portal-enlace)
+- [15.6 Exporting figures](15-portal.qmd#sec-portal-exportar)
 
-## 16. Trabajar con tu propia red {.unnumbered #cap-16}
+## 16. Working with your own network {.unnumbered #cap-16}
 
-- [16.1 El taller](16-taller.qmd#sec-taller-taller)
-- [16.2 Una tabla, varias pestañas](16-taller.qmd#sec-taller-pestanas)
-- [16.3 Un enunciado propio](16-taller.qmd#sec-taller-enunciado)
-- [16.4 Compartir por enlace](16-taller.qmd#sec-taller-enlace)
-- [16.5 Otros programas](16-taller.qmd#sec-taller-programas)
+- [16.1 The workshop](16-taller.qmd#sec-taller-taller)
+- [16.2 One table, several tabs](16-taller.qmd#sec-taller-pestanas)
+- [16.3 A statement of your own](16-taller.qmd#sec-taller-enunciado)
+- [16.4 Sharing by link](16-taller.qmd#sec-taller-enlace)
+- [16.5 Other software](16-taller.qmd#sec-taller-programas)
 
-## 17. Los ejercicios del portal {.unnumbered #cap-17}
+## 17. The portal's exercises {.unnumbered #cap-17}
 
-- [17.1 Generar un ejercicio](17-ejercicios.qmd#sec-ejercicios-generar)
-- [17.2 Los siete tipos](17-ejercicios.qmd#sec-ejercicios-tipos)
-- [17.3 Practicar y Examen](17-ejercicios.qmd#sec-ejercicios-modos)
-- [17.4 Cómo corrige](17-ejercicios.qmd#sec-ejercicios-corregir)
-- [17.5 En una asignatura](17-ejercicios.qmd#sec-ejercicios-asignatura)
+- [17.1 Generating an exercise](17-ejercicios.qmd#sec-ejercicios-generar)
+- [17.2 The seven types](17-ejercicios.qmd#sec-ejercicios-tipos)
+- [17.3 Practice and Exam](17-ejercicios.qmd#sec-ejercicios-modos)
+- [17.4 How it marks](17-ejercicios.qmd#sec-ejercicios-corregir)
+- [17.5 In a course](17-ejercicios.qmd#sec-ejercicios-asignatura)
 
-## 18. Exámenes imprimibles {.unnumbered #cap-18}
+## 18. Printable exams {.unnumbered #cap-18}
 
-- [18.1 Qué da](18-examen.qmd#sec-examen-que-da)
-- [18.2 Elegir las partes](18-examen.qmd#sec-examen-partes)
-- [18.3 El proyecto](18-examen.qmd#sec-examen-proyecto)
-- [18.4 Varios modelos](18-examen.qmd#sec-examen-modelos)
-- [18.5 Cabecera, extras y papel](18-examen.qmd#sec-examen-cabecera)
-- [18.6 Imprimir](18-examen.qmd#sec-examen-imprimir)
-- [18.7 Dos enlaces](18-examen.qmd#sec-examen-enlaces)
-- [18.8 Corregir con la rúbrica](18-examen.qmd#sec-examen-corregir)
+- [18.1 What it gives](18-examen.qmd#sec-examen-que-da)
+- [18.2 Choosing the parts](18-examen.qmd#sec-examen-partes)
+- [18.3 The project](18-examen.qmd#sec-examen-proyecto)
+- [18.4 Several forms](18-examen.qmd#sec-examen-modelos)
+- [18.5 Header, extras and paper](18-examen.qmd#sec-examen-cabecera)
+- [18.6 Printing](18-examen.qmd#sec-examen-imprimir)
+- [18.7 Two links](18-examen.qmd#sec-examen-enlaces)
+- [18.8 Marking with the marking guide](18-examen.qmd#sec-examen-corregir)
 
-## 19. Bancos de preguntas para Moodle {.unnumbered #cap-19}
+## 19. Question banks for Moodle {.unnumbered #cap-19}
 
-- [19.1 Las etapas](19-moodle.qmd#sec-moodle-etapas)
-- [19.2 Generar un banco](19-moodle.qmd#sec-moodle-generar)
-- [19.3 Importar y montar el cuestionario](19-moodle.qmd#sec-moodle-importar)
-- [19.4 Series encadenadas](19-moodle.qmd#sec-moodle-series)
-- [19.5 La semilla de cada pregunta](19-moodle.qmd#sec-moodle-semilla)
-- [19.6 Fuera de Moodle](19-moodle.qmd#sec-moodle-fuera)
+- [19.1 The stages](19-moodle.qmd#sec-moodle-etapas)
+- [19.2 Generating a bank](19-moodle.qmd#sec-moodle-generar)
+- [19.3 Importing and setting up the quiz](19-moodle.qmd#sec-moodle-importar)
+- [19.4 Chained series](19-moodle.qmd#sec-moodle-series)
+- [19.5 The seed of each question](19-moodle.qmd#sec-moodle-semilla)
+- [19.6 Outside Moodle](19-moodle.qmd#sec-moodle-fuera)
 
-## 20. Preparar una asignatura {.unnumbered #cap-20}
+## 20. Planning a course {.unnumbered #cap-20}
 
-- [20.1 Dónde se enseñan las redes de proyectos](20-asignatura.qmd#sec-asignatura-donde)
-- [20.2 Qué cubre el libro y qué no](20-asignatura.qmd#sec-asignatura-cubre)
-- [20.3 Itinerarios](20-asignatura.qmd#sec-asignatura-itinerarios)
-- [20.4 Por qué así](20-asignatura.qmd#sec-asignatura-porque)
-- [20.5 Una sesión tipo](20-asignatura.qmd#sec-asignatura-sesion)
-- [20.6 Evaluar](20-asignatura.qmd#sec-asignatura-evaluar)
-- [20.7 Materiales propios](20-asignatura.qmd#sec-asignatura-materiales)
-- [20.8 Reproducibilidad](20-asignatura.qmd#sec-asignatura-reproducibilidad)
+- [20.1 Where project networks are taught](20-asignatura.qmd#sec-asignatura-donde)
+- [20.2 What the book covers and what it does not](20-asignatura.qmd#sec-asignatura-cubre)
+- [20.3 Tracks](20-asignatura.qmd#sec-asignatura-itinerarios)
+- [20.4 Why this way](20-asignatura.qmd#sec-asignatura-porque)
+- [20.5 A model session](20-asignatura.qmd#sec-asignatura-sesion)
+- [20.6 Assessment](20-asignatura.qmd#sec-asignatura-evaluar)
+- [20.7 Your own materials](20-asignatura.qmd#sec-asignatura-materiales)
+- [20.8 Reproducibility](20-asignatura.qmd#sec-asignatura-reproducibilidad)
