@@ -75,7 +75,7 @@ Two things worth knowing before downloading:
 
 The file is imported into a question bank of the course. The questions end up inside a category “Project networks”, with a subcategory per stage and, inside it, one per level: for example, “Project networks / 1 · Early times / Medium”. They also carry tags with the stage, the level, the language, and the generator version, such as `pnl-early` or `level-easy`, which are useful for filtering in the bank.
 
-These are the steps in Moodle 5, checked on the Moodle demo site (version 5.3, in Spanish) with a bank of six stages. The names of the menus and buttons are those of Moodle 5.3's English language pack and of MoodleDocs:
+These are the steps in Moodle 5, checked as a teacher on the Moodle demo site (version 5.3, in English) with a bank of six stages:
 
 1. In the course, open **More → Question banks**. Since Moodle 5.0, question banks are course activities, and a course can have several [@moodle-bancos]. If it has none, click **Create default question bank**, and open the bank (“… course question bank”).
 2. In the bank's **Questions** drop-down, choose **Import**. Select **Moodle XML format** and drag the file in or choose it with “Choose a file...”. Under “General”, leave **Get category from file** and **Get context from file** checked, as they come: they are the ones that create the categories.
