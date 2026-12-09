@@ -31,6 +31,8 @@ La más probable puede estar en cualquier punto entre las otras dos [@malcolm195
 
 El PERT supone que esa curva es una **distribución beta** [@malcolm1959, p. 651]. El portal dibuja una beta concreta, la **beta-PERT**, cuya media es exactamente la fórmula de la sección siguiente; sus parámetros se ven en la sección -@sec-tres-betas. Junto a ella dibuja la **triangular**, que sube en línea recta de a hasta m y baja de m hasta b.
 
+<!-- EN: reescribir: «la notación española del portal» se presenta como la alternativa de Settings; las demás notaciones (Klastorin, Hillier y Lieberman, PMI) se quedan -->
+
 **Notaciones.** Este libro y el portal escriben a, m y b, como Malcolm et al. y Taha. La notación española del portal usa tₒ, tₘ y tₚ, como Klastorin con superíndices [@klastorin2004, pp. 49 y 136]; Hillier y Lieberman escriben o, m y p; y la guía del PMI, t~O~, t~M~ y t~P~, y llama al método **estimación multipunto** [@pmi2025, guía, p. 183].
 
 ::: {.callout-tip .ejemplo #ejemplo-tres-curva title="Ejemplo reproducible · La curva de una actividad"}

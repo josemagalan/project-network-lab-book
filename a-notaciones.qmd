@@ -1,5 +1,7 @@
 # Notaciones {#sec-notaciones}
 
+<!-- EN: reescribir: todo el apéndice. En inglés sirve a quien lee manuales en español o usa la notación española del portal: la columna «Anglosajona» pasa a ser la del libro y la «Española» se explica como la alternativa; la tabla de las relaciones (FC, CC, FF y CF), igual -->
+
 Este apéndice reúne las notaciones del libro y del portal. El libro usa por defecto la **notación anglosajona**, la de la guía del PMI y la de casi todos los programas; muchos manuales en español usan la **española**. El portal ofrece las dos en **Ajustes**, y la elegida viaja en el enlace (`nota=en` o `nota=es`).
 
 ## Tiempos y holguras {#sec-notaciones-tiempos}

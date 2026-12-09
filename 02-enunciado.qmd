@@ -68,6 +68,8 @@ La figura -@fig-enunciado-ruta es la ruta en el paso de la frase del transporte:
 - Pulsa **Comprobar** para comparar tu tabla con la del enunciado. La corrección dice qué falta, qué sobra y qué está al revés.
 :::
 
+<!-- EN: reescribir: toda la sección, con el ejercicio 2.2 y su solución. Las frases tienen que ser las maneras inglesas de decir A → B (precedes, follows, cannot start until…, depends on…) con sus trampas de sentido propias; las del español no se traducen una a una -->
+
 ## Muchas maneras de decir A → B [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-frases}
 
 ¿Por qué no basta con buscar la palabra «precede»?
@@ -131,6 +133,8 @@ Escribe las precedencias que da cada frase, o «ninguna». Las cuatro primeras s
 ¿Hay una sola forma de escribir la tabla?
 
 No: hay tres, y las tres dicen lo mismo. En el capítulo [](#sec-redes){.capitulo} escribimos la tabla de Mecánicas del Sureste **por sucesoras**: para cada actividad, las que van inmediatamente después. La forma más habitual, y la que usa el portal por defecto, es **por predecesoras**: para cada actividad, las que tienen que terminar antes de que empiece.
+
+<!-- EN: reescribir: los sinónimos son los de los manuales en español (precedentes, posteriores, prelaciones, el signo <); en inglés, predecessors, successors, immediate predecessors, precedence relationships -->
 
 Los nombres varían según el texto. Las **predecesoras** también se llaman *precedentes*, y las **sucesoras**, *posteriores*, que es como las llama el portal. Muchos manuales en español hablan de **prelaciones**, y escriben las precedencias con el signo <: «A, B < E» quiere decir que A y B preceden a E.
 

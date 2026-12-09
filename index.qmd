@@ -25,6 +25,8 @@ La ruta guiada se organiza en módulos, de M0 (del enunciado a la tabla) a M7 (M
 
 ## Una red, dos lenguajes {.unnumbered #notacion}
 
+<!-- EN: reescribir: los dos párrafos: la notación por defecto ya es la del inglés; la española se presenta como alternativa del portal, y el glosario es inglés–español -->
+
 El libro trabaja siempre con las dos redes a la vez, como el portal. La notación por defecto es la anglosajona: comienzo y fin tempranos (ES y EF), comienzo y fin tardíos (LS y LF), holgura total (TF) y holgura libre (FF). En el portal se puede cambiar a la notación española en **Ajustes**.
 
 El [apéndice de notaciones](a-notaciones.qmd) pone las dos notaciones frente a frente, y el [glosario español–inglés](b-glosario.qmd) da el término inglés de cada concepto, con las otras formas que usan los manuales en español.

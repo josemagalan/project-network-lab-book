@@ -63,6 +63,8 @@ Las etapas de coste–tiempo y de recursos aún no están en el banco. Esta tabl
 ::: {.callout-note .en-app title="En el portal · Bancos de preguntas para Moodle, «Vista previa»"}
 [Abrir: bancos de preguntas para Moodle](https://josemagalan.github.io/project-network-lab/moodle.html#v=moodle&lang=es&nota=en){.abrir .configurar target="_blank"}
 
+<!-- EN: reescribir: «en español» pasa a «en inglés» y el ejercicio de cambiar a la notación española se queda -->
+
 La página no guarda en la dirección lo que marcas. El enlace abre la página en español y, como todos los de este libro, con la notación anglosajona. Elige la etapa 1 en el desplegable **Etapa** de la vista previa y cambia la notación a la española: ¿qué cambia en la pregunta? Después marca la etapa 13, elígela en **Etapa** y mírala: ¿qué respuestas acepta para la probabilidad?
 :::
 
@@ -74,6 +76,8 @@ Dos cosas que conviene saber antes de descargar:
 ## Importar y montar el cuestionario {#sec-moodle-importar}
 
 El archivo se importa en un banco de preguntas del curso. Las preguntas quedan dentro de una categoría «Redes de proyectos», con una subcategoría por etapa y, dentro, una por nivel: por ejemplo, «Redes de proyectos / 1 · Tiempos tempranos / Media». Además llevan marcas (etiquetas) con la etapa, el nivel, el idioma y la versión del generador, como `pnl-early` o `level-easy`, que sirven para filtrar en el banco.
+
+<!-- EN: reescribir: los pasos, los menús y los botones son los de Moodle 5.3 en español; en inglés, repetirlos en el sitio de demostración de Moodle en inglés y copiar los nombres de allí (More → Question banks, Import, Moodle XML format…), también los de Moodle 4 y los del recuadro «Ojo». Las categorías del banco salen en inglés del generador en inglés -->
 
 Estos son los pasos en Moodle 5, comprobados en el sitio de demostración de Moodle (versión 5.3, en español) con un banco de seis etapas:
 

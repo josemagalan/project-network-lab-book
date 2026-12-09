@@ -237,6 +237,8 @@ Supón que preparar el laboratorio nuevo, D, dura 3 días en lugar de 5. La red 
 
 Las mismas fechas se escriben de varias maneras, según el manual o el programa. Conviene reconocerlas todas.
 
+<!-- EN: reescribir: el aviso es para quien lee manuales en español. En inglés, presentar la notación española como la alternativa del portal (Settings), en una frase, y remitir al apéndice A; la tabla puede quedarse -->
+
 **Dos notaciones.** Este libro usa por defecto la notación anglosajona, la de la guía del PMI y la de casi todos los programas. Muchos manuales en español usan otra, que el portal ofrece en **Ajustes**:
 
 | Fecha | Anglosajona | Española |

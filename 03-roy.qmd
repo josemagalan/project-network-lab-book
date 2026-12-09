@@ -52,6 +52,8 @@ Diez nodos: las ocho actividades más Inicio y Fin. Trece flechas: 9 precedencia
 
 ## Tipos de prelación [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-roy-prelaciones}
 
+<!-- EN: reescribir: «tipos de prelación» es el nombre de los manuales en español; en inglés no hay un nombre asentado: describir las piezas sin atribuirles un nombre de los manuales -->
+
 Mirada de cerca, una red ROY está hecha de unas pocas piezas que se repiten. Los manuales en español las llaman **tipos de prelación**, según cómo se enlazan unas actividades con otras:
 
 - **Lineal:** una actividad tiene una sola predecesora, y esta una sola sucesora. A → B, en fila.
