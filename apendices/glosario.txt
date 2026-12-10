@@ -104,7 +104,7 @@ colchón de recurso|resource buffer||[@newbold1998, p. 61]||13
 estructura de desglose del trabajo (EDT)|work breakdown structure (WBS)||[@pmi2025, guía, p. 38]||14
 paquete de trabajo|work package||[@demeulemeester2002, p. 15]||14
 valor ganado (EV)|earned value (EV)||[@pmi2025, guía, pp. 169, 207]||14
-cronograma ganado (ES)|earned schedule (ES)||[@lipke2003]||14
+cronograma ganado|earned schedule||[@lipke2003]||14
 RCPSP estocástico|stochastic resource-constrained project scheduling problem (stochastic RCPSP)||[@demeulemeester2002, p. 559]||14
 actividad final|end activity|end activit|||2, 3
 actividad inicial|start activity|start activit|||2, 3

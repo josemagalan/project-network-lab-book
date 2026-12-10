@@ -50,10 +50,10 @@ Se resuelve con papel y lápiz: predecir, calcular o argumentar. Cuando tiene so
 :::
 
 ::: {.callout-note .mas-portal title="Más en el portal"}
-Cierra el recorrido de cada capítulo con lo que ofrece su pestaña además de lo que se ha visto: otros ejemplos, modos de práctica, comparaciones. No es una actividad: es un mapa para seguir explorando.
+Cierra cada capítulo con lo que ofrece su pestaña además de lo que se ha visto: otros ejemplos, modos de práctica, comparaciones. No es una actividad: es un mapa para seguir explorando.
 :::
 
-Cada capítulo empieza con sus **objetivos**, en una caja como esta:
+Cada capítulo de la Parte I empieza con sus **objetivos**, en una caja como esta (los de la Parte II abren con una caja «Para qué sirve»):
 
 ::: {.callout-warning .objetivos title="Objetivos del capítulo"}
 Lo que podrás hacer al terminar el recorrido básico del capítulo.

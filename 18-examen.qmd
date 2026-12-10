@@ -164,7 +164,7 @@ Tres consejos para la corrección:
 - **Mira los criterios que no son de casillas.** La red ROY se puntúa con una fórmula (aciertos menos arcos falsos, entre las precedencias y las uniones con Inicio y Fin); la red PERT, entera con el mínimo de ficticias, y cada ficticia de más resta un 5 %, hasta un 20 %; el detective da cada error entero o la mitad, y resta la mitad por cada falsa alarma. El TCL admite ±0,01 por actividad sumada y, para el 95 %, z = 1,64, 1,645 o 1,65; la lectura de la simulación, ± una clase del histograma o ±0,05. La rúbrica de cada modelo da las cifras exactas.
 
 ::: {.callout-caution .ojo title="Ojo: el papel y Moodle no corrigen igual"}
-En las series de Moodle, un error temprano se paga en todas las preguntas que dependen de él, porque Moodle corrige cada hueco contra la solución (capítulo [](#sec-moodle-series){.capitulo}). La rúbrica del examen, en cambio, aplica el error consecuente. Si una asignatura usa las dos cosas, conviene decírselo al alumnado: el mismo error no cuesta lo mismo en un cuestionario que en el papel.
+En las series de Moodle, un error temprano se paga en todos los huecos que dependen de él, porque Moodle corrige cada hueco contra la solución (capítulo [](#sec-moodle-series){.capitulo}). La rúbrica del examen, en cambio, aplica el error consecuente. Si una asignatura usa las dos cosas, conviene decírselo al alumnado: el mismo error no cuesta lo mismo en un cuestionario que en el papel.
 :::
 
 ## Resumen {.unnumbered #resumen}

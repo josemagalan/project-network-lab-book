@@ -32,7 +32,7 @@
 | crítica neutra | *neutral critical activity* | — | 11 |
 | criticidad | *criticality index* | — | 9 |
 | cronograma | *schedule* | — | 1 |
-| cronograma ganado (ES) | *earned schedule (ES)* [@lipke2003] | — | 14 |
+| cronograma ganado | *earned schedule* [@lipke2003] | — | 14 |
 | crucialidad | *cruciality index* | — | 9 |
 | desfase | *lag* | retardo, posposición [@microsoft-retardo] | 1, 11 |
 | diagrama de Gantt | *Gantt chart* | — | 1 |

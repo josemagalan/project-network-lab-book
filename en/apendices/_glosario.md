@@ -35,7 +35,7 @@
 | *earliest event time (TE)* | tiempo temprano de un suceso | tiempo de ocurrencia más temprano [@taha2012, p. 253] | 5 |
 | *early finish (EF)* | fin temprano | — | 5 |
 | *early start (ES)* | comienzo temprano | tiempo mínimo de comienzo (Chapter 5) | 5 |
-| *earned schedule (ES)* [@lipke2003] | cronograma ganado (ES) | — | 14 |
+| *earned schedule* [@lipke2003] | cronograma ganado | — | 14 |
 | *earned value (EV)* [@pmi2025, guide, pp. 169, 207] | valor ganado (EV) | — | 14 |
 | *end activity* | actividad final | — | 2, 3 |
 | *error carried forward (follow-through marking)* | error consecuente | — | 17, 18 |

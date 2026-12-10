@@ -104,7 +104,7 @@ El camino crítico de las medias es B → E → I → J → K, con μ = 14,17 y 
 
 1. De 2 a 12, con 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 y 1 maneras de 36: un triángulo con el pico en el 7.
 2. 12, 16 o 20 semanas, con probabilidades 1/4, 1/2 y 1/4. Ya es simétrica y tiene un pico en el centro, aunque cada actividad por separado solo tenía dos valores.
-3. Con μ = 23,83 y σ² = 113/36 ≈ 3,14 (σ ≈ 1,77): z = (24 − 23,833)/1,772 = 0,09, y P = 0,5359 (con μ y σ redondeados a dos decimales saldría 0,10: conviene no redondear antes de dividir). Para el 90 %, z = 1,28 y el plazo es 23,833 + 1,28 · 1,772 ≈ 26,10 semanas. El portal corrige las cuatro casillas con error consecuente.
+3. Con μ = 23,83 y σ² = 113/36 ≈ 3,14 (σ ≈ 1,77): z = (24 − 23,833)/1,772 = 0,09, y P = 0,5359 (con μ y σ redondeados a dos decimales saldría 0,10: conviene no redondear antes de dividir). Para el 90 %, z = 1,28 y el plazo es 23,833 + 1,28 · 1,772 ≈ 26,10 semanas. El portal corrige estas cuatro casillas, como las demás, con error consecuente.
 </details>
 ::::
 
@@ -199,14 +199,14 @@ La figura -@fig-tcl-fusion pone las dos ideas a la vista. Arriba, las dos rutas 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-fusion title="Ejemplo reproducible · ¿Una sola ruta crítica?"}
 **Datos.** El ejemplo de Klastorin con dos rutas en paralelo, «¿Una sola ruta crítica?», con plazo de 17 días. Sus actividades son normales, así que la cuenta del producto es exacta.
 
-**Predice.** ¿Qué probabilidad da el cálculo del PERT? ¿Y la simulación del proyecto entero? Después, abre el caso **Fusión de caminos**: con 4 caminos a 1 día del crítico, ¿cuánto baja la probabilidad? ¿Y con 8 caminos de la misma media?
+**Predice.** ¿Qué probabilidad da el cálculo del PERT? ¿Y la simulación del proyecto entero? Después, abre el caso **Fusión de caminos**: con 4 caminos, tres de ellos a 1 día del crítico, ¿cuánto baja la probabilidad? ¿Y con 8 caminos de la misma media?
 
 [Abrir: el ejemplo de las dos rutas en «El TCL y sus trampas»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ue=tr&nota=en){.abrir target="_blank"}
 
 <details>
 <summary>**Ver el resultado**</summary>
 
-Cálculo del PERT: B → D, z = 0,89 y P = 0,8133 (0,8145 sin redondear). En «El proyecto entero», la cuenta exacta da 0,710 y la simulación 0,713, con una duración media de 15,93 días en lugar de 15. En **Fusión de caminos**, el crítico es una normal de media 20 y varianza 4, y el plazo es de 22: la normal dice 0,841 hagan lo que hagan los deslizadores. Con 4 caminos a 1 día (el estado inicial), la simulación baja a 0,683 (cuenta exacta 0,684); con 8 caminos de la misma media, a 0,25, y la duración media sube a 22,86.
+Cálculo del PERT: B → D, z = 0,89 y P = 0,8133 (0,8145 sin redondear). En «El proyecto entero», la cuenta exacta da 0,710 y la simulación 0,713, con una duración media de 15,93 días en lugar de 15. En **Fusión de caminos**, el crítico es una normal de media 20 y varianza 4, y el plazo es de 22: la normal dice 0,841 hagan lo que hagan los deslizadores. Con 4 caminos, tres de ellos a 1 día (el estado inicial), la simulación baja a 0,683 (cuenta exacta 0,684); con 8 caminos de la misma media, a 0,25, y la duración media sube a 22,86.
 </details>
 :::
 
@@ -287,10 +287,10 @@ La tabla -@tbl-tcl-cuanto compara, en los cuatro proyectos del capítulo, la pro
 Tres lecturas:
 
 - **Siempre del mismo lado.** En los cuatro, la normal da más probabilidad que la simulación: de 3 a 10 puntos más.
-- **Casi todo es fusión.** La mayor parte de la caída aparece ya simulando con normales, sin cambiar la forma de las curvas.
+- **Casi todo es fusión.** En tres de los cuatro, la mayor parte de la caída aparece ya simulando con normales, sin cambiar la forma de las curvas; en el de Hillier y Lieberman, más o menos la mitad.
 - **Compartir actividades amortigua la fusión.** Los caminos de Hillier y Lieberman comparten A, B y C, y se mueven juntos: el proyecto pierde poco. Las dos rutas de Klastorin no comparten nada, y pierde mucho.
 
-La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, la media sube en las actividades con la cola a la derecha, que son la mayoría (capítulo [](#sec-tres){.capitulo}): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo [](#sec-montecarlo){.capitulo} permite elegir la curva de cada actividad.
+La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, la media sube en las actividades con la cola a la derecha, que son más que las de cola a la izquierda (7 frente a 4) (capítulo [](#sec-tres){.capitulo}): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo [](#sec-montecarlo){.capitulo} permite elegir la curva de cada actividad.
 
 **Qué hacer con la normal.** Leerla como lo que es, la probabilidad de un solo camino. En un mismo modelo, la del proyecto nunca es mayor que la de ese camino, y por eso la normal suele quedar por encima de la real en cuanto hay caminos en paralelo. Pero no es una cota: la normal puede equivocarse por su cuenta en los dos sentidos (en «Pocas actividades», 0,500 frente a 0,596). Además, mirar los caminos casi críticos y su varianza, no solo el crítico, sobre todo donde se juntan muchos [@schonberger1981, pp. 69–70]; reservar un margen en el plazo; y, si la decisión importa, simular.
 

@@ -225,7 +225,7 @@ Una posible redacción.
 
 **Plazo.** Con el plan actual, 17 días, proponemos 20, que se cumplen 9 veces de cada 10. Hay dos maneras de ganar margen: solapar el ensamblaje de Y y Z con la fabricación de Y (plan de 16 días) o acelerar los materiales y la fabricación de Y por 5 000 euros (plan de 15). Con cualquiera de las dos, la probabilidad de cumplir 20 días sube, pero hay que volver a simularla: un plan más corto tiene menos holgura.
 
-**Supuestos.** El más importante es que cada componente tiene su propia línea de fabricación. Si Y, Z y X comparten una sola máquina, el mejor calendario dura 25 días con las duraciones más probables, en lugar de 17. Para saber con qué probabilidad se cumpliría cualquier plazo hay que simular ese plan, con la máquina compartida, y el portal no lo hace: los recursos limitados y la simulación están en pestañas distintas.
+**Supuestos.** El más importante es que cada componente tiene su propia línea de fabricación. Si los componentes X, Y y Z comparten una sola máquina (actividades D, E y F), el mejor calendario dura 25 días con las duraciones más probables, en lugar de 17. Para saber con qué probabilidad se cumpliría cualquier plazo hay que simular ese plan, con la máquina compartida, y el portal no lo hace: los recursos limitados y la simulación están en pestañas distintas.
 
 Antes de firmar, la dirección tiene que **comprobar ese supuesto**: es el dato que más cambia la respuesta, mucho más que la incertidumbre de las duraciones. Y no se pueden sumar los tres datos sin más: se calcularon por separado, y combinados habría que volver a calcularlos (por ejemplo, el solape y la máquina compartida interfieren).
 </details>

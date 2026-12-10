@@ -54,7 +54,7 @@ Sí, una: E depende solo de A, y C, de A y de B.
 
 ## Los siete tipos {#sec-ejercicios-tipos}
 
-Cada tipo practica lo que enseña un capítulo de la primera parte, y cada capítulo lo recuerda en su caja «Más en el portal». Esta sección dice qué se hace en cada uno; cómo se corrige, en la siguiente. **Aprende más**, en la pestaña, tiene una sección por tipo con el detalle de su corrección.
+Cada tipo practica lo que enseña un capítulo de la primera parte, y cada capítulo lo recuerda en su caja «Más en el portal». Esta sección dice qué se hace en cada uno; cómo se corrige cada uno, en la sección [-@sec-ejercicios-corregir]. **Aprende más**, en la pestaña, tiene una sección por tipo con el detalle de su corrección.
 
 | Tipo | Qué se hace | Capítulos |
 |:--|:--|:-:|
