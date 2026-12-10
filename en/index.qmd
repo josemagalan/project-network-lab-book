@@ -23,6 +23,8 @@ The book's activities are done with [Project Network Lab](https://josemagalan.gi
 
 The lab is organized in eight modules, from M0 (from statement to table) to M7 (Monte Carlo and indices); Chapter [](#sec-portal){.capitulo} tells you which tab covers each one. Every tab keeps its state in the URL. That is why each example in the book opens the portal on exactly the network and the step being explained.
 
+This book is a translation of the Spanish edition, [*Proyectos a la vista*](https://josemagalan.github.io/project-network-lab-book/), with the same chapters, figures, examples, and exercises. From any page, the link in the footer opens the same section in the other language.
+
 ## One network, two languages {.unnumbered #notacion}
 
 The book always works with both networks at once, as the portal does. Its notation is the usual one in English, that of the PMI guide and of almost all scheduling software: early start and early finish (ES and EF), late start and late finish (LS and LF), total float (TF), and free float (FF). The portal also offers the notation of many Spanish textbooks (tᵢ, fᵢ, tᵢ*, fᵢ*), the Spanish notation, which you can choose in **Settings**.

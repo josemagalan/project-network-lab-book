@@ -23,6 +23,8 @@ Las actividades del libro se hacen con [Project Network Lab](https://josemagalan
 
 El laboratorio se organiza en ocho módulos, de M0 (del enunciado a la tabla) a M7 (Montecarlo e índices); el capítulo [](#sec-portal){.capitulo} dice en qué pestaña se trabaja cada uno. Todas las pestañas guardan su estado en la dirección. Por eso cada ejemplo del libro abre el portal exactamente en la red y el paso que se están explicando.
 
+El libro tiene también una edición en inglés, [*Projects Made Visible*](https://josemagalan.github.io/project-network-lab-book/en/), con los mismos capítulos, figuras, ejemplos y ejercicios; sus enlaces abren el portal en inglés. Desde cualquier página, el enlace del pie lleva a la misma sección en el otro idioma.
+
 ## Una red, dos lenguajes {.unnumbered #notacion}
 
 <!-- EN: reescribir: los dos párrafos: la notación por defecto ya es la del inglés; la española se presenta como alternativa del portal, y el glosario es inglés–español -->
