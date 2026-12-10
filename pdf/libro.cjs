@@ -106,7 +106,7 @@ function creditos() {
     for (const f of files) {
       const page = await browser.newPage({viewport: {width: 1280, height: 900}, locale: edicion.locale});
       page.on('pageerror', e => errors.push(`${f.file}: ${e}`));
-      await page.goto(base + f.file, {waitUntil: 'networkidle'});
+      await page.goto(base + (config.prefijo || '') + f.file, {waitUntil: 'networkidle'});
       await page.evaluate(() => document.fonts.ready);
       await page.waitForFunction(() => [...document.querySelectorAll('main .math')].every(m => m.querySelector('.katex')), null, {timeout: 20000});
       const part = await page.evaluate(adaptarArchivo, {key: f.key, file: f.file, fileMap, replaced, origin: config.site,
@@ -138,7 +138,7 @@ function creditos() {
     const page = await browser.newPage({viewport: {width: 1280, height: 900}, locale: edicion.locale});
     page.on('pageerror', e => errors.push(`libro: ${e}`));
     page.on('console', m => { if (m.type() === 'error') errors.push(`consola: ${m.text()}`); });
-    await page.goto(base + 'index.html', {waitUntil: 'networkidle'});
+    await page.goto(base + (config.prefijo || '') + 'index.html', {waitUntil: 'networkidle'});
     const leerFinal = textos.pdf_leer_final.replace('{qr}', edicion.qr ? fill(edicion.qr.explicacion, {base: esc(edicion.qr.base.replace(/^https:\/\//, ''))}) : '').replaceAll('{site}', config.site).replaceAll('{site_text}', config.site.replace(/^https:\/\//, '').replace(/\/$/, ''));
     const assembly = await page.evaluate(({parts, creditosHtml, leerFinal, full, dictionary, ajustes, lang, title, rotulos}) => {
       document.documentElement.lang = lang;
@@ -328,7 +328,7 @@ function creditos() {
       const cover = await browser.newPage();
       await cover.setContent(`<!doctype html><html><head><style>@page{size:A4;margin:0}html,body{margin:0;background:#f6f5ef}
         body{width:210mm;height:297mm;overflow:hidden}img{display:block;height:297mm;width:auto}</style></head>
-        <body><img src="${base}figuras/portada.svg" alt="${esc(fill(edicion.libro.portada_alt, {title: config.title, subtitle: config.subtitle}))}"></body></html>`);
+        <body><img src="${base}${config.prefijo || ''}figuras/portada.svg" alt="${esc(fill(edicion.libro.portada_alt, {title: config.title, subtitle: config.subtitle}))}"></body></html>`);
       await cover.waitForFunction(() => document.images[0].complete && document.images[0].naturalWidth > 0);
       await cover.pdf({path: path.join(WORK, 'portada.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true});
       await cover.close();

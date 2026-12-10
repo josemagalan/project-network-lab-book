@@ -10,9 +10,8 @@ Uso (desde cualquier carpeta):
   --sin-render no vuelve a ejecutar «quarto render»: usa el _book/ existente
   --contactos  genera también hojas de contacto (12 páginas por hoja) para revisar la paginación
   --registrar-qr añade a qr/claves.json las claves QR nuevas (después hay que confirmarlas con un commit)
-  --edicion en edición inglesa: genera antes el sitio bilingüe con bilingue/generar.py en
-               TRABAJO/bilingue (con --sin-render, reutiliza el existente) e imprime su copia inglesa,
-               con los textos y ajustes de pdf/en/. Commit y cambios locales se leen de este repositorio.
+  --edicion en edición inglesa (Projects Made Visible): genera las dos ediciones e imprime la inglesa
+               (proyecto en/, HTML en _book/en/), con los textos y ajustes de pdf/en/.
 
 El libro que se imprime es el repositorio que contiene este guion. Debe estar limpio: verificar.py
 falla si hay cambios en archivos con seguimiento. Los pasos y requisitos están en pdf/LEEME.md.
@@ -77,20 +76,11 @@ def step(name, command):
         raise SystemExit(f'{name}: salida {result.returncode}')
 
 python = [sys.executable, '-X', 'utf8']
-if edition == 'en':
-    # La edición inglesa se imprime desde la copia que genera bilingue/generar.py (v1.0 con las fuentes de en/
-    # superpuestas y el perfil inglés), la misma que se publica en /en/. Las fuentes no se modifican.
-    bilingual = work / 'bilingue'
-    if not (no_render and (bilingual / 'trabajo/en/_book/index.html').exists()):
-        if bilingual.exists():
-            raise SystemExit(f'{bilingual} ya existe: bórrala o usa --sin-render para reutilizarla')
-        step('sitio bilingüe', [*python, BOOK / 'bilingue/generar.py', '--quarto', quarto, '--salida', bilingual])
-    printed = bilingual / 'trabajo/en'
-    step('preparar', [*python, HERE / 'preparar.py', printed, work, quarto, '--sin-render',
-                      '--edicion', HERE / 'en/edicion.json', '--fuente', BOOK])
-else:
-    printed = BOOK
-    step('preparar', [*python, HERE / 'preparar.py', BOOK, work, quarto, *(['--sin-render'] if no_render else [])])
+# La edición inglesa es el proyecto en/ del mismo repositorio (sus textos y ajustes de impresión, en pdf/en/):
+# preparar.py genera las dos ediciones (la inglesa toma de la española los recursos comunes) e imprime _book/en/.
+edition_file = HERE / ('en/edicion.json' if edition == 'en' else 'edicion.json')
+printed = BOOK
+step('preparar', [*python, HERE / 'preparar.py', BOOK, work, quarto, '--edicion', edition_file, *(['--sin-render'] if no_render else [])])
 step('imprimir', ['node', HERE / 'libro.cjs', '--libro', printed / '_book', '--trabajo', work, '--python', sys.executable,
                   *(['--chrome', chrome] if chrome else []), *(['--registrar-qr'] if register_qr else [])])
 step('posproceso', [*python, HERE / 'posproceso.py', work, output])

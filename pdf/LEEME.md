@@ -54,7 +54,13 @@ Los créditos del PDF indican la versión, la fecha de revisión, el commit de o
 
 El generador viene del de *Evolución a la vista* (repositorio `genetic-algorithms-lab-book`, carpeta `pdf/`), adaptado a este libro el 7 de diciembre de 2026: partes y apéndices en `preparar.py`, textos en `edicion.json` y `textos-impresion.json`, los enlaces al portal en `verificar.py` y la primera publicación opcional en los créditos. Los códigos QR (`qr.py`, `edicion.json` → `qr`) están desactivados: harían falta un registro de claves y las redirecciones en la web. La edición inglesa no existe todavía.
 
-La versión 0.8 se imprime como borrador (`ajustes.json` → `borrador`), sin DOI. Para la 1.0: quitar el borrador, reservar el DOI en Zenodo, añadir `libro-doi` y `libro-doi-concepto` a `_quarto.yml` y revisar la paginación con `--contactos` (`ajustes.json` → `cajas_enteras` y `figuras`).
+La 1.0 (10 de diciembre de 2026) lleva los DOI de `_quarto.yml` y `en/_quarto.yml` (`libro-doi`, `libro-doi-concepto`, `portal-doi`; la inglesa, también `libro-doi-original` y `libro-original-fecha`). Un borrador se imprime con el aviso de `ajustes.json` → `borrador`.
+
+**Edición inglesa.** `--edicion en` imprime el proyecto `en/` (*Projects Made Visible*): `preparar.py` genera las dos ediciones (la inglesa toma de la española los recursos comunes) y lee `en/_quarto.yml`; `libro.cjs` sirve `_book/` y abre las páginas en `_book/en/`; los textos de impresión, en `pdf/en/` (`edicion.json`, `textos-impresion.json`, `ajustes.json`). Los créditos dicen que es una traducción de la española 1.0 y dan los dos DOI.
+
+```bash
+python pdf/generar.py ../trabajo-pdf-en ../projects-made-visible.pdf --edicion en
+```
 
 Ejemplo en Linux, con Quarto en `/opt/quarto/bin` y el Playwright de otra carpeta:
 
@@ -62,4 +68,4 @@ Ejemplo en Linux, con Quarto en `/opt/quarto/bin` y el Playwright de otra carpet
 PATH=/opt/quarto/bin:$PATH PLAYWRIGHT_MODULE=/ruta/node_modules/playwright python3 pdf/generar.py ../trabajo-pdf ../proyectos-a-la-vista.pdf
 ```
 
-Primera generación (borrador 0.8, commit c2412a5 con cambios locales): 313 páginas, 89 ejercicios con su solución al final del capítulo y enlaces de ida y vuelta, 155 enlaces al portal conservados y `verificar.py` sin fallos.
+Primera generación (borrador 0.8, commit c2412a5 con cambios locales): 313 páginas, 89 ejercicios con su solución al final del capítulo y enlaces de ida y vuelta, 155 enlaces al portal conservados y `verificar.py` sin fallos. Versión 1.0: 327 páginas en español y 300 en inglés, `verificar.py` sin fallos en las dos.

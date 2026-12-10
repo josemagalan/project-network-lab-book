@@ -41,11 +41,17 @@ else:
     commit = git('rev-parse', 'HEAD')
     changed = [l for l in git('status', '--porcelain', '--untracked-files=no').splitlines() if l.strip()]
 
+# Una edición que vive en un subproyecto de Quarto (la inglesa, en/): se genera después de la española, de la que
+# toma los recursos comunes, y su HTML sale en _book/<proyecto>/.
+PROJECT = edition.get('proyecto')
+HTML = BOOK / '_book' / PROJECT if PROJECT else BOOK / '_book'
+
 if '--sin-render' not in sys.argv:
     env = dict(os.environ, PYTHONIOENCODING='utf-8')
     with (WORK / 'quarto.log').open('w', encoding='utf-8') as log:
-        p = subprocess.run([QUARTO, 'render'], cwd=BOOK, env=env, stdout=log, stderr=subprocess.STDOUT)
-    assert p.returncode == 0, 'Quarto terminó con error'
+        for extra in ([[], [PROJECT]] if PROJECT else [[]]):
+            p = subprocess.run([QUARTO, 'render', *extra], cwd=BOOK, env=env, stdout=log, stderr=subprocess.STDOUT)
+            assert p.returncode == 0, 'Quarto terminó con error'
     assert 'WARN' not in (WORK / 'quarto.log').read_text(encoding='utf-8'), 'Quarto emitió avisos'
 
 base_meta = yaml.safe_load((BOOK / '_quarto.yml').read_text(encoding='utf-8'))
@@ -57,7 +63,11 @@ def merge(a, b):
     return out
 
 profile = edition.get('perfil')
-meta = merge(base_meta, yaml.safe_load((BOOK / f'_quarto-{profile}.yml').read_text(encoding='utf-8'))) if profile else base_meta
+if PROJECT:   # la traducción tiene su propio _quarto.yml; el de la raíz es el del original
+    meta = yaml.safe_load((BOOK / PROJECT / '_quarto.yml').read_text(encoding='utf-8'))
+else:
+    meta = merge(base_meta, yaml.safe_load((BOOK / f'_quarto-{profile}.yml').read_text(encoding='utf-8'))) if profile else base_meta
+translation = bool(profile or PROJECT)
 book = meta['book']
 # Los capítulos pueden ir agrupados en partes ({part, chapters}); los apéndices van detrás (Quarto los pone siempre al final).
 def flat(items):
@@ -87,13 +97,15 @@ config = {
     'version': meta['libro-version'], 'revision': meta['libro-revision'], 'first_published': str(book['date']) if book.get('date') else None,
     # En una traducción (edición con perfil), el DOI propio es el que declara su perfil; el de _quarto.yml
     # es el del original y nunca se presenta como DOI de la traducción.
-    'doi': meta.get('libro-doi') if not profile or meta.get('libro-doi') != base_meta.get('libro-doi') else None,
+    'doi': meta.get('libro-doi') if not translation or meta.get('libro-doi') != base_meta.get('libro-doi') else None,
     # DOI de todas las versiones (concepto en Zenodo); en una traducción, solo el que declara su perfil.
-    'concept_doi': meta.get('libro-doi-concepto') if not profile or meta.get('libro-doi-concepto') != base_meta.get('libro-doi-concepto') else None,
+    'concept_doi': meta.get('libro-doi-concepto') if not translation or meta.get('libro-doi-concepto') != base_meta.get('libro-doi-concepto') else None,
     'portal_doi': meta.get('portal-doi'),
-    'source_version': base_meta['libro-version'] if profile else None,
-    'source_doi': base_meta.get('libro-doi') if profile else None,
-    'source_date': json.loads((SOURCE / profile / 'traduccion.json').read_text(encoding='utf-8'))['source_date'] if profile else None,
+    'source_version': base_meta['libro-version'] if translation else None,
+    'source_doi': base_meta.get('libro-doi') if translation else None,
+    'source_date': (meta.get('libro-original-fecha') if PROJECT else
+                    json.loads((SOURCE / profile / 'traduccion.json').read_text(encoding='utf-8'))['source_date'] if profile else None),
+    'html': str(HTML), 'prefijo': f'{PROJECT}/' if PROJECT else '',
     'edicion': str(EDITION_FILE), 'idioma': edition['idioma'], 'fuente': str(SOURCE),
     'procedencia': str(provenance_file) if provenance_file else None,
     'site': book['site-url'].rstrip('/') + '/', 'repo': book['repo-url'],
@@ -108,7 +120,7 @@ import pyphen
 dic = pyphen.Pyphen(lang=edition['silabeo']['pyphen'], left=3, right=3)
 words = set()
 for f in included:
-    words |= set(re.findall(r'\b[a-záéíóúüñ]{7,}\b', (BOOK / '_book' / f).read_text(encoding='utf-8')))
+    words |= set(re.findall(r'\b[a-záéíóúüñ]{7,}\b', (HTML / f).read_text(encoding='utf-8')))
 mapping = {w: dic.inserted(w, hyphen='­') for w in sorted(words)}
 mapping = {w: v for w, v in mapping.items() if w != v}
 (WORK / 'silabeo.json').write_text(json.dumps(mapping, ensure_ascii=False), encoding='utf-8')
@@ -116,7 +128,7 @@ mapping = {w: v for w, v in mapping.items() if w != v}
 procedencia = {
     'commit': commit, 'cambios_locales': changed, 'pyphen': pyphen.__version__,
     'diccionario': edition['silabeo']['nota'], 'palabras_con_puntos_de_corte': len(mapping),
-    'html': {f: hashlib.sha256((BOOK / '_book' / f).read_bytes()).hexdigest() for f in included},
+    'html': {f: hashlib.sha256((HTML / f).read_bytes()).hexdigest() for f in included},
     'sha256_bibliografia': hashlib.sha256((BOOK / 'referencias.bib').read_bytes()).hexdigest(),
 }
 (WORK / 'procedencia.json').write_text(json.dumps(procedencia, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

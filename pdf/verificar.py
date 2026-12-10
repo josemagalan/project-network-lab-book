@@ -10,6 +10,7 @@ render = json.loads((WORK / 'render.json').read_text(encoding='utf-8'))
 config = est['config']
 edition = json.loads(Path(config.get('edicion') or Path(__file__).resolve().parent / 'edicion.json').read_text(encoding='utf-8'))
 SOURCE = Path(config.get('fuente') or BOOK)   # repositorio con el commit (la edición inglesa se imprime desde una copia)
+HTML = Path(config.get('html') or BOOK / '_book')   # el HTML impreso (la edición inglesa, en _book/en/)
 r = PdfReader(PDF)
 n = len(r.pages); names = r.named_destinations
 fails = []
@@ -51,7 +52,7 @@ check(fwd <= back, f'soluciones sin enlace de vuelta: {sorted(fwd - back)[:5]}')
 # Enlaces a las aplicaciones: todos los del HTML (con parámetros) siguen en el PDF.
 apps = set()
 for f in est['config']['files']:
-    html = (BOOK / '_book' / f['file']).read_text(encoding='utf-8')
+    html = (HTML / f['file']).read_text(encoding='utf-8')
     main = html[html.find('<main'):html.find('</main>')]
     main = re.sub(r'<details class="incrustada">.*?</details>', '', main, flags=re.S)
     for h in re.findall(r'href="(https://[^"]+)"', main):
@@ -109,7 +110,7 @@ check(all(a['name'] in (meta.author or '') for a in est['config']['authors']), '
 
 # La web no cambia: soluciones plegadas en su caja y sin apéndice de impresión.
 web = {'soluciones_plegadas': 0, 'apendice_impresion': 0}
-for f in glob.glob(str(BOOK / '_book' / '[0-2][0-9]-*.html')):
+for f in glob.glob(str(HTML / '[0-2][0-9]-*.html')):
     h = Path(f).read_text(encoding='utf-8')
     web['soluciones_plegadas'] += len(re.findall(r'<summary>\s*(?:<strong>)?\s*' + re.escape(edition['adaptar']['ver_solucion']) + r'\s*(?:</strong>)?\s*</summary>', h))
     web['apendice_impresion'] += h.count('pdf-solution') + h.count(edition['adaptar']['soluciones_titulo'])

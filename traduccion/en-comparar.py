@@ -96,12 +96,26 @@ def parece_espanol(parrafo):
     return es >= 4 and es > 2 * en
 
 
+# Secciones que solo tiene la edición inglesa, a propósito: la nota de traducción de los avisos (1.0, D052).
+# Se quitan del inglés antes de comparar, y también los enlaces que llevan a ellas desde cualquier capítulo.
+SOLO_EN = {'avisos.qmd': ['traduccion']}
+
+
+def sin_solo_en(nombre, texto):
+    for ancla in SOLO_EN.get(nombre, []):
+        texto = re.sub(r'^## [^\n]*\{#' + ancla + r'\}.*?(?=^## |\Z)', '', texto, flags=re.S | re.M)
+    for archivo, anclas in SOLO_EN.items():
+        for ancla in anclas:
+            texto = texto.replace(f']({archivo}#{ancla})', '](SOLO-EN)')
+    return texto
+
+
 def comparar(rel):
     nombre = os.path.basename(rel)
     with open(os.path.join(RAIZ, nombre), encoding='utf-8') as fh:
         es = fh.read()
     with open(os.path.join(RAIZ, rel), encoding='utf-8') as fh:
-        en = fh.read()
+        en = sin_solo_en(nombre, fh.read())
     errores, avisos = [], []
     # Direcciones del portal
     base = [enlaces.convertir_url(u, lambda m: None) for u in PORTAL.findall(es)]

@@ -1,0 +1,28 @@
+{
+  "_nota": "Sustituciones exclusivas de la edición PDF inglesa. Cada «buscar» debe aparecer exactamente una vez en el HTML del archivo indicado (en _book/en/); si la fuente cambia, el generador se detiene. No modifican los .qmd.",
+  "index.html": [
+    {
+      "buscar": "Try to predict the result before opening it; then open the portal and explain what matches your prediction and what made you change your mind. The <strong>Open</strong> button takes you to the portal in exactly the state of the example, so the result matches the book’s.",
+      "poner": "Try to predict the result before reading it: in this edition it appears right after the example, labeled “Result.” Then open the portal and explain what matches your prediction and what made you change your mind. The <strong>Open</strong> link takes you to the portal in exactly the state of the example, so the result matches the book’s."
+    },
+    {
+      "buscar": "The <strong>Explore</strong> button opens the corresponding tab.",
+      "poner": "The <strong>Explore</strong> link opens the corresponding tab."
+    },
+    {
+      "buscar": "When it has a solution, it is collapsed at the end of the box; try to solve the exercise before opening it.",
+      "poner": "When it has a solution, it is at the end of the chapter, in “Solutions to the exercises”; try to solve the exercise before looking at it. Each exercise links to its solution, and each solution to its exercise."
+    },
+    {
+      "buscar": "In the “On this page” sidebar they appear abbreviated as",
+      "poner": "In the book’s table of contents they appear abbreviated as"
+    }
+  ],
+  "avisos.html": [
+    {
+      "buscar": "At the end of each page, and in the sidebar, there is a link, <strong>Send a comment about this page</strong>. It opens a GitHub form with the page and the version of the book already filled in.",
+      "poner": "In the web version, at the end of each page and in the sidebar, there is a link, <strong>Send a comment about this page</strong>. It opens a GitHub form with the page and the version of the book already filled in. If you are writing from this PDF, give the number of the section or the activity."
+    }
+  ],
+  "pdf_leer_final": "<section id=\"leer--edicion-pdf\" class=\"level2 unnumbered pdf-edicion\"><h2 class=\"unnumbered\">This PDF edition</h2><p>This PDF reproduces, in pages, the text of the web version of the book and is generated from the same sources. It keeps the numbering of chapters, sections, figures, and activities, so it can be used alongside the web version.</p><p><strong>The online version is free</strong> and is at <a href=\"{site}\">{site_text}</a>. It is worth keeping at hand while you read: from it the portal opens with one click, and it always has the latest revision of the text.</p><p>The portal does not run inside the PDF. The <strong>Open</strong> links take you to the lab on the web, in the state of each example, and need a connection. The results of the examples appear right after each example, and the solutions to the exercises at the end of their chapter.</p>{qr}<p>Cross-references to other parts of the book are internal links in the PDF.</p></section>"
+}

@@ -1,6 +1,5 @@
 {
   "_nota": "Parámetros de paginación del libro completo (los de «Evolución a la vista», de partida). Revisar con las hojas de contacto tras cada cambio de contenido.",
-  "borrador": "Borrador: versión 0.8, en revisión. No es una edición archivada.",
   "mantener_enteras": {
     "_nota": "Fracción del alto de la caja de texto por debajo de la cual una caja no se parte entre páginas.",
     "objetivos": 0.5,
