@@ -23,7 +23,7 @@
 <text x="114.0" y="184.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">The U.S. Navy introduces PERT for the Polaris program</text>
 <circle cx="96" cy="210" r="6.5" fill="#1f5f8b"/>
 <text x="80.0" y="215.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1958</text>
-<text x="114.0" y="215.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Bernard Roy, at SEMA (Paris): the potentials method, with the activities on the nodes</text>
+<text x="114.0" y="215.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">Bernard Roy, at SEMA (Paris): the Metra potential method (MPM), with the activities on the nodes</text>
 <circle cx="96" cy="241" r="6.5" fill="#a3271d"/>
 <text x="80.0" y="246.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">1959</text>
 <text x="114.0" y="246.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#222222">CPM (Kelley and Walker) and PERT (Malcolm et al.) are published</text>

@@ -26,7 +26,7 @@ PALE_BLUE = "#e3ecf7"
 PAPER = "#f7f5f2"
 LINE = "#ddd5db"
 TITLE = t("Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo",
-          "Projects Made Visible. PERT, CPM and Network Diagrams in an Interactive Lab")
+          "Projects Made Visible. PERT, CPM, and Network Diagrams in an Interactive Lab")
 AUTHORS = [
     "José Manuel Galán", "Silvia Díaz-de la Fuente", "Virginia Ahedo",
     "María Pereda", "José Ignacio Santos",
@@ -297,7 +297,7 @@ def portrait():
         line(90, 134, 1110, 134, LINE, 2),
         text(83, 273, t("Proyectos", "Projects"), 132, INK, 700, 'letter-spacing="-6"'),
         text(83, 410, t("a la vista.", "Made Visible."), 132, INK, 700, 'letter-spacing="-6"'),
-        text(90, 508, t("Redes PERT, CPM y ROY", "PERT, CPM and Network Diagrams"), t(66, 58), VIOLET, 600,
+        text(90, 508, t("Redes PERT, CPM y ROY", "PERT, CPM, and Network Diagrams"), t(66, 58), VIOLET, 600,
              'letter-spacing="-2"'),
         text(90, 567, t("en un laboratorio interactivo", "in an Interactive Lab"), 43, INK, 400, 'letter-spacing="-0.5"'),
         '<g transform="translate(90 654)">' + panel() + '</g>',

@@ -2,7 +2,7 @@
 
 <!-- Generado por traduccion/en-citas.cjs; se reescribe en cada ejecución. -->
 
-674 citas entre “ ”: 499 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 165 que no están en el portal (3458 textos del portal en «en»).
+675 citas entre “ ”: 501 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 164 que no están en el portal (3458 textos del portal en «en»).
 
 ## Con otras mayúsculas
 
@@ -43,19 +43,18 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/02-enunciado.qmd:91` “Once the kitchen is empty, the electrician can rewire the kitchen”
 - `en/02-enunciado.qmd:102` “The campaign cannot start without knowing the price.”
 - `en/02-enunciado.qmd:107` “As soon as the kitchen has been stripped out, the painter can paint the ceiling in 1 day.”
-- `en/02-enunciado.qmd:117` “once the kitchen is empty”
+- `en/02-enunciado.qmd:117` “once the kitchen is empty.”
 - `en/02-enunciado.qmd:127` “the launch is the last task”
-- `en/02-enunciado.qmd:172` “the launch is the last task”
+- `en/02-enunciado.qmd:172` “the launch is the last task.”
 - `en/02-enunciado.qmd:172` “The launch is the last task”
-- `en/02-enunciado.qmd:172` “First, someone has to take an inventory of the equipment”
+- `en/02-enunciado.qmd:172` “First, someone has to take an inventory of the equipment,”
 - `en/02-enunciado.qmd:194` “the move cannot start before the inventory”
 - `en/02-enunciado.qmd:202` “superfluous, but not an error.”
 - `en/02-enunciado.qmd:202` “none can start: it is an error.”
 - `en/02-enunciado.qmd:233` “Everything starts with A”
 - `en/02-enunciado.qmd:233` “G is the last task”
-- `en/03-roy.qmd:139` “the table puts A before B, but your arc goes from B to A”
-- `en/03-roy.qmd:140` “the arc A → B makes B wait for A, which the table does not ask for”
-- `en/03-roy.qmd:144` “The arc A → C is already implied by A → B → C: it is redundant, but costs nothing”
+- `en/03-roy.qmd:139` “the table puts A before B, but your arc goes from B to A.”
+- `en/03-roy.qmd:140` “the arc A → B makes B wait for A, which the table does not ask for.”
 - `en/04-pert.qmd:238` “False precedence: the network makes B wait for A, which the table does not ask for”
 - `en/04-pert.qmd:241` “Dummy F4 is not needed: deleting it leaves the network with the same precedences”
 - `en/04-pert.qmd:302` “Calculating the times”
@@ -82,13 +81,12 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/09-montecarlo.qmd:55` “‘Monte Carlo’ a PERT network”
 - `en/09-montecarlo.qmd:57` “by simulating.”
 - `en/09-montecarlo.qmd:99` “Mecánicas with three-point estimates”
-- `en/09-montecarlo.qmd:171` “With a 90% probability the project finishes in 16.69 days or less”
 - `en/09-montecarlo.qmd:454` “A complete case: Electrona”
 - `en/09-montecarlo.qmd:474` “16.7 days”
-- `en/10-caso.qmd:73` “carrying X cannot start before the set-up.”
+- `en/10-caso.qmd:73` “carrying X cannot start before the setup.”
 - `en/10-caso.qmd:137` “stored”
 - `en/10-caso.qmd:173` “several manufacturing trials”
-- `en/10-caso.qmd:397` “Precedences with lags”
+- `en/10-caso.qmd:399` “Precedences with lags”
 - `en/11-desfases.qmd:28` “I FF+1”
 - `en/11-desfases.qmd:45` “at most 5 days later”
 - `en/11-desfases.qmd:49` “FS−1”
@@ -119,21 +117,20 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/14-recapitulacion.qmd:184` “Since D is not critical, that is the probability that the project finishes in 12 days.”
 - `en/15-portal.qmd:33` “← M2 · M3 Computing times · M4 →”
 - `en/15-portal.qmd:46` “← M2, M3 Computing times, M4 →, Home”
-- `en/15-portal.qmd:46` “The one that finishes last decides: B”
+- `en/15-portal.qmd:46` “The one that finishes last decides: B,”
 - `en/15-portal.qmd:60` “The two notations”
 - `en/15-portal.qmd:72` “Forward pass · 5 of 12”
 - `en/15-portal.qmd:82` “A deliberate mistake”
-- `en/16-taller.qmd:26` “The table is correct: 6 activities, duration 8”
 - `en/16-taller.qmd:28` “The open day in the workshop”
 - `en/16-taller.qmd:95` “A → F is redundant (A → E → F): this is a warning, the exercise can be shared anyway”
 - `en/16-taller.qmd:105` “Of course, it cannot be held without a program”
-- `en/16-taller.qmd:105` “A → F is redundant (A → E → F)”
+- `en/16-taller.qmd:105` “A → F is redundant (A → E → F).”
 - `en/16-taller.qmd:107` “The open day as your own statement”
 - `en/16-taller.qmd:145` “A round trip in XML”
 - `en/16-taller.qmd:148` “Opened my-project-workshop.xml: 6 activities, in the workshop”
 - `en/17-ejercicios.qmd:42` “One project, several exercises”
 - `en/17-ejercicios.qmd:57` “More in the portal”
-- `en/17-ejercicios.qmd:89` “handed-in”
+- `en/17-ejercicios.qmd:89` “submitted”
 - `en/17-ejercicios.qmd:111` “project duration = max(EF of E = 10, EF of F = 21) = 21”
 - `en/17-ejercicios.qmd:117` “One error, one cell”
 - `en/18-examen.qmd:54` “The points add up to 9.5, not 10. You can still print”
@@ -153,6 +150,8 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/20-asignatura.qmd:75` “Further reading”
 - `en/20-asignatura.qmd:90` “13.6”
 - `en/20-asignatura.qmd:116` “By the end of the basic track of this chapter, you will be able to:”
+- `en/20-asignatura.qmd:143` “submitted”
+- `en/20-asignatura.qmd:185` “submitted”
 - `en/a-notaciones.qmd:24` “the duration or the deadline,”
 - `en/actividades.qmd:11` “In the portal”
 - `en/actividades.qmd:22` “The open day as your own statement”

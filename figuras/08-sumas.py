@@ -101,7 +101,7 @@ def normal(x, m, v):
 
 FILAS = [
     (t('Uniforme', 'Uniform'), t('entre 0 y 12', 'between 0 and 12'), 'uniforme', 6, 12),
-    (t('Dos valores', 'Two values'), t('6 o 10, al 50 %', '6 or 10, at 50%'), 'dos', 8, 4),
+    (t('Dos valores', 'Two values'), t('6 o 10, al 50 %', '6 or 10 (50% each)'), 'dos', 8, 4),
     ('Beta-PERT', '(0, 0, 12)', 'beta', 2, 20 / 7),
 ]
 for c, n in enumerate(NS):

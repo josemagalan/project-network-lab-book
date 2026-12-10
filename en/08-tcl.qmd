@@ -6,7 +6,7 @@
 By the end of the basic track of this chapter, you will be able to:
 
 - calculate the probability of meeting a deadline with the normal of the critical path of the means, and the deadline that corresponds to a probability;
-- explain why a normal is used and what three approximations the calculation makes;
+- explain why a normal distribution is used and what three approximations the calculation makes;
 - explain the merging of paths and why it lowers the probability of meeting the deadline, and calculate that probability with two independent paths;
 - recognize the other limits of the method (few activities, skewness, and correlation) and tell apart the bound, which is exact, from the bias, which is a tendency.
 :::
@@ -17,15 +17,15 @@ The customer of Mecánicas del Sureste wants the car in 16 days. With what proba
 
 In Chapter [](#sec-tres){.capitulo} we calculated the mean and variance of the critical path of the means, B → E → I → J → K: μ = 85/6 ≈ 14.17 days and σ² = 69/36 ≈ 1.92 days². With those two numbers, PERT gives the probability of meeting any deadline. Before doing the calculation, we need to see where the curve it uses comes from: a **normal**.
 
-### Why a normal
+### Why a normal distribution
 
-The duration of a path is a **sum** of durations. The **central limit theorem** (CLT) says that the sum of many independent random variables, none of which dominates the others, looks like a normal, whatever the shape of each one. Its mean is the sum of the means, and its variance, the sum of the variances [@nicholas2012, pp. 270–271; @taha2007, p. 294; @klastorin2004, p. 138; @machuca1995, p. 341]. Put this way, it seems like magic. It is easier to understand by seeing it.
+The duration of a path is a **sum** of durations. The **central limit theorem** (CLT) says that the sum of many independent random variables, none of which dominates the others, looks like a normal distribution, whatever the shape of each one. Its mean is the sum of the means, and its variance, the sum of the variances [@nicholas2012, pp. 270–271; @taha2007, p. 294; @klastorin2004, p. 138; @machuca1995, p. 341]. Put this way, it seems like magic. It is easier to understand by seeing it.
 
 **Dice.** A die is flat: each face comes up one time in six. With two dice, the sum is no longer flat. The 7 comes up in 6 of the 36 possible ways (1 + 6, 2 + 5, …, 6 + 1), and the 2 or the 12 in only one: the sum has the shape of a triangle. With three dice there are 216 combinations; the 10 and the 11 come up in 27 ways each, and the 3 in only one. It is already a bell. The reason is simple: to reach an extreme, all the dice have to come up high, or all low; to stay in the center there are a great many combinations in which some dice make up for others.
 
-**Shapes of all kinds.** The same happens with durations of any shape. Figure -@fig-tcl-sumas adds 1, 2, 3, and 10 identical, independent activities of three very different types: a uniform one, which can take anything between 0 and 12 weeks; one with only two values, 6 or 10 weeks at 50%; and a very skewed beta-PERT, with a = m = 0 and b = 12. All three end up as bells. The skewed one takes longest: with 3 activities the tail is still noticeable, and with 10 hardly at all.
+**Shapes of all kinds.** The same happens with durations of any shape. Figure -@fig-tcl-sumas adds 1, 2, 3, and 10 identical, independent activities of three very different types: a uniform one, which can take anything between 0 and 12 weeks; one with only two values, 6 or 10 weeks (50% each); and a very skewed beta-PERT, with a = m = 0 and b = 12. All three end up as bells. The skewed one takes longest: with 3 activities the tail is still noticeable, and with 10 hardly at all.
 
-![The central limit theorem made visible: sums of 1, 2, 3, and 10 independent durations of three different shapes (in blue) and the normal with the same mean and variance (dashed). Original figure, generated with `figuras/08-sumas.py`; the sums are calculated exactly, without simulating.](figuras/08-sumas.svg){#fig-tcl-sumas fig-alt="Grid of twelve plots in three rows and four columns. Columns: 1 activity, sum of 2, sum of 3, and sum of 10. First row, uniform between 0 and 12: a flat line, a triangle, an almost exact bell, and an exact bell. Second row, two values, 6 or 10 at 50%: two equal bars, three bars with heights 1, 2, and 1, four bars, and eleven bars in a bell shape. Third row, beta-PERT (0, 0, 12): a ramp that falls from 0, with skewness 1.18; curves with the peak on the left and a tail on the right, with skewness 0.84 and 0.68; and an almost symmetric bell with skewness 0.37. In each plot, a dashed normal that fits better and better from left to right."}
+![The central limit theorem made visible: sums of 1, 2, 3, and 10 independent durations of three different shapes (in blue) and the normal with the same mean and variance (dashed). Original figure, generated with `figuras/08-sumas.py`; the sums are calculated exactly, without simulating.](figuras/08-sumas.svg){#fig-tcl-sumas fig-alt="Grid of twelve plots in three rows and four columns. Columns: 1 activity, sum of 2, sum of 3, and sum of 10. First row, uniform between 0 and 12: a flat line, a triangle, an almost exact bell, and an exact bell. Second row, two values, 6 or 10 (50% each): two equal bars, three bars with heights 1, 2, and 1, four bars, and eleven bars in a bell shape. Third row, beta-PERT (0, 0, 12): a ramp that falls from 0, with skewness 1.18; curves with the peak on the left and a tail on the right, with skewness 0.84 and 0.68; and an almost symmetric bell with skewness 0.37. In each plot, a dashed normal that fits better and better from left to right."}
 
 The demonstration also shows the conditions. You need **many** durations, **independent**, and **with none dominating**: with a single activity, or with three very skewed ones, the bell is not there yet. Section -@sec-tcl-limites comes back to this.
 
@@ -37,7 +37,7 @@ The “Few activities” case is this same demonstration with the beta-PERT (0, 
 
 ### The PERT calculation
 
-If the project duration is that of the critical path of the means, and that duration is a normal N(μ; σ²), the probability of finishing by the deadline is that of a normal. You **standardize**, that is, you measure how many standard deviations the deadline is from the mean, and look it up in the table of the standard normal:
+If the project duration is that of the critical path of the means, and that duration follows a normal distribution N(μ, σ²), the probability of finishing by the deadline can be read from that normal. You **standardize**, that is, you measure how many standard deviations the deadline is from the mean, and look it up in the table of the standard normal:
 
 $$
 z = \frac{\text{deadline} - \mu}{\sigma} \qquad P(\text{duration} \le \text{deadline}) = \Phi(z)
@@ -57,16 +57,16 @@ $$
 \text{deadline} = \mu + z\,\sigma = 14.17 + 1.28 \cdot 1.384 \approx 15.94\ \text{days}
 $$
 
-For 95%, the table gives 1.64 or 1.65 (or 1.645, between the two), and the deadline comes out at 16.44 to 16.45 days. The portal's exercises accept all three.
+For 95%, the table gives 1.64 or 1.65 (or 1.645, between the two), and the deadline is 16.44 to 16.45 days. The portal's exercises accept all three.
 
 **Other questions.** The same normal answers any question about the deadline. Domínguez Machuca et al. do it with a project with a mean of 80 days and a variance of 20 [@machuca1995, p. 342]:
 
 - taking 85 days or less: z = 5/√20 = 1.12, and P = 0.8686;
-- taking more than 75 days: 1 − P(duration ≤ 75) = 1 − 0.1314 = 0.8686;
-- taking between 90 and 95 days: P(duration ≤ 95) − P(duration ≤ 90) = 0.9996 − 0.9875 = 0.0121 (1.21%);
+- taking more than 75 days: 1 − P(T ≤ 75) = 1 − 0.1314 = 0.8686;
+- taking between 90 and 95 days: P(T ≤ 95) − P(T ≤ 90) = 0.9996 − 0.9875 = 0.0121 (1.21%);
 - the deadline with an 80% probability: z = 0.84, and 80 + 0.84 · √20 ≈ 84 days.
 
-**Tied means.** If two paths have the same mean, the calculation takes the one with the **larger variance** [@taha2007, p. 294; @klastorin2004, p. 137; @machuca1995, p. 341]. It is the more cautious choice when the deadline is beyond the mean, which is the usual case: it then gives the lower probability. With a deadline below the mean it is the other way around: with mean 10 and deadline 9, a standard deviation of 1 gives 0.159, and one of 2, 0.309. In the example of Domínguez Machuca et al. there are two 80-day critical paths, with variances 16 and 20, and 20 is used [-@machuca1995, p. 342]. The portal does the same and names the other tied paths.
+**Tied means.** If two paths have the same mean, the calculation takes the one with the **larger variance** [@taha2007, p. 294; @klastorin2004, p. 137; @machuca1995, p. 341]. It is the more conservative choice when the deadline is beyond the mean, which is the usual case: it then gives the lower probability. With a deadline below the mean it is the other way around: with mean 10 and deadline 9, a standard deviation of 1 gives 0.159, and one of 2, 0.309. In the example of Domínguez Machuca et al. there are two 80-day critical paths, with variances 16 and 20, and 20 is used [-@machuca1995, p. 342]. The portal does the same and names the other tied paths.
 
 The idea is as old as PERT. Malcolm et al. already calculated the probability of reaching each event on time. In their example, event 50 was scheduled for week 82 and expected in week 92, with a variance of 38: the probability came out at 0.05, and with such low values, they concluded, the schedule is in danger [@malcolm1959, p. 658].
 
@@ -94,7 +94,7 @@ The critical path of the means is B → E → I → J → K, with μ = 14.17 and
 
 :::: {.callout-note .ejercicio #ejercicio-tcl-plazo title="Exercise · From dice to deadlines"}
 1. Count in how many ways each sum comes up with two dice, and draw the result. What shape does it have?
-2. Two activities in series take 6 or 10 weeks each, at 50% and independently. What values can the sum take, and with what probability?
+2. Two activities in series take 6 or 10 weeks each, with probability 50% and independently. What values can the sum take, and with what probability?
 3. Go back to Exercise [](#ejercicio-tres-camino) in Chapter [](#sec-tres){.capitulo} (Probability (CLT), easy level, seed 7). Calculate the probability of finishing by the 24-week deadline, and the deadline that is met with a 90% probability.
 
 [Open: Probability (CLT), easy level, seed 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
@@ -104,7 +104,7 @@ The critical path of the means is B → E → I → J → K, with μ = 14.17 and
 
 1. From 2 to 12, with 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, and 1 ways out of 36: a triangle with its peak at 7.
 2. 12, 16, or 20 weeks, with probabilities 1/4, 1/2, and 1/4. It is already symmetric and has a peak in the center, although each activity on its own had only two values.
-3. With μ = 23.83 and σ² = 113/36 ≈ 3.14 (σ ≈ 1.77): z = (24 − 23.833)/1.772 = 0.09, and P = 0.5359 (with μ and σ rounded to two decimal places it would come out as 0.10: it is best not to round before dividing). For 90%, z = 1.28 and the deadline is 23.833 + 1.28 · 1.772 ≈ 26.10 weeks. The portal marks the four boxes with errors carried forward.
+3. With μ = 23.83 and σ² = 113/36 ≈ 3.14 (σ ≈ 1.77): z = (24 − 23.833)/1.772 = 0.09, and P = 0.5359 (with μ and σ rounded to two decimal places it would give 0.10: it is best not to round before dividing). For 90%, z = 1.28 and the deadline is 23.833 + 1.28 · 1.772 ≈ 26.10 weeks. The portal grades the four boxes with errors carried forward.
 </details>
 ::::
 
@@ -118,7 +118,7 @@ Hillier and Lieberman sum up the method in **three approximations** [@hillier200
 
 1. the critical path of the means will be the longest path in the project;
 2. the durations of its activities are statistically independent;
-3. the project duration follows a normal, which the CLT justifies if the path has a number of activities that is not too small, say at least 5.
+3. the project duration follows a normal distribution, which the CLT justifies if the path has a number of activities that is not too small, say at least 5.
 
 In their example, the critical path of the means takes 44 weeks, with a variance of 9, and the deadline is 47: z = 1 and P = 0.84. They warn that this is only a rough approximation and that, because of the first approximation, it tends to overstate the probability; their protagonist suspects that the true one may be between 70 and 80% [@hillier2001, p. 491].
 
@@ -144,7 +144,7 @@ In their example, the critical path of the means takes 44 weeks, with a variance
 <details>
 <summary>**Show the result**</summary>
 
-With the PERT calculation, A → B → C → E → F → J → L → N, μ = 44, σ² = 9, z = 1, and P = 0.8413. The simulation of the whole project drops to 0.81. The table of paths explains part of the difference: A → B → C → E → F → J → K → N has a mean of 43, and A → B → C → I → J → L → N, 42; they can also finish last.
+With the PERT calculation, A → B → C → E → F → J → L → N, μ = 44, σ² = 9, z = 1, and P = 0.8413. The simulation of the whole project drops to 0.81. The table of paths explains part of the difference: A → B → C → E → F → J → K → N has a mean of 43, and A → B → C → I → J → L → N has a mean of 42; they can also finish last.
 </details>
 :::
 
@@ -161,7 +161,7 @@ For each situation, say which of the three approximations stops holding:
 
 1. The first: the 29.5-day path can end up being the longest.
 2. The second: if the team goes slower than expected, it will be slow in all of them; the durations are not independent.
-3. The third: with two activities, one of them very skewed, the sum does not look like a normal yet.
+3. The third: with two activities, one of them very skewed, the sum does not look like a normal distribution yet.
 4. None. That some activities wait for others is precedence, not dependence between durations.
 </details>
 ::::
@@ -170,23 +170,23 @@ For each situation, say which of the three approximations stops holding:
 
 And what if the path that is delayed is not the critical one?
 
-The project finishes when its **last** path finishes. Its duration is the maximum of the durations of the paths, and to meet the deadline **all** of them have to arrive on time. That is why the probability that the project meets the deadline is never greater than that of the path with the lowest probability. Each path that reaches the end with some chance of being late lowers it a little more. This is the **merge bias**: where several paths join, their risks join too [@nicholas2012, p. 246]. It is the path convergence of Chapter [](#sec-roy){.capitulo}, now with uncertain durations.
+The project finishes when its **last** path finishes. Its duration is the maximum of the durations of the paths, and to meet the deadline **all** of them have to finish on time. That is why the probability that the project meets the deadline is never greater than that of the path with the lowest probability. Each path that reaches the end with some chance of being late lowers it a little more. This is the **merge bias**: where several paths join, their risks join too [@nicholas2012, p. 246]. It is the path convergence of Chapter [](#sec-roy){.capitulo}, now with uncertain durations.
 
-The PERT calculation looks at a single path, so it does not see the merge, and that is why its probability tends to come out too high. (The normal of that path can also be wrong on its own, in either direction, if the path does not look like a normal.) Klastorin calls this the biggest problem of classic PERT: whenever there are paths in parallel, it gives optimistic estimates [@klastorin2004, p. 140].
+The PERT calculation looks at a single path, so it does not see the merge, and that is why its probability tends to be too high. (The normal of that path can also be wrong on its own, in either direction, if the path does not look like a normal distribution.) Klastorin calls this the biggest problem of classic PERT: whenever there are paths in parallel, it gives optimistic estimates [@klastorin2004, p. 140].
 
-**Two independent paths.** If two paths share no activity and the durations of the activities are independent (no common causes, such as the same team or the same supplier), the durations of the paths are independent too, and the probability that both arrive on time is the **product** of their probabilities:
+**Two independent paths.** If two paths share no activity and the durations of the activities are independent (no common causes, such as the same team or the same supplier), the durations of the paths are independent too, and the probability that both finish on time is the **product** of their probabilities:
 
 - Two paths with 50% each give 25%; five, 3% [@nicholas2012, p. 246].
 - Two independent tasks in parallel, each with a 50% probability of finishing in 30 days (for example, normals with mean 30), and a 30-day deadline: the project meets it one time in four. The probability of a delay is 0.75; with seven tasks in parallel, 99.2% [@klastorin2004, p. 153].
-- Klastorin's example with two paths: B → D, with mean 15 and variance 5, and A → C, with mean 14 and variance 7, with a deadline of 17. The PERT calculation looks only at B → D: P = 0.81. But A → C arrives on time with P = 0.872, and the probability that both arrive is 0.81 × 0.872 ≈ 0.706 (0.710 without rounding) [@klastorin2004, pp. 139–140].
+- Klastorin's example with two paths: B → D, with mean 15 and variance 5, and A → C, with mean 14 and variance 7, with a deadline of 17. The PERT calculation looks only at B → D: P = 0.81. But A → C finishes on time with P = 0.872, and the probability that both finish on time is 0.81 × 0.872 ≈ 0.706 (0.710 without rounding) [@klastorin2004, pp. 139–140].
 
-**The expected duration grows too.** Two tasks in parallel take 6 or 10 weeks at 50%. Each has a mean of 8, but the project takes 6 only if both take 6, one time in four; the other three times it takes 10. Its mean is 9, not 8; with three tasks, 9.5 [@klastorin2004, pp. 200–201]. This is what Malcolm et al. warned about: the expected times that PERT gives are too small [@malcolm1959, p. 654]; never too large.
+**The expected duration grows too.** Two tasks in parallel take 6 or 10 weeks (50% each). Each has a mean of 8, but the project takes 6 only if both take 6, one time in four; the other three times it takes 10. Its mean is 9, not 8; with three tasks, 9.5 [@klastorin2004, pp. 200–201]. This is what Malcolm et al. warned about: the expected times that PERT gives are too small [@malcolm1959, p. 654]; never too large.
 
 Figure -@fig-tcl-fusion makes both ideas visible. At the top, Klastorin's two paths and the curve of the project, which is that of the longer of the two: it lies to the right of both paths and is narrower, and it leaves less area before the deadline than either of them. At the bottom, what happens when identical paths are added: the normal of the critical path does not notice.
 
-![Merge bias. At the top, Klastorin's two paths, B → D, N(15; 5), and A → C, N(14; 7), and the project duration, the maximum of the two (in blue), with the 17-day deadline: the shaded area is the probability that both arrive, 0.71. At the bottom, the portal's **Merging paths** case with slack 0: independent paths N(20; 4) and a 22-day deadline. Original figure, generated with `figuras/08-fusion.py`; the numbers are exact, without simulating.](figuras/08-fusion.svg){#fig-tcl-fusion fig-alt="Two plots. At the top, three curves on an axis from 6 to 24 days: A → C, dashed gray, centered at 14 and wide; B → D, dotted red, centered at 15; and the project, a taller and narrower blue curve centered near 16, with its mean at 15.94 versus 15. A vertical line marks the 17-day deadline; the blue area to its left is the probability of the project. Legend: B → D, P = 0.81, what PERT looks at; A → C, P = 0.87; the project, P = 0.71. At the bottom, eight bars for 1 to 8 identical paths: 0.84, 0.71, 0.60, 0.50, 0.42, 0.35, 0.30, and 0.25, and a horizontal red line at 0.841, the normal of the critical path, the same with any number of paths."}
+![Merge bias. At the top, Klastorin's two paths, B → D, N(15, 5), and A → C, N(14, 7), and the project duration, the maximum of the two (in blue), with the 17-day deadline: the shaded area is the probability that both finish on time, 0.71. At the bottom, the portal's **Merging paths** case with slack 0: independent paths N(20, 4) and a 22-day deadline. Original figure, generated with `figuras/08-fusion.py`; the numbers are exact, without simulating.](figuras/08-fusion.svg){#fig-tcl-fusion fig-alt="Two plots. At the top, three curves on an axis from 6 to 24 days: A → C, dashed gray, centered at 14 and wide; B → D, dotted red, centered at 15; and the project, a taller and narrower blue curve centered near 16, with its mean at 15.94 versus 15. A vertical line marks the 17-day deadline; the blue area to its left is the probability of the project. Legend: B → D, P = 0.81, what PERT looks at; A → C, P = 0.87; the project, P = 0.71. At the bottom, eight bars for 1 to 8 identical paths: 0.84, 0.71, 0.60, 0.50, 0.42, 0.35, 0.30, and 0.25, and a horizontal red line at 0.841, the normal of the critical path, the same with any number of paths."}
 
-**Mecánicas.** The first step of the PERT calculation already gave a warning: “Near-critical: B–F–I–J–K (14)”. On its own, that path meets the 16-day deadline with P = 0.87, **less** than the critical path of the means (0.91), because it has considerably more variance (3.17 versus 1.92). The rule of taking the critical path of the means has not even chosen the riskiest path. Should we then multiply 0.91 and 0.87? Not that either: the two paths share B, I, J, and K, and if B is delayed, both are delayed. They are not independent, and multiplying as if they were gives a **lower bound**, 0.79, not the probability. The probability that both arrive on time lies between that bound and the probability of the path with the lower probability, 0.87 (Section -@sec-tcl-maximo).
+**Mecánicas.** The first step of the PERT calculation already gave a warning: “Near-critical: B–F–I–J–K (14)”. On its own, that path meets the 16-day deadline with P = 0.87, **less** than the critical path of the means (0.91), because it has considerably more variance (3.17 versus 1.92). The rule of taking the critical path of the means has not even chosen the riskiest path. Should we then multiply 0.91 and 0.87? Not that either: the two paths share B, I, J, and K, and if B is delayed, both are delayed. They are not independent, and multiplying as if they were gives a **lower bound**, 0.79, not the probability. The probability that both finish on time lies between that bound and the probability of the path with the lower probability, 0.87 (Section -@sec-tcl-maximo).
 
 **How to measure it: simulation.** To know the probability of the whole project, you can **simulate**: draw a duration for each activity according to its curve, calculate the end of the project with the usual dates, repeat this many times, and count in how many the deadline is met. The portal runs 10,000 replications with the beta-PERT of each activity; with the same seed it always gives the same result, and **Simulate again** changes the seed. Chapter [](#sec-montecarlo){.capitulo} explains it in depth; here the idea is enough. In Mecánicas, the 16-day deadline is met in 81% of the replications, versus 91% for the normal, and the mean duration is 14.66 days, half a day more than the 14.17 of the critical path of the means (Figure -@fig-tcl-proyecto).
 
@@ -206,12 +206,12 @@ Figure -@fig-tcl-fusion makes both ideas visible. At the top, Klastorin's two pa
 <details>
 <summary>**Show the result**</summary>
 
-PERT calculation: B → D, z = 0.89 and P = 0.8133 (0.8145 without rounding). In “The whole project”, the exact count gives 0.710 and the simulation 0.713, with a mean duration of 15.93 days instead of 15. In **Merging paths**, the critical path is a normal with mean 20 and variance 4, and the deadline is 22: the normal says 0.841 whatever the sliders do. With 4 paths 1 day shorter (the initial state), the simulation drops to 0.683 (exact count 0.684); with 8 paths with the same mean, to 0.25, and the mean duration rises to 22.86.
+PERT calculation: B → D, z = 0.89 and P = 0.8133 (0.8145 without rounding). In “The whole project”, the exact calculation (the portal’s “Exact count”) gives 0.710 and the simulation 0.713, with a mean duration of 15.93 days instead of 15. In **Merging paths**, the duration of the critical path is normal, with mean 20 and variance 4, and the deadline is 22: the normal says 0.841 whatever the sliders do. With 4 paths 1 day shorter (the initial state), the simulation drops to 0.683 (exact count 0.684); with 8 paths with the same mean, to 0.25, and the mean duration rises to 22.86.
 </details>
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-tcl-fusion title="Exercise · Paths in parallel"}
-1. A project has ten independent activities in parallel, which take 10 or 31 days at 50%, and one more, also in parallel, which always takes 21 days [@williams2002, pp. 97–98]. What duration does classic PERT give? With what probability does it actually take 31 days?
+1. A project has ten independent activities in parallel, which take 10 or 31 days (50% each), and one more, also in parallel, which always takes 21 days [@williams2002, pp. 97–98]. What duration does classic PERT give? With what probability does it actually take 31 days?
 2. In the Exercises tab, the “Probability (CLT)” type, medium level, seed 20, with **The other path** checked, gives a project with ten activities. Calculate the probability of meeting the deadline with the critical path of the means, that of the other path, and that of both arriving on time.
 
 [Open: Probability (CLT), medium level, seed 20, with the other path](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=tcl&lv=medium&sd=20&xo=1&nota=en&gv=1){.abrir target="_blank"}
@@ -220,7 +220,7 @@ PERT calculation: B → D, z = 0.89 and P = 0.8133 (0.8145 without rounding). In
 <summary>**Show the solution**</summary>
 
 1. With the means, each of the ten takes 20.5 days and the fixed one, 21: the critical path of the means is the fixed one, and PERT says 21 days with no uncertainty at all. But the project takes 21 days only if all ten take 10, and that happens with probability 0.5^10^ ≈ 0.001. With probability 0.999 it takes 31 days [@williams2002, p. 98].
-2. The critical path of the means is B → G → I → J, with μ = 17.50 and σ² = 25/12 ≈ 2.08. With the 18-week deadline, z = 0.35 and P = 0.6368. The other path, A → C → E, has μ = 17.17 and σ² = 85/36 ≈ 2.36: z = 0.54 and P = 0.7054. The two paths share no activities, so the probability that both arrive on time is the product: 0.6368 × 0.7054 ≈ 0.4492. The other paths of the project take 10 weeks or less, so that is almost the probability of the project: the simulation gives 0.44.
+2. The critical path of the means is B → G → I → J, with μ = 17.50 and σ² = 25/12 ≈ 2.08. With the 18-week deadline, z = 0.35 and P = 0.6368. The other path, A → C → E, has μ = 17.17 and σ² = 85/36 ≈ 2.36: z = 0.54 and P = 0.7054. The two paths share no activities, so the probability that both finish on time is the product: 0.6368 × 0.7054 ≈ 0.4492. The other paths of the project take 10 weeks or less, so that is almost the probability of the project: the simulation gives 0.44.
 </details>
 ::::
 
@@ -233,9 +233,9 @@ The three cases in this section are synthetic: a single path of identical activi
 - The normal in these cases uses the mean and variance of the **beta-PERT**, the curve that is sampled, and not the PERT formulas. That way the difference measures only the shape or the correlation. As Chapter [](#sec-tres){.capitulo} anticipated, the variance of the beta-PERT is sometimes larger than the PERT variance (in the activities on the critical path of Mecánicas) and sometimes smaller: in (0, 0, 12) it is 2.86, not 4.
 - The **KS distance** (after Kolmogorov and Smirnov) is the largest vertical gap between the cumulative curve of the simulation and that of the normal. Zero is a perfect fit; the larger it is, the worse the normal matches.
 
-**Few activities.** The CLT needs many terms. In the “Few activities” case, each activity is a beta-PERT (0, 0, 12), very skewed. With 1 activity, the probability of finishing by the mean is 0.60, not 0.50, because the median of a curve with a right tail lies below the mean (Chapter [](#sec-tres){.capitulo}); with 3 activities, 0.55; with 10, 0.53; with 30, 0.51. The KS distance drops from 0.12 with 1 activity to 0.05 with 3 and to 0.016 with 30. The tails also drift apart: with one activity, the probability of finishing by μ + 2σ is 0.95, not 0.98 (a figure calculated with the portal's core). Here the normal is not always optimistic: at the mean it falls short. The shape can be wrong in either direction; the merge, only downward.
+**Few activities.** The CLT needs many terms. In the “Few activities” case, each activity is a beta-PERT (0, 0, 12), very skewed. With 1 activity, the probability of finishing by the mean is 0.60, not 0.50, because the median of a curve with a right tail lies below the mean (Chapter [](#sec-tres){.capitulo}); with 3 activities, 0.55; with 10, 0.53; with 30, 0.51. The KS distance drops from 0.12 with 1 activity to 0.05 with 3 and to 0.016 with 30. The tails also drift apart: with one activity, the probability of finishing by μ + 2σ is 0.95, not 0.98 (a value calculated with the portal's core). Here the normal is not always optimistic: at the mean it falls short. The shape can be wrong in either direction; the merge, only downward.
 
-**Skewness.** The “Skewness” case adds 3 activities and moves the most likely value from the center (0, 6, 12) to the extreme (0, 0, 12). At the mean, the simulation goes from 0.50 to 0.55, and the KS distance, from 0.01 to 0.05: the more skewed the activities, the longer the sum takes to look like a normal. With m at the extreme, it is the same case as “Few activities” with 3.
+**Skewness.** The “Skewness” case adds 3 activities and moves the most likely value from the center (0, 6, 12) to the extreme (0, 0, 12). At the mean, the simulation goes from 0.50 to 0.55, and the KS distance, from 0.01 to 0.05: the more skewed the activities, the longer the sum takes to look like a normal distribution. With m at the extreme, it is the same case as “Few activities” with 3.
 
 **Correlation.** If the same circumstances push several activities off course at once, their durations are not independent [@hillier2001, p. 489]. Williams gives the example of a sonar system: how well or badly the project definition is done affects the four activities that come after it [@williams2002, p. 91]. Other examples of a common cause: the same team on several activities, or the same bad weather on several sites. With correlated durations, the variance of the path also adds the covariances. With n identical activities, with variance σ² and correlation ρ between each pair:
 
@@ -243,7 +243,7 @@ $$
 \sigma^2(\text{path}) = n\,\sigma^2 + n\,(n - 1)\,\rho\,\sigma^2
 $$
 
-With ρ = 0 it is the usual sum of variances; with ρ = 1, the standard deviations add up, and the path is as uncertain as a single activity multiplied by n. In the “Correlation” case, 10 activities (0, 6, 12): with ρ = 0.9, the probability of meeting the deadline drops from 0.84 to 0.62; with ρ = 0.5, to 0.66. The normal, calculated as if they were independent, is too narrow. (The portal correlates the activities with a Gaussian copula with parameter ρ; the correlation between the durations comes out somewhat lower.)
+With ρ = 0 it is the usual sum of variances; with ρ = 1, the standard deviations add up, and the path is as uncertain as a single activity multiplied by n. In the “Correlation” case, 10 activities (0, 6, 12): with ρ = 0.9, the probability of meeting the deadline drops from 0.84 to 0.62; with ρ = 0.5, to 0.66. The normal, calculated as if they were independent, is too narrow. (The portal correlates the activities with a Gaussian copula with parameter ρ; the correlation between the durations turns out somewhat lower.)
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-limites title="Reproducible example · The three limits"}
 **Data.** The “Correlation” case in the “The CLT and its pitfalls” section, which opens with 10 activities (0, 6, 12) and ρ = 0.9.
@@ -282,7 +282,7 @@ Table -@tbl-tcl-cuanto compares, in the chapter's four projects, the probability
 | Hillier and Lieberman | 47 weeks | 0.841 | 0.83 | 0.814 |
 | Klastorin, two paths | 17 days | 0.815 | 0.71 | 0.713 |
 
-: Probability of meeting the deadline according to the normal of the critical path (exact, without rounding z) and according to 10,000 replications simulated with the portal's core (seed 2026). In the two-paths example, the activities are already normal and the two simulations are the same; the exact count gives 0.710. {#tbl-tcl-cuanto}
+: Probability of meeting the deadline according to the normal of the critical path (exact, without rounding z) and according to 10,000 replications simulated with the portal's core (seed 2026). In the two-paths example, the activities are already normal and the two simulations are the same; the exact value is 0.710. {#tbl-tcl-cuanto}
 
 Three readings:
 
@@ -292,12 +292,12 @@ Three readings:
 
 The answer also depends on the curve assumed. Hillier and Lieberman simulate their project with triangular distributions and obtain 0.591 [@hillier2001, p. 1121]; with the beta-PERT, the portal gives 0.81. With the triangular, the mean rises in the activities with a right tail, which are the majority (Chapter [](#sec-tres){.capitulo}): the mean project duration goes from 44.4 to 46.2 weeks. Chapter [](#sec-montecarlo){.capitulo} lets you choose the curve of each activity.
 
-**What to do with the normal.** Read it for what it is, the probability of a single path. In the same model, the probability of the project is never greater than that of that path, and that is why the normal usually comes out above the real probability as soon as there are paths in parallel. But it is not a bound: the normal can be wrong on its own in either direction (in “Few activities”, 0.500 versus 0.596). Also, look at the near-critical paths and their variance, not only the critical one, especially where many of them join [@schonberger1981, pp. 69–70]; set aside a margin in the deadline; and, if the decision matters, simulate.
+**What to do with the normal.** Read it for what it is, the probability of a single path. In the same model, the probability of the project is never greater than that of that path, and that is why the normal usually gives more than the real probability as soon as there are paths in parallel. But it is not a bound: the normal can be wrong on its own in either direction (in “Few activities”, 0.500 versus 0.596). Also, look at the near-critical paths and their variance, not only the critical one, especially where many of them join [@schonberger1981, pp. 69–70]; set aside a margin in the deadline; and, if the decision matters, simulate.
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-cuanto title="Reproducible example · The whole project"}
 **Data.** Mecánicas del Sureste in the “The whole project” case, with the 16-day deadline.
 
-**Predict.** How far apart are the normal and the simulation? Click **Simulate again** several times: how much does the second figure change?
+**Predict.** How far apart are the normal and the simulation? Click **Simulate again** several times: how much does the simulated value change?
 
 [Open: Mecánicas in “The whole project”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m6&ue=mec&ux=proj&nota=en){.abrir target="_blank"}
 
@@ -314,22 +314,22 @@ In Example [](#ejemplo-tcl-plazo), the normal said that a 15.94-day deadline is 
 <details>
 <summary>**Show the solution**</summary>
 
-With 15.94 days, the simulation gives 0.80: the “90%” deadline is met only 8 times out of 10. With 15 days, the normal gives 0.726 and the simulation, 0.612. To really meet it 90% of the time, about 16.7 days would be needed (the 90th percentile of the simulation, Chapter [](#sec-montecarlo){.capitulo}).
+With 15.94 days, the simulation gives 0.80: the “90%” deadline is met only 8 times out of 10. With 15 days, the normal gives 0.726 and the simulation 0.612. To really meet it 90% of the time, about 16.7 days would be needed (the 90th percentile of the simulation, Chapter [](#sec-montecarlo){.capitulo}).
 </details>
 ::::
 
 ## Summary {.unnumbered #resumen}
 
-- The CLT says that a sum of many independent durations, none of them dominant, looks like a normal, whatever the shape of each one. That is why the duration of a path is modeled with a normal whose mean is the sum of the means and whose variance is the sum of the variances.
+- The CLT says that a sum of many independent durations, none of them dominant, looks like a normal distribution, whatever the shape of each one. That is why the duration of a path is modeled with a normal distribution whose mean is the sum of the means and whose variance is the sum of the variances.
 - The PERT calculation: z = (deadline − μ)/σ and P = Φ(z) with the critical path of the means; the other way around, deadline = μ + z·σ. If two paths have the same mean, take the one with the larger variance.
 - The calculation makes three approximations: the critical path of the means is the longest, its durations are independent, and their sum is normal.
 - Merging paths: the project finishes with its last path, so its probability of meeting the deadline does not exceed that of the path with the lowest probability, and the expected duration grows. With independent paths (no common activities and independent durations, with no common causes), the probabilities are multiplied; if they share activities, with independent durations, the product is a lower bound.
 - With few, skewed activities, the normal does not fit, and it can err in either direction; with correlated durations, it is too narrow.
-- There is a bound and a bias. The bound is exact: in the same model, the probability of the project does not exceed that of any of its paths. The bias is a tendency: the normal of the critical path ignores the other paths and usually comes out high (in Mecánicas, 0.91 versus 0.81), although it is not a bound, because the normal can err in either direction. Keep an eye on near-critical paths and, if the decision matters, simulate.
+- There is a bound and a bias. The bound is exact: in the same model, the probability of the project does not exceed that of any of its paths. The bias is a tendency: the normal of the critical path ignores the other paths and usually gives too high a value (in Mecánicas, 0.91 versus 0.81), although it is not a bound, because the normal can err in either direction. Keep an eye on near-critical paths and, if the decision matters, simulate.
 
-**You can move on when** you can calculate with the normal the probability of meeting a deadline, and the deadline for a probability, and explain why that probability usually comes out too high.
+**You can move on when** you can calculate with the normal the probability of meeting a deadline, and the deadline for a probability, and explain why that probability is usually too high.
 
-To follow the basic track, continue with [Chapter “Monte Carlo and indices”](09-montecarlo.qmd), where the simulation in this chapter is explained in depth: histograms, percentiles, and criticality indices.
+To follow the basic track, continue with [Chapter 9 (“Monte Carlo and indices”)](09-montecarlo.qmd), where the simulation in this chapter is explained in depth: histograms, percentiles, and criticality indices.
 
 ## The maximum of several paths [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tcl-maximo}
 
@@ -340,15 +340,15 @@ To follow the basic track, continue with [Chapter “Monte Carlo and indices”]
 - cov = 1 + 25/36 + 4/36 + 0 = 65/36 ≈ 1.81;
 - ρ = (65/36) / √(69/36 · 114/36) ≈ 0.73.
 
-**Bounds.** With independent durations, two paths that share activities move together: if a common activity is delayed, both are delayed. Then the probability that both arrive on time lies between the **product** of their probabilities and the **smaller** of the two. For the whole project, it lies below that and above the product of the probabilities of all the paths. In Mecánicas, with the PERT normals and the 16-day deadline:
+**Bounds.** With independent durations, two paths that share activities move together: if a common activity is delayed, both are delayed. Then the probability that both finish on time lies between the **product** of their probabilities and the **smaller** of the two. For the whole project, it lies below that and above the product of the probabilities of all the paths. In Mecánicas, with the PERT normals and the 16-day deadline:
 
 - product of the two paths, 0.789; of all the paths, 0.784;
 - the smaller of the two, 0.870 (B → F → I → J → K);
-- with the **bivariate normal** of the two paths, with ρ = 0.73, the exact probability that both arrive on time is 0.832.
+- with the **bivariate normal** of the two paths, with ρ = 0.73, the exact probability that both finish on time is 0.832.
 
 Simulating the project with normal durations gives the same result, 0.83; with the beta-PERT, 0.81.
 
-**Splitting the drop, with care.** From 0.907 to 0.832, the cause is the merge. From 0.832 to 0.813, the beta-PERT: partly because its variance is larger than the PERT variance (the critical path has σ² = 2.07 with the beta-PERT, versus 1.92; with that variance, the normal would already give 0.899) and partly because of its shape. The split depends on the order in which the causes are discounted. With 15 days it is cleaner: the normal gives 0.726, and both simulations, 0.61. The whole drop is due to the merge.
+**Splitting the drop, with care.** From 0.907 to 0.832, the cause is the merge. From 0.832 to 0.813, the beta-PERT: partly because its variance is larger than the PERT variance (the critical path has σ² = 2.07 with the beta-PERT, versus 1.92; with that variance, the normal would already give 0.899) and partly because of its shape. The split depends on the order in which the causes are discounted. With 15 days it is cleaner: the normal gives 0.726, and both simulations give 0.61. The whole drop is due to the merge.
 
 **The mean of the maximum of two normals.** @clark1961 gave the formula for the mean of the maximum of two normals, X~1~ and X~2~, with covariance cov:
 
@@ -359,13 +359,13 @@ E[\max] = \mu_1\,\Phi(\alpha) + \mu_2\,\Phi(-\alpha) + a\,\varphi(\alpha),\\
 \end{gathered}
 $$
 
-where φ is the density of the standard normal. Clark is the author of the work, unpublished at the time, that Malcolm et al. cite on the bias of the expected times [-@malcolm1959, p. 654, note]. In Mecánicas, with the two paths, it gives 14.57 days; the simulation, 14.66. With two independent paths with the same normal, N(20; 4), it gives 20 + √8 · φ(0) ≈ 21.13, and the simulation in the **Merging paths** case with 2 paths and slack 0 gives 21.14.
+where φ is the density of the standard normal. Clark is the author of the work, unpublished at the time, that Malcolm et al. cite on the bias of the expected times [-@malcolm1959, p. 654, note]. In Mecánicas, with the two paths, it gives 14.57 days; the simulation, 14.66. With two independent paths with the same normal, N(20, 4), it gives 20 + √8 · φ(0) ≈ 21.13, and the simulation in the **Merging paths** case with 2 paths and slack 0 gives 21.14.
 
-**Why the expected times come out short.** The mean of the maximum is never smaller than the maximum of the means [@klastorin2004, p. 201], and they coincide only if the same path is always the longest: for example, if A takes between 8 and 10 days and B, in parallel, between 1 and 2. If the paths can take turns, the mean of the maximum is larger. The exact calculation of the distribution of the maximum in a general network is intractable: with discrete durations, calculating the probability of a deadline is #P-complete [@hagstrom1988, p. 139], and the approximations that have been proposed (bounds, extreme value theory, network reduction) are hardly used in practice [@williams2002, pp. 98–99]. That is why we simulate.
+**Why the expected times are too short.** The mean of the maximum is never smaller than the maximum of the means [@klastorin2004, p. 201], and they coincide only if the same path is always the longest: for example, if A takes between 8 and 10 days and B, in parallel, between 1 and 2. If the paths can take turns, the mean of the maximum is larger. The exact calculation of the distribution of the maximum in a general network is intractable: with discrete durations, calculating the probability of a deadline is #P-complete [@hagstrom1988, p. 139], and the approximations that have been proposed (bounds, extreme value theory, network reduction) are hardly used in practice [@williams2002, pp. 98–99]. That is why we simulate.
 
 **More spread, more expected delay.** Schonberger showed it with the simplest possible simulation, done by hand: two activities at the same time, which take 4, 5, or 6 days with equal probability. With the means, the project takes 5 days; listing the nine combinations and keeping the longer activity in each one, it takes 5.4 on average [@schonberger1981, pp. 66–67]. If each one can take from 3 to 7 days, with the same mean, 5.8. His rule: the “fatter” the network, with more activities going on at the same time, and the more variable the durations, the more the project overruns what the critical path says [@schonberger1981, p. 67].
 
-**The same without touching the means.** Klastorin shows that changing the variability is enough, without touching the means, with two activities in parallel. A takes 12, 14, or 16 days, with probabilities 0.1, 0.8, and 0.1 (mean 14); B, 10 or 15 days at 50% (mean 12.5). The project takes 14.55 days on average. With a more variable A (0.3, 0.4, and 0.3; the same mean), 14.65 [@klastorin2004, pp. 155–156]. In series nothing would change. The exact conditions under which this happens are studied by Gutierrez and Paul [-@gutierrez2000; as cited in @klastorin2004, p. 156, who dates it to 1998].
+**The same without touching the means.** Klastorin shows that changing the variability is enough, without touching the means, with two activities in parallel. A takes 12, 14, or 16 days, with probabilities 0.1, 0.8, and 0.1 (mean 14); B, 10 or 15 days (50% each; mean 12.5). The project takes 14.55 days on average. With a more variable A (0.3, 0.4, and 0.3; the same mean), 14.65 [@klastorin2004, pp. 155–156]. In series nothing would change. The exact conditions under which this happens are studied by Gutierrez and Paul [-@gutierrez2000; as cited in @klastorin2004, p. 156, who dates it to 1998].
 
 **A management rule.** The lesson for whoever runs the project: reducing the variability of parallel paths shortens the expected duration, even if no mean changes. From this, Schonberger draws a management rule: monitor more closely not the critical path, but the near-critical stretches of the network, with many merges and highly variable durations, whether or not they are on the critical path. A stretch in series, even a critical one, is less dangerous, because the delays and gains of its activities offset each other [@schonberger1981, pp. 69–70]. In the portal, the note in **Merging paths** reflects his idea, but its sliders change the number of paths, not their variance.
 
@@ -412,7 +412,7 @@ With cov = 0, a = √8 ≈ 2.83 and α = 0: E[max] = 20 + 2.83 · 0.399 ≈ 21.1
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **The CLT and its pitfalls (M6)**, in the Uncertain durations tab: the PERT calculation, with the probability for a deadline or the deadline for a probability, and the step-by-step mode with prediction, which recognizes the common mistakes; merging paths, few activities, skewness, and correlation, with their sliders; and the whole project, with the simulation, the histogram, “Show as a table”, the KS distance, and the table of paths.
 - **The examples:** Mecánicas with three-point estimates, Klastorin's, Hillier and Lieberman's, the two paths, the two tasks in parallel, and any table of your own.
-- **Learn more**, in the “The CLT and its pitfalls” section: why a normal, the three approximations, merging paths, the other limits, and the simulation.
+- **Learn more**, in the “The CLT and its pitfalls” section: why a normal distribution, the three approximations, merging paths, the other limits, and the simulation.
 - **Probability (CLT)**, in the Exercises tab: z, probability, and deadline, with errors carried forward, and **The other path**, with the probability that two paths finish on time. **See the solution in M6** opens the same project in this section.
 - The editions of Klastorin and of Hillier and Lieberman cited by the portal and the book: see Chapter [](#sec-tres){.capitulo}.
 :::

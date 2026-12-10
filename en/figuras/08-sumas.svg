@@ -26,7 +26,7 @@
 <text x="724.0" y="201.0" text-anchor="start" font-size="11" font-weight="400" fill="#6b6862">16</text>
 <text x="896.0" y="201.0" text-anchor="end" font-size="11" font-weight="400" fill="#6b6862">104</text>
 <text x="136.0" y="284.0" text-anchor="end" font-size="14" font-weight="700" fill="#222222">Two values</text>
-<text x="136.0" y="302.0" text-anchor="end" font-size="12" font-weight="400" fill="#6b6862">6 or 10, at 50%</text>
+<text x="136.0" y="302.0" text-anchor="end" font-size="12" font-weight="400" fill="#6b6862">6 or 10 (50% each)</text>
 <rect x="150" y="218" width="180" height="140" fill="none" stroke="#e3e0da" stroke-width="1"/>
 <rect x="210.5" y="279.7" width="14.0" height="78.3" fill="#9dbcd4"/>
 <rect x="255.5" y="279.7" width="14.0" height="78.3" fill="#9dbcd4"/>

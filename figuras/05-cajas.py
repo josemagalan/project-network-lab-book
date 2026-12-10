@@ -73,7 +73,7 @@ texto(x + w + 10, y + h / 2 + 5, 'LS', 12, 400, SUAVE, 'start')
 texto(x + w / 2, y + h + 20, 'd', 12, 400, SUAVE)
 
 # --- compacta: nodo redondeado con ES / d / LS encima ---
-titulo(2, t('Compacta', 'Compact'), t('tres cifras sobre el nodo', 'three figures above the node'))
+titulo(2, t('Compacta', 'Compact'), t('tres cifras sobre el nodo', 'three numbers above the node'))
 w, h = 64, 40
 x, y = 2 * PANEL + (PANEL - w) / 2, 120
 s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="#ffffff" stroke="{GRIS}" stroke-width="1.6"/>')

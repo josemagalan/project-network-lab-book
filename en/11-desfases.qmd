@@ -122,7 +122,7 @@ Before calculating anything, a prediction with the Gantt chart from Chapter [](#
 <details>
 <summary>**Show the result**</summary>
 
-It takes 13 days, as without lags, but the critical path is a different one: A → E → I → J → K. B now has 1 day of float. To get here from the workshop, with Mecánicas in the workshop, press **Start from the workshop**: the tab copies the table with every relationship as a finish-to-start with no lag (the workshop does not change), and you only have to type the four relationships with lags in the rows of E, J, and K.
+It takes 13 days, as without lags, but the critical path is a different one: A → E → I → J → K. B now has 1 day of float. To get here from the workshop, with Mecánicas in the workshop, click **Start from the workshop**: the tab copies the table with every relationship as a finish-to-start with no lag (the workshop does not change), and you only have to type the four relationships with lags in the rows of E, J, and K.
 </details>
 :::
 
@@ -268,7 +268,7 @@ Two arrows join I with J: the start-to-start one, in red, leaves the start of I 
 
 **You can move on when** you can calculate the dates of an AON network with lags and explain why, with lags, lengthening a critical activity may not lengthen the project.
 
-To follow the basic track, continue with [Chapter “Time–cost trade-off”](12-coste-tiempo.qmd), which also starts with Mecánicas del Sureste.
+To follow the basic track, continue with [Chapter 12 (“Time–cost trade-off”)](12-coste-tiempo.qmd), which also starts with Mecánicas del Sureste.
 
 ## Critical activities that do not behave as usual [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-desfases-clases}
 
@@ -295,7 +295,7 @@ The practical consequence will be seen in Chapter [](#sec-coste){.capitulo}: wit
 <details>
 <summary>**Show the result**</summary>
 
-With 3 days, the project stays at 13. With 4 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qw=I%3A4){target="_blank"}), it takes 14: the finish-to-finish between I and J takes over. In the table of classes at this link, “Predict the class of I” is marked correct when you choose **increasing normal**, not neutral: with “What if…?”, the whole tab is that of the project with a 3-day I, in which the start-to-start and the finish-to-finish to J tie; shortening I to 2 changes nothing, and lengthening it to 4 takes the project to 14. Neutral is the class with the original duration, 2 days: the one in the table that appears at the end of the step-by-step walkthrough ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=27&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){target="_blank"}).
+With 3 days, the project stays at 13. With 4 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=0&nota=en&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA&qw=I%3A4){target="_blank"}), it takes 14: the finish-to-finish between I and J takes over. In the table of classes of the example’s main link (I = 3), “Predict the class of I” is marked correct when you choose **increasing normal**, not neutral: with “What if…?”, the whole tab is that of the project with a 3-day I, in which the start-to-start and the finish-to-finish to J tie; shortening I to 2 changes nothing, and lengthening it to 4 takes the project to 14. Neutral is the class with the original duration, 2 days: the one in the table that appears at the end of the step-by-step walkthrough ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=gpr&step=27&nota=en&pred=1&qe=own&qt=LYxFhbLYiIIiFgiGUIEUMERdgYiIUMGcOhMPiJDhkLi8XiEFIkMHEWhsfERFhg0hhBEBGKYrGQsEETj0RI0Uhk0ksRI8bnMyjU1gpIhgxhhFmU3oQiJM-hNIlsyntLJU4hJJEBTl8CEFYIxGFdGpZLosMIktKYtmIgJEyqseLpdgA){target="_blank"}).
 </details>
 :::
 
@@ -386,7 +386,7 @@ A is split into A₁ (3 days) and A₂ (5 days). B leaves the event between the 
 
 **Maximum lags.** A **maximum** lag (“j starts at most 5 days after i”) is the inequality ES(i) − ES(j) ≥ −5: an arc from j to i with a negative weight [@elmaghraby1992, p. 1247]. Cycles appear and another algorithm is needed, the one for longest paths in a graph with cycles, which also detects whether the constraints are incompatible, because there is a cycle with positive weight (p. 1252).
 
-**Floyd–Warshall.** A classic algorithm for those paths is Floyd–Warshall's, with a time of the order of n³ for n activities: it calculates the matrix of the longest paths between each pair of activities, which Demeulemeester and Herroelen call the **distance matrix**. If any number on the diagonal comes out positive, there is a path from an activity to itself with positive length, that is, a positive cycle, and no schedule meets all the relationships; if the diagonal is all zeros, the schedule exists, and the row of the dummy start activity gives the early starts [@demeulemeester2002, pp. 118–119]. It goes through the activities one by one, like the Roy–Warshall algorithm of Chapter [](#sec-enunciado-transitiva){.capitulo}, but with sums and maximums instead of “reaches” and “does not reach.” If only the early starts are needed, a label-correcting algorithm is faster (p. 119).
+**Floyd–Warshall.** A classic algorithm for those paths is Floyd–Warshall's, with a time of the order of n³ for n activities: it calculates the matrix of the longest paths between each pair of activities, which Demeulemeester and Herroelen call the **distance matrix**. If any number on the diagonal is positive, there is a path from an activity to itself with positive length, that is, a positive cycle, and no schedule meets all the relationships; if the diagonal is all zeros, the schedule exists, and the row of the dummy start activity gives the early starts [@demeulemeester2002, pp. 118–119]. It goes through the activities one by one, like the Roy–Warshall algorithm of Chapter [](#sec-enunciado-transitiva){.capitulo}, but with sums and maximums instead of “reaches” and “does not reach.” If only the early starts are needed, a label-correcting algorithm is faster (p. 119).
 
 **Minimums and maximums, when reading other textbooks.** Not all texts use the same reading. One defines the finish-to-finish as “j finishes at most n days after i,” which is a maximum lag, and in the next example uses it as “at least” [@nicholas2012, pp. 213, 215]. In this book and in the portal, all lags are minimums. It is also worth checking in each source which activity is the predecessor in a start-to-finish: in this book's reading, the predecessor is the activity whose start governs (the new system) and the successor the one that cannot finish (the old system).
 
@@ -442,7 +442,7 @@ Electrona (Chapter [](#sec-caso){.capitulo}) takes 17 days, with the critical pa
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Learn more** in the tab: the four relationships and how they are written, the dates, AON versus AOA, the six classes, ROSEBUD, and why there are only two floats.
-- **The table, in the address:** your own table is shared with a link; it can be pasted from a spreadsheet (“Paste from a spreadsheet”), and you can start from any workshop table with **Start from the workshop**.
+- **The table, in the URL:** your own table is shared with a link; it can be pasted from a spreadsheet (“Paste from a spreadsheet”), and you can start from any workshop table with **Start from the workshop**.
 - **To read without the drawing:** “The AOA network as a table” and, in the Gantt chart, “Show as a table”, with the relationships that reach each activity.
 - **Lag exercises:** in “Exercises”, the **Lags** type generates a table with relationships and lags and marks the times, the total and free floats, the critical activities and relationships, and the class of each critical activity.
 - **For assessment:** the **Lags** part of the printable exam (Chapter [](#sec-examen){.capitulo}) and stages 18 to 22 of the Moodle banks (Chapter [](#sec-moodle-etapas){.capitulo}).

@@ -1,10 +1,10 @@
-# Addresses, exports, and what each tool offers {#sec-direcciones}
+# URL parameters, exports, and tool coverage {#sec-direcciones}
 
-This appendix brings together three things that Part II explains piece by piece: what each parameter of the portal's addresses means, what you can take out of the portal and in what format, and what content there is in “Exercises”, in the Moodle banks, and in the printable exam. The addresses write themselves as you use the portal; editing them by hand is only needed to prepare a particular link, like the ones in this book. How the link works, what happens with a damaged one, and what travels in it are in Section -@sec-portal-enlace.
+This appendix brings together three things that Part II explains piece by piece: what each parameter of the portal's URLs means, what you can take out of the portal and in what format, and what content there is in “Exercises”, in the Moodle banks, and in the printable exam. The portal writes the URLs as you use it; editing them by hand is only needed to prepare a particular link, like the ones in this book. How the link works, what happens with a damaged one, and what travels in it are in Section -@sec-portal-enlace.
 
-## What an address looks like {#sec-direcciones-forma}
+## What a URL looks like {#sec-direcciones-forma}
 
-An address of the lab is the page, `cpm.html`, followed by `#` and by `key=value` parameters separated by `&`:
+A URL of the lab is the page, `cpm.html`, followed by `#` and by `key=value` parameters separated by `&`:
 
 ```
 cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
@@ -13,7 +13,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 - A parameter that is not written takes its **default value**. A value the portal does not understand is replaced by the default, and the portal warns that the link was incomplete or damaged.
 - `step` counts **from 0**: `step=11` is “Step 12” on the counter.
 - Texts (your own table, your own statement, the costs, or the resources) go **packed**: they are not typed by hand, but copied from the portal.
-- **Limits.** The address takes about 8,000 characters. In your own workshop table, each name takes up to 80 characters, each duration 12, and each list of precedences 200; your own statement, 3,000. Whatever goes beyond that is cut, without warning, on reloading or sharing.
+- **Limits.** The URL takes about 8,000 characters. In your own workshop table, each name takes up to 80 characters, each duration 12, and each list of precedences 200; your own statement, 3,000. Whatever goes beyond that is cut, without warning, on reloading or sharing.
 - The tables list the parameters that the book's links use and those worth knowing to type one; the portal stores others (positions in the drawing, intermediate states) that it writes on its own and that are not listed.
 - The links in this book always carry `nota=en`. In English it is the default value, but the links carry it anyway, so as not to depend on it (the book's check requires it).
 
@@ -66,7 +66,7 @@ cpm.html#v=route&ex=ej6&step=11&rl=1&nota=en
 | `mv` | `read`, `disc`, `rep` | In Monte Carlo: read a simulation, discrete by hand, or replications by hand |
 | `xo` | `1` | In Probability, with “The other path” |
 
-What the student types (their answers and, in the detective, the errors they have flagged) also goes in the address; the portal stores it on its own.
+What the student types (their answers and, in the detective, the errors they have flagged) also goes in the URL; the portal stores it on its own.
 
 ## Uncertain durations {#sec-direcciones-inciertas}
 
@@ -111,7 +111,7 @@ What the student types (their answers and, in the detective, the errors they hav
 | `ws` | `sf`, `sb`, `pf`, `pb` | Resources: the scheme of the rule (serial or parallel, forward or backward) |
 | `wp` | `slk`, `lft`, `spt`, `res`, `act`, `esf`, `lsf` | Resources: the priority rule |
 | `wq` | `D:4;C:1` | Resources, schedule by hand: the start given to each moved activity |
-| `wb`, `wf`, `wn` | `1`; `half`, `rss`; number | Buffers: turning them on, how they are sized (half or the root of the sum of squares), and the chain chosen |
+| `wb`, `wf`, `wn` | `1`; `half`, `rss`; number | Buffers: turning them on, how they are sized (half, or the root-sum-of-squares rule), and the chain chosen |
 
 ## The printable exam and the Moodle bank {#sec-direcciones-examen}
 
@@ -128,13 +128,13 @@ The exam, `examen.html`, has its own parameters, after `#`:
 | `ed` | `aon`, `aoa` | In the detective part, the network: AON (by default) or AOA |
 | `mi` | number | The form on screen, counting from 0 (Form A) |
 
-The header, the extras, the paper, the scale, and the points also travel in the link (`eh`, `ea`, `pp`, `es`, `pt`): they are chosen on the page. The scale, `es`, is `10` (without the parameter), `20`, or `100`. The Moodle bank, `moodle.html`, only reads `v=moodle`, `lang`, and `nota` from its address; the rest is chosen on the page.
+The header, the extras, the paper, the scale, and the points also travel in the link (`eh`, `ea`, `pp`, `es`, `pt`): they are chosen on the page. The scale, `es`, is `10` (without the parameter), `20`, or `100`. The Moodle bank, `moodle.html`, only reads `v=moodle`, `lang`, and `nota` from its URL; the rest is chosen on the page.
 
 ## What can be exported {#sec-direcciones-exportar}
 
 | What | Where | Format | Section |
 |:--|:--|:--|:--|
-| A link to what you see | Any tab | The page's address | -@sec-portal-enlace |
+| A link to what you see | Any tab | The page's URL | -@sec-portal-enlace |
 | The AON and AOA networks and the Gantt chart | **Export**, next to each network | SVG, PNG (at twice the size), TikZ to copy, or a .tex file | -@sec-portal-exportar |
 | The table of the workshop, of Lags, and of Resources | Workshop → **More options**; in Lags and in Resources, below the table's title or below “Paste from a spreadsheet” | Microsoft Project and ProjectLibre XML, with the relationships and the lags or with the resources (and an .xml from those programs can be opened, also in “Your table” in the exam) | -@sec-taller-programas |
 | A question bank | `moodle.html` | Moodle XML | -@sec-moodle-generar |

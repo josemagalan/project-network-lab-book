@@ -2,23 +2,23 @@
 
 **Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), [Printable exam](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=stmt-roy-pert-times-floats-tcl-read&sd=21&eq=floats.sf&em=3){target="_blank"} page.
 
-::: {.callout-note .para-que title="What it is for"}
-To prepare, in a few minutes, a paper exam with its solution and its marking guide, in several forms at once. By the end you will know how to choose the parts and their points, generate several forms or use your own table, print without the sheet giving away the solution, and mark with the marking guide, applying error carried forward.
+::: {.callout-note .para-que title="Purpose"}
+To prepare, in a few minutes, a paper exam with its solution and its marking guide, in several forms at once. By the end you will know how to choose the parts and their points, generate several forms or use your own table, print without the sheet giving away the solution, and grade with the marking guide, applying error carried forward.
 :::
 
-The portal's exercises are for practice, not for grading (Chapter [](#sec-ejercicios-modos){.capitulo}). For grading there are two ways: a Moodle quiz (Chapter [](#sec-moodle){.capitulo}) or a paper exam. The **Printable exam** page (`examen.html`) prepares the second. It opens from the bar at the bottom of the lab (“printable exam”) or from the teachers' page (**Prepare an exam**).
+The portal's exercises are for practice, not for grading (Chapter [](#sec-ejercicios-modos){.capitulo}). For grading there are two ways: a Moodle quiz (Chapter [](#sec-moodle){.capitulo}) or a paper exam. The **Printable exam** page (`examen.html`) prepares the second. It opens from the bar at the bottom of the lab (“printable exam”) or from the For teachers page (**Prepare an exam**).
 
-## What it gives {#sec-examen-que-da}
+## What the exam generator produces {#sec-examen-que-da}
 
 A portal exam is about **a single project**, from start to finish (only Lags and, sometimes, the detective use another), and it comes from three pieces of data: the level, the seed, and the parts chosen. With them, the page writes three documents, which you see in their tabs above the preview:
 
 - **Statement**: what the student receives, with blank tables to answer on the sheet itself.
-- **Solution**: every figure, calculated with the same core as the lab, and the solved networks.
-- **Marking guide**: the points for each item, how it is marked, and an example of error carried forward taken from the form itself.
+- **Solution**: every value, calculated with the same core as the lab, and the solved networks.
+- **Marking guide**: the points for each item, how it is graded, and an example of error carried forward taken from the form itself.
 
 When you open the page without a link, the portal draws a seed at random, and each new exam is different. It starts with the Medium level, one form, A4 paper, two parts checked, **Times** and **Floats and critical paths**, and the notation of the language: in English, ES, EF, TF…; in Spanish, the Spanish notation (tᵢ, fᵢ, HT…). The links in this book always carry the English notation, and the **Notation** selector in the header switches from one to the other (Section [-@sec-portal-ajustes]). Below the preview, a status line sums up what you see; in the conference exam of Chapter [](#sec-caso){.capitulo}, “Form A · seed 21 · 9 pages on A4”. With an example or with your own table, the status line and the footers give its name instead of the seed: “Form A · teacher's table · 4 pages on A4”.
 
-The seed does not appear in the statement: the footer of its sheets says only “Form A · Statement” and the page. It does appear in the footer of the solution and of the marking guide (“Form A · seed 21 · Solution”), so that the teacher always knows which exam they have in front of them.
+The seed does not appear in the statement: the footer of its sheets says only “Form A · Statement” and the page. It does appear in the footer of the solution and of the marking guide (“Form A · seed 21 · Solution”), so that the instructor always knows which exam they have in front of them.
 
 ![The exam page with the conference exam of Chapter [](#sec-caso){.capitulo}, in three forms. On the left, the link to this chapter, the level, the seed, the forms, the scale, the project, and the parts with their points; on the right, the tabs of the three documents, the buttons, and the first sheet of the statement. Portal screenshot, generated with `figuras/18-capturas.cjs`.](figuras/18-examen.png){#fig-examen-pagina fig-alt="Printable exam page. On the left, below the introduction, the link “How to prepare and mark an exam, in Chapter 18 of the book”; then Level Medium, Seed 21, Forms 3, Scale Out of 10, and Project Table generated from the seed; below, Parts, items, and points, with From statement to table (0.5), Times (1), Floats and critical paths (1, with Safety float unchecked), Build the AON network (1), Build the AOA network (1), Fewest dummies, What leaves each event, and Detective unchecked, Probability (CLT) (3.25, with The other path unchecked), and Read a simulation (2.25). On the right, the tabs Statement, Solution, and Marking guide, the buttons Form A, B, and C, Print, Print all statements, and Copy link, and the first sheet: the header with Full name and ID, and Part 1, From statement to table, with the conference text and the table of the optimistic and pessimistic estimates."}
 
@@ -43,7 +43,7 @@ All the parts work on the same project, except Lags and, in some combinations, t
 Some combinations change what is asked:
 
 - **With the CLT**, the times and the floats are calculated with the means tₑ to two decimals, and the means and variances become a part of their own, right after the table (“Probability (CLT): means and variances”). The rest of the CLT comes after the floats.
-- **Event times** needs an AOA network. If the exam asks for it to be built, or asks for “From statement to table” (a given network would give away the table), each student calculates the events **on their own network**, and the page says so. With “Build the AOA network”: “each student numbers their own network: their events are marked against it, exam by exam”; with “From statement to table” and without building the network: “each student draws and numbers the AOA network of their own table”. Otherwise, the statement gives the network of the set rules as a table of arcs or, with “What leaves each event”, refers to the numbering of that part. **What leaves each event** follows the same rule: on the student's network, or on the one from the rules, given by what arrives at each event.
+- **Event times** needs an AOA network. If the exam asks for it to be built, or asks for “From statement to table” (a given network would give away the table), each student calculates the events **on their own network**, and the page says so. With “Build the AOA network”: “each student numbers their own network: their events are graded against it, exam by exam”; with “From statement to table” and without building the network: “each student draws and numbers the AOA network of their own table”. Otherwise, the statement gives the network of the set rules as a table of arcs or, with “What leaves each event”, refers to the numbering of that part. **What leaves each event** follows the same rule: on the student's network, or on the one from the rules, given by what arrives at each event.
 - **The detective** cannot show the network that another part asks to be built. With “Build the AON network”, the errors go in the AOA network; with “Build the AOA network”, in the AON network; with neither, it is chosen in **Detective network**. With both constructions (the network with errors would give away one of them) or with “From statement to table” (it would give away the table), the detective uses another project, with its own table, and the page says so. With Times or Floats in the exam, it only plants network errors: calculation errors would give away those answers. The number of errors follows the level, as in “Exercises”.
 - **Lags** has its own generator and its own table (the solution says which seed it comes from), and it always goes last.
 
@@ -71,7 +71,7 @@ The editor takes **up to 16 activities**, with whole durations from 0 to 99. If 
 - **From a lab link**: the link of a table from the workshop, from “Uncertain durations”, or from “Lags” (Chapter [](#sec-taller-pestanas){.capitulo}). Links from Resources and Time–cost are not loaded.
 - **Open an MS Project or ProjectLibre .xml** (Chapter [](#sec-taller-programas){.capitulo}).
 
-When you paste, **Add** puts the rows after the ones already there, as in the workshop; if the table is the initial one (only row “A”, empty), it replaces it. If the new ones take it past 16, the first ones go in and the portal says so. Loading a link or an .xml, on the other hand, replaces the whole table, and asks first if it has data. On loading, the portal warns about what it removes: activity names are not used in the exam, and neither are resources. A table from “Lags” is only loaded if all its relationships are finish-to-start with no lag; if not, the portal says which ones do not fit. The parts that the table does not allow cannot be checked, with the reason below: “Needs a, m, and b in the table”, “There is no simulation to read with your own table”, “There are no discrete durations with your own table”. “Fewest dummies” may also be unavailable, if the minimum has not been proven or the network does not fit on a sheet with 8-point type. The CLT has its own reasons: a critical path with no uncertainty, two paths that tie in mean and variance, or critical activities that change when the means are rounded.
+When you paste, **Add** puts the rows after the ones already there, as in the workshop; if the table is the initial one (only row “A”, empty), it replaces it. If the new ones take it past 16, the first ones go in and the portal says so. Loading a link or an .xml, on the other hand, replaces the whole table, and asks first if it has data. On loading, the portal warns about what it removes: activity names are not used in the exam, and neither are resources. A table from “Lags” is only loaded if all its relationships are finish-to-start with no lag; if not, the portal says which ones do not fit. The parts that the table does not allow cannot be checked, with the reason below: “Needs a, m, and b in the table”, “There is no simulation to read with your own table,” “There are no discrete durations with your own table.” “Fewest dummies” may also be unavailable, if the minimum has not been proven or the network does not fit on a sheet with 8-point type. The CLT has its own reasons: a critical path with no uncertainty, two paths that tie in mean and variance, or critical activities that change when the means are rounded.
 
 With **From statement to table**, the portal writes a statement for your table with one of its contexts and your durations (for the statement, none can be 0 and, with a, m, and b, each m must be a whole number from 1 up). The open day of Chapter [](#sec-taller-enunciado){.capitulo}, loaded from its workshop link, comes out as a conference organized in weeks: the precedences are yours, the text is the portal's. A statement written by you, like the one in that chapter, does not reach the exam.
 
@@ -91,13 +91,13 @@ The **Forms** drop-down goes from 1 to 8, with the letters A to H. All of them h
 
 The **Form A**, **Form B**… buttons change the form in the preview, with its three documents. **Print all statements** prepares those of all the forms, each starting on a new sheet, and sends them to the printer at once; meanwhile, it shows the progress (“Preparing the statements: 2 of 3 forms…”). The solution and the marking guide are printed form by form, with **Print**.
 
-The forms have the same level and ask for the same things, but they are not identical in difficulty: one project may have two critical paths and another one, or one more dummy. If that matters, look at the solution of each form before printing and change the exam's seed until you have similar forms.
+The forms have the same level and ask for the same things, but they are not identical in difficulty: one project may have two critical paths while another has only one, or one more dummy. If that matters, look at the solution of each form before printing and change the exam's seed until you have similar forms.
 
 ## Header, extras, and paper {#sec-examen-cabecera}
 
 The **Header, extras, and paper** drop-down holds the rest of the options.
 
-**Statement header.** Course, Session, Date, and Duration appear in the box at the top of the first sheet: the course in bold and the other three on one line. **Instructions** replaces the default text (“Answer on the exam itself and show your working. You may use a calculator.”). All the fields together hold 600 characters, and a counter keeps track.
+**Statement header.** Course, Session, Date, and Duration appear in the box at the top of the first sheet: the course in bold and the other three on one line. **Instructions** replaces the default text (“Answer on the exam itself and show your work. You may use a calculator.”). All the fields together hold 600 characters, and a counter keeps track.
 
 **Statement extras.** The first three start checked:
 
@@ -118,14 +118,14 @@ The **Header, extras, and paper** drop-down holds the rest of the options.
 Only the sheets of the document are printed: the controls and the page header do not appear.
 
 ::: {.callout-caution .ojo title="Watch out: the browser's footer"}
-The page's address carries the seed, and with it the solution. That is why the exam asks the browser for a page with no margins (its own margins are inside the sheet), where the browser has no room for its header and its footer with the date and the address. If you change the margins in the print dialog and check **Headers and footers**, the address will be printed on every sheet. Leave the margins at their default.
+The page's URL carries the seed, and with it the solution. That is why the exam asks the browser for a page with no margins (its own margins are inside the sheet), where the browser has no room for its header and its footer with the date and the URL. If you change the margins in the print dialog and check **Headers and footers**, the URL will be printed on every sheet. Leave the margins at their default.
 :::
 
-In the preview, each network in the document has its own **Export** button: in the statement, the network as the student sees it (the detective's, with its errors, or the Lags one); in the solution, solved. The marking guide has no networks. It exports in SVG, PNG, or TikZ, in case you want to take it to an exam of your own in LaTeX or to slides for going over the marking (Section [-@sec-portal-exportar]). The button is not printed.
+In the preview, each network in the document has its own **Export** button: in the statement, the network as the student sees it (the detective's, with its errors, or the Lags one); in the solution, solved. The marking guide has no networks. It exports in SVG, PNG, or TikZ, in case you want to take it to an exam of your own in LaTeX or to slides for reviewing the exam in class (Section [-@sec-portal-exportar]). The button is not printed.
 
 ## Two links {#sec-examen-enlaces}
 
-**Copy link** copies the page's address, with everything chosen: language and notation, level, seed, parts, items, scale and points, project or own table, forms, header, extras, paper, and the document and form on screen. It is for teachers: it opens the same exam, with its solutions, in any browser and at any time. It is useful for keeping an exam that has already been given or for passing it on to a colleague who teaches the course. What it does not keep is today's portal: if the generator ever changes, the same seed will give another project. For the course records, keep the PDFs too.
+**Copy link** copies the page's URL, with everything chosen: language and notation, level, seed, parts, items, scale and points, project or own table, forms, header, extras, paper, and the document and form on screen. It is for instructors: it opens the same exam, with its solutions, in any browser and at any time. It is useful for keeping an exam that has already been given or for passing it on to a colleague who teaches the course. What it does not keep is today's portal: if the generator ever changes, the same seed will give another project. For the course records, keep the PDFs too.
 
 **The student's link** is something else. With **Link and QR code to review it** checked, the statement carries, after the last part and before the normal table and the drawing sheets, this text, the written link, and its QR code: “After the exam, review this same project in the lab, with the step-by-step solution”. The link opens the form's project in the lab: in “Exercises”, with the same seed, in the Calculation, Probability (CLT), or Monte Carlo types depending on the parts; with an example, in the guided tour or in “Uncertain durations”; with your own table, in the guided tour, or in “Uncertain durations” if it has a, m, and b. If the table's link does not fit in a QR code, the statement only carries the written link, and the page says so. With Lags, the statement carries a second link to that part. With your own table and “From statement to table”, the link would carry the table, so it goes in the solution and not in the statement.
 
@@ -143,28 +143,28 @@ In the preview, each network in the document has its own **Export** button: in t
 This is the conference exam of Chapter [](#sec-caso-practica){.capitulo}, now in three forms. Compare the first sheet of Forms A and B: how many activities does each one have? Then look at their critical paths in the solution. Finally, open **Header, extras, and paper**, check **Link and QR code to review it**, and find on which sheet it appears and where it leads.
 :::
 
-## Marking with the guide {#sec-examen-corregir}
+## Grading with the marking guide {#sec-examen-corregir}
 
-The marking guide of each form starts with two general rules: how the points are shared out and what **error carried forward** is: “a value that uses a wrong figure of the student's own, but is correctly worked out from it, counts as right”. Then, part by part and item by item, it gives the points, the criterion and, below, the numbers: what each cell, each activity, each event, or each error is worth (Figure -@fig-examen-rubrica). In the calculation parts, a box gives an **Example from this form**: an error planted in a cell and the cells that, by carrying it forward, count as right.
+The marking guide of each form starts with two general rules: how the points are shared out and what **error carried forward** is: “a value that uses a wrong figure of the student's own, but is correctly worked out from it, counts as right.” Then, part by part and item by item, it gives the points, the criterion and, below, the numbers: what each cell, each activity, each event, or each error is worth (Figure -@fig-examen-rubrica). In the calculation parts, a box gives an **Example from this form**: an error planted in a cell and the cells that, by carrying it forward, count as right.
 
 ![The second sheet of the marking guide of Form A of the conference: the items of Times and of Floats and critical paths, with their criterion, what each cell is worth, and the form's example of error carried forward. Portal screenshot, generated with `figuras/18-capturas.cjs`.](figuras/18-rubrica.png){#fig-examen-rubrica fig-alt="Sheet of the marking guide. Part 5, Times (1 point): Activity times (0.5 points), cell by cell with errors carried forward, each cell is worth about 0.012 (0.5 over 41 cells); Event times (0.5 points), with the student's AOA network, 30 cells with the reference network. Box: Example from this form: if the student writes 22.5 in EF of F (the right value is 21.5) and carries on correctly with their own figures, these count as right with error carried forward: ES of G, EF of G, TF of G, FF of G. Part 6, Floats and critical paths (1 point): Floats (0.75 points), each cell is worth 0.025 (0.75 over 30 cells); Critical activities and paths (0.25 points)."}
 
-**The conference example.** In Form A, F starts at 8.33 and lasts 13.17 weeks, so EF(F) = 21.5. A student makes an addition error and writes 22.5. From there on, they carry on correctly with their own figure:
+**The conference example.** In Form A, F starts at 8.33 and lasts 13.17 weeks, so EF(F) = 21.5. A student makes an addition error and writes 22.5. From there on, they carry on correctly with their own number:
 
 1. G waits for E and F: ES(G) = max(16.33, 22.5) = 22.5, and EF(G) = 22.5 + 5.67 = 28.17.
 2. The duration does not change: I and J still finish at 29.5. In the backward pass, nothing changes either: LS(G) = 23.83.
 3. The floats of G: TF(G) = 23.83 − 22.5 = 1.33 and FF(G) = 29.5 − 28.17 = 1.33 (G is an end activity). The solution says 2.33 for both.
 
-Marked against the solution, the student would have five cells wrong. With the marking guide, they have **one** wrong, EF(F), where the error started; ES(G), EF(G), TF(G), and FF(G) count as right, because they follow correctly from their figures. This is what “Exercises” does (Chapter [](#sec-ejercicios-corregir){.capitulo}), but done by hand: for each cell that does not match the solution, redo the calculation with the figures the student wrote on the same sheet.
+Graded against the solution, the student would have five cells wrong. With the marking guide, they have **one** wrong, EF(F), where the error started; ES(G), EF(G), TF(G), and FF(G) count as right, because they follow correctly from their numbers. This is what “Exercises” does (Chapter [](#sec-ejercicios-corregir){.capitulo}), but done by hand: for each cell that does not match the solution, redo the calculation with the numbers the student wrote on the same sheet.
 
-Three tips for marking:
+Three tips for grading:
 
-- **Mark by items, not by sheets.** With the solution table alongside, first check off the cells that match; then, among those that do not, find the first one in each chain and verify the rest with the student's figures.
+- **Grade by items, not by sheets.** With the solution table alongside, first check off the cells that match; then, among those that do not, find the first one in each chain and verify the rest with the student's numbers.
 - **Count cells, and round at the end.** A cell may be worth 0.012 points. Count the incorrect ones in each item, multiply by what each one is worth, and round the grade of the exam, not that of each cell.
-- **Look at the criteria that are not about cells.** The AON network is marked with a formula (hits minus false arcs, over the precedences and the links with Start and End); the AOA network, as a whole with the fewest dummies, and each extra dummy loses 5%, up to 20%; the detective gives each error in full or half, and takes away half for each false alarm. The CLT accepts ±0.01 per activity added and, for 95%, z = 1.64, 1.645, or 1.65; the reading of the simulation, ± one histogram class or ±0.05. The marking guide of each form gives the exact figures.
+- **Look at the criteria that are not about cells.** The AON network is graded with a formula (hits minus false arcs, over the precedences and the links with Start and End); the AOA network, as a whole with the fewest dummies, and each extra dummy loses 5%, up to 20%; the detective gives each error in full or half, and takes away half for each false alarm. The CLT accepts ±0.01 per activity added and, for 95%, z = 1.64, 1.645, or 1.65; the reading of the simulation, ± one histogram bin or ±0.05. The marking guide of each form gives the exact values.
 
-::: {.callout-caution .ojo title="Watch out: paper and Moodle do not mark the same way"}
-In Moodle series, an early error is paid for in every question that depends on it, because Moodle marks each blank against the solution (Chapter [](#sec-moodle-series){.capitulo}). The exam's marking guide, on the other hand, applies error carried forward. If a course uses both, it is worth telling the students: the same error does not cost the same in a quiz as on paper.
+::: {.callout-caution .ojo title="Watch out: paper and Moodle do not grade the same way"}
+In Moodle series, an early error is paid for in every question that depends on it, because Moodle grades each blank against the solution (Chapter [](#sec-moodle-series){.capitulo}). The exam's marking guide, on the other hand, applies error carried forward. If a course uses both, it is worth telling the students: the same error does not cost the same in a quiz as on paper.
 :::
 
 ## Summary {.unnumbered #resumen}
@@ -175,10 +175,10 @@ In Moodle series, an early error is paid for in every question that depends on i
 - The statement does not carry the seed. The review link and QR code do, and with it the solution: they start unchecked.
 - The marking guide applies error carried forward: each error is penalized once, in the cell where it starts.
 
-**You can move on when** you can prepare an exam with three forms and your own header, print its statements without the sheet carrying the address, and explain with the marking guide why a student who makes a mistake in a single addition loses one cell and not five.
+**You can move on when** you can prepare an exam with three forms and your own header, print its statements without the sheet carrying the URL, and explain with the marking guide why a student who makes a mistake in a single addition loses one cell and not five.
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Lags in the exam:** the **Lags** part has its own generated table, with relationships of the four types (not all of them always appear) and the class of each critical activity (Chapter [](#sec-desfases-clases){.capitulo}). [Open: an exam with Lags only](https://josemagalan.github.io/project-network-lab/examen.html#lang=en&nota=en&ep=lag&sd=21){target="_blank"}.
 - **In Spanish:** the **Language** selector in the header writes the whole exam in Spanish, with the same seed and the same project; **Notation** changes the abbreviations in the tables.
-- **The teachers' page** (`profesorado.html`) links to the exam and to the Moodle banks, and proposes a plan for two classes with the lab.
+- **The For teachers page** (`profesorado.html`) links to the exam and to the Moodle banks, and proposes a plan for two classes with the lab.
 :::

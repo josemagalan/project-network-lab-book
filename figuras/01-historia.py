@@ -32,7 +32,7 @@ SUCESOS = [
     ('1958', 'flechas', t('La Marina estadounidense implanta el PERT para el programa Polaris',
                           'The U.S. Navy introduces PERT for the Polaris program')),
     ('1958', 'nodos', t('Bernard Roy, en SEMA (París): el método de los potenciales, con las actividades en los nodos',
-                        'Bernard Roy, at SEMA (Paris): the potentials method, with the activities on the nodes')),
+                        'Bernard Roy, at SEMA (Paris): the Metra potential method (MPM), with the activities on the nodes')),
     ('1959', 'flechas', t('Se publican el CPM (Kelley y Walker) y el PERT (Malcolm y otros)',
                           'CPM (Kelley and Walker) and PERT (Malcolm et al.) are published')),
     ('1961', 'nodos', t('John W. Fondahl propone sus círculos; de ahí sale el método de precedencias',

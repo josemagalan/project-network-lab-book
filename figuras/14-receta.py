@@ -55,7 +55,7 @@ preguntas = [
      t('Precedencias con\ndesfases (cap. 11)', 'Precedences with\nlags (Ch. 11)')),
     (7.45, t('¿Hay recursos\nlimitados?', 'Are resources\nlimited?'),
      t('Nivelar y recursos\nlimitados (cap. 13)', 'Smoothing and limited\nresources (Ch. 13)')),
-    (5.85, t('¿Se puede pagar\npor acortar?', 'Can shortening\nbe paid for?'), t('Coste–tiempo\n(cap. 12)', 'Time–cost\n(Ch. 12)')),
+    (5.85, t('¿Se puede pagar\npor acortar?', 'Is crashing\nworth the cost?'), t('Coste–tiempo\n(cap. 12)', 'Time–cost\n(Ch. 12)')),
     (4.25, t('¿Duraciones inciertas?', 'Uncertain durations?'),
      t('Tres tiempos, normal\ny simulación (caps. 7–9)', 'Three-point estimates, normal,\nand simulation (Chs. 7–9)')),
     (2.65, t('¿Se protege el plazo\ncon colchones?', 'Is the deadline protected\nwith buffers?'),

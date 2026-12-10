@@ -46,6 +46,10 @@ CAMPOS = {
                  'address': ('Luxemburgo', 'Luxembourg')},
 }
 
+# Ciudades de la editorial (campo address) que referencias.bib da en español: en cualquier entrada que no esté en CAMPOS.
+CIUDADES = {'Nueva York': 'New York', 'Londres': 'London', 'Bruselas': 'Brussels', 'Ginebra': 'Geneva',
+            'Luxemburgo': 'Luxembourg', 'México': 'Mexico City', 'Filadelfia': 'Philadelphia', 'París': 'Paris'}
+
 # Obras que no están en inglés: título traducido (APA 7, 9.38), en minúscula salvo nombres propios, como el título.
 TITULOS = {
     'hillier2010': 'Introduction to operations research',
@@ -139,13 +143,16 @@ def traducir(clave, entrada, errores):
             errores.append(f'{clave}.{nombre}: se esperaba «{es}» en referencias.bib')
             continue
         entrada = entrada[:span[0]] + en + entrada[span[1]:]
+    span = campo(entrada, 'address')
+    if span and entrada[span[0]:span[1]] in CIUDADES:
+        entrada = entrada[:span[0]] + CIUDADES[entrada[span[0]:span[1]]] + entrada[span[1]:]
     for nombre in ('title', 'booktitle'):
         span = campo(entrada, nombre)
         if span:
             entrada = entrada[:span[0]] + proteger_mayusculas(entrada[span[0]:span[1]]) + entrada[span[1]:]
     # Revistas en otra lengua: el APA inglés les pondría mayúsculas de título («Académie Des Sciences»).
     span = campo(entrada, 'journal')
-    if span and (re.search(r'^\s*language\s*=', entrada, re.M) or re.search(r"\b(?:de|des|du|la|le|l')\b", entrada[span[0]:span[1]])) \
+    if span and (re.search(r'^\s*language\s*=', entrada, re.M) or re.search(r"\b(?:de|des|du|la|le|l')\b|[àâçéèêëîïôûù]", entrada[span[0]:span[1]])) \
             and not entrada[span[0]:span[1]].startswith('{'):
         entrada = entrada[:span[0]] + '{' + entrada[span[0]:span[1]] + '}' + entrada[span[1]:]
     if clave in TITULOS:

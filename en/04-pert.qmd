@@ -25,16 +25,16 @@ In Chapter [](#sec-redes){.capitulo} we saw the activity-on-arrow network of Mec
 
 With only the arrows of the activities, sometimes there is no way to meet the last two rules at once. Then **dummy activities** are added: dashed arrows that take no time and use no resources [@taha2007, p. 277]. There are two reasons to draw one:
 
-- **Dependency.** An activity depends on only some of the activities that would reach its event. Taha explains it with this case: C starts when A and B finish, and E as soon as B finishes [@taha2007, p. 278]. If A and B ended at the same event, E would also have to wait for A, and the table does not ask for that. The solution is for B to end at an event of its own, which E leaves, and for a dummy to run from that event to A's, which C leaves.
+- **Dependency.** An activity depends on only some of the activities that would reach its event. Taha explains it with this case: C starts when A and B finish, and E as soon as B finishes [@taha2007, p. 278]. If A and B ended at the same event, E would also have to wait for A, and the table does not ask for that. The solution is for B to end at an event of its own, where E starts, and for a dummy to run from that event to A's, where C starts.
 - **Uniqueness.** Two activities with the same predecessors and the same successors would go from the same event to the same event. One of the two ends at an event of its own, joined to the shared one by a dummy, or leaves an event of its own that a dummy reaches from the shared one. The portal calls these dummies uniqueness dummies.
 
-The most important thing about a dummy is that **it joins events, not activities**. Everything that reaches the event the dummy leaves ends up preceding everything that leaves the event it reaches, directly or through other dummies. That is why a single dummy can represent several precedences, and a single misplaced dummy can create several false precedences.
+The most important thing about a dummy is that **it joins events, not activities**. Everything that reaches the event where the dummy starts ends up preceding everything that leaves the event it reaches, directly or through other dummies. That is why a single dummy can represent several precedences, and a single misplaced dummy can create several false precedences.
 
 **What they are called.** The portal numbers the dummies F1, F2…, unless the project has an activity called F (or F1, F2…): in that case they are f1, f2…, so as not to confuse them with it. The book follows the same rule, so in Mecánicas, which has an F, they are f1, f2, and f3.
 
 The building blocks of Chapter [](#sec-roy){.capitulo} are drawn in an activity-on-arrow network without dummies: converging arrows reach an event, and diverging ones leave it (Figure -@fig-pert-prelaciones). Even the convergent-divergent one, with A and B ahead of C and D, fits in a single event. Dummies appear when a group of activities shares only part of its successors: A and B precede C, but only B precedes D. We will call this case **incomplete convergent-divergent**. The activity-on-node network draws it with three arrows; the activity-on-arrow network needs a dummy.
 
-![The building blocks of Chapter [](#sec-roy){.capitulo} in an activity-on-arrow network. They are network fragments: arrows with no event at one end continue toward the rest of the project. Original figure, generated with `figuras/04-prelaciones-pert.py`.](figuras/04-prelaciones-pert.svg){#fig-pert-prelaciones fig-alt="Five network fragments with circles and arrows. Linear: A reaches an event that B leaves. Convergent: A and B reach an event that C leaves. Divergent: A reaches an event that B and C leave. Convergent-divergent: A and B reach an event that C and D leave; no dummies. Incomplete convergent-divergent: A reaches an event that C leaves, B reaches another one that D leaves, and a dashed arrow, F1, goes from B's event to A's; a dummy is needed."}
+![The building blocks of Chapter [](#sec-roy){.capitulo} in an activity-on-arrow network. They are network fragments: arrows with no event at one end continue toward the rest of the project. Original figure, generated with `figuras/04-prelaciones-pert.py`.](figuras/04-prelaciones-pert.svg){#fig-pert-prelaciones fig-alt="Five network fragments with circles and arrows. Linear: A reaches an event where B starts. Convergent: A and B reach an event where C starts. Divergent: A reaches an event where B and C start. Convergent-divergent: A and B reach an event where C and D start; no dummies. Incomplete convergent-divergent: A reaches an event where C starts, B reaches another one that D leaves, and a dashed arrow, F1, goes from B's event to A's; a dummy is needed."}
 
 They are fragments. In a complete table, the start activities all leave the start event and the end activities all reach the end event, directly or through a uniqueness dummy (like I in Exercise [](#ejercicio-pert-ej7)), which may be needed: if the table were only “A and B precede C and D,” A and B would both go from the start event to the same event.
 
@@ -52,7 +52,7 @@ The view puts the activity-on-arrow and activity-on-node networks next to each o
 <details>
 <summary>**Show the result**</summary>
 
-f1 represents B → E, and f2, B → G: one precedence each. Clicking f3 highlights two arrows in the activity-on-node network, E → I and F → I: a single dummy represents two precedences, because it joins the event that E and F reach with the event that I leaves.
+f1 represents B → E, and f2, B → G: one precedence each. Clicking f3 highlights two arrows in the activity-on-node network, E → I and F → I: a single dummy represents two precedences, because it joins the event that E and F reach with the event where I starts.
 
 These are the dummies that the exercise in Section -@sec-roy-prelaciones placed around B, E, and F: B shares E with A and G with C, and E and F share I with G. The next two sections teach two ways of placing them without trial and error.
 </details>
@@ -68,8 +68,8 @@ c. A precedes C; B precedes D; C precedes E; D precedes E and F; E and F precede
 <details>
 <summary>**Show the solution**</summary>
 
-a. One, a uniqueness dummy: B and C have the same predecessor, A, and the same successor, D. Without the dummy, both would go from the end of A to the event that D leaves. The network has 5 events.
-b. None. C and D have the same successors, E and F, and end at the same event, which E and F leave: it is a complete convergent-divergent. The other successor sets do not overlap. The network has 7 events.
+a. One, a uniqueness dummy: B and C have the same predecessor, A, and the same successor, D. Without the dummy, both would go from the end of A to the event where D starts. The network has 5 events.
+b. None. C and D have the same successors, E and F, and end at the same event, where E and F start: it is a complete convergent-divergent. The other successor sets do not overlap. The network has 7 events.
 c. One, a dependency dummy. C precedes only E, and D precedes E and F. It is an incomplete convergent-divergent: C and D end at different events, F leaves D's, E leaves C's, and a dummy goes from D's event to C's. The network has 7 events.
 </details>
 ::::
@@ -78,7 +78,7 @@ c. One, a dependency dummy. C precedes only E, and D precedes E and F. It is an 
 
 How do you draw an activity-on-arrow network one activity at a time?
 
-It is the way of drawing taught in many secondary school and first-year university courses, and the portal calls it **progressive drawing**. Classroom sources usually give only the two reasons for a dummy from the previous section, not a procedure; the portal formalizes it like this:
+It is the way of drawing taught in many high school and first-year university courses, and the portal calls it **progressive drawing**. Classroom sources usually give only the two reasons for a dummy from the previous section, not a procedure; the portal formalizes it like this:
 
 1. Take the activities in an order in which each one comes after its predecessors, a topological order (Chapter [](#sec-roy){.capitulo}); break ties alphabetically.
 2. An activity with no predecessors leaves the start event; one with a single predecessor leaves the end of that predecessor; one with several leaves the event reached by exactly its predecessors, if it already exists, or a new one.
@@ -128,7 +128,7 @@ Can the dummies be placed without trial and error?
 
 Progressive drawing depends on the order in which the activities are added. The **set rules** look at the whole table at once. This formulation in three rules, designed to be applied by hand to the table, is by José Manuel Galán, coauthor of this book, who uses it in his classes, and it is the one the portal's guided tour follows; if you want to cite it, cite this book (see [How to cite this book](avisos.qmd#como-citar)). The ideas behind it have been known since the first programs that drew the network by computer. Dimsdale, in 1963, already grouped the activities by their set of successors, had each one leave the event corresponding to what the successors of its predecessors have in common, and then removed the redundant dummies [@dimsdale1963, pp. 31–33; @fisher1968, pp. 495–496], and two activities can end at the same event if and only if they have the same successors [@syslo1981, p. 250]. Mouhoub, Benhocine, and Belouadah propose rules, also in a fixed order, that resemble these: join the ends of the activities with the same successors; if the successors of one are contained in those of another, join their ends with a dummy, from the second to the first, and remove the transitive dummies; and replace a group of crossing dummies with a common event [@mouhoub2011, pp. 4579–4581]. What is specific to the rules of this book is their form: three named rules applied by hand to the successor table. Throughout, an activity's **successors** are its immediate successors, and its **predecessors**, its immediate predecessors. We will write post(X) for the set of successors of X, and pre(X) for the set of its predecessors.
 
-We start from the **cleaned table** of Chapter [](#sec-enunciado){.capitulo}. A redundant precedence, which in the activity-on-node network was an extra arrow, can become an extra dummy here. In the lab move without cleaning, the precedence A → E adds a dummy from the end of A to the event that E leaves, which is not needed at all. The portal cleans the table before applying the rules.
+We start from the **cleaned table** of Chapter [](#sec-enunciado){.capitulo}. A redundant precedence, which in the activity-on-node network was an extra arrow, can become an extra dummy here. In the lab move without cleaning, the precedence A → E adds a dummy from the end of A to the event where E starts, which is not needed at all. The portal cleans the table before applying the rules.
 
 Write the **successor table**: for each activity, the set of activities that can start when it finishes. The starting idea is that **activities with the same set of successors end at the same event**, because everything that leaves that event waits for all of them. Then three rules are applied, in this order (Figure -@fig-pert-reglas):
 
@@ -142,7 +142,7 @@ Finally, place the activities: each one leaves the event of the **smallest set t
 
 The contained and shared dummies are dependency dummies; the equal ones, uniqueness dummies.
 
-![The three set rules in miniature. Equal: E ends at its own event, 4, and dummy F1 joins it to the shared one; this is one of the four possible forms. Contained: the dummy goes from the event of the larger set, E's, to that of the smaller one, F's. Shared: the common part, B and C, has its own event, 5. Below each network, the part of the precedence table in which the rule can be seen, with what the columns share in red, and the condition in set notation. Original figure, generated with `figuras/04-reglas.py`.](figuras/04-reglas.svg){#fig-pert-reglas fig-alt="Three network fragments. Equal: C reaches event 3; D leaves it toward 5 and E toward 4; a dummy F1 goes from 4 to 5, and H leaves 5. Contained: E reaches event 3, which A leaves; F reaches 4, which B and C leave; a dummy f1 goes from 3 to 4. Shared: E reaches 3, which A leaves; F reaches 4, which D leaves; two dummies, f1 from 3 and f2 from 4, reach event 5, which B and C leave. Below each network, a table. Equal: D and E have the same predecessor, C, and the same successor, H, both highlighted. Contained: the successors of E are A, B, and C, and those of F, B and C; B and C, highlighted. Shared: the successors of E are A, B, and C, and those of F, D, B, and C; B and C, highlighted. At the bottom, the conditions: pre(D) = pre(E) and post(D) = post(E); post(F) = {B, C} contained in post(E) = {A, B, C}; post(E) intersection post(F) = {B, C}, with no inclusion."}
+![The three set rules in miniature. Equal: E ends at its own event, 4, and dummy F1 joins it to the shared one; this is one of the four possible forms. Contained: the dummy goes from the event of the larger set, E's, to that of the smaller one, F's. Shared: the common part, B and C, has its own event, 5. Below each network, the part of the precedence table in which the rule can be seen, with what the columns share in red, and the condition in set notation. Original figure, generated with `figuras/04-reglas.py`.](figuras/04-reglas.svg){#fig-pert-reglas fig-alt="Three network fragments. Equal: C reaches event 3; D leaves it toward 5 and E toward 4; a dummy F1 goes from 4 to 5, and H leaves 5. Contained: E reaches event 3, where A starts; F reaches 4, where B and C start; a dummy f1 goes from 3 to 4. Shared: E reaches 3, where A starts; F reaches 4, where D starts; two dummies, f1 from 3 and f2 from 4, reach event 5, where B and C start. Below each network, a table. Equal: D and E have the same predecessor, C, and the same successor, H, both highlighted. Contained: the successors of E are A, B, and C, and those of F, B and C; B and C, highlighted. Shared: the successors of E are A, B, and C, and those of F, D, B, and C; B and C, highlighted. At the bottom, the conditions: pre(D) = pre(E) and post(D) = post(E); post(F) = {B, C} contained in post(E) = {A, B, C}; post(E) intersection post(F) = {B, C}, with no inclusion."}
 
 The rules always give a correct network and, for almost all classroom tables, one with the fewest possible dummies. Almost: Section -@sec-pert-cuantas shows a case with one dummy too many.
 
@@ -158,11 +158,11 @@ Step forward with **→**. Step 1 is the successor table; steps 2, 3, and 4 appl
 <details>
 <summary>**Show the result**</summary>
 
-- **Equal:** none. E and F have the same successors, H and I, but not the same predecessors (A and B, versus B), so they end at the same event with no need for a dummy. The same goes for D, H, and J, which all end at the event that K leaves.
+- **Equal:** none. E and F have the same successors, H and I, but not the same predecessors (A and B, versus B), so they end at the same event with no need for a dummy. The same goes for D, H, and J, which all end at the event where K starts.
 - **Contained:** three dummies. {E}, of A, is contained in {E, F, G}, of B: f1 goes from B's event to A's. {G}, of C, is also in B's: f2 goes from B's event to C's. {I}, of G, is contained in {H, I}, of E and F: f3 goes from their event to G's.
 - **Shared:** none.
 
-When placing, E leaves A's event, the smallest set that contains it; F, B's; G, C's; I, G's. These are dummies f1, f2, and f3 of Figure -@fig-redes-pert, the same ones that progressive drawing gave.
+When placing, E leaves A's event, the smallest set that contains it; F leaves B's, G leaves C's, and I leaves G's. These are dummies f1, f2, and f3 of Figure -@fig-redes-pert, the same ones that progressive drawing gave.
 </details>
 :::
 
@@ -181,7 +181,7 @@ Apply the set rules to the portal's example “Nine activities with durations”
 
 1. A {D, H}; B {C, D}; C {J}; D {J}; E {G, H, I}; H {J}; G, I, and J, none.
 2. G and I: they have the same predecessor, E, and no successors. Both would go from the end of E to the end event, so I, which comes later in alphabetical order, ends at an event of its own and a uniqueness dummy joins it to the end event. C, D, and H have the same successors, but different predecessors: they end at the same event, with no dummy.
-3. A and B share D: the common part {D} has its own event, which D leaves, with one dummy from A's event and another from B's. A and E share H: another event, which H leaves, with one dummy from A's and another from E's.
+3. A and B share D: the common part {D} has its own event, where D starts, with one dummy from A's event and another from B's. A and E share H: another event, where H starts, with one dummy from A's and another from E's.
 4. Nine events and five dummies: one uniqueness dummy and four shared ones. It is also the minimum.
 </details>
 ::::
@@ -206,7 +206,7 @@ It is the same idea as the topological order of Chapter [](#sec-roy){.capitulo},
 <details>
 <summary>**Show the result**</summary>
 
-The start event is 1. The end of B receives only B, which leaves 1: it is 2. The end of A receives A, from 1, and f1, from 2: it is 3. The end of C receives C and f2: it is 4. Events 3 and 4 could have been numbered the other way around, and the network would be just as valid. The event at which E and F end, which H leaves and from which f3 goes to the start of I, receives E, from 3, and F, from 2: it is 5. I's event receives G, from 4, and f3, from 5: it is 6. Next come the end of I, which is 7; the event that K leaves, which receives D, H, and J, 8; and the end event, 9.
+The start event is 1. The end of B receives only B, which leaves 1: it is 2. The end of A receives A, from 1, and f1, from 2: it is 3. The end of C receives C and f2: it is 4. Events 3 and 4 could have been numbered the other way around, and the network would be just as valid. The event at which E and F end, where H starts and from which f3 goes to the start of I, receives E, from 3, and F, from 2: it is 5. I's event receives G, from 4, and f3, from 5: it is 6. Next come the end of I, which is 7; the event where K starts, which receives D, H, and J, 8; and the end event, 9.
 </details>
 :::
 
@@ -232,10 +232,10 @@ Build the activity-on-arrow network of the lab move (cleaned table of Chapter []
 
 An activity-on-arrow network is checked, like an activity-on-node one, by comparing what the drawing says with what the table says. The portal's checker looks at the following, and these are some of its messages:
 
-- **Each activity, one complete arrow.** “Activity A is missing: it is not in the network”, “Activity A appears on more than one arrow”.
-- **No repeated pairs.** “Activities A and B go from the same event to the same event: a uniqueness dummy is needed to tell them apart”.
+- **Each activity, one complete arrow.** “Activity A is missing: it is not in the network,” “Activity A appears on more than one arrow.”
+- **No repeated pairs.** “Activities A and B go from the same event to the same event: a uniqueness dummy is needed to tell them apart.”
 - **A single start event and a single end event, with no loose events or cycles.**
-- **The precedences, exact.** A precedes B exactly when there is a path of arrows, activities or dummies, from the event where A ends to the event where B starts. If not, “False precedence: the network makes B wait for A, which the table does not ask for” or “Missing precedence: activity A must come before B, and no path in the network joins them”.
+- **The precedences, exact.** A precedes B exactly when there is a path of arrows, activities or dummies, from the event where A ends to the event where B starts. If not, “False precedence: the network makes B wait for A, which the table does not ask for” or “Missing precedence: activity A must come before B, and no path in the network joins them.”
 - **The numbering, separately.** Different numbers, and every arrow, dummies included, from lower to higher: “The arrow of A breaks i < j…”.
 
 A network that meets all of this is **correct**. But two correct networks can have different numbers of dummies, so there is a second level: a correct network can have dummies that are **not needed**. “Dummy F4 is not needed: deleting it leaves the network with the same precedences”; other times it is not needed because its two events can be merged into one. And there is a third level: the **minimum** network, the one with the fewest possible dummies.
@@ -259,7 +259,7 @@ These are the most common mistakes when drawing by hand:
 
 [Open: the Dummy challenge for Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&graph=aoa&view=reto&nota=en){.abrir target="_blank"}
 
-There are two ways to draw. In the **Event table**, type the number of each activity's start event and end event, and add the dummies; a new number creates an event. On the **Canvas**, create events and join them with the Activity or Dummy tool. **Number the events** numbers them for you. When it is done, press **Check**.
+There are two ways to draw. In the **Event table**, type the number of each activity's start event and end event, and add the dummies; a new number creates an event. On the **Canvas**, create events and join them with the Activity or Dummy tool. **Number the events** numbers them for you. When it is done, click **Check**.
 
 With the network right, make mistakes on purpose, using the numbering of Figure -@fig-redes-pert: remove f2; next, keep f2 and reverse f1, from 3 to 2; finally, put the network right again and add a dummy from event 2 to 6.
 
@@ -275,13 +275,13 @@ The Detective also has an activity-on-arrow network. Look for four kinds of erro
 
 [Open: the detective, activity-on-arrow network, seed 23](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=det&dg=aoa&dk=net&lv=hard&sd=23&nota=en&gv=1){.abrir target="_blank"}
 
-The network has three errors. Find them: click each suspicious event, arrow, or dummy and choose what is wrong with it. Then press **Check**.
+The network has three errors. Find them: click each suspicious event, arrow, or dummy and choose what is wrong with it. Then click **Check**.
 
 <details>
 <summary>**Show the solution**</summary>
 
 - **B and J have the same events:** both go from event 1 to 11. J needs an event of its own and dummy f2, so that each activity has its own events.
-- **f3 is reversed:** it has to go from event 4, where E ends, to 9, which H leaves, so that H waits for E. Reversed, from 9 to 4, H no longer waits for E, and G, which leaves 8 and receives dummy f4 from 4, comes to wait for F.
+- **f3 is reversed:** it has to go from event 4, where E ends, to 9, where H starts, so that H waits for E. Reversed, from 9 to 4, H no longer waits for E, and G, which leaves 8 and receives dummy f4 from 4, comes to wait for F.
 - **Dummy f6, from event 2 to 5, is not needed:** it makes K, which leaves 5, wait for C, which ends at 2, and the table does not ask for that.
 
 If you do not find them all, **See the errors** marks them on the network.
@@ -299,7 +299,7 @@ If you do not find them all, **See the errors** marks them on the network.
 
 **You can move on when** you can draw a valid activity-on-arrow network with one of the two methods, progressive drawing or the set rules, number its events, and explain which wait each dummy represents. The other method and the comparisons can wait for a second reading.
 
-To follow the basic track, continue with [Chapter “Calculating the times”](05-tiempos.qmd), where both networks fill up with dates.
+To follow the basic track, continue with [Chapter 5 (“Calculating the times”)](05-tiempos.qmd), where both networks fill up with dates.
 
 ## Grouping by predecessors [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-pert-cs}
 
@@ -429,7 +429,7 @@ Table -@tbl-pert-metodos gathers the number of dummies that each method gives on
 
 : Dummies for each method on the portal's tables: progressive drawing (Prog.), set rules, Cohen and Sadeh (C&S), Kim, Spinrad (contracted network), Corneil, Gotlieb, and Lee (CGL), and minimum (Min.). A range in the minimum means that the search ran out of budget: the minimum lies between the lower bound and the best network found. In the “Kim, Table 1” row, the 10 dummies of Kim's method are the 8 logical ones from the paper plus 2 uniqueness dummies that the portal adds. Figures from the portal's comparator. {#tbl-pert-metodos}
 
-On the classroom tables, every method reaches the minimum except Cohen and Sadeh's, which stays above it in Mecánicas and in “Thirteen activities, no durations” because it does not merge the ends of activities with the same successors. In the typical case, progressive drawing, Spinrad, and the method of Corneil, Gotlieb, and Lee reach 2, while the rules, Kim, and Cohen and Sadeh stay at 3. In Sysło's table, on the other hand, the rules are the only ones that get down to 8. No method always wins. In a portal test (`tests/aoamethods.test.js`) with 500 random tables of 2 to 12 activities (each activity precedes each of the next six with probability 0.35; seed 20261209), counting the 464 in which the minimum is known exactly, Spinrad's contracted network reaches the minimum in 96.1% of cases; progressive drawing, in 94.2%; the rules, in 88.6%; and Kim, in 87.1%. These are figures for that sample: with another way of drawing the tables at random, they change by a few points.
+On the classroom tables, every method reaches the minimum except Cohen and Sadeh's, which stays above it in Mecánicas and in “Thirteen activities, no durations” because it does not merge the ends of activities with the same successors. In the typical case, progressive drawing, Spinrad, and the method of Corneil, Gotlieb, and Lee reach 2, while the rules, Kim, and Cohen and Sadeh stay at 3. In Sysło's table, on the other hand, the rules are the only ones that get down to 8. No method always wins. In a portal test (`tests/aoamethods.test.js`) with 500 random tables of 2 to 12 activities (each activity precedes each of the next six with probability 0.35; seed 20261209), counting the 464 in which the minimum is known exactly, Spinrad's contracted network reaches the minimum in 96.1% of cases; progressive drawing, in 94.2%; the rules, in 88.6%; and Kim, in 87.1%. These percentages hold for that sample: with another way of drawing the tables at random, they change by a few points.
 
 **When no dummy is needed.** The activity-on-arrow network is also a directed acyclic graph, a DAG, but with the activities on the arcs and the events at the vertices. If an activity-on-arrow network has no dummies, the activity-on-node network is obtained from it by putting one vertex for each arrow and joining a to b when the arrow of a ends at the event where the arrow of b starts. That graph is called the **line digraph** of the activity-on-arrow network. Sysło restates a classical characterization: a directed graph is a line digraph if and only if any two vertices either have the same successors or share none [@syslo1981, p. 244]. And he proved that a project has an activity-on-arrow network without dummies if and only if the transitive reduction of its activity-on-node network is a line digraph [@syslo1981, p. 246].
 
@@ -437,11 +437,11 @@ This is the practical criterion of Section -@sec-pert-flechas, with one nuance: 
 
 Kelley described the reverse construction (Chapter [](#sec-redes){.capitulo}): replace each node with an arrow and remove the joining arrows that are not needed; those left are the dummies. Sysło describes the same idea: if each activity has its own two events and each precedence is a dummy, the network is correct, but it has as many dummies as precedences; the problem is how many can be saved [@syslo1981, pp. 252–253]. It is also the starting point of Spinrad's model.
 
-**The minimum is hard.** Krishnamoorthy and Deo proved in 1979 that the associated decision problem, does a network with k dummies or fewer exist?, is NP-complete [@krishnamoorthy1979, p. 189]. No fast method is known that always finds the minimum network, and that is why the methods applied by hand in this chapter are heuristics: they give a correct network, but do not guarantee the minimum one. The portal looks for it with an exact search between two bounds: the upper bound is the number of dummies from the rules, and the lower one comes from counting the events that cannot be merged. The search has a fixed work budget; if it runs out, the portal gives a range, “between L and V dummies”, and the same link gives the same range on any computer.
+**The minimum is hard.** Krishnamoorthy and Deo proved in 1979 that the associated decision problem (whether a network with k dummies or fewer exists) is NP-complete [@krishnamoorthy1979, p. 189]. No fast method is known that always finds the minimum network, and that is why the methods applied by hand in this chapter are heuristics: they give a correct network, but do not guarantee the minimum one. The portal looks for it with an exact search between two bounds: the upper bound is the number of dummies from the rules, and the lower one comes from counting the events that cannot be merged. The search has a fixed work budget; if it runs out, the portal gives a range, “between L and V dummies”, where L is the lower bound and V the number of dummies in the best network found, and the same link gives the same range on any computer.
 
 **When the rules fall short.** The rules work with the cleaned table and do not exploit implied precedences. In the portal's **typical case**, A precedes C and D; B precedes C and E; D precedes E. The rules give 3 dummies, and the minimum is 2 (Figure -@fig-pert-tipo). The minimum network makes E wait for A, which the table does not state directly, but which was already true: A precedes D, and D precedes E. In the comparator, the network from the rules shows F3 in red: it can be removed by merging its two events.
 
-![The typical case in the portal's method comparator: on the left, the network from the set rules, with 3 dummies and F3 in red; on the right, the minimum network, with 2. Portal screenshot, generated with `figuras/04-capturas.cjs`.](figuras/04-tipo-comparador.png){#fig-pert-tipo fig-alt="Two cards. Set rules: 3 dummies, 6 events, correct, one above the minimum. A goes from event 1 to 2, B from 1 to 3, D from 2 to 5, E from 5 to 6, and C from 4 to 6; dummies F2 from 2 to 4, F3 from 3 to 4, marked in red, and F1 from 3 to 5. Below, “F3 can be removed”. Exact minimum: 2 dummies, 5 events, correct, at the minimum. A goes from 1 to 2, B from 1 to 3, D from 2 to 4, E from 4 to 5, and C from 3 to 5; dummies F1 from 2 to 3 and F2 from 3 to 4."}
+![The typical case in the portal's method comparator: on the left, the network from the set rules, with 3 dummies and F3 in red; on the right, the minimum network, with 2. Portal screenshot, generated with `figuras/04-capturas.cjs`.](figuras/04-tipo-comparador.png){#fig-pert-tipo fig-alt="Two cards. Set rules: 3 dummies, 6 events, correct, one above the minimum. A goes from event 1 to 2, B from 1 to 3, D from 2 to 5, E from 5 to 6, and C from 4 to 6; dummies F2 from 2 to 4, F3 from 3 to 4, marked in red, and F1 from 3 to 5. Below, “F3 can be removed.” Exact minimum: 2 dummies, 5 events, correct, at the minimum. A goes from 1 to 2, B from 1 to 3, D from 2 to 4, E from 4 to 5, and C from 3 to 5; dummies F1 from 2 to 3 and F2 from 3 to 4."}
 
 :::: {.callout-note .ejercicio #ejercicio-pert-tipo title="Exercise · One dummy fewer"}
 With the table of the typical case (A precedes C and D; B precedes C and E; D precedes E):
@@ -455,7 +455,7 @@ With the table of the typical case (A precedes C and D; B precedes C and E; D pr
 <summary>**Show the solution**</summary>
 
 1. Successors: A {C, D}; B {C, E}; D {E}. {E}, of D, is contained in {C, E}, of B: a contained dummy, from B's event to D's. A and B share C: an event for {C}, with one dummy from A's event and another from B's. In total, 3.
-2. A ends at event 2, which D leaves, and B at 3, which C leaves. Dummy F1, from 2 to 3, makes C also wait for A. D ends at 4, which E leaves, and dummy F2, from 3 to 4, makes E wait for B. Incidentally, E ends up waiting for A, through F1 and F2, but the table already required that: A precedes D, and D precedes E. That makes 2 dummies.
+2. A ends at event 2, where D starts, and B at 3, where C starts. Dummy F1, from 2 to 3, makes C also wait for A. D ends at 4, where E starts, and dummy F2, from 3 to 4, makes E wait for B. Incidentally, E ends up waiting for A, through F1 and F2, but the table already required that: A precedes D, and D precedes E. That makes 2 dummies.
 </details>
 ::::
 
@@ -467,7 +467,7 @@ With the table of the typical case (A precedes C and D; B precedes C and E; D pr
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Compare methods**, in the activity-on-arrow network of the guided tour: the same table with the seven methods of this chapter. Each card has its own “Learn more”, with what the method does, what it guarantees, and how the portal applies it; “View side by side” puts two networks together, and progressive drawing can be followed step by step.
-- **Build the AOA**, in the Exercises tab: the portal generates a new table and marks your network, with the score from Section -@sec-pert-comprobar. In Practice, “See a solution” shows a correct network with the method you choose; when you hand in your network in Exam mode, “See the minimum network” and “See the network of the rules” show two.
+- **Build the AOA**, in the Exercises tab: the portal generates a new table and grades your network, with the score from Section -@sec-pert-comprobar. In Practice, “See a solution” shows a correct network with the method you choose; when you submit your network in Exam mode, “See the minimum network” and “See the network of the rules” show two.
 - **Detective**, with the activity-on-arrow network and errors in the network, in the calculations, or all. The calculation errors are in Chapter [](#sec-tiempos){.capitulo}.
 - **Workshop:** type or paste your table and switch to the activity-on-arrow network to see the guided tour of the rules, compare it with other methods, or do the Dummy challenge.
 :::

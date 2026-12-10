@@ -69,7 +69,7 @@ def linea(x1, y1, x2, y2, color=SUAVE, ancho=1, trazo='0'):
 
 # ---------- panel de arriba: dos rutas y su máximo ----------
 texto(20, 24, t('Dos rutas en paralelo: el proyecto acaba cuando acaba la última',
-                 'Two routes in parallel: the project ends when the last one ends'), 15, 700, TINTA, 'start')
+                 'Two paths in parallel: the project ends when the last one ends'), 15, 700, TINTA, 'start')
 T0, T1 = 6, 24
 X0, X1, Y0, Y1 = 60, 690, 270, 60
 YMAX = max(fmax(T0 + k * (T1 - T0) / 1000) for k in range(1001)) * 1.55
@@ -94,8 +94,8 @@ linea(sx(MEDIA_MAX), sy(fmax(MEDIA_MAX)), sx(MEDIA_MAX), Y0, AZUL, 1, '3 3')
 # leyenda, a la izquierda
 ly = 62
 for color, trazo, ancho, nombre in ((ROJO, '2 3', 1.8, t(f'B → D, N(15; 5): P = {f2c(P1)} (lo que mira el PERT)',
-                                                     f'B → D, N(15; 5): P = {f2c(P1)} (what PERT looks at)')),
-                                    (GRIS, '6 4', 1.8, f'A → C, N(14; 7): P = {f2c(P2)}'),
+                                                     f'B → D, N(15, 5): P = {f2c(P1)} (what PERT looks at)')),
+                                    (GRIS, '6 4', 1.8, t(f'A → C, N(14; 7): P = {f2c(P2)}', f'A → C, N(14, 7): P = {f2c(P2)}')),
                                     (AZUL, '0', 2.6, t(f'el proyecto, el máximo de las dos: P = {f2c(PB)}',
                                                          f'the project, the maximum of the two: P = {f2c(PB)}'))):
     linea(72, ly - 4, 104, ly - 4, color, ancho, trazo)
@@ -107,7 +107,7 @@ texto(sx(MEDIA_MAX) + 4, Y0 - 8, t(f'media {f2c(MEDIA_MAX)}', f'mean {f2c(MEDIA_
 # ---------- panel de abajo: k caminos iguales ----------
 OY = 340
 texto(20, OY + 24, t('Caminos iguales en paralelo, N(20; 4), plazo 22: probabilidad de cumplirlo',
-                      'Identical paths in parallel, N(20; 4), deadline 22: probability of meeting it'), 15, 700, TINTA, 'start')
+                      'Identical paths in parallel, N(20, 4), deadline 22: probability of meeting it'), 15, 700, TINTA, 'start')
 X0, X1, Y0, Y1 = 90, 690, OY + 250, OY + 60
 sy2 = lambda p: Y0 - p * (Y0 - Y1)
 paso = (X1 - X0) / len(PK)

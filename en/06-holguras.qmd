@@ -99,7 +99,7 @@ In Mecánicas, the critical activities are B, E, I, J, and K, and they form a si
 
 **Several critical paths.** A project can have more than one: all those that last as long as the project [@machuca1995, p. 339; @moder1983, pp. 34, 111]. They appear with the ties from Chapter [](#sec-tiempos){.capitulo}: when several predecessors govern at once, each one opens a different critical path. In the lab move, B, C, and D finish at 5 and E waits for all three; E and H finish at 6, and F waits for both. The result is four critical paths: A → B → E → F, A → C → E → F, D → E → F, and D → H → F. Seven of its eight activities are critical; only G is not.
 
-**With a deadline.** If the backward pass starts from a deadline instead of the duration, all the total floats shift by the gap between the deadline and the duration. With a deadline longer than the duration, no activity has a float of 0. Kelley and Walker called jobs critical only in a project whose fixed completion date coincides with the earliest one [@kelley1959, p. 163]; in that case, Domínguez Machuca et al. call critical the activities with the **least** float [@machuca1995, p. 339; @moder1983, p. 80]. With a shorter deadline, the total float comes out **negative**: the plan does not fit within the deadline, and the activities with negative float are the ones that would have to be sped up [@pmi2025, guide, p. 161]. With a 12-day deadline, Mecánicas has B, E, I, J, and K with a float of −1. A and F have a float of 0, but they are not critical: the critical ones are those with the minimum float, −1.
+**With a deadline.** If the backward pass starts from a deadline instead of the duration, all the total floats shift by the gap between the deadline and the duration. With a deadline longer than the duration, no activity has a float of 0. Kelley and Walker called jobs critical only in a project whose fixed completion date coincides with the earliest one [@kelley1959, p. 163]; when the deadline is later than the earliest completion date, Domínguez Machuca et al. call the activities with the **least** float critical [@machuca1995, p. 339; @moder1983, p. 80]. With a shorter deadline, the total float turns out **negative**: the plan does not fit within the deadline, and the activities with negative float are the ones that would have to be sped up [@pmi2025, guide, p. 161]. With a 12-day deadline, Mecánicas has B, E, I, J, and K with a float of −1. A and F have a float of 0, but they are not critical: the critical ones are those with the minimum float, −1.
 
 **In the activity-on-arrow network.** Each event has its **slack**, the latest time minus the earliest. The 1959 paper that introduced PERT already used that name, and joined the events with zero slack to obtain the critical path [@malcolm1959, pp. 656–657]. In Mecánicas, all the events have zero slack except event 4, which has 2. The critical path in arrows is 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, and it goes through two dummies, f1 and f3, which are also critical.
 
@@ -270,7 +270,7 @@ There are two thresholds. G starts later from 4 days on, when the increase excee
 
 - The total float, TF = LS − ES, is how long an activity can be delayed without delaying the project. It is the smallest of the floats of the paths that go through it, and the activities on the same path share that path's float: their floats do not add up.
 - An activity is critical if its total float is 0 (or the minimum, if there is a deadline). A critical path goes from Start to End through critical activities, each starting when the previous one finishes. There can be several.
-- With a deadline shorter than the duration, the total floats come out negative.
+- With a deadline shorter than the duration, the total floats turn out negative.
 - In the activity-on-arrow network, events have a slack of TL − TE. A critical event does not make the activity that leaves it critical; dummies can be critical too.
 - The free float, FF = min ES of the successors − EF, is how long an activity can be delayed without delaying any successor.
 - A delay up to the free float moves nothing; up to the total float, it moves successors; beyond that, it delays the project. Using up float creates new critical paths.
@@ -278,7 +278,7 @@ There are two thresholds. G starts later from 4 days on, when the increase excee
 
 **You can move on when** you can calculate the total and free float of each activity, find the critical paths, and predict what happens if an activity is delayed.
 
-To follow the basic track, continue with [Chapter “Uncertain durations: three estimates”](07-tres-tiempos.qmd), where durations are no longer fixed.
+To follow the basic track, continue with [Chapter 7 (“Uncertain durations: three estimates”)](07-tres-tiempos.qmd), where durations are no longer fixed.
 
 ## Independent and safety float [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-holguras-cuatro}
 
@@ -333,7 +333,7 @@ b. The total float plus the free float equals the safety float plus the independ
 <details>
 <summary>**Show the solution**</summary>
 
-1. Both are false. Conjecture b, with G in Mecánicas: 2 + 2 = 4, and 0 + 0 = 0. Conjecture a, with E in the example: the independent float is 0 and the smaller of the other two, 1. The true relationship is the one in the text, with the free and the safety float on the same side.
+1. Both are false. Conjecture b, with G in Mecánicas: 2 + 2 = 4, and 0 + 0 = 0. Conjecture a, with E in the example: the independent float is 0, and the smaller of the other two is 1. The true relationship is the one in the text, with the free and the safety float on the same side.
 2. IF* = FF − (TF − SF) = SF − (TF − FF). Without a deadline, the total float is greater than or equal to the free float and to the safety float, so IF* ≤ FF and IF* ≤ SF. Since FF and SF are not negative, bounding IF* below by 0 does not change the conclusion: IF ≤ min (FF, SF). The equality of conjecture a holds only if TF = FF, if TF = SF, or if one of the two, FF or SF, is 0.
 </details>
 ::::
@@ -349,7 +349,7 @@ Textbooks that work with the activity-on-arrow network calculate the floats of t
 
 The total float is always exact, because, as we saw in Chapter [](#sec-tiempos){.capitulo}, ES = TE(i) and LF = TL(j). The other three assume something more: that TE(j) is the early start of the successors, and that TL(i) is the late finish of the predecessors. That is true if some activity leaves event j and some activity reaches event i. But if **only dummies leave** j, the successors start at the end of those dummies, and TE(j) can be smaller than their start; and if **only dummies reach** i, TL(i) can be larger than the late finish of the predecessors.
 
-We have checked this with the portal's core on more than 28,000 activities from random networks: the formulas on the events never give more float than there is. Sometimes they give less, and only in these cases: the free float, when only dummies leave event j; the safety float, when only dummies reach event i; the independent float, in either of the two. The error is a cautious one, because it never promises a margin that does not exist, but it can hide part of the one that does.
+We have checked this with the portal's core on more than 28,000 activities from random networks: the formulas on the events never give more float than there is. Sometimes they give less, and only in these cases: the free float, when only dummies leave event j; the safety float, when only dummies reach event i; the independent float, in either of the two. The error is a conservative one, because it never promises a margin that does not exist, but it can hide part of the one that does.
 
 It does not happen in Mecánicas: some activity leaves each of its events, and some activity reaches each of them. In “Nine activities with durations”, one of the portal's examples, it does. I goes from event 5 to event 8, starts at 12, takes 9, and finishes at 21. Only a uniqueness dummy leaves event 8; it separates I from G and reaches the end event, at 27. On the events, the free float of I is TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0. But the successor of I is End, which starts at 27, and its free float is 6. Event 8 exists only so that I and G do not share both their events, and its earliest time is the finish of I itself. The portal's “Learn more” for the AOA network warns about this case.
 
@@ -363,19 +363,19 @@ It does not happen in Mecánicas: some activity leaves each of its events, and s
 <details>
 <summary>**Show the result**</summary>
 
-The times are TE(4) = 10, TL(4) = 15, TE(7) = 19, and TL(7) = 19. On the events: free, 19 − 10 − 4 = 5; safety, 19 − 15 − 4 = 0; independent, max (0, 19 − 15 − 4) = 0. The portal's table gives 5, 1, and 1. The free float is exact, because J leaves event 7. The other two fall short, because TL(4) = 15 is the late start of D, not the late finish of its predecessors: A can finish at 12 at the latest, and B at 14. With 14 instead of 15, they come out as 1 and 1.
+The times are TE(4) = 10, TL(4) = 15, TE(7) = 19, and TL(7) = 19. On the events: free, 19 − 10 − 4 = 5; safety, 19 − 15 − 4 = 0; independent, max (0, 19 − 15 − 4) = 0. The portal's table gives 5, 1, and 1. The free float is exact, because J starts at event 7. The other two fall short, because TL(4) = 15 is the late start of D, not the late finish of its predecessors: A can finish at 12 at the latest, and B at 14. With 14 instead of 15, they become 1 and 1.
 </details>
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-holguras-sucesos title="Exercise · When do the formulas fail?"}
 1. In “Nine activities with durations”, calculate on the events the free float of I and that of A, which goes from event 1 to event 2. Only two dummies leave event 2. Does the formula fail in both?
-2. Why is it not enough for only dummies to leave j for the free float to come out wrong?
+2. Why is it not enough for only dummies to leave j for the free float to be wrong?
 
 <details>
 <summary>**Show the solution**</summary>
 
 1. I: TE(8) − TE(5) − 9 = 21 − 12 − 9 = 0, and the real one is 6: it fails. A: TE(2) − TE(1) − 10 = 10 − 0 − 10 = 0, and the real one is also 0: the successors of A, D and H, start at 10 and 12, and the smaller is 10. It does not fail.
-2. Because the formula is wrong only if event j occurs before the first successor can start. Dummies leave event 2 toward event 4, which D leaves, and toward event 6, which H leaves. TE(4) = 10 = TE(2): D can start just as A finishes, and the formula is right. From event 8, on the other hand, the dummy leads to the end event, which occurs at 27, long after I finishes.
+2. Because the formula is wrong only if event j occurs before the first successor can start. Dummies leave event 2 toward event 4, where D starts, and toward event 6, where H starts. TE(4) = 10 = TE(2): D can start just as A finishes, and the formula is right. From event 8, on the other hand, the dummy leads to the end event, which occurs at 27, long after I finishes.
 </details>
 ::::
 
@@ -390,7 +390,7 @@ The times are TE(4) = 10, TL(4) = 15, TE(7) = 19, and TL(7) = 19. On the events:
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **The list of all the paths**, in the last step of the guided tour or the workshop, with their durations; and the **Gantt chart**, with the total float of each activity as a dashed line.
 - **What if…?**, in the guided tour and the workshop: change the duration of one or more activities and watch how the dates, the floats, and the critical paths change.
-- **Calculation**, in the Exercises tab: besides the dates, it asks for the total, free, and independent floats (and the safety float, if checked), the critical activities, and the critical paths, and it marks them with errors carried forward.
+- **Calculation**, in the Exercises tab: besides the dates, it asks for the total, free, and independent floats (and the safety float, if checked), the critical activities, and the critical paths, and it grades them with errors carried forward.
 - **Detective**, with the AON or the AOA network and calculation errors: it plants miscalculated floats and wrong critical activities.
 :::
 

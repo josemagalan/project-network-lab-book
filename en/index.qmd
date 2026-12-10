@@ -6,7 +6,7 @@
 
 This book teaches you to plan projects with networks: to go from a statement to a precedence table, to draw the network in two ways, the activity-on-node network (AON) and the activity-on-arrow network (AOA), to calculate dates and floats, and to estimate the risk of missing a deadline when durations are uncertain. It is written for undergraduate engineering students taking a course in industrial management or project management, and its advanced sections are also suitable for a master's course.
 
-**Start with [Chapter “Projects, activities, and networks”](01-redes.qmd).** Follow the sections labeled “Basic” (“B” in the sidebar contents): at the end of each basic track you will find its summary and the link to the next chapter.
+**Start with [Chapter 1 (“Projects, activities, and networks”)](01-redes.qmd).** Follow the sections labeled “Basic” (“B” in the sidebar contents): at the end of each basic track you will find its summary and the link to the next chapter.
 
 **What you need to know.** For Chapters [](#sec-redes){.capitulo} to [](#sec-holguras){.capitulo}, adding, subtracting, and taking maxima and minima are enough. Chapters [](#sec-tres){.capitulo} to [](#sec-caso){.capitulo} use basic probability: mean, variance, the normal distribution, and its table. Some advanced sections (Chapters [](#sec-tiempos){.capitulo} and [](#sec-coste){.capitulo}) use linear programming.
 
@@ -19,9 +19,9 @@ The text is free, under a CC BY 4.0 license, and the code is under the MIT licen
 The book's activities are done with [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), a free portal that runs in the browser, with nothing to install and no account to create, in Spanish and in English.
 
 - **The lab** (`cpm.html`) brings together the working tabs: from statement to table, the guided tour of the activity-on-node and activity-on-arrow networks, the workshop for working with your own network, the extensions, uncertain durations, and the auto-graded exercises.
-- **The printable exam** (`examen.html`) and **the Moodle question banks** (`moodle.html`) are for teachers, and so is **the teachers' page** (`profesorado.html`): ten things you can do with the portal, a plan for two classes with the lab, and the common mistakes in modules M0 to M4.
+- **The printable exam** (`examen.html`) and **the Moodle question banks** (`moodle.html`) are for instructors, and so is **the For teachers page** (`profesorado.html`): ten things you can do with the portal, a plan for two classes with the lab, and the common mistakes in modules M0 to M4.
 
-The lab is organized in eight modules, from M0 (from statement to table) to M7 (Monte Carlo and indices); Chapter [](#sec-portal){.capitulo} tells you which tab covers each one. Every tab keeps its state in the address. That is why each example in the book opens the portal on exactly the network and the step being explained.
+The lab is organized in eight modules, from M0 (from statement to table) to M7 (Monte Carlo and indices); Chapter [](#sec-portal){.capitulo} tells you which tab covers each one. Every tab keeps its state in the URL. That is why each example in the book opens the portal on exactly the network and the step being explained.
 
 ## One network, two languages {.unnumbered #notacion}
 
@@ -40,7 +40,7 @@ Sets out a concrete situation, with the network and, if needed, the seed fixed. 
 :::
 
 ::: {.callout-note .en-app title="In the portal"}
-Gives directions for exploring further on your own: which control to move, which button to press, and what to look for. Here the results are no longer fixed in advance. The **Explore** button opens the corresponding tab.
+Gives directions for exploring further on your own: which control to move, which button to click, and what to look for. Here the results are no longer fixed in advance. The **Explore** button opens the corresponding tab.
 :::
 
 ::: {.callout-note .ejercicio title="Exercise"}
@@ -62,12 +62,12 @@ What you will be able to do once you finish the chapter's basic track.
 Sections carry a level label: [[Basic]{.largo}[B]{.corto}]{.nivel .basico}, [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado}, and [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas}. In the “On this page” sidebar they appear abbreviated as [[B]{.corto}]{.nivel .basico .solo-corto}, [[A]{.corto}]{.nivel .avanzado .solo-corto}, and [[+]{.corto}]{.nivel .saber-mas .solo-corto}. The basic track can be read straight through without the advanced and further-reading sections: it includes each chapter's objectives and summary.
 
 - **The basic track, in two blocks.** The **core**, Chapters [](#sec-redes){.capitulo} to [](#sec-caso){.capitulo}, is the basic track this book proposes: the precedence table, the activity-on-node and activity-on-arrow networks, calculating times and floats, critical paths, the three PERT estimates, the probability of meeting a deadline, and Monte Carlo simulation, with the criticality and cruciality indices, and a complete case. The **extensions**, Chapters [](#sec-desfases){.capitulo} to [](#sec-recursos){.capitulo} (lags, time–cost, and resources), are independent of each other: many courses leave them out, and each course can choose the ones it needs. What is taught varies widely from one discipline to another, and Chapter [](#sec-asignatura){.capitulo} suggests what to choose for each type of course.
-- **Chapter [](#sec-recapitulacion){.capitulo}**, “Recap,” closes Part I: it reviews the core and the extensions and offers a recipe for planning a project from start to finish. Read it when you finish the track you have chosen.
+- **Chapter [](#sec-recapitulacion){.capitulo}**, “Recap,” closes Part I: it reviews the core and the extensions and offers a workflow for planning a project from start to finish. Read it when you finish the track you have chosen.
 - **Advanced.** Adds to the basic track the algorithms behind it (topological sorting, building the activity-on-arrow network with the fewest dummies), independent float and event slack, the other distributions, and more on the criticality and cruciality indices (criticality as a derivative, other indices). It suits a fuller course or a master's course.
 - **Further reading.** History, theoretical results, and reading to pursue on your own.
 
 The [table of contents](indice.qmd) shows all the sections with their level, and the [index of activities](actividades.qmd) gathers the examples, the “In the portal” boxes, and the exercises, by chapter and by portal tab.
 
-## For teachers {.unnumbered #profesorado}
+## For instructors {.unnumbered #profesorado}
 
-Besides the activities in the text, the portal offers resources for class and for assessment: step-by-step animations with prediction, with a **Present** mode that enlarges the network for the classroom, auto-graded exercises marked with errors carried forward, printable exams with their solutions, and Moodle question banks. The [second part of the book](15-portal.qmd) explains how to use them in a course, in six chapters: [the tour of the portal](15-portal.qmd), [how to work with your own network](16-taller.qmd), [the auto-graded exercises](17-ejercicios.qmd), [the printable exams](18-examen.qmd), [the Moodle question banks](19-moodle.qmd), and [how to plan a course](20-asignatura.qmd), with tracks by discipline and a model session with the portal.
+Besides the activities in the text, the portal offers resources for class and for assessment: step-by-step animations with prediction, with a **Present** mode that enlarges the network for the classroom, auto-graded exercises with errors carried forward, printable exams with their solutions, and Moodle question banks. The [second part of the book](15-portal.qmd) explains how to use them in a course, in six chapters: [the tour of the portal](15-portal.qmd), [how to work with your own network](16-taller.qmd), [the auto-graded exercises](17-ejercicios.qmd), [the printable exams](18-examen.qmd), [the Moodle question banks](19-moodle.qmd), and [how to plan a course](20-asignatura.qmd), with tracks by discipline and a model session with the portal.

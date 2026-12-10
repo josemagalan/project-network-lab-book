@@ -77,7 +77,7 @@ Look at what the maximum does. The ES of each activity is the duration of the lo
 
 [Open: the forward pass in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=7&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
-In prediction mode, the portal asks you for the ES and EF of each activity before showing them. Type them in and click **Check**; the panel shows the formula with the numbers, and the governing predecessor is highlighted in the network. If one is wrong, the portal says what mistake it looks like (for example, taking the predecessor that finishes first) and gives you a second try; **Show the answers** simply shows it.
+In prediction mode, the portal asks you for the ES and EF of each activity before showing them. Type them in and click **Check**; the panel shows the formula with the numbers, and the governing predecessor is highlighted in the network. If one is wrong, the portal says what mistake it looks like (for example, taking the predecessor that finishes first) and gives you a second try; **Show the answers** reveals them.
 
 <details>
 <summary>**Show the result**</summary>
@@ -140,7 +140,7 @@ The detective's boxes have seven fields: ES, d, and EF on top; LS, the total flo
 - **The ES of I is 5, and should be 11.** I waits for E, G, and H, which finish at 5, 11, and 8. The minimum was taken instead of the maximum. You can tell without calculating anything: with ES = 5 and d = 3, the EF cannot be 14.
 - **The LF of E is 14, and should be 7.** E has two successors, F (LS = 7) and I (LS = 14). The maximum was taken instead of the minimum. It also shows in the box: LS = 2 and d = 5 give LF = 7.
 
-Both are instances of the first mistake on the list. Checking that EF = ES + d and LF = LS + d in every box is a quick way to find cells that were copied or calculated wrongly.
+Both are instances of the first mistake on the list. Checking that EF = ES + d and LF = LS + d in every box is a quick way to find cells that were copied or calculated incorrectly.
 </details>
 :::
 
@@ -196,7 +196,7 @@ In Mecánicas, event 5 receives E, from event 3 (TE = 3), and F, from event 2 (T
 The last two cannot be read off the events, and that is the trap. F goes from event 2 to event 5: it starts at TE(2) = 3 and finishes at 6, but event 5 does not occur until 7, because it also waits for E. The EF of an activity can be **smaller** than the earliest time of the event it reaches. And the LS of A, which goes from 1 to 3, is TL(3) − 2 = 1, not TL(1) = 0.
 
 ::: {.callout-tip .ejemplo #ejemplo-tiempos-sucesos title="Reproducible example · Without dummy f1"}
-**Data.** The AOA network of Mecánicas del Sureste (Figure -@fig-redes-pert). Dummy f1 goes from event 2, the end of B, to event 3, the end of A, which E leaves from.
+**Data.** The AOA network of Mecánicas del Sureste (Figure -@fig-redes-pert). Dummy f1 goes from event 2, the end of B, to event 3, the end of A, where E starts.
 
 **Predict.** Work out the TE of each event. Then imagine someone forgets to draw f1. How long would the project take then? Which precedence has been lost?
 
@@ -250,7 +250,7 @@ The same dates are written in several ways, depending on the textbook or the sof
 
 : The portal's two notations. In the Spanish one, the same letter serves for activities and events: the context tells you which. {#tbl-tiempos-notaciones}
 
-**Three boxes.** The portal offers, also under **Settings**, three box formats for the AON network (Figure -@fig-tiempos-cajas). The **7-field** box is the one in this book; Domínguez Machuca et al. present a node with these same seven items as the most widely used in activity-on-node networks [@machuca1995, p. 356]. The **4-field** box puts the activity name on top, the early start on the left, the late start on the right, and the duration at the bottom: only the starts, because the finishes are obtained by adding the duration. The **compact** one writes three figures above each node: ES / d / LS.
+**Three boxes.** The portal offers, also under **Settings**, three box formats for the AON network (Figure -@fig-tiempos-cajas). The **7-field** box is the one in this book; Domínguez Machuca et al. present a node with these same seven items as the most widely used in activity-on-node networks [@machuca1995, p. 356]. The **4-field** box puts the activity name on top, the early start on the left, the late start on the right, and the duration at the bottom: only the starts, because the finishes are obtained by adding the duration. The **compact** one writes three numbers above each node: ES / d / LS.
 
 ![The box of activity F of Mecánicas del Sureste in the portal's three formats. Original figure, generated with `figuras/05-cajas.py`.](figuras/05-cajas.svg){#fig-tiempos-cajas fig-alt="Three panels. 7 fields: a box with three rows; on top 3, 3, and 6 (ES, d, and EF), in the middle F, at the bottom 4, 1, and 7 (LS, TF, and LF). 4 fields: a box with F on top, 3 on the left (ES), 4 on the right (LS), and 3 at the bottom (d). Compact: a rounded node with F and, above it, 3/3/4 (ES / d / LS)."}
 
@@ -259,7 +259,7 @@ The same dates are written in several ways, depending on the textbook or the sof
 ::: {.callout-tip .ejemplo #ejemplo-tiempos-leer title="Reproducible example · The 4-field box"}
 **Data.** Mecánicas del Sureste, with both passes done, in Spanish notation and with the 4-field box.
 
-**Predict.** What figures will D's box have? And F's? Which figures of the 7-field box do not appear in the 4-field one?
+**Predict.** What numbers will D's box have? And F's? Which fields of the 7-field box do not appear in the 4-field one?
 
 [Open: the 4-field box with Spanish notation](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=30&box=4&nota=es&rl=1){.abrir target="_blank"}
 
@@ -307,7 +307,7 @@ With the dates from Exercises [](#ejercicio-tiempos-delante) and [](#ejercicio-t
 
 **You can move on when** you can do the forward and backward passes of a small network by hand and say how long the project takes.
 
-To follow the basic track, continue with [Chapter “Float and critical paths”](06-holguras.qmd), where that difference gets a name.
+To follow the basic track, continue with [Chapter 6 (“Float and critical paths”)](06-holguras.qmd), where that difference gets a name.
 
 ## The chain matrix [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tiempos-matriz}
 
@@ -392,13 +392,13 @@ A network has n stages with two activities each, X₁ and Y₁, X₂ and Y₂…
 
 1. How many activities, how many arrows between activities, and how many paths from Start to End does the network have?
 2. How many additions does it take to obtain the duration by trying every path? And with the forward pass?
-3. Work out the two figures for n = 10 and n = 30.
+3. Work out the two counts for n = 10 and n = 30.
 
 <details>
 <summary>**Show the solution**</summary>
 
 1. 2n activities and 4(n − 1) arrows between them: four between each pair of consecutive stages. A path picks one of the two activities in each stage: 2ⁿ paths.
-2. Each path has n activities, and adding up their durations takes n − 1 additions: 2ⁿ(n − 1) additions, plus 2ⁿ − 1 comparisons to keep the largest. The pass does one addition per activity, EF = ES + d, and takes a maximum of two numbers at each activity of stages 2 to n and at End: 2n additions and 2n − 1 comparisons.
+2. Each path has n activities, and adding up their durations takes n − 1 additions: 2ⁿ(n − 1) additions, plus 2ⁿ − 1 comparisons to keep the largest. The pass does one addition per activity, EF = ES + d, and takes the maximum of two numbers at each activity of stages 2 to n and at End: 2n additions and 2n − 1 comparisons.
 3. With n = 10, 9,216 additions versus 20. With n = 30, more than 31 billion versus 60. The pass does not repeat work: the EF of each activity is calculated once and used by every path that goes through it.
 </details>
 ::::
@@ -425,7 +425,7 @@ $$
 
 In Mecánicas there are fifteen inequalities, one for each arrow of the AON network that does not leave Start (the four that leave Start are covered by s ≥ 0): s(E) ≥ s(A) + 2, s(E) ≥ s(B) + 3, s(F) ≥ s(B) + 3, s(G) ≥ s(B) + 3, s(G) ≥ s(C) + 2, s(H) ≥ s(E) + 4, s(H) ≥ s(F) + 3, s(I) ≥ s(E) + 4, s(I) ≥ s(F) + 3, s(I) ≥ s(G) + 2, s(J) ≥ s(I) + 2, s(K) ≥ s(D) + 8, s(K) ≥ s(H) + 1, s(K) ≥ s(J) + 3, and s(End) ≥ s(K) + 1. The minimum of s(End) is 13, the project duration.
 
-**One duration and many schedules.** The program gives the duration, but not a single schedule: with s(End) = 13, C can start at any time between 0 and 3, and the program has no reason to choose 0. Klastorin sees this in his example, solved with a spreadsheet's Solver: a noncritical activity comes out at any time between its early start and its late start [-@klastorin2004, p. 94]. Of all the possible schedules, the early starts are the one that puts each activity as early as possible: every schedule that meets the inequalities has s(X) ≥ ES(X) for each X, by the same induction as in the previous section, because s(Y) ≥ s(X) + d(X) ≥ EF(X). That is why, if you minimize the **sum of all the starts, s(End) included**, the optimum is exactly the ES values, which is what Klastorin does [-@klastorin2004, p. 94]. Without s(End) in the sum, the finish could end up at any value from 13 upward.
+**One duration and many schedules.** The program gives the duration, but not a single schedule: with s(End) = 13, C can start at any time between 0 and 3, and the program has no reason to choose 0. Klastorin sees this in his example, solved with a spreadsheet's Solver: a noncritical activity is placed at any time between its early start and its late start [-@klastorin2004, p. 94]. Of all the possible schedules, the early-start schedule is the one that puts each activity as early as possible: every schedule that meets the inequalities has s(X) ≥ ES(X) for each X, by the same induction as in the previous section, because s(Y) ≥ s(X) + d(X) ≥ EF(X). That is why, if you minimize the **sum of all the starts, s(End) included**, the optimum is exactly the ES values, which is what Klastorin does [-@klastorin2004, p. 94]. Without s(End) in the sum, the finish could end up at any value from 13 upward.
 
 For the late starts, it is not enough to change the sign and maximize the sum: nothing prevents delaying all the activities and the finish at once, and the program has no optimum. There are two ways out. One is to fix s(End) = 13 and maximize the sum: the optimum is the LS values. The other, Klastorin's, is to give the finish a larger weight: minimize W·s(End) minus the sum of the starts of the n activities, without s(End) in that sum [-@klastorin2004, p. 95]. He uses W = 10, a weight “an order of magnitude greater than the weights on the other variables,” and in his example, with six activities, that is enough. The exact condition, which Klastorin does not give, is that the weight must exceed the number of activities: if everything is delayed by one day, the objective changes by W − n, and with W ≤ n delaying everything does not make the objective worse. In Mecánicas, with eleven activities, W = 10 does not work: W has to be greater than 11 (12, for example). Each activity moves between its ES and its LS: that is the float of the next chapter.
 
@@ -458,7 +458,7 @@ For the late starts, it is not enough to change the sign and maximize the sum: n
 **The calculation in 1959.** The two original methods calculated on the arrow network. Kelley and Walker first obtained the earliest and latest times of each event, with recursive formulas of maxima and minima, and from them the four dates of each job [@kelley1959, pp. 162–163]. Their method was already programmed for three computers, the UNIVAC I, the 1103A, and the 1105 [@kelley1959, p. 161]. The U.S. Navy's PERT did the same calculation with expected durations: it called T~E~ the earliest expected time of each event, and T~L~ the latest, calculated backward from the date set for the end event [@malcolm1959, pp. 655–656].
 
 ::: {.callout-note .mas-portal title="More in the portal"}
-- **Calculation**, in the Exercises tab: the portal generates a new project from a seed and asks you for the dates, the duration and, later on, the floats and the critical paths. It marks with errors carried forward: if a date is wrong, the ones that depend on it are judged with your data, and a single error is penalized only once.
+- **Calculation**, in the Exercises tab: the portal generates a new project from a seed and asks you for the dates and the duration and, later on, the floats and the critical paths. It grades with errors carried forward: if a date is wrong, the ones that depend on it are judged with your data, and a single error is penalized only once.
 - **Detective**, with the AON or the AOA network and calculation errors: besides miscalculated dates, it plants wrong floats and wrong critical activities, which are covered in Chapter [](#sec-holguras){.capitulo}.
 - **Workshop:** type or paste your own table and go through it step by step, with prediction mode, on the AON network, the AOA network, or the matrix.
 :::

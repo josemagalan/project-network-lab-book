@@ -17,11 +17,11 @@ By the end of the basic track of this chapter, you will be able to:
 
 What do building a custom machine, remodeling a kitchen, organizing the final stage of a soccer World Cup, and preparing an Olympic Games have in common?
 
-All four are **projects**. The guide of the Project Management Institute (PMI), one of the profession's main references, defines a project as a temporary initiative in a unique context undertaken to create value [@pmi2025, standard, p. 5]. *Temporary* means that it has a beginning and an end. *Unique* means that it is not repeated in the same way: each custom machine, each refit, each World Cup, and each Olympic Games has its own conditions.
+All four are **projects**. The guide of the Project Management Institute (PMI), one of the profession's main references, defines a project as a temporary initiative in a unique context undertaken to create value [@pmi2025, standard, p. 5]. *Temporary* means that it has a beginning and an end. *Unique* means that it is not repeated in the same way: each custom machine, each remodel, each World Cup, and each Olympic Games has its own conditions.
 
 Managing a project means attending to many fronts at once. The PMI guide groups them into seven **performance domains**: governance, scope (including quality), schedule, finance, stakeholders, resources, and risk [@pmi2025, standard, p. 37]. This book deals with one of them, the **schedule** domain, traditionally called **time management** and today **schedule management**. The schedule is the plan that says how and when the project will deliver what it has committed to deliver [@pmi2025, guide, p. 47]. Networks, dates, floats, and the probability of meeting a deadline—everything we will cover—are tools of that domain.
 
-Schedule management is essential, but it is only one part of a project manager's work. The manager also has to decide what is delivered and to what quality, how much it costs and how it is financed, who does the work and with what means, what the people and organizations affected expect, what risks threaten the project, and how decisions are made. And those fronts are not independent: scope, schedule, and finance are so closely linked that a change in one usually affects the others [@pmi2025, guide, p. 57]. Behind every date we calculate there are, therefore, decisions about scope, cost, and resources. Some chapters touch on that boundary: Chapter [](#sec-coste){.capitulo} relates the schedule to cost, and Chapter [](#sec-recursos){.capitulo}, to resources.
+Schedule management is essential, but it is only one part of a project manager's work. The manager also has to decide what is delivered and to what quality, how much it costs and how it is financed, who does the work and with what means, what the people and organizations affected expect, what risks threaten the project, and how decisions are made. And those fronts are not independent: scope, schedule, and finance are so closely linked that a change in one usually affects the others [@pmi2025, guide, p. 57]. Behind every date we calculate there are, therefore, decisions about scope, cost, and resources. Some chapters touch on that boundary: Chapter [](#sec-coste){.capitulo} relates the schedule to cost, and Chapter [](#sec-recursos){.capitulo} links it to resources.
 
 To plan a project, you break it down into **activities**: pieces of work with a beginning and an end that can be assigned and measured. Each activity has a **duration**, the time it is estimated to take. And between activities there are **precedences**: dependencies, logical or temporal, that constrain the order in which they can start or finish. The simplest is that one activity cannot start until another finishes: you cannot tile a wall before it is built. Building the wall is the **predecessor** activity; tiling it, the **successor**; and the relationship between them is **finish-to-start**.
 
@@ -76,7 +76,7 @@ In the Gantt chart, C takes up the first two days, from 0 to 2, and then nothing
 2. Three days. If C finishes at day 5, G can run from 5 to 7, and I still starts at 7. With one more day, I would start at 8 and everything after it would be delayed.
 3. Yes: only one day. E starts at day 3 because it waits for B; if C finished at day 3, E would still start on time. But one more day would delay E and, with it, H, I, J, and K. And yet the Gantt chart would be the same: G would still start at day 3, because it also waits for B, and no early bar would move. With the same bars, C has 3 days of margin in one network and 1 in the other.
 
-An activity's margin does not depend on its bar, but on who is waiting for it. That margin is called **float**, and it is calculated in Chapter [](#sec-holguras){.capitulo}. To calculate it, you first have to draw the waits: that is a network.
+An activity's margin does not depend on its bar, but on who is waiting for it. That margin is called **float**, and it is calculated in Chapter [](#sec-holguras){.capitulo}. To calculate it, you first have to draw the dependencies: that is a network.
 </details>
 ::::
 
@@ -86,7 +86,7 @@ A **project network** draws the precedences: who waits for whom. There are two w
 
 In the **activity-on-node network**, each activity is a **node**, a box, and each arrow is a precedence: the arrow from B to E says that E waits for B. Two more nodes are added, **Start** and **End**, with zero duration, so that the network has a single beginning and a single end (Figure -@fig-redes-roy). The one for Mecánicas del Sureste therefore has 13 nodes.
 
-![Activity-on-node network of Mecánicas del Sureste in the portal (guided tour, step 7). Each box is an activity, with its duration at the top; the other fields, still dotted, are filled in in Chapter [](#sec-tiempos){.capitulo}. E and the arrows into it are in orange because the portal highlights its row in the precedence table, which is shown to the left of the network. Portal screenshot, generated with `figuras/01-capturas.cjs`.](figuras/01-roy.png){#fig-redes-roy fig-alt="Network of nodes drawn from left to right. A Start oval with arrows to boxes D, A, B, and C. A goes to E; B goes to E, F, and G; C goes to G. E and F go to H and to I; G goes to I. I goes to J. D, H, and J go to K, and K goes to an End oval. Box E and the arrows from A and from B to E are highlighted in orange."}
+![Activity-on-node network of Mecánicas del Sureste in the portal (guided tour, step 7). Each box is an activity, with its duration at the top; the other fields, still dotted, are completed in Chapter [](#sec-tiempos){.capitulo}. E and the arrows into it are in orange because the portal highlights its row in the precedence table, which is shown to the left of the network. Portal screenshot, generated with `figuras/01-capturas.cjs`.](figuras/01-roy.png){#fig-redes-roy fig-alt="Network of nodes drawn from left to right. A Start oval with arrows to boxes D, A, B, and C. A goes to E; B goes to E, F, and G; C goes to G. E and F go to H and to I; G goes to I. I goes to J. D, H, and J go to K, and K goes to an End oval. Box E and the arrows from A and from B to E are highlighted in orange."}
 
 In the **activity-on-arrow network**, the other way around, each activity is an **arrow**, and the nodes, the numbered circles, are **events**: points in time at which some activities finish and others can start (Figure -@fig-redes-pert). The one for Mecánicas del Sureste has 11 activity arrows between 9 events, plus 3 dashed arrows, f1, f2, and f3, which are not activities. They are called **dummies**: they take no time and are there only so that the network says exactly the same as the table. Why they are needed, and how to tell how many, is the subject of Chapter [](#sec-pert){.capitulo}.
 
@@ -110,22 +110,22 @@ Click E in either network: it is highlighted in both. In this view, the boxes of
 <details>
 <summary>**Show the result**</summary>
 
-E leaves event 3. Into that event come A and dummy f1, which comes from event 2, where B finishes. So E cannot start until A and B have finished: dummy f1 carries B's wait to the start of E.
+E starts at event 3. Into that event come A and dummy f1, which comes from event 2, where B finishes. So E cannot start until A and B have finished: dummy f1 carries B's wait to the start of E.
 </details>
 :::
 
-:::: {.callout-note .ejercicio #ejercicio-redes-dos-lenguajes title="Exercise · Finding the waits"}
+:::: {.callout-note .ejercicio #ejercicio-redes-dos-lenguajes title="Exercise · Finding the dependencies"}
 Using Figures -@fig-redes-roy and -@fig-redes-pert:
 
 1. Which activities directly precede H? Find them in both networks.
 2. And K?
-3. In the activity-on-arrow network, I leaves event 6, which G comes into. What other arrow comes into that event, and what wait does it represent?
+3. In the activity-on-arrow network, I starts at event 6, which G comes into. What other arrow comes into that event, and what wait does it represent?
 
 <details>
 <summary>**Show the solution**</summary>
 
-1. E and F. In the activity-on-node network, they are the two arrows coming into H. In the activity-on-arrow network, H leaves event 5, which E and F come into.
-2. D, H, and J. In the activity-on-node network, three arrows come into K; in the activity-on-arrow network, the three activities end at event 8, which K leaves.
+1. E and F. In the activity-on-node network, they are the two arrows coming into H. In the activity-on-arrow network, H starts at event 5, which E and F come into.
+2. D, H, and J. In the activity-on-node network, three arrows come into K; in the activity-on-arrow network, the three activities end at event 8, where K starts.
 3. Dummy f3, which goes from event 5 to 6: it is I's wait for E and F. Whatever comes into 5 (E and F) also has to have finished for 6 to occur. In the activity-on-node network nothing extra is needed: there is one arrow from E to I and another from F to I.
 </details>
 ::::
@@ -180,7 +180,7 @@ B → E → I → J → K takes 3 + 4 + 2 + 3 + 1 = 13 days, and D → K, 8 + 1 
 
 **You can move on when** you can read from the table who waits for whom and explain why a Gantt bar chart is not enough to tell how long an activity can be delayed.
 
-To follow the basic track, continue with [Chapter “From statement to table”](02-enunciado.qmd). In this chapter the table was given; there you will learn to get it from a statement.
+To follow the basic track, continue with [Chapter 2 (“From statement to table”)](02-enunciado.qmd). In this chapter the table was given; there you will learn to get it from a statement.
 
 ## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-redes-ampliaciones}
 

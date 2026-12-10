@@ -52,7 +52,7 @@ There are eight activities, A to H; the statement does not present them in alpha
 | “F and G follow E” | E → F, E → G |
 | “Before the equipment is installed, the safety check must be done” | H → F |
 
-Two phrases give none: the one about the van and “D can run in parallel with A, B, and C”. And A → E is correct, but it did not need to be written; in Section -@sec-enunciado-validar we will see why.
+Two phrases give none: the one about the van and “D can run in parallel with A, B, and C.” And A → E is correct, but it did not need to be written; in Section -@sec-enunciado-validar we will see why.
 </details>
 :::
 
@@ -63,9 +63,9 @@ Figure -@fig-enunciado-ruta shows the tour at the step for the phrase about the 
 ::: {.callout-note .en-app title="In the portal · From statement to table, “Practice”"}
 [Explore the lab move in “Practice”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){.explorar target="_blank"}
 
-- Press **Underline** and mark an activity, a duration, and a dependency phrase in the text. Each underline asks what it gives: the activity and its letter, the duration, or the precedences of the phrase.
+- Click **Underline** and mark an activity, a duration, and a dependency phrase in the text. Each underline asks what it gives: the activity and its letter, the duration, or the precedences of the phrase.
 - What you underline goes into the table on the right. You can also type the table directly, without underlining.
-- Press **Check** to compare your table with the statement's. The marking says what is missing, what is extra, and what is the wrong way around.
+- Click **Check** to compare your table with the statement's. The feedback says what is missing, what is extra, and what is the wrong way around.
 :::
 
 ## Many ways of saying A → B [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-enunciado-frases}
@@ -96,7 +96,7 @@ And some phrases look like dependency phrases but **give no precedence**:
 - **Sharing a resource.** That the electrician and the painter use the same ladder, or that B and C use the same van, does not force one to be done before the other: it is a resource constraint, not an ordering one. How to plan with limited resources is covered in Chapter [](#sec-recursos){.capitulo}.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-frases title="Exercise · Translating phrases"}
-Write the precedences that each phrase gives, or “none.” The first four are from a product launch: market research (A), product design (B), set the price (C), advertising campaign (D), manufacture the first batch (E), and launch (F). The other four are from the kitchen refit: strip out the old kitchen (A), rewire the kitchen (B), replace the pipes (C), tile the walls (D), paint the ceiling (E), and fit the units (F).
+Write the precedences that each phrase gives, or “none.” The first four are from a product launch: market research (A), product design (B), set the price (C), advertising campaign (D), manufacture the first batch (E), and launch (F). The other four are from the kitchen remodel: strip out the old kitchen (A), rewire the kitchen (B), replace the pipes (C), tile the walls (D), paint the ceiling (E), and install the cabinets (F).
 
 1. “Both the design and the price depend on the market research.”
 2. “The campaign cannot start without knowing the price.”
@@ -114,7 +114,7 @@ Write the precedences that each phrase gives, or “none.” The first four are 
 2. C → D.
 3. None: they run in parallel.
 4. D → F and E → F. Watch the direction: F goes after.
-5. A → B and A → C. The phrase does not name activity A; it is deduced from “once the kitchen is empty”.
+5. A → B and A → C. The phrase does not name activity A; it is deduced from “once the kitchen is empty.”
 6. None: it is a shared resource.
 7. A → E.
 8. D → F and E → F.
@@ -169,7 +169,7 @@ The third form is the **precedence matrix**: one row and one column per activity
 
 The matrix takes up more room than the list, but it can be read at a glance. Each row is the list of predecessors of its activity, and each column, the list of successors. That is why an **empty row** is a **start activity**, which can start without waiting for anyone (A, B, C, and D), and an **empty column** is an **end activity**, which nobody waits for (K).
 
-Some statements say explicitly which activity is the first or the last: “market research comes first”, “the launch is the last task”. It is not enough for the launch to have no successors: if another branch also ends with no successors, it could finish after the launch. “The launch is the last task” means that everything else has to have finished before it, so the launch has to be the **only** end activity; in the same way, if the statement says that A is the first, A has to be the **only** start activity. If the table does not satisfy this, it is worth asking the client: either a precedence is missing, or the phrase did not mean as much as that. And conversely, beware of reading too much into the words: the lab move begins by saying “First, someone has to take an inventory of the equipment”, but D, getting the new laboratory ready, does not wait for anyone either. The lab move has two start activities, A and D.
+Some statements say explicitly which activity is the first or the last: “market research comes first,” “the launch is the last task.” It is not enough for the launch to have no successors: if another branch also ends with no successors, it could finish after the launch. “The launch is the last task” means that everything else has to have finished before it, so the launch has to be the **only** end activity; in the same way, if the statement says that A is the first, A has to be the **only** start activity. If the table does not satisfy this, it is worth asking the client: either a precedence is missing, or the phrase did not mean as much as that. And conversely, beware of reading too much into the words: the lab move begins by saying “First, someone has to take an inventory of the equipment,” but D, getting the new laboratory ready, does not wait for anyone either. The lab move has two start activities, A and D.
 
 ::: {.callout-tip .ejemplo #ejemplo-enunciado-matriz title="Reproducible example · The matrix in the portal"}
 **Data.** The Mecánicas del Sureste table by predecessors, in the matrix view.
@@ -208,7 +208,7 @@ All this holds for finish-to-start relationships with no lag, the only ones we u
 
 [Open: the lab move table with A → E](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&t=A%2C3%2C%2C%3BB%2C2%2CA%2C%3BC%2C2%2CA%2C%3BD%2C5%2C%2C%3BE%2C1%2CA%252C%2520B%252C%2520C%252C%2520D%2C%3BF%2C3%2CE%252C%2520H%2C%3BG%2C1%2CE%2C%3BH%2C1%2CD%2C&nota=en){.abrir target="_blank"}
 
-Then press **Check** and, finally, **Show the cleaned table**.
+Then click **Check** and, finally, **Show the cleaned table**.
 
 <details>
 <summary>**Show the result**</summary>
@@ -231,7 +231,7 @@ A department is organizing a conference with seven tasks: choose the date and th
 
 1. It has a cycle: A → C (C waits for A), C → B (the invitations wait for the website), and B → A. None of the three activities could start.
 2. A: none; B: A, C; C: A; D: B, C; E: D; F: B; G: E, F. “Everything starts with A” and “G is the last task” add no necessary precedence: A is the only start activity and G the only end activity.
-3. A → B is redundant, because A → C → B already implies it; and so is C → D, because of C → B → D. The cleaned table is: A: none; B: C; C: A; D: B; E: D; F: B; G: E, F. Notice that the phrase that is hardest to read, “B follows A”, is exactly the one that gives a redundant precedence: read correctly, it is superfluous; misread, it breaks the project.
+3. A → B is redundant, because A → C → B already implies it; and so is C → D, because of C → B → D. The cleaned table is: A: none; B: C; C: A; D: B; E: D; F: B; G: E, F. Notice that the phrase that is hardest to read, “B follows A,” is exactly the one that gives a redundant precedence: read correctly, it is superfluous; misread, it breaks the project.
 </details>
 ::::
 
@@ -245,7 +245,7 @@ A department is organizing a conference with seven tasks: choose the date and th
 
 **You can move on when** you can turn a short statement into a cleaned predecessor table, with no cycles, and justify each precedence with a phrase from the statement.
 
-To follow the basic track, continue with [Chapter “The activity-on-node network”](03-roy.qmd), where the cleaned table becomes a network.
+To follow the basic track, continue with [Chapter 3 (“The activity-on-node network”)](03-roy.qmd), where the cleaned table becomes a network.
 
 ## Transitive closure and reduction [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-enunciado-transitiva}
 
@@ -296,7 +296,7 @@ A project has four activities and these precedences: A → B, A → C, B → C, 
 **Electrona: a statement with no dependency phrases.** When you open the “From statement to table” tab, the portal shows Electrona. It describes the eleven production stages of a product XYZ, and no phrase says what waits for what: all the precedences have to be deduced from what each stage does. It is the kind of statement closest to a real project, in which nobody writes the precedences for us.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-electrona title="Exercise · Electrona"}
-The production stages of product XYZ, with their durations in days, are: A) procurement of materials to make components X and Y (3); B) set-up of the machinery that makes components X, Y and Z (1); C) procurement of materials to make component Z (2); D) make component Y (7); E) make component Z (5); F) make component X (6); G) carry component X to the second section (1); H) assemble components Y and Z (2); I) carry the assembled YZ subproduct to the second section (1); J) assemble component X with the YZ subproduct to obtain the final product XYZ (3); K) packaging of the product (1).
+The production stages of product XYZ, with their durations in days, are: A) procurement of materials to make components X and Y (3); B) setup of the machinery that makes components X, Y, and Z (1); C) procurement of materials to make component Z (2); D) make component Y (7); E) make component Z (5); F) make component X (6); G) carry component X to the second workstation (1); H) assemble components Y and Z (2); I) carry the assembled YZ subassembly to the second workstation (1); J) assemble component X with the YZ subassembly to obtain the final product XYZ (3); K) packaging of the product (1).
 
 Write the table by predecessors, justifying each precedence by what the stage does.
 
@@ -309,10 +309,10 @@ Write the table by predecessors, justifying each precedence by what the stage do
 - D (make Y) waits for its materials and for the machinery: A, B. F (make X), the same: A, B. E (make Z) waits for the machinery and for its materials: B, C.
 - G (carry X) waits for X to be made: F.
 - H (assemble Y and Z) waits for both components: D, E. I (carry YZ) waits for the assembly: H.
-- J (final assembly, in the second section) waits for X and YZ to have arrived: G, I.
+- J (final assembly, at the second workstation) waits for X and YZ to have arrived: G, I.
 - K (package) waits for the final product: J.
 
-This is the table the portal accepts as correct. Press **Check** with your table to compare it.
+This is the table the portal accepts as correct. Click **Check** with your table to compare it.
 </details>
 ::::
 
@@ -321,7 +321,7 @@ This is the table the portal accepts as correct. Press **Check** with your table
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Random statement.** In the **Statement** selector, the **Random statement** option writes a new one in one of four contexts (refurbishing an apartment, launching a product, organizing a conference, or moving a laboratory) and at three levels. At the hard level, the text is in prose, with no letters, with a shared resource and a redundant precedence written in on purpose.
 - **Open the cleaned table** directly as an activity-on-node network, as an activity-on-arrow network, or in the workshop, with the buttons below the validation. It is the bridge to Chapters [](#sec-roy){.capitulo} and [](#sec-pert){.capitulo}.
-- **Prepare a statement.** Teachers can paste their own text, underline it, type in the solution, and share it with a link. This is explained in Chapter [](#sec-taller-enunciado){.capitulo}.
+- **Prepare a statement.** Instructors can paste their own text, underline it, type in the solution, and share it with a link. This is explained in Chapter [](#sec-taller-enunciado){.capitulo}.
 :::
 
 ## Chapter references {.unnumbered #referencias}

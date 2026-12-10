@@ -2,7 +2,7 @@
 
 **Portal:** [Project Network Lab](https://josemagalan.github.io/project-network-lab/?lang=en), with the [home page](https://josemagalan.github.io/project-network-lab/index.html?lang=en){target="_blank"}, the [lab](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=0&rl=1&nota=en){target="_blank"}, and the [For teachers](https://josemagalan.github.io/project-network-lab/profesorado.html?lang=en){target="_blank"} page.
 
-::: {.callout-note .para-que title="What it is for"}
+::: {.callout-note .para-que title="Purpose"}
 To learn what is in the portal and where it is, in ten minutes. By the end you will know how to move between its pages and the lab's tabs, choose the language, the notation, and the box, use the player and prediction, share what you see with a link, and export a network.
 :::
 
@@ -12,7 +12,7 @@ The first part of the book has used the portal chapter by chapter, each time in 
 
 The portal is used in the browser, without installing anything or creating an account, in Spanish and in English. It has five pages:
 
-- **The home page** (`index.html`): it presents the eight modules, from M0 to M7, each with its question and its buttons to open it in the lab; the three extensions; the workshop and the exercises; and three cards for teachers. Its header also leads to this book.
+- **The home page** (`index.html`): it presents the eight modules, from M0 to M7, each with its question and its buttons to open it in the lab; the three extensions; the workshop and the exercises; and three cards for instructors. Its header also leads to this book.
 - **The lab** (`cpm.html`): the working tabs, where almost everything happens (Section [-@sec-portal-pestanas]).
 - **The printable exam** (`examen.html`): a paper exam with the statement, the solution, and the marking guide (Chapter [](#sec-examen){.capitulo}).
 - **The question banks for Moodle** (`moodle.html`): questions in Moodle XML for a quiz in your learning management system (LMS) (Chapter [](#sec-moodle){.capitulo}).
@@ -25,7 +25,7 @@ The home page recommends starting with the **guided tour**, which follows a sing
 **Offline.** The portal is a set of static pages: you can download the [GitHub repository](https://github.com/josemagalan/project-network-lab) and open `index.html` in the browser, with no server. Everything works the same.
 
 ::: {.callout-caution .ojo title="Watch out"}
-In a local copy, the lab's address points to your computer and only opens there. The portal warns about this when you prepare your own statement, if the pages are opened as files; not when you copy the address, nor if the copy is served from your computer. To share, use the published website. The links written by the Moodle banks and the exam always go to the published website, even from a local copy.
+In a local copy, the lab's URL points to your computer and only opens there. The portal warns about this when you prepare your own statement, if the pages are opened as files; not when you copy the URL, nor if the copy is served from your computer. To share, use the published website. The links written by the Moodle banks and the exam always go to the published website, even from a local copy.
 :::
 
 ## The lab's tabs {#sec-portal-pestanas}
@@ -39,11 +39,11 @@ The lab has six tabs. In the module tabs, the bar at the top says which module y
 | Workshop | Type, paste, or open your own table and solve it with the same tools | — | 16 |
 | Extensions | Lags, Time–cost, and Resources, with a selector to choose among the three | — | 11 to 13 |
 | Uncertain durations | Three-point estimates, “The CLT and its pitfalls”, and “Monte Carlo and indices” | M5 to M7 | 7 to 9 |
-| Exercises | New exercises, generated from a seed and marked instantly | — | 17 |
+| Exercises | New exercises, generated from a seed and graded instantly | — | 17 |
 
 : The lab's tabs. {#tbl-portal-pestanas}
 
-![The lab in the Mecánicas guided tour, at step 12. At the top, the module bar and the tabs, with Settings on the right. On the left, the AON network, with “Export” and “Present”; on the right, the explanation of the step with its formula, prediction mode, “What if…?”, and the player, with the bar of the tour's modules. Portal screenshot, generated with `figuras/15-capturas.cjs`.](figuras/15-laboratorio.png){#fig-portal-laboratorio fig-alt="Lab page. At the top left, the title and the bar “← M2, M3 Computing times, M4 →, Home”; at the top right, the tabs From statement to table, Guided tour (active), Workshop, Extensions, Uncertain durations, and Exercises, and the Settings button. Below, on the left, the buttons AON, AOA, Network, Matrix, AON challenge, and Export, the project name, the Present button, and the AON network of Mecánicas with the box of E highlighted (3, 4, 7), the arrow from B to E highlighted, and the one from A to E dashed. On the right, “Forward pass · activity E”, with Learn more, the explanation “The one that finishes last decides: B”, and the formulas ES(E) = max {2, 3} = 3 and EF(E) = 3 + 4 = 7; below, Prediction mode and What if…?, and the player: Step 12 of 37, Forward pass · 5 of 12, a bar with M1, M3, and M4, and the buttons Start, Previous, Play, and Next."}
+![The lab in the Mecánicas guided tour, at step 12. At the top, the module bar and the tabs, with Settings on the right. On the left, the AON network, with “Export” and “Present”; on the right, the explanation of the step with its formula, prediction mode, “What if…?”, and the player, with the bar of the tour's modules. Portal screenshot, generated with `figuras/15-capturas.cjs`.](figuras/15-laboratorio.png){#fig-portal-laboratorio fig-alt="Lab page. At the top left, the title and the bar “← M2, M3 Computing times, M4 →, Home”; at the top right, the tabs From statement to table, Guided tour (active), Workshop, Extensions, Uncertain durations, and Exercises, and the Settings button. Below, on the left, the buttons AON, AOA, Network, Matrix, AON challenge, and Export, the project name, the Present button, and the AON network of Mecánicas with the box of E highlighted (3, 4, 7), the arrow from B to E highlighted, and the one from A to E dashed. On the right, “Forward pass · activity E”, with Learn more, the explanation “The one that finishes last decides: B,” and the formulas ES(E) = max {2, 3} = 3 and EF(E) = 3 + 4 = 7; below, Prediction mode and What if…?, and the player: Step 12 of 37, Forward pass · 5 of 12, a bar with M1, M3, and M4, and the buttons Start, Previous, Play, and Next."}
 
 ## Settings {#sec-portal-ajustes}
 
@@ -55,12 +55,12 @@ The **Settings** button, at the top right, has three options:
 
 The portal follows the operating system's light or dark theme.
 
-**Settings travel in the link;** they are not stored in the browser (the home page and the teachers' page remember the language; the lab, if the link does not say, takes the browser's). A link without a notation opens the one that goes with its language: in English, ES, EF, LS, LF, the notation of this book. So the buttons on the home page and on the teachers' page, which do not carry the notation, also open it. Changing the language in **Settings** does not change the notation. Even so, the links in this book carry the notation, almost always `nota=en`. Keep this in mind if you share links in Spanish: a Spanish link without a notation opens the Spanish one, and whoever comes in that way will see tᵢ, fᵢ…, not the abbreviations in the book's figures. The first time, the lab warns about it and offers to switch to ES, EF, LS, LF; the warning does not appear again in that browser. The box, if the link says nothing, is the 7-field one.
+**Settings travel in the link;** they are not stored in the browser (the home page and the For teachers page remember the language; the lab, if the link does not say, takes the browser's). A link without a notation opens the one that goes with its language: in English, ES, EF, LS, LF, the notation of this book. So the buttons on the home page and on the For teachers page, which do not carry the notation, also open it. Changing the language in **Settings** does not change the notation. Even so, the links in this book carry the notation, almost always `nota=en`. Keep this in mind if you share links in Spanish: a Spanish link without a notation opens the Spanish one, and whoever comes in that way will see tᵢ, fᵢ…, not the abbreviations in the book's figures. The first time, the lab warns about it and offers to switch to ES, EF, LS, LF; the warning does not appear again in that browser. The box, if the link says nothing, is the 7-field one.
 
 ::: {.callout-note .en-app title="In the portal · Guided tour, “The two notations”"}
 [Explore: step 30 with the 4-field box and the Spanish notation](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=29&box=4&nota=es&rl=1){.explorar target="_blank"}
 
-The link opens the backward pass of Mecánicas with the 4-field box, which shows tᵢ and tᵢ\*, and the formula with fᵢ\* and tᵢ\*. In **Settings**, go back to ES · EF · LS · LF and to the 7-field box, and watch how the page address changes.
+The link opens the backward pass of Mecánicas with the 4-field box, which shows tᵢ and tᵢ\*, and the formula with fᵢ\* and tᵢ\*. In **Settings**, go back to ES · EF · LS · LF and to the 7-field box, and watch how the page URL changes.
 :::
 
 ::: {.callout-caution .ojo title="Watch out"}
@@ -69,42 +69,42 @@ If a course uses one notation, all its links should carry it: `nota=es` or `nota
 
 ## The player and prediction {#sec-portal-reproductor}
 
-The guided tour, the workshop, and the “From statement to table” tour share a **player** with four buttons: **Start**, **Previous**, **Play** (or **Pause**), and **Next**. With the keyboard: → steps forward and ← steps back, Space plays, and Home goes back to the start. Above it, the counter gives the step and the phase (“Step 12 of 37”, “Forward pass · 5 of 12”), and in the guided tour a bar shows which module each stretch belongs to. In “Uncertain durations” and in the extensions, you go through the calculation after pressing **Step by step**, with **Previous** and **Next** (in Resources, also **Start** and **To the end**).
+The guided tour, the workshop, and the “From statement to table” tour share a **player** with four buttons: **Start**, **Previous**, **Play** (or **Pause**), and **Next**. With the keyboard: → steps forward and ← steps back, Space plays, and Home goes back to the start. Above it, the counter gives the step and the phase (“Step 12 of 37”, “Forward pass · 5 of 12”), and in the guided tour a bar shows which module each stretch belongs to. In “Uncertain durations” and in the extensions, you go through the calculation after clicking **Step by step**, with **Previous** and **Next** (in Resources, also **Start** and **To the end**).
 
-Each step comes with its explanation and its formula with the figures, and it highlights in the network what is involved: the activity of the step, the one that decides the maximum or the minimum, and the ones being compared. Around it there are three aids, in the tabs where they make sense:
+Each step comes with its explanation and its formula with the numbers, and it highlights in the network what is involved: the activity of the step, the one that decides the maximum or the minimum, and the ones being compared. Around it there are three aids, in the tabs where they make sense:
 
 - **Learn more**, in all of them: the tab's theory, in more detail, with its sources. It starts with a link to the section or chapter of this book that explains it, which opens in another tab. The home page also gives, on each card, the corresponding chapter of the book.
 - **Show as a table**, below the networks of the tour and the workshop, and also in the Lags Gantt chart, in M7, in “Compare methods”, and in the challenges: the same as the drawing, as a table, to read it without the drawing or with a screen reader.
 - **What if…?**, in the tour, the workshop, and Lags: it changes a duration and shows which times, floats, and critical paths move (Chapter [](#sec-holguras){.capitulo}).
 
-**Prediction mode.** With the **Prediction mode** checkbox checked, the portal asks before it shows: in the tour and the workshop, the times of the step's activity, the activities in a level, in the float steps the floats of the activities it uses as examples, or the critical ones. You type the answer and press **Check** (or Enter). In the tour and the workshop, if something is wrong, the portal does not give the solution on the first attempt: it allows a second try and, for times and floats, says what the mistake seems to be. If the second try also fails, it shows the solution. **Show the answers** shows it without waiting. The next step is not shown until you check or show the answers.
+**Prediction mode.** With the **Prediction mode** checkbox checked, the portal asks before it shows: in the tour and the workshop, the times of the step's activity, the activities in a level, in the float steps the floats of the activities it uses as examples, or the critical ones. You type the answer and click **Check** (or press Enter). In the tour and the workshop, if something is wrong, the portal does not give the solution on the first attempt: it allows a second try and, for times and floats, says what the mistake seems to be. If the second try also fails, it shows the solution. **Show the answers** shows it without waiting. The next step is not shown until you check or show the answers.
 
 ::: {.callout-note .en-app title="In the portal · Guided tour, “A deliberate mistake”"}
 [Open: the early start of E in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=11&pred=1&rl=1&nota=en){.abrir target="_blank"}
 
-E waits for A, which finishes at 2, and for B, which finishes at 3. Type ES(E) = 2 and EF(E) = 6 and press **Check**. The portal answers, field by field: “You took the one that finishes first. Can it start before all of them have finished?” and “The sum is right; check the start.” Below: “You have one more try. Correct and check again, or press ‘Show the answers’.”
+E waits for A, which finishes at 2, and for B, which finishes at 3. Type ES(E) = 2 and EF(E) = 6 and click **Check**. The portal answers, field by field: “You took the one that finishes first. Can it start before all of them have finished?” and “The sum is right; check the start.” Below: “You have one more try. Correct and check again, or press ‘Show the answers’.”
 :::
 
-There is a prediction mode, with a single try, in the “From statement to table” tour, in the PERT calculation of “The CLT and its pitfalls”, and, after pressing **Step by step**, in “Three-point estimates” and in the three extensions. In “Replication by replication” in M7 you choose what to predict: nothing, the duration, or the critical path. The chapters in the first part use it in almost all their reproducible examples.
+There is a prediction mode, with a single try, in the “From statement to table” tour, in the PERT calculation of “The CLT and its pitfalls”, and, after clicking **Step by step**, in “Three-point estimates” and in the three extensions. In “Replication by replication” in M7 you choose what to predict: nothing, the duration, or the critical path. The chapters in the first part use it in almost all their reproducible examples.
 
 **Present.** In the guided tour, in the AON and the AOA network, and in the “From statement to table” tour, the **Present** button shows the network full screen, with the explanation of the step below it, in large print, together with the player (Figure -@fig-portal-proyectar). The arrow keys step forward; Esc exits. It is the mode for the classroom: the class sees the network and the formula at the same time. The prediction mode checkbox is not visible while presenting: check it beforehand, and the questions will still be there.
 
-![The same step in “Present”, at 1280 × 720 pixels: the network fills the screen, and below it go the explanation, the formula, and the player, with “Exit (Esc)”. Portal screenshot, generated with `figuras/15-capturas.cjs`.](figuras/15-proyectar.png){#fig-portal-proyectar fig-alt="Present mode. The AON network of Mecánicas takes up almost the whole screen, with the box of E highlighted (3, 4, 7) and the arrows from A and B to E marked. At the bottom, in large print, “Forward pass · activity E”, the explanation “Activity E cannot start until its predecessors, A and B, have finished. The one that finishes last decides: B”, the formulas for ES(E) and EF(E) and, on the right, Step 12 of 37, the four player buttons, and Exit (Esc)."}
+![The same step in “Present”, at 1280 × 720 pixels: the network fills the screen, and below it go the explanation, the formula, and the player, with “Exit (Esc)”. Portal screenshot, generated with `figuras/15-capturas.cjs`.](figuras/15-proyectar.png){#fig-portal-proyectar fig-alt="Present mode. The AON network of Mecánicas takes up almost the whole screen, with the box of E highlighted (3, 4, 7) and the arrows from A and B to E marked. At the bottom, in large print, “Forward pass · activity E”, the explanation “Activity E cannot start until its predecessors, A and B, have finished. The one that finishes last decides: B,” the formulas for ES(E) and EF(E) and, on the right, Step 12 of 37, the four player buttons, and Exit (Esc)."}
 
 Everything can also be done with the keyboard, and each network has its text alternative: the portal is designed to meet the WCAG 2.2 accessibility guidelines at level AA.
 
 ## Everything fits in a link {#sec-portal-enlace}
 
-The portal stores nothing on a server and has no accounts. What you see is stored in the page **address**: the example or your own table, the tab and the view, the step, the settings, an exercise's seed, what has been typed and, in “Exercises”, whether it has been handed in. That is why each example in this book opens the portal in its exact state, and sharing what you see means copying the address.
+The portal stores nothing on a server and has no accounts. What you see is stored in the page **URL**: the example or your own table, the tab and the view, the step, the settings, an exercise's seed, what has been typed and, in “Exercises”, whether it has been submitted. That is why each example in this book opens the portal in its exact state, and sharing what you see means copying the URL.
 
 - **A damaged link** (cut by an email program, for example) does not give an error. If the cut leaves a value that cannot be understood, the portal opens what it can recover and warns: “The link was incomplete or damaged: what could be recovered has been opened.” If it cuts exactly between two pieces of data, it opens what is left without warning: a table with fewer rows or, without `rl`, another step. Check that you see what you expected.
 - **A seed** always gives the same exercise with the same version of the generator. The links copied from “Exercises” and those in the Moodle banks also carry the generator version (`gv`; for lags, that of its own generator, `lgv`); if the generator has changed, the portal opens the exercise of the current version and says so: “This link was made with another version of the generator: the exercise of the current version has been opened.” The links in this book to “Exercises” carry it too. Those of the printable exam do not: with another generator, the same seed would give another exam, without warning (Chapter [](#sec-examen-enlaces){.capitulo}).
-- **The steps** of the guided tour, the workshop, and the M0 tour count from 0 in the address: `step=12` is step 13. In the tour and the workshop, current links carry `rl=1` (AON network) or `rl=2` (AOA network). A link without that mark is taken to be from before the last renumbering of the steps, and the portal takes it to the equivalent step. This only matters if you edit a link by hand.
+- **The steps** of the guided tour, the workshop, and the M0 tour count from 0 in the URL: `step=12` is step 13. In the tour and the workshop, current links carry `rl=1` (AON network) or `rl=2` (AOA network). A link without that mark is taken to be from before the last renumbering of the steps, and the portal takes it to the equivalent step. This only matters if you edit a link by hand.
 
-Anywhere in the lab, the address can hold about 8,000 characters. If what you see no longer fits, the portal warns that the page address does not keep your latest changes, and a link copied then is out of date. The limits of each field and the meaning of each parameter of the address are in Appendix -@sec-direcciones.
+Anywhere in the lab, the URL can hold about 8,000 characters. If what you see no longer fits, the portal warns that the page address does not keep your latest changes, and a link copied then is out of date. The limits of each field and the meaning of each parameter of the URL are in Appendix -@sec-direcciones.
 
 ::: {.callout-caution .ojo title="Watch out: privacy"}
-- What goes in the address, after `#`, never reaches any of the portal's servers. But it does reach wherever the link is pasted: an email, a forum, the LMS. That includes the text of your own statement, what a student has typed in an exercise and, in the exam link, the seed, with which anyone can see the solution.
+- What goes in the URL, after `#`, never reaches any of the portal's servers. But it does reach wherever the link is pasted: an email, a forum, the LMS. That includes the text of your own statement, what a student has typed in an exercise and, in the exam link, the seed, with which anyone can see the solution.
 - The home page counts page views with GoatCounter, without cookies and without identifying visitors. The lab counts nothing.
 :::
 
@@ -121,17 +121,17 @@ There are two other outputs, each in its chapter: exchange with Microsoft Projec
 
 ## Summary {.unnumbered #resumen}
 
-- The portal has five pages: the home page, the lab, the printable exam, the Moodle banks, and the teachers' page. It is used in the browser, without an account, and everything is calculated in it; downloaded from the repository, it also works offline.
+- The portal has five pages: the home page, the lab, the printable exam, the Moodle banks, and the For teachers page. It is used in the browser, without an account, and everything is calculated in it; downloaded from the repository, it also works offline.
 - The lab has six tabs: “From statement to table”, the guided tour, the workshop, the extensions, “Uncertain durations”, and “Exercises”.
 - **Settings** chooses the language, the notation, and the box; they travel in the link, and without a notation the link opens the one that goes with the language.
 - The tabs that teach a calculation go through it step by step, with prediction mode and “Learn more”. The tour and the workshop also have the full player, the second try with a diagnosis, “Show as a table”, and “What if…?”; the guided tour and the M0 tour, also “Present”.
-- Everything you see is in the address: sharing means copying it. What goes in it does not reach the portal, but it does reach wherever it is pasted.
+- Everything you see is in the URL: sharing means copying it. What goes in it does not reach the portal, but it does reach wherever it is pasted.
 - “Export” gives the networks in SVG, PNG, and TikZ, blank or solved.
 
 **You can move on when** you can open any tab of the lab with the notation and the box of your course, go through a calculation with the player in prediction mode, present it, and share a state with a link.
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **For teachers** (`profesorado.html`): ten common tasks, nine with a link that opens them.
-- **The bar at the bottom** of the lab leads to the teachers' page, the Moodle banks, and the printable exam.
+- **The bar at the bottom** of the lab leads to the For teachers page, the Moodle banks, and the printable exam.
 - **About,** on the home page: the team, the licenses (MIT for the code and CC BY 4.0 for the content), and where to report an error or make a suggestion.
 :::

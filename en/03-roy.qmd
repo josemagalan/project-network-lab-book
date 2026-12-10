@@ -136,12 +136,12 @@ A network drawn by hand can have errors that are not visible at a glance. Checki
 
 The comparison is made, as in Chapter [](#sec-enunciado){.capitulo}, by what the drawing and the table **imply**, and not arrow by arrow. These are the problems that the portal's checker detects, with the messages it shows (the portal, like graph theory, calls the arrows **arcs**):
 
-- **Reversed arc:** “the table puts A before B, but your arc goes from B to A”.
-- **False precedence:** “the arc A → B makes B wait for A, which the table does not ask for”. It is an extra arrow.
-- **Missing precedence:** “activity A comes before B, but no path joins them”.
-- **Cycle:** “C, D and E end up waiting for themselves”.
-- **Joins with Start and End:** “Activity A has no predecessors: it starts from Start”, “Activity A has predecessors: it does not start from Start”, and the same with End.
-- **Redundancy warning:** “The arc A → C is already implied by A → B → C: it is redundant, but costs nothing”.
+- **Reversed arc:** “the table puts A before B, but your arc goes from B to A.”
+- **False precedence:** “the arc A → B makes B wait for A, which the table does not ask for.” It is an extra arrow.
+- **Missing precedence:** “activity A comes before B, but no path joins them.”
+- **Cycle:** “C, D and E end up waiting for themselves.”
+- **Joins with Start and End:** “Activity A has no predecessors: it starts from Start,” “Activity A has predecessors: it does not start from Start,” and the same with End.
+- **Redundancy warning:** “The arc A → C is already implied by A → B → C: it is redundant, but costs nothing.”
 
 Comparing by what the two imply has one consequence. If an arrow is missing but another path joins the two activities, the checker does not say it is missing: that other path makes some activity wait for another without the table asking for it, and the error is a **false precedence** on one of its arrows. “Missing precedence” only appears when no path joins the two activities.
 
@@ -156,12 +156,12 @@ In the portal, the **Arrange by levels** button lays out your drawing in columns
 
 [Open: the AON challenge for Mecánicas del Sureste](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&view=reto&nota=en){.abrir target="_blank"}
 
-When you are done, press **Arrange by levels** to see the structure and then **Check**. If you want to see how the checker reacts, make a mistake on purpose: draw an arrow from E to B, or remove the one from D to K.
+When you are done, click **Arrange by levels** to see the structure and then **Check**. If you want to see how the checker reacts, make a mistake on purpose: draw an arrow from E to B, or remove the one from D to K.
 
 <details>
 <summary>**Show the result**</summary>
 
-If the network is right, the checker says “Your network is correct”. If you replace B → E with E → B, it reports a **reversed arc**. And, along the way, two redundancies: E → H and E → I are superfluous, because E now reaches H and I through B and F. A single error can change what the rest of the network implies. If you keep both arrows, B → E and E → B, it also flags a **cycle** between B and E. If you remove D → K, it says that a **precedence is missing**: D comes before K, and no path joins them; and if you join D to End, it adds: “Activity D has successors: it does not lead to End.” **See the correct network** shows the one from the guided tour.
+If the network is right, the checker says “Your network is correct.” If you replace B → E with E → B, it reports a **reversed arc**. And, along the way, two redundancies: E → H and E → I are superfluous, because E now reaches H and I through B and F. A single error can change what the rest of the network implies. If you keep both arrows, B → E and E → B, it also flags a **cycle** between B and E. If you remove D → K, it says that a **precedence is missing**: D comes before K, and no path joins them; and if you join D to End, it adds: “Activity D has successors: it does not lead to End.” **See the correct network** shows the one from the guided tour.
 </details>
 :::
 
@@ -170,7 +170,7 @@ The portal has a **Detective** mode: it shows an already drawn network with plan
 
 [Open: the detective, activity-on-node network, seed 11](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&xk=det&dg=aon&dk=net&lv=hard&sd=11&nota=en&gv=1){.abrir target="_blank"}
 
-The network has three errors. Find them: click each suspicious arc or node and choose what is wrong with it. Then press **Check**.
+The network has three errors. Find them: click each suspicious arc or node and choose what is wrong with it. Then click **Check**.
 
 <details>
 <summary>**Show the solution**</summary>
@@ -194,7 +194,7 @@ If you do not find them all, **See the errors** marks them on the network.
 
 **You can move on when** you can draw the activity-on-node network of a table, with Start and End, laid out by levels.
 
-To follow the basic track, continue with [Chapter “The activity-on-arrow network and dummies”](04-pert.qmd), where the activities move onto the arrows.
+To follow the basic track, continue with [Chapter 4 (“The activity-on-arrow network and dummies”)](04-pert.qmd), where the activities move onto the arrows.
 
 ## Topological order and layered drawing [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-roy-topologico}
 
@@ -215,7 +215,7 @@ if the order does not have all the activities: there is a cycle
 
 In the language of graphs, the algorithm does two things at once: if the graph is a DAG, it sorts it; if it is not, it detects that, because the activities of a cycle never reach a count of 0.
 
-The portal uses this method with a tie-break: when several activities are ready, it removes first the one whose name comes first alphabetically. That way, the same project always gives the same order, the alphabetically first of all the possible ones. The levels come out of the same pass: each activity takes 1 plus the highest level of its predecessors, which have already been calculated.
+The portal uses this method with a tie-break: when several activities are ready, it removes first the one whose name comes first alphabetically. That way, the same project always gives the same order, the alphabetically first of all the possible ones. The levels result from the same pass: each activity takes 1 plus the highest level of its predecessors, which have already been calculated.
 
 A consequence: if the rows and columns of the matrix in Chapter [](#sec-enunciado){.capitulo} are sorted in topological order, all the marks fall on one side of the diagonal. The matrix is **triangular**, and that is only possible if there are no cycles.
 
@@ -231,13 +231,13 @@ The portal follows this idea. In Figure -@fig-roy-mudanza, the arrow D → E mak
 :::: {.callout-note .ejercicio #ejercicio-roy-kahn title="Exercise · Kahn by hand"}
 Apply Kahn's algorithm to the lab move, always removing first the activity whose name comes first alphabetically, as the portal does.
 
-1. What order comes out?
+1. What order results?
 2. Compare it with the column order of Section -@sec-roy-niveles. Are both valid?
 
 <details>
 <summary>**Show the solution**</summary>
 
-1. At the start, A and D are ready. A comes out, and B and C become ready. B comes out (E is left waiting for 2), then C (E waits for 1), and then D (E and H become ready). E comes out (G becomes ready; F waits for 1), then G, then H (F becomes ready), and finally F. The order is A, B, C, D, E, G, H, F.
+1. At the start, A and D are ready. A is removed, and B and C become ready. B is removed (E is left waiting for 2), then C (E waits for 1), and then D (E and H become ready). E is removed (G becomes ready; F waits for 1), then G, then H (F becomes ready), and finally F. The order is A, B, C, D, E, G, H, F.
 2. The column order was A, D, B, C, H, E, F, G. They are different, and both are topological orders: in both, each activity comes after its predecessors.
 </details>
 ::::
@@ -247,7 +247,7 @@ Apply Kahn's algorithm to the lab move, always removing first the activity whose
 **Beyond finish-to-start.** In the activity-on-node network, an arrow joins two activities and nothing else. That is why it is easy to give it a label saying what type of relationship it is: start-to-start, finish-to-finish, with a lag of two days… The nodes do not change. In the activity-on-arrow network, on the other hand, the arrows are the activities, and a relationship other than finish-to-start forces you to split activities or add events and dummies. That flexibility is one of the advantages of the node network, and it is the subject of Chapter [](#sec-desfases){.capitulo}.
 
 ::: {.callout-note .mas-portal title="More in the portal"}
-- **Build the AON**, in the Exercises tab: the portal generates a new table and marks your network. In Exam mode, the marking appears when you hand in, with a score.
+- **Build the AON**, in the Exercises tab: the portal generates a new table and grades your network. In Exam mode, the grading appears when you submit, with a score.
 - **Detective**, in the same tab: choose the activity-on-node network and the type of errors (in the network, in the calculations, or all). The calculation errors are in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}.
 - **Workshop:** type or paste your own table and get its activity-on-node network. The workshop's **AON challenge** view lets you draw it and check it.
 :::

@@ -56,7 +56,7 @@ Three activities have these estimates (a, m, b): (1, 2, 3), (2, 3, 9), and (6, 1
 <details>
 <summary>**Show the solution**</summary>
 
-1. (1, 2, 3) is symmetric: m is in the center. (2, 3, 9) has a right tail: from m to b there are 6 days, and from a to m, 1. (6, 11, 14) has a left tail: from a to m there are 5, and from m to b, 3.
+1. (1, 2, 3) is symmetric: m is in the center. (2, 3, 9) has a right tail: from m to b there are 6 days, and from a to m only 1. (6, 11, 14) has a left tail: from a to m there are 5, and from m to b there are 3.
 2. The one with the greatest distance between a and b, which is what the variance measures: (6, 11, 14), with b − a = 8, even though (2, 3, 9) has the longer tail (b − a = 7). With the formula in the next section, their variances are 1.78 and 1.36.
 </details>
 ::::
@@ -100,7 +100,7 @@ This is the complete table of Mecánicas with three-point estimates, which we wi
 
 In the examples of the book and the portal, a and b are the **extremes** of the curve: the duration never falls below a or goes beyond b. If the person estimating gives instead values that are exceeded now and then (for example, 5% of the time), they are not extremes, and taking them as a and b cuts off tails that do exist. Section -@sec-tres-triangular comes back to this.
 
-**The mean is not the 50% point.** It is tempting to read tₑ as the duration with an even chance of falling short or being exceeded. If the curve is symmetric, the mean and the median coincide [@klastorin2004, p. 53]; if not, in general they do not. In beta-PERTs with a right tail, like those in this chapter, the order is **most likely < median < mean**. In F, with the beta-PERT: the most likely duration is 3, the median 3.64, and the mean 3.83 (Figure -@fig-tres-media). F finishes in 3 days or less only 28% of the time, and by its mean or earlier, 56%.
+**The mean is not the 50% point.** It is tempting to read tₑ as the duration with an even chance of falling short or being exceeded. If the curve is symmetric, the mean and the median coincide [@klastorin2004, p. 53]; if not, in general they do not. In beta-PERT distributions with a right tail, like those in this chapter, the order is **most likely < median < mean**. In F, with the beta-PERT: the most likely duration is 3, the median 3.64, and the mean 3.83 (Figure -@fig-tres-media). F finishes in 3 days or less only 28% of the time, and by its mean or earlier 56% of the time.
 
 ![The beta-PERT of F (a = 2, m = 3, b = 9) with the most likely duration, the median, and the mean. The shaded area is the probability of finishing in 3 days or less. Original figure, generated with `figuras/07-media-mediana.py`; the numbers come from the portal's core.](figuras/07-media-mediana.svg){#fig-tres-media fig-alt="Curve with a peak at 3 and a long tail to the right, between 2 and 9 days. Three vertical lines: most likely, 3; median, 3.64, dashed; and mean, 3.83. The area under the curve between 2 and 3 is shaded and labeled 28%. On the right, P(F ≤ 3) = 0.28, P(F ≤ mean) = 0.56, and P(F ≤ median) = 0.50."}
 
@@ -192,7 +192,7 @@ The paths are A → B → E → F, A → C → E → F, and A → D.
 3. Means: 23.33, 23.83, and 21. A → C → E → F, at 23.83 [@klastorin2004, p. 137].
 4. Pessimistic: 40, 41, and 32. A → C → E → F, at 41.
 
-With the optimistic durations, the critical path is a different one: D, user training, has little uncertainty and is long, and when the others go well, it governs.
+With the optimistic durations, the critical path is a different one: D, user training, has little uncertainty and is long, and when the others go well, it drives the project duration.
 </details>
 ::::
 
@@ -213,7 +213,7 @@ The critical path of the means is the less uncertain of the two. The other one i
 
 - **Adding standard deviations.** In B → E → I → J → K, the standard deviations are 1, 1/3, 5/6, 1/3, and 0; their sum is 2.5, and squared it gives 6.25, more than three times the variance of the path, 1.92.
 - **Rounding before adding.** With the variances rounded to two decimal places, 1 + 0.11 + 0.69 + 0.11 gives 1.91, not 1.92. Add fractions, or carry more decimals and round at the end.
-- **Adding the variances of another path.** The variance used is that of the critical path of the means. If two paths have the same mean, take the one with the larger variance, which is the more cautious choice when the deadline is beyond the mean [@klastorin2004, p. 137; @taha2007, p. 294; @machuca1995, p. 341]; we will see this in Chapter [](#sec-tcl){.capitulo}.
+- **Adding the variances of another path.** The variance used is that of the critical path of the means. If two paths have the same mean, take the one with the larger variance, which is the more conservative choice when the deadline is beyond the mean [@klastorin2004, p. 137; @taha2007, p. 294; @machuca1995, p. 341]; we will see this in Chapter [](#sec-tcl){.capitulo}.
 
 **A warning for what comes next.** The project duration is that of the longest path, and with uncertain durations any of the paths can end up being the longest. Taking only the critical path of the means is a simplification. Malcolm et al. already warned in 1959 that it gives expected times that are too small [@malcolm1959, p. 654]. Never too large: in the best case, when the same path is always the longest, it is right. Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo} measure by how much.
 
@@ -227,7 +227,7 @@ The critical path of the means is the less uncertain of the two. The other one i
 <details>
 <summary>**Show the result**</summary>
 
-A → C → E → F, with μ = 6.67 + 7.83 + 5 + 4.33 = 23.83 weeks and σ² = (144 + 121 + 16 + 16)/36 = 297/36 = 8.25 weeks². With the terms already rounded, 4 + 3.36 + 0.44 + 0.44, it would come out as 8.24: that is why it is better to round at the end. These are the values in Figure 6.2 of Klastorin [-@klastorin2004, p. 137]. The portal shows the critical path of the means in the title of the network, and the dates of each activity in its boxes.
+A → C → E → F, with μ = 6.67 + 7.83 + 5 + 4.33 = 23.83 weeks and σ² = (144 + 121 + 16 + 16)/36 = 297/36 = 8.25 weeks². With the terms already rounded, 4 + 3.36 + 0.44 + 0.44, it would give 8.24: that is why it is better to round at the end. These are the values in Figure 6.2 of Klastorin [-@klastorin2004, p. 137]. The portal shows the critical path of the means in the title of the network, and the dates of each activity in its boxes.
 </details>
 :::
 
@@ -255,7 +255,7 @@ What do you have to believe to use these formulas?
 
 | Assumption | What it says | Where it is revisited |
 |:--|:--|:--|
-| The shape | The duration follows a beta between a and b, with its peak at m. | Sections -@sec-tres-betas and -@sec-tres-triangular |
+| The shape | The duration follows a beta distribution between a and b, with its peak at m. | Sections -@sec-tres-betas and -@sec-tres-triangular |
 | The extremes | In the model, the duration never leaves [a, b]. In reality it can: b leaves out catastrophes, and if a and b are estimated as percentiles, they are exceeded now and then by definition. | Section -@sec-tres-triangular |
 | Independence | How long one activity takes says nothing about how long another takes. That is why the variances are added. | Chapter [](#sec-tcl){.capitulo} (correlation) |
 | The critical path of the means | It sets the project duration, as if the other paths could not overtake it. | Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo} |
@@ -271,15 +271,15 @@ What do you have to believe to use these formulas?
 - The mean is not the 50% point: with a right tail, most likely < median < mean.
 - PERT calculates the project with the means. The sum of the most likely durations falls short, and that of the pessimistic ones is not a plan; the critical path depends on the durations.
 - The mean of a path is the sum of the means; its variance, the sum of the variances if the activities are independent. Standard deviations are never added, and it is best not to round before adding.
-- Taking only the critical path of the means gives an expected duration that is never too large and is usually too small: a near-critical, more uncertain path can end up governing.
+- Taking only the critical path of the means gives an expected duration that is never too large and is usually too small: a near-critical, more uncertain path can end up driving the duration.
 
 **You can move on when** you can calculate tₑ and σ² with the PERT formulas, and the mean and variance of the critical path of the means.
 
-To follow the basic track, continue with [Chapter “The CLT and its pitfalls”](08-tcl.qmd), where the mean and variance of the critical path turn into the probability of meeting a deadline.
+To follow the basic track, continue with [Chapter 8 (“The CLT and its pitfalls”)](08-tcl.qmd), where the mean and variance of the critical path turn into the probability of meeting a deadline.
 
 ## Where the formulas come from: two betas [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tres-betas}
 
-**The beta of Malcolm et al.** The paper that introduced PERT assumes that the duration follows a beta, f(t) = K (t − a)^α^ (b − t)^γ^, and that its standard deviation is one sixth of the range, (b − a)/6. From there they derive their two equations [@malcolm1959, pp. 651–652]. The one for the mean is written differently:
+**The beta of Malcolm et al.** The paper that introduced PERT assumes that the duration follows a beta distribution, f(t) = K (t − a)^α^ (b − t)^γ^, and that its standard deviation is one sixth of the range, (b − a)/6. From there they derive their two equations [@malcolm1959, pp. 651–652]. The one for the mean is written differently:
 
 $$
 t_e = \tfrac{1}{3}\left[\,2m + \tfrac{1}{2}\,(a + b)\right]
@@ -292,7 +292,7 @@ Two thirds of the mode and one third of the midpoint of the range, which is the 
 - The **beta-PERT**, with parameters α = 1 + 4(m − a)/(b − a) and β = 1 + 4(b − m)/(b − a). Its mean is exactly the PERT mean. Its variance is not: it is (μ − a)(b − μ)/7, where μ is the mean. If it is symmetric, α = β = 3, and the variance is (b − a)²/28, larger than (b − a)²/36: the range then spans √28 ≈ 5.29 standard deviations, not 6. It is the one that the portal draws and simulates.
 - The **classic beta**, that of Malcolm et al.: mode at m and standard deviation (b − a)/6. Its variance is exactly the PERT variance; its mean is slightly off. If it is symmetric, it is the beta(4, 4), and its mean is m.
 
-When does the beta-PERT have more variance than the PERT formula? Calling p = (m − a)/(b − a) the position of m in the range, the beta-PERT has more variance if p is between ½ − √2/4 and ½ + √2/4, that is, between 0.146 and 0.854; if m is very close to an extreme, it has less. In Klastorin's activity A, (2, 6, 14), the PERT formula gives 6.67 and 4; the beta-PERT, 6.67 and 4.89; and the classic beta, 6.54 and 4. In F of Mecánicas, (2, 3, 9), with p = 1/7 ≈ 0.143, the beta-PERT has a variance of 1.35, slightly less than 1.36.
+When does the beta-PERT have more variance than the PERT formula? Calling p = (m − a)/(b − a) the position of m in the range, the beta-PERT has more variance if p is between ½ − √2/4 and ½ + √2/4, that is, between 0.146 and 0.854; if m is very close to an extreme, it has less. In Klastorin's activity A, (2, 6, 14), the PERT formula gives 6.67 and 4; the beta-PERT gives 6.67 and 4.89; and the classic beta gives 6.54 and 4. In F of Mecánicas, (2, 3, 9), with p = 1/7 ≈ 0.143, the beta-PERT has a variance of 1.35, slightly less than 1.36.
 
 This matters in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}: the portal's simulation samples from the beta-PERT, so its variance is not exactly the PERT variance, sometimes larger and sometimes smaller.
 
@@ -313,7 +313,7 @@ The classic beta is narrower and has the higher peak: it has less variance, 4, v
 :::: {.callout-note .ejercicio #ejercicio-tres-betas title="Exercise · More or less variance?"}
 1. Calculate the variance of the beta-PERT of B in Mecánicas, (2, 3, 8), with (μ − a)(b − μ)/7, and compare it with the PERT variance.
 2. Do the same with C, (1, 2, 9).
-3. Why does one come out larger than the PERT variance and the other smaller? Check it in the portal by choosing B and C in the Mecánicas example.
+3. Why is one larger than the PERT variance and the other smaller? Check it in the portal by choosing B and C in the Mecánicas example.
 
 <details>
 <summary>**Show the solution**</summary>
@@ -334,7 +334,7 @@ Figure -@fig-tres-curvas puts the three curves together with the times of Klasto
 
 With the triangular means, Mecánicas takes 16 days, and the critical path is **B → F → I → J → K**; B → E → I → J → K stays at 15.33. With the beta, the critical path of the means was the other one. Choosing the curve changes the duration of the plan and can change the critical path.
 
-**Percentiles instead of extremes.** Since the extremes are hard to estimate, several authors propose asking for percentiles: for example, the duration that is exceeded only 5% of the time, instead of the pessimistic one. Then the divisor 6 no longer works. In a normal, there are 3.29 standard deviations between the 5th and the 95th percentiles; @moder1968, after studying several distributions, proposed dividing by 3.2. @perry1975 and @pearson1965 gave other formulas, and @lau1998 propose asking for five or seven percentiles; with them, the estimator is also asked for the median, which is easier to estimate than the mode [all as cited in @klastorin2004, pp. 50–53, who dates Lau et al. to 1996].
+**Percentiles instead of extremes.** Since the extremes are hard to estimate, several authors propose asking for percentiles: for example, the duration that is exceeded only 5% of the time, instead of the pessimistic one. Then the divisor 6 no longer works. In a normal distribution, there are 3.29 standard deviations between the 5th and the 95th percentiles; @moder1968, after studying several distributions, proposed dividing by 3.2. @perry1975 and @pearson1965 gave other formulas, and @lau1998 propose asking for five or seven percentiles; with them, the estimator is also asked for the median, which is easier to estimate than the mode [all as cited in @klastorin2004, pp. 50–53, who dates Lau et al. to 1996].
 
 :::: {.callout-note .ejercicio #ejercicio-tres-triangular title="Exercise · With the triangular"}
 1. Calculate the triangular means of Mecánicas (Table -@tbl-tres-mecanicas). How long does the project take, and what is the critical path?
@@ -350,7 +350,7 @@ With the triangular means, Mecánicas takes 16 days, and the critical path is **
 
 ## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-tres-ampliaciones}
 
-**Only time, and a shortcut.** The PERT team wanted to evaluate the time, the resources, and the technical performance of the program at once, but found no criterion to integrate them, and a network of about 10,000 events made the calculation impracticable. It kept only time [@malcolm1959, p. 650]. Nor did it calculate the maximum of several paths, because with paths that share activities the effort was prohibitive: it took the path with the largest mean up to each event, knowing that this biases the expected times downward [@malcolm1959, p. 654].
+**Only time, and a shortcut.** The PERT team wanted to evaluate the time, the resources, and the technical performance of the program at once, but found no criterion to integrate them, and a network of about 10,000 events made the calculation impractical. It kept only time [@malcolm1959, p. 650]. Nor did it calculate the maximum of several paths, because with paths that share activities the effort was prohibitive: it took the path with the largest mean up to each event, knowing that this biases the expected times downward [@malcolm1959, p. 654].
 
 **Another version of the story.** Klastorin reports the account of @craven2001, who was chief scientist of the Special Projects Office: according to him, PERT was invented on the fly to give the contractors the illusion that they were being managed, and Admiral Raborn named it after his wife's nickname [as cited in @klastorin2004, p. 135]. It is a less solemn version than the official one, and it fits what Sapolsky recounted in Chapter [](#sec-redes){.capitulo}.
 
@@ -366,7 +366,7 @@ With the triangular means, Mecánicas takes 16 days, and the critical path is **
 - **Three-point estimates (M5)**, in the Uncertain durations tab: the beta-PERT and triangular curves of each activity, with the classic beta overlaid if you want it; the table that compares the mean and variance of each curve; the step-by-step mode with prediction, which recognizes the common mistakes; and the network with the means and its critical path.
 - **Your own data:** your own table with a, m, and b, **Paste a table** from a spreadsheet, or **Start from the workshop**, which copies the workshop network with a = m = b.
 - **Learn more**, in the “Three-point estimates” section: where the formulas come from, the two betas, the triangular, and the assumptions.
-- **Probability (CLT)**, in the Exercises tab: projects generated from their seed, marked with errors carried forward. The means, the variances, and the path belong to this chapter; the rest, to the next one.
+- **Probability (CLT)**, in the Exercises tab: projects generated from their seed, graded with errors carried forward. The means, the variances, and the path belong to this chapter; the rest, to the next one.
 :::
 
 ## Chapter references {.unnumbered #referencias}

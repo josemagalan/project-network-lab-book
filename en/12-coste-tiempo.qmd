@@ -62,7 +62,7 @@ With all the activities at their normal point, the project takes 13 days and its
 <details>
 <summary>**Show the result**</summary>
 
-C and D, with 1 per day. Neither of them is critical: the critical path is still B → E → I → J → K, and that is why the crashing does not touch D until the last step, and C, never. To get to this table from the workshop, press **Start from the workshop**: the tab copies the activities, the predecessors, and the durations (as normal durations), and what is missing is the crash duration and the two costs of each activity.
+C and D, with 1 per day. Neither of them is critical: the critical path is still B → E → I → J → K, and that is why the crashing does not touch D until the last step, and C, never. To get to this table from the workshop, click **Start from the workshop**: the tab copies the activities, the predecessors, and the durations (as normal durations), and what is missing is the crash duration and the two costs of each activity.
 </details>
 :::
 
@@ -93,7 +93,7 @@ A, (8 − 4)/(2 − 1) = 4; C, (4 − 3)/(2 − 1) = 1; D, (12 − 10)/(8 − 6)
 
 : The four ways to go from 12 to 11 days. {#tbl-coste-12-11}
 
-We shorten **J**, for 3: an activity that is on both paths comes out cheaper than one on each. Klastorin does the same in his example, where shortening C, common to both paths, costs 10 versus the 13 of shortening A and B [@klastorin2004, pp. 116–117]. The cheapest set that cuts all the critical paths is called a **minimum cut** of the network of critical activities, and that is how the tab calculates it [@phillips1977, pp. 393–396].
+We shorten **J**, for 3: an activity that is on both paths is cheaper than one on each. Klastorin does the same in his example, where shortening C, common to both paths, costs 10 versus the 13 of shortening A and B [@klastorin2004, pp. 116–117]. The cheapest set that cuts all the critical paths is called a **minimum cut** of the network of critical activities, and that is how the tab calculates it [@phillips1977, pp. 393–396].
 
 **Two warnings from earlier chapters.** Chapter [](#sec-montecarlo){.capitulo} said that, by criticality, it was best to shorten K, and then I and J. With costs, K cannot be shortened, I is the most expensive, and the first one to be shortened is B: criticality says where shortening helps; cost, where it pays off. And Chapter [](#sec-desfases){.capitulo} warned that, with lags, shortening a critical activity may do no good at all. This chapter works, like the tab, with finish-to-start relationships and no lags; the rest is in Section -@sec-coste-mas.
 
@@ -166,13 +166,13 @@ What is the direct cost of Mecánicas at 11 days? Which activities are shortened
 <details>
 <summary>**Show the solution**</summary>
 
-€63,000: B, from 3 to 2 days (2), and J, from 3 to 2 (3), on top of the €58,000 of the normal point.
+€63,000: crashing B from 3 to 2 days (€2,000) and J from 3 to 2 (€3,000), on top of the €58,000 of the normal point.
 </details>
 ::::
 
 ## Indirect costs [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-coste-indirectos}
 
-Shortening raises the direct cost, but lowers the **indirect** cost: supervision, rentals, overheads, everything that is paid for each day the project remains open [@nicholas2012, p. 243]. The total cost is the sum of the two, and its minimum is the cheapest duration. Kelley already set it up this way: the direct cost curve and the indirect cost curve, which may include penalties, are added, and the minimum is chosen [@kelley1961, pp. 314–315].
+Shortening raises the direct cost, but lowers the **indirect** cost: supervision, rentals, overhead, everything that is paid for each day the project remains open [@nicholas2012, p. 243]. The total cost is the sum of the two, and its minimum is the cheapest duration. Kelley already set it up this way: the direct cost curve and the indirect cost curve, which may include penalties, are added, and the minimum is chosen [@kelley1961, pp. 314–315].
 
 In Mecánicas, the plant has indirect costs of **€5,000 per day**:
 
@@ -202,7 +202,7 @@ Domínguez Machuca and his coauthors point out a practical use of these curves: 
 <details>
 <summary>**Show the result**</summary>
 
-10 days, €117,000: the tab marks it in the table and on the curve. With the 9-day deadline and the penalty of 3 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C5%2C9%2C3%2C){target="_blank"}), the minimum moves to 9 days, with €118,000. The tab's Klastorin example does the same with $7 per week of indirect costs and a $5 penalty from week 19 on: the minimum, 481, is at 19 weeks ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en){target="_blank"}).
+10 days, €117,000: the tab marks it in the table and on the curve. With the 9-day deadline and the penalty of €3,000 ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C5%2C9%2C3%2C){target="_blank"}), the minimum moves to 9 days, with €118,000. The tab's Klastorin example does the same with $7 per week of indirect costs and a $5 penalty from week 19 on: the minimum, 481, is at 19 weeks ([open](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en){target="_blank"}).
 </details>
 :::
 
@@ -212,7 +212,7 @@ If the indirect costs of Mecánicas were €7,000 per day, what would be the dur
 <details>
 <summary>**Show the solution**</summary>
 
-With €7,000, **9 days** (136): the steps of 2, 3, 4, and 6 pay off, but not the one of 8. The totals are 149, 144, 140, 137, 136, and 137, from 13 to 8 days. With €6,000, 9 and 10 days tie: the step from 10 to 9 costs 6, exactly what it saves. Check it with the tab's project costs ([open with 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C7%2C%2C%2C){target="_blank"}).
+With €7,000, **9 days** (€136,000): the steps that cost 2, 3, 4, and 6 thousand pay off, but not the one that costs 8. The totals, in thousands, are 149, 144, 140, 137, 136, and 137, from 13 to 8 days. With €6,000, 9 and 10 days tie: the step from 10 to 9 costs €6,000, exactly what it saves. Check it with the tab's project costs ([open with 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ct&step=0&nota=en&ke=own&kt=LYxFhbLYiIIiFgihAiGULGMLGkLHELERdgYiIUUhIzh0LG0OGEUi0FIcahkdjcQkUXIkmicJj8JGMhmUNhMVi5FhZBFggjMJiMphMvEQxm0KkYiI0Ln4ijkJo41iUrgpHpk9ktQhdHoIirs4gpIhZFntLmUok9am9JJNjss9q1qoseh1PpEXJULttCtIiG8gqgiJcLIk9JE9vNnxVOhd2ipdLsA&kc=%2C7%2C%2C%2C){target="_blank"}).
 </details>
 ::::
 
@@ -234,7 +234,7 @@ With €7,000, **9 days** (136): the steps of 2, 3, 4, and 6 pay off, but not th
 
 **You can move on when** you can apply the step-by-step rule to a small network and find, with indirect costs, the duration with the minimum total cost.
 
-To follow the basic track, continue with [Chapter “Resources”](13-recursos.qmd), which also starts with Mecánicas del Sureste.
+To follow the basic track, continue with [Chapter 13 (“Resources”)](13-recursos.qmd), which also starts with Mecánicas del Sureste.
 
 ## When the rule misses the minimum [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-coste-optimo}
 
@@ -251,11 +251,11 @@ To follow the basic track, continue with [Chapter “Resources”](13-recursos.q
 
 : The step-by-step rule in the “When the rule misses the minimum” example: what it shortens at each step, its cost, the direct cost, and the durations of A to E, versus the minimum for each duration (in parentheses, its durations when they are not the rule's). {#tbl-coste-falla}
 
-**The linear model.** The minimum for each duration comes from a linear program [@kelley1961, pp. 296–297; @hillier2001, pp. 497–498]. It is the one from Section -@sec-tiempos-pl with the durations as variables. For each activity X, s(X) is its start and f(X) its finish; its duration, f(X) − s(X), has to be between the crash duration, d~c~(X), and the normal one, dₙ(X); each activity starts after each predecessor finishes; all of them start at 0 or later (without that condition, the model could bring the whole schedule forward and meet any T without shortening anything); and the project finishes no later than the required duration T. The direct cost is minimized: the sum of the normal costs, Cₙ(X), plus, for each activity, the slope p(X) times the days taken off it:
+**The linear model.** The minimum for each duration comes from a linear program [@kelley1961, pp. 296–297; @hillier2001, pp. 497–498]. It is the one from Section -@sec-tiempos-pl with the durations as variables. For each activity $X$, $s(X)$ is its start and $f(X)$ its finish; its duration, $f(X) - s(X)$, has to be between the crash duration, $d_c(X)$, and the normal one, $d_n(X)$; each activity starts after each predecessor finishes; all of them start at 0 or later (without that condition, the model could bring the whole schedule forward and meet any T without shortening anything); and the project finishes no later than the required duration T. The direct cost is minimized: the sum of the normal costs, $C_n(X)$, plus, for each activity, its cost slope $k(X)$ times the days taken off it:
 
 $$
 \begin{aligned}
-\text{minimize}\quad & \sum_X \Big[\, C_n(X) + p(X)\,\big(d_n(X) - f(X) + s(X)\big) \Big]\\
+\text{minimize}\quad & \sum_X \Big[\, C_n(X) + k(X)\,\big(d_n(X) - f(X) + s(X)\big) \Big]\\
 \text{subject to}\quad & d_c(X) \le f(X) - s(X) \le d_n(X) \quad \text{for each activity } X,\\
 & s(Y) \ge f(X) \quad \text{for each precedence from } X \text{ to } Y,\\
 & s(X) \ge 0, \quad f(X) \le T \quad \text{for each activity } X.
@@ -264,7 +264,7 @@ $$
 
 Klastorin solves it with a spreadsheet [@klastorin2004, pp. 117–119]. If the normal and crash durations and the deadline T are integers, there is an optimum with integer durations [@kelley1961, p. 312]; if there are ties in cost, there may be others with fractions. Solved for each T, it gives the curve of the minimum direct cost, which is convex and piecewise linear [@kelley1961, p. 314; @fulkerson1961, p. 170]: that is why the steps do not decrease; they can repeat, as in Klastorin's example. The tab solves this model for each duration (the “Optimum” column) and warns when the rule stays above it.
 
-**The minimum cut and the exact methods.** Fulkerson and Kelley gave the first exact solution, with network flows [@phillips1977, p. 394]. Phillips and Dessouky set it up as a minimum cut in a flow network built from the project, in which an arc of the cut can be an activity that is shortened or one that is lengthened again (pp. 394 and 396): that is what the optimum does with C in the example. The minimum cut may not be unique (p. 396); the tab then gives the alternative in parentheses (“A and B (or B and E)”).
+**The minimum cut and the exact methods.** Fulkerson and Kelley gave the first exact solution, with network flows [@phillips1977, p. 394]. Phillips and Dessouky set it up as a minimum cut in a flow network built from the project, in which an arc of the cut can be an activity that is shortened (crashed) or one that is lengthened again (decrashed) (pp. 394 and 396): that is what the optimum does with C in the example. The minimum cut may not be unique (p. 396); the tab then gives the alternative in parentheses (“A and B (or B and E)”).
 
 ::: {.callout-tip .ejemplo #ejemplo-coste-rf title="Reproducible example · The rule stays above the minimum"}
 **Data.** The tab's “When the rule misses the minimum” example, with the 8-period row selected. It is the smallest example found at random in which the step-by-step rule does not give the minimum. The paths are A → E, of 10 periods; B → C → E, of 11; and B → D, of 12, which is the normal duration, with a direct cost of 60.
@@ -294,7 +294,7 @@ In the tab's example, why is the unit taken off C from 11 to 10 periods no longe
 <details>
 <summary>**Show the solution**</summary>
 
-C is only on the path B → C → E. When B and E are shortened by one period each, that path drops by two periods, one more than needed; C can go back to its normal duration without B → C → E becoming longer than the others, and the 2 of its slope are recovered.
+C is only on the path B → C → E. When B and E are shortened by one period each, that path drops by two periods, one more than needed; C can go back to its normal duration without B → C → E becoming longer than the others, recovering the 2 per period of its slope.
 </details>
 ::::
 
@@ -304,7 +304,7 @@ C is only on the path B → C → E. When B and E are shortened by one period ea
 
 **Bonuses and penalties.** In Nicholas and Steyn's example, with a bonus of $2,000 per week before week 18 and a penalty of $1,000 per week after it, the durations of 19 and 20 weeks tie: the bonus is not enough to make finishing in 18 the best option [@nicholas2012, pp. 243–244]. In Mecánicas, with a bonus of 2 per day ahead of 10 days, the minimum moves to 9 days (116): from 10 to 9, the step costs 6 and saves 5 + 2; from 9 to 8, it costs 8 and saves 7. With a bonus of 3, 8 and 9 days tie at 115, because the last step costs exactly what it saves. In general, each step is compared with the indirect cost of the day plus the penalty (above the deadline) or plus the bonus (below it). Kelley added yet another cost: that of reaching the market late [@kelley1961, p. 315].
 
-**Costs that are not a straight line.** If each day taken off costs more than the previous one, the activity's curve is approximated with several straight segments, each one like a subtask with its own normal point and crash point [@klastorin2004, p. 121]; the linear model still holds if the segments are increasingly expensive [@kelley1961, p. 312]. With discrete options (one more shift or two, not half), the problem is no longer linear (Klastorin, pp. 123–125). The tab works with the straight line and with whole days.
+**Costs that are not a straight line.** If each day taken off costs more than the previous one, the activity's curve is approximated with several straight segments, each one like a subtask with its own normal point and crash point [@klastorin2004, p. 121]; the linear model still holds if the segments are increasingly expensive [@kelley1961, p. 312]. With discrete options (one more shift or two, not half), the problem is no longer a continuous linear program but an integer one (Klastorin, pp. 123–125). The tab works with the straight line and with whole days.
 
 **With lags.** With the lags of Chapter [](#sec-desfases){.capitulo}, I is neutral in Mecánicas: paying 7 to shorten it would gain nothing. And when a reverse critical activity is shortened, the project gets longer. The rule in this chapter, and the tab, assume finish-to-start relationships with no lags.
 
@@ -330,7 +330,7 @@ Project: A (4 → 2 days, from 12 to 20); B, after A (2 → 1, from 16 to 19); C
 <details>
 <summary>**Show the solution**</summary>
 
-Everything crashed: 6 days and 20 + 19 + 5 + 14 + 2 = 60. The shortcut first lengthens A, the one with the highest slope (4; B has 3 and D, 2): A can go from 2 to 4 days without lengthening the project (A → B → E takes 4 + 1 + 1 = 6), and the cost drops to 60 − 8 = 52. But then B and D can no longer be lengthened. The optimum lengthens A, B, and D by one day each: A → B → E takes 3 + 2 + 1 = 6 and A → D, 3 + 3 = 6, with 60 − 4 − 3 − 2 = 51. The second day of A saves 4, but it prevents lengthening B and D, which together save 5.
+Everything crashed: 6 days and 20 + 19 + 5 + 14 + 2 = 60. The shortcut first lengthens A, the one with the highest slope (4; B has 3 and D has 2): A can go from 2 to 4 days without lengthening the project (A → B → E takes 4 + 1 + 1 = 6), and the cost drops to 60 − 8 = 52. But then B and D can no longer be lengthened. The optimum lengthens A, B, and D by one day each: A → B → E takes 3 + 2 + 1 = 6 and A → D, 3 + 3 = 6, with 60 − 4 − 3 − 2 = 51. The second day of A saves 4, but it prevents lengthening B and D, which together save 5.
 </details>
 ::::
 
@@ -361,7 +361,7 @@ Electrona takes 17 days, with the critical path A → D → H → I → J → K 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Learn more** in the tab: the straight line, what is shortened, why the rule fails, the linear model, indirect costs, penalties and bonuses, the shortcut, and other methods.
 - **The table and the curve:** when you choose a row of the crashing table or a point on the curve, the AON and AOA networks and the Gantt chart change to that duration, with the durations of the rule or those of the optimum.
-- **Project costs:** fixed and per-period indirect cost, deadline, penalty, and bonus, all in the address.
+- **Project costs:** fixed and per-period indirect cost, deadline, penalty, and bonus, all in the URL.
 :::
 
 ## Chapter references {.unnumbered #referencias}
