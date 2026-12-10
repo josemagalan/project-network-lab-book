@@ -2,7 +2,9 @@
 
 ## Cómo citar este libro {#como-citar}
 
-Este libro es un borrador (versión {{< meta libro-version >}}). La forma de citarlo y su DOI se publicarán con la primera edición, que se archivará en Zenodo junto con la versión del portal que usa.
+Galán, J. M., Díaz-de la Fuente, S., Ahedo, V., Pereda, M., y Santos, J. I. (2026). *Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo* (versión {{< meta libro-version >}}). Zenodo. DOI: [10.5281/zenodo.25069182](https://doi.org/10.5281/zenodo.25069182){target="_blank"}.
+
+El DOI identifica esta edición del libro. Para remitir siempre a la versión más reciente, el DOI de todas las versiones es [10.5281/zenodo.25069181](https://doi.org/10.5281/zenodo.25069181){target="_blank"}; los archivos de la versión {{< meta libro-version >}} (PDF, HTML y fuentes) están en [Zenodo](https://zenodo.org/records/25069182){target="_blank"}. La [versión web](https://josemagalan.github.io/project-network-lab-book/){target="_blank"} puede incorporar revisiones posteriores. La edición inglesa, *Projects Made Visible*, tiene su propio registro: [DOI 10.5281/zenodo.25069340](https://doi.org/10.5281/zenodo.25069340){target="_blank"}. El portal Project Network Lab, que abren los ejemplos, tiene un archivo independiente: [versión 1.0.0, DOI {{< meta portal-doi >}}](https://doi.org/10.5281/zenodo.25070902){target="_blank"}.
 
 ## Agradecimientos {#agradecimientos}
 
@@ -10,7 +12,7 @@ Los autores agradecen el apoyo del plan Claude Team para científicos de Anthrop
 
 ## Uso de asistentes de IA {#uso-ia}
 
-En la elaboración de este material se han utilizado asistentes de inteligencia artificial. Los contenidos originales y de partida —el portal, los materiales docentes y las publicaciones— son obra de los autores. Los autores revisan, corrigen y verifican todos los materiales y son los responsables de esta publicación.
+En la elaboración de este material se han utilizado asistentes de inteligencia artificial. Los contenidos originales y de partida —el portal, los materiales docentes y las publicaciones— son obra de los autores. Los autores revisan, corrigen y verifican todos los materiales y son los responsables de esta publicación. La edición inglesa, *Projects Made Visible*, es una traducción de esta hecha con asistentes de IA (Claude Opus y, en la revisión, Claude Fable) y revisada por los autores; su nota de traducción lo explica.
 
 ## Licencia {#licencia}
 

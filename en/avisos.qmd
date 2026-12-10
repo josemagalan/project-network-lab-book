@@ -1,8 +1,22 @@
 # Acknowledgments and notices {.unnumbered #sec-avisos}
 
+## Translation notice {#traduccion}
+
+This is an **English translation**, produced with AI assistants, of [*Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo*]{lang="es"}, Spanish edition **1.0** ([DOI 10.5281/zenodo.25069182](https://doi.org/10.5281/zenodo.25069182){target="_blank"}). The two editions are published together, from the same repository, with the same chapters, figures, examples, and exercises.
+
+The Spanish edition is the original text prepared and reviewed by the authors. **Claude Opus** (Anthropic) translated it in December 2026, following a common brief and the authors' terminology. **Claude Fable** reviewed the translation against the Spanish text and then the English edition as a whole, and the authors reviewed it in December 2026. Later revisions are possible. This translation has its own DOI, [10.5281/zenodo.25069340](https://doi.org/10.5281/zenodo.25069340){target="_blank"}, in a [Zenodo record](https://zenodo.org/records/25069340){target="_blank"} separate from the Spanish original, with the PDF, HTML, and sources of this edition. To always point to the latest English version, use the DOI for all versions, [10.5281/zenodo.25069339](https://doi.org/10.5281/zenodo.25069339){target="_blank"}.
+
 ## How to cite this book {#como-citar}
 
-This book is a draft (version {{< meta libro-version >}}). The recommended citation and the DOI will be published with the first edition, which will be archived on Zenodo together with the version of the portal it uses.
+This translation:
+
+Galán, J. M., Díaz-de la Fuente, S., Ahedo, V., Pereda, M., & Santos, J. I. (2026). *Projects made visible: PERT, CPM, and network diagrams in an interactive lab* (Version {{< meta libro-version >}}) [English translation of [*Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo*]{lang="es"}]. Zenodo. [https://doi.org/10.5281/zenodo.25069340](https://doi.org/10.5281/zenodo.25069340){target="_blank"}.
+
+The Spanish original:
+
+Galán, J. M., Díaz-de la Fuente, S., Ahedo, V., Pereda, M., & Santos, J. I. (2026). [*Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo*]{lang="es"} (Version 1.0). Zenodo. [https://doi.org/10.5281/zenodo.25069182](https://doi.org/10.5281/zenodo.25069182){target="_blank"}.
+
+The DOI for all Spanish versions is [10.5281/zenodo.25069181](https://doi.org/10.5281/zenodo.25069181){target="_blank"}; the [live website](https://josemagalan.github.io/project-network-lab-book/en/){target="_blank"} may contain later changes. The Project Network Lab portal, which the examples open, has a separate archive: [version 1.0.0, DOI {{< meta portal-doi >}}](https://doi.org/10.5281/zenodo.25070902){target="_blank"}.
 
 ## Acknowledgments {#agradecimientos}
 

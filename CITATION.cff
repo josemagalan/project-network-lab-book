@@ -1,0 +1,89 @@
+# Metadatos de cita. GitHub los muestra en «Cite this repository». Sin correos electrónicos.
+# Una sola fuente para las dos ediciones: la española (original) y la inglesa (traducción, registro propio en Zenodo).
+cff-version: 1.2.0
+message: "Si usas este libro, cítalo así. / If you use this book, please cite it as below."
+type: software
+title: "Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo"
+version: "1.0"
+doi: "10.5281/zenodo.25069182"
+date-released: "2026-12-10"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25069182"
+    description: "Edición española 1.0 / Spanish edition 1.0"
+  - type: doi
+    value: "10.5281/zenodo.25069181"
+    description: "Edición española, todas las versiones / Spanish edition, all versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25069340"
+    description: "Edición inglesa 1.0, Projects Made Visible / English edition 1.0"
+  - type: doi
+    value: "10.5281/zenodo.25069339"
+    description: "Edición inglesa, todas las versiones / English edition, all versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25070902"
+    description: "Portal Project Network Lab 1.0.0, que abren los ejemplos / the portal the examples open"
+authors:
+  - given-names: José Manuel
+    family-names: Galán
+    orcid: "https://orcid.org/0000-0003-3360-7602"
+    affiliation: "Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos"
+  - given-names: Silvia
+    family-names: Díaz-de la Fuente
+    orcid: "https://orcid.org/0000-0002-5961-3368"
+    affiliation: "Departamento de Cartografía e Ingeniería del Terreno, Escuela Politécnica Superior de Ávila, Universidad de Salamanca"
+  - given-names: Virginia
+    family-names: Ahedo
+    orcid: "https://orcid.org/0000-0002-9812-388X"
+    affiliation: "Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos"
+  - given-names: María
+    family-names: Pereda
+    orcid: "https://orcid.org/0000-0002-6151-1176"
+    affiliation: "Grupo de investigación Ingeniería de Organización y Logística (IOL), Escuela Técnica Superior de Ingenieros Industriales, Universidad Politécnica de Madrid; Grupo Interdisciplinar de Sistemas Complejos, Madrid"
+  - given-names: José Ignacio
+    family-names: Santos
+    orcid: "https://orcid.org/0000-0002-6653-043X"
+    affiliation: "Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos"
+license:
+  - CC-BY-4.0
+  - MIT
+url: "https://josemagalan.github.io/project-network-lab-book/"
+repository-code: "https://github.com/josemagalan/project-network-lab-book"
+keywords:
+  - gestión de proyectos
+  - project management
+  - PERT
+  - CPM
+  - camino crítico
+  - critical path method
+  - simulación de Montecarlo
+  - educación
+preferred-citation:
+  type: book
+  title: "Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo"
+  edition: "1.0"
+  year: 2026
+  doi: "10.5281/zenodo.25069182"
+  publisher:
+    name: Zenodo
+  authors:
+      - given-names: José Manuel
+        family-names: Galán
+        orcid: "https://orcid.org/0000-0003-3360-7602"
+        affiliation: "Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos"
+      - given-names: Silvia
+        family-names: Díaz-de la Fuente
+        orcid: "https://orcid.org/0000-0002-5961-3368"
+        affiliation: "Departamento de Cartografía e Ingeniería del Terreno, Escuela Politécnica Superior de Ávila, Universidad de Salamanca"
+      - given-names: Virginia
+        family-names: Ahedo
+        orcid: "https://orcid.org/0000-0002-9812-388X"
+        affiliation: "Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos"
+      - given-names: María
+        family-names: Pereda
+        orcid: "https://orcid.org/0000-0002-6151-1176"
+        affiliation: "Grupo de investigación Ingeniería de Organización y Logística (IOL), Escuela Técnica Superior de Ingenieros Industriales, Universidad Politécnica de Madrid; Grupo Interdisciplinar de Sistemas Complejos, Madrid"
+      - given-names: José Ignacio
+        family-names: Santos
+        orcid: "https://orcid.org/0000-0002-6653-043X"
+        affiliation: "Departamento de Ingeniería de Organización, Escuela Politécnica Superior, Universidad de Burgos"

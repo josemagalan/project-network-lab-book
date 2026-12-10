@@ -119,8 +119,11 @@ book:
     - avisos.qmd            # siempre al final: los apéndices nuevos van antes
 
 lang: es
-libro-version: "0.8"                         # borrador; la 1.0 será la primera edición archivada en Zenodo
-libro-revision: "9 de diciembre de 2026"     # fecha de la última revisión; cambiarla con cada versión
+libro-version: "1.0"                         # primera edición archivada en Zenodo (D052)
+libro-revision: "10 de diciembre de 2026"    # fecha de la última revisión; cambiarla con cada versión
+libro-doi: "10.5281/zenodo.25069182"     # DOI de esta edición (1.0); reservado antes del depósito
+libro-doi-concepto: "10.5281/zenodo.25069181"   # DOI de todas las versiones (concepto en Zenodo); lo citan los créditos del PDF
+portal-doi: "10.5281/zenodo.25070902"                    # archivo del portal 1.0.0 (release v1.0.0), recurso independiente
 portal-url: https://josemagalan.github.io/project-network-lab/
 libro-textos:                                # textos de plantillas/title-metadata.html (en inglés, en en/_quarto.yml)
   filiacion: "Filiación"

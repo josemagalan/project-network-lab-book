@@ -122,8 +122,13 @@ book:
     - avisos.qmd
 
 lang: en
-libro-version: "0.1"                          # borrador de la traducción; las dos ediciones pasan a 1.0 en T6
-libro-revision: "December 9, 2026"            # fecha de la última revisión; cambiarla con cada versión
+libro-version: "1.0"                          # primera edición archivada en Zenodo (D052)
+libro-revision: "December 10, 2026"           # fecha de la última revisión; cambiarla con cada versión
+libro-doi: "10.5281/zenodo.25069340"      # DOI de esta edición (1.0), registro propio de la traducción
+libro-doi-concepto: "10.5281/zenodo.25069339"    # DOI de todas las versiones de la edición inglesa
+libro-doi-original: "10.5281/zenodo.25069182"  # la edición española 1.0, de la que es traducción
+libro-original-fecha: "2026-12-10"              # fecha de la edición española 1.0 (créditos del PDF)
+portal-doi: "10.5281/zenodo.25070902"                     # archivo del portal 1.0.0 (release v1.0.0)
 portal-url: https://josemagalan.github.io/project-network-lab/
 edicion-publicada: true                       # true: .github/workflows/publish.yml la publica en /en/ (T6); false: la genera y la comprueba, sin publicarla
 libro-textos:                                 # textos de ../plantillas/title-metadata.html

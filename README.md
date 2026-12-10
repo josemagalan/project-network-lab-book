@@ -2,13 +2,13 @@
 
 *Project networks (PERT, CPM and activity on node) in an interactive lab*
 
-> **Draft, version 0.8.** All 20 chapters are written and under review. The version and review date are in `_quarto.yml` (`libro-version` and `libro-revision`). The book is in Spanish; an English edition, *Projects Made Visible*, will follow.
+> **Version 1.0**, in Spanish and English. Spanish edition: [DOI 10.5281/zenodo.25069182](https://doi.org/10.5281/zenodo.25069182) (all versions: [10.5281/zenodo.25069181](https://doi.org/10.5281/zenodo.25069181)). English edition, *Projects Made Visible*, a translation produced with AI assistants and reviewed by the authors: [DOI 10.5281/zenodo.25069340](https://doi.org/10.5281/zenodo.25069340) (all versions: [10.5281/zenodo.25069339](https://doi.org/10.5281/zenodo.25069339)). The version and review date are in `_quarto.yml` and `en/_quarto.yml` (`libro-version` and `libro-revision`). The examples open the Project Network Lab portal, archived as version 1.0.0: [DOI 10.5281/zenodo.25070902](https://doi.org/10.5281/zenodo.25070902). How to cite: [`CITATION.cff`](CITATION.cff).
 
 A book for learning to plan projects with networks, with activities on the [Project Network Lab](https://josemagalan.github.io/project-network-lab/) portal ([repository](https://github.com/josemagalan/project-network-lab)). It is written for undergraduate engineering students, and its advanced sections also serve at master’s level. It is the sibling of [*Evolución a la vista*](https://josemagalan.github.io/genetic-algorithms-lab-book/) and follows its conventions.
 
 **Read it:** https://josemagalan.github.io/project-network-lab-book/
 
-> **En español.** *Proyectos a la vista* es un libro para aprender a planificar proyectos con redes PERT, CPM y ROY, con actividades sobre el portal Project Network Lab. Está pensado para el grado en ingeniería, y sus secciones avanzadas sirven también para el máster. Es un borrador completo (versión 0.8) en revisión. La primera parte va de la tabla de precedencias al Montecarlo, con un caso de principio a fin y las extensiones; la segunda es una guía del portal para el profesorado. Se escribe con Quarto (`quarto render`), y `comprobaciones/` contrasta cada enlace y unas cifras de referencia con el portal. La edición inglesa vendrá después: los comentarios `<!-- EN: … -->` de los capítulos marcan lo que allí se reescribe o se cita de otra forma. Este README sigue en inglés.
+> **En español.** *Proyectos a la vista* es un libro para aprender a planificar proyectos con redes PERT, CPM y ROY, con actividades sobre el portal Project Network Lab. Está pensado para el grado en ingeniería, y sus secciones avanzadas sirven también para el máster. Está en la versión 1.0, en español y en inglés. La primera parte va de la tabla de precedencias al Montecarlo, con un caso de principio a fin y las extensiones; la segunda es una guía del portal para el profesorado. Se escribe con Quarto (`quarto render`), y `comprobaciones/` contrasta cada enlace y unas cifras de referencia con el portal. La edición inglesa vendrá después: los comentarios `<!-- EN: … -->` de los capítulos marcan lo que allí se reescribe o se cita de otra forma. Este README sigue en inglés.
 
 ## Structure
 
@@ -16,11 +16,11 @@ A book for learning to plan projects with networks, with activities on the [Proj
 - **Part II · The portal in class.** Guides for teachers: a tour of the portal, the workshop, the exercises, printable exams, Moodle banks and how to plan a course.
 - **Reference appendices.** Notations; a Spanish–English glossary; portal addresses, exports and what each tool offers; references and an index of activities.
 
-The Spanish edition comes first. The English edition will be a translation of it: passages that have to be rewritten rather than translated, and sources cited from a Spanish translation, carry an HTML comment `<!-- EN: … -->` saying what to do.
+The Spanish edition is the original; the English edition translates it. Passages that had to be rewritten rather than translated, and sources cited from a Spanish translation, carry an HTML comment `<!-- EN: … -->` in the Spanish sources saying what was done.
 
-## The English edition (in progress)
+## The English edition
 
-*Projects Made Visible* lives in `en/`, a second Quarto project with the same file names and the same `sec-…` anchors. It shares the filters, checks, styles and vendored libraries with the Spanish edition, and is built after it into `_book/en/`, which is published as `/en/` of the same site once `edicion-publicada` in `en/_quarto.yml` is set to `true`. Until then the workflow builds and checks it and keeps it as a downloadable artifact. Its bibliography (`en/referencias-en.bib`) is generated from `referencias.bib` by `filtros/bib-en.py`, with the original APA style (`vendor/csl/apa-en.csl`). The chapters in `en/` start as copies of the Spanish ones with the portal links already switched to English (`traduccion/en-enlaces.py`) and are translated in place. Figures without an English version yet are copied from `figuras/` at build time (`filtros/figuras-en.py`). See [`traduccion/LEEME.md`](traduccion/LEEME.md) (in Spanish).
+*Projects Made Visible* lives in `en/`, a second Quarto project with the same file names and the same `sec-…` anchors. It shares the filters, checks, styles and vendored libraries with the Spanish edition, and is built after it into `_book/en/`, which is published as `/en/` of the same site (`edicion-publicada: true` in `en/_quarto.yml`). Its bibliography (`en/referencias-en.bib`) is generated from `referencias.bib` by `filtros/bib-en.py`, with the original APA style (`vendor/csl/apa-en.csl`). The chapters in `en/` start as copies of the Spanish ones with the portal links already switched to English (`traduccion/en-enlaces.py`) and are translated in place. Figures without an English version yet are copied from `figuras/` at build time (`filtros/figuras-en.py`). See [`traduccion/LEEME.md`](traduccion/LEEME.md) (in Spanish).
 
 ## How it is made
 
@@ -61,9 +61,9 @@ José Manuel Galán\*, Silvia Díaz-de la Fuente, Virginia Ahedo, María Pereda 
 
 \* Corresponding author.
 
-## Acknowledgements and use of AI
+## Acknowledgments and use of AI
 
-The authors thank Anthropic for the support of its Claude Team plan for scientists. AI assistants have been used in preparing this material; the original content is the authors’ work, and they review, correct and verify all materials and are responsible for this publication.
+The authors thank Anthropic for the support of its Claude Team plan for scientists. AI assistants have been used in preparing this material; the original content is the authors’ work, and they review, correct, and verify all materials and are responsible for this publication. The English edition was translated by Claude Opus, reviewed with Claude Fable, and reviewed by the authors (see its translation notice).
 
 ## License / Licencia
 
