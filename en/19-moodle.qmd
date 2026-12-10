@@ -38,7 +38,7 @@ The bank goes by **stages**, one for each step of the course. Each stage is a ca
 | 18 · Lags: early times | ES and EF of each activity and the duration, with the table of relationships and the AON network as an image | Cloze | 11 |
 | 19 · Lags: late times | LS and LF, given the early ones | Cloze | 11 |
 | 20 · Lags: floats | Total and free, given the four times | Cloze | 11 |
-| 21 · Lags: critical activities and relations | Checkboxes for the critical activities and relationships; each false one subtracts | Cloze | 11 |
+| 21 · Lags: critical activities and relationships | Checkboxes for the critical activities and relationships; each false one subtracts | Cloze | 11 |
 | 22 · Lags: class of each critical activity | The class of each critical activity, in a drop-down list with the six | Cloze | 11 |
 
 : The stages of the bank. “Cloze” is the Moodle question type with blanks inside the text (embedded answers): each blank is scored separately. {#tbl-moodle-etapas tbl-colwidths="[26, 50, 14, 10]"}

@@ -341,7 +341,7 @@ The network has 14 pieces, 1 wait, 5 dummies, and 13 events, and it takes 13 day
 <details>
 <summary>**Show the result**</summary>
 
-The piece I₁, from event 8 to 9: J₁ starts at 9, the event where the first day of I ends. The tab highlights it in both networks and writes it below. Clicking an arrow in one network highlights its relationship in the other. The **Both networks in figures** table sums up the two: 11 activities and 15 relationships; 14 pieces, 1 wait, 5 dummies, and 13 events; 13 days in both.
+The piece I₁, from event 8 to 9: J₁ starts at 9, the event where the first day of I ends. The tab highlights it in both networks and writes it below. Clicking an arrow in one network highlights its relationship in the other. The **Both networks in numbers** table sums up the two: 11 activities and 15 relationships; 14 pieces, 1 wait, 5 dummies, and 13 events; 13 days in both.
 </details>
 :::
 

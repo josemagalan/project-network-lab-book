@@ -16,7 +16,7 @@ const BASE = process.env.PNL_PORTAL_URL || 'https://josemagalan.github.io/projec
 const UT = 'LYxFgiOByMpkEQsLZbERBhIiGMPGUPGcPixdhQiIUSikPHEWgYijEMIcPiMDicDHMgEUijJEh42j0mmUhkMjERFjsDGkPGsPIIsEEbm8ZI0cgcVlUPoktnBHk1IEVKjVCktFhhIqMDk8Qh5FoVHrAiJNbEUpEU1nNhoVQsZKqVUnsDstjJdmrtdIlCJFCuE3LpdgA';
 const CAPTURAS = [
   // [archivo, estado, texto que indica que ha terminado, CSS extra]
-  ['09-duracion.png', `v=unc&um=m7&ue=own&ut=${UT}`, I.t('Resultados', 'Results'), ''],
+  ['09-duracion.png', `v=unc&um=m7&ue=mec&uv=90`, I.t('Resultados', 'Results'), ''],
   ['09-indices.png', `v=unc&um=m7&ue=own&ut=${UT}&uy=idx&ui=cr`, I.t('Caminos y su criticidad', 'Paths and their criticality'),
     '.m7-idx, .unc-pathscard { display: none !important; }'],
 ];
