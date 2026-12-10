@@ -15,9 +15,9 @@ By the end of the basic track of this chapter, you will be able to:
 
 How long would it take you to write a report?
 
-Domínguez Machuca et al. open the topic this way, and assume that the answer will be “it depends” [@machuca1995, p. 336, our translation]. Until now, each activity of Mecánicas del Sureste had a fixed duration: E takes 4 days, F takes 3. But no one knows in advance how long an activity that has not been done yet will take. As we saw in Chapter [](#sec-redes){.capitulo}, *PERT* on its own is the method that estimates the duration of each activity with three values.
+Domínguez Machuca et al. open the topic this way, and assume that the answer will be “it depends” [@machuca1995, p. 336, our translation]. Until now, each activity of Mecánicas del Sureste had a fixed duration: E takes 4 days, F takes 3. But no one knows in advance how long an activity that has not been done yet will take. As we saw in Chapter [](#sec-redes){.capitulo}, *PERT* proper is the method that estimates the duration of each activity with three values.
 
-**Why three.** The creators of PERT, when planning the Polaris program, asked the engineers for three estimates of each activity instead of one. They wanted to detach them from the schedule they already knew and to gather more information about the difficulty and variability of each activity [@malcolm1959, pp. 650–651]. The estimates are given by those who know the activity best: experts or the people who are going to do it [@nicholas2012, p. 247].
+**Why three.** The creators of PERT, when planning the Polaris program, asked the engineers for three estimates of each activity instead of one. They wanted to free the engineers from the schedule they already knew and to gather more information about the difficulty and variability of each activity [@malcolm1959, pp. 650–651]. The estimates are given by those who know the activity best: experts or the people who are going to do it [@nicholas2012, p. 247].
 
 The three estimates are:
 
@@ -31,7 +31,7 @@ The most likely estimate can be anywhere between the other two [@malcolm1959, p.
 
 PERT assumes that this curve is a **beta distribution** [@malcolm1959, p. 651]. The portal draws a specific beta, the **beta-PERT**, whose mean is exactly the formula in the next section; its parameters are given in Section -@sec-tres-betas. Next to it, the portal draws the **triangular** distribution, which rises in a straight line from a to m and falls from m to b.
 
-**Notations.** This book and the portal write a, m, and b, like Malcolm et al. and Taha. The portal also offers, under **Settings**, the Spanish notation, which writes tₒ, tₘ, and tₚ, like Klastorin with superscripts [@klastorin2004, pp. 49, 136]; Hillier and Lieberman write o, m, and p; and the PMI guide writes t~O~, t~M~, and t~P~ and calls the method **multipoint estimating** [@pmi2025, guide, p. 183].
+**Notations.** This book and the portal write a, m, and b, like Malcolm et al. and Taha. The portal also offers, under **Settings**, the Spanish notation, which writes tₒ, tₘ, and tₚ, as Klastorin does, though he uses superscripts [@klastorin2004, pp. 49, 136]; Hillier and Lieberman write o, m, and p; and the PMI guide writes t~O~, t~M~, and t~P~ and calls the method **multipoint estimating** [@pmi2025, guide, p. 183].
 
 ::: {.callout-tip .ejemplo #ejemplo-tres-curva title="Reproducible example · The curve of an activity"}
 **Data.** Klastorin's 6-task IT project, one of the tab's examples (the tab opens with “Mecánicas with three-point estimates”). Its activity A, requirements analysis, has a = 2, m = 6, and b = 14 weeks.
@@ -48,7 +48,7 @@ The tail points to the right: from m to b there are 8 weeks, and from a to m, on
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-tres-estimaciones title="Exercise · Three activities"}
-Three activities have these estimates (a, m, b): (1, 2, 3), (2, 3, 9), and (6, 11, 14).
+Three activities have these estimates (a, m, b), in days: (1, 2, 3), (2, 3, 9), and (6, 11, 14).
 
 1. Which one is symmetric? Which one has a right tail, and which one a left tail?
 2. Which one would you say is the most uncertain? Come back to this question after the next section.
@@ -98,7 +98,7 @@ This is the complete table of Mecánicas with three-point estimates, which we wi
 
 : Mecánicas del Sureste with three-point estimates, in days. The precedences are the usual ones. {#tbl-tres-mecanicas}
 
-In the examples of the book and the portal, a and b are the **extremes** of the curve: the duration never falls below a or goes beyond b. If the person estimating gives instead values that are exceeded now and then (for example, 5% of the time), they are not extremes, and taking them as a and b cuts off tails that do exist. Section -@sec-tres-triangular comes back to this.
+In the examples of the book and the portal, a and b are the **extremes** of the curve: the duration never falls below a or goes beyond b. If the person estimating instead gives values that are exceeded now and then (for example, 5% of the time), they are not extremes, and taking them as a and b cuts off tails that do exist. Section -@sec-tres-triangular comes back to this.
 
 **The mean is not the 50% point.** It is tempting to read tₑ as the duration with an even chance of falling short or being exceeded. If the curve is symmetric, the mean and the median coincide [@klastorin2004, p. 53]; if not, in general they do not. In beta-PERT distributions with a right tail, like those in this chapter, the order is **most likely < median < mean**. In F, with the beta-PERT: the most likely duration is 3, the median 3.64, and the mean 3.83 (Figure -@fig-tres-media). F finishes in 3 days or less only 28% of the time, and by its mean or earlier 56% of the time.
 
@@ -112,7 +112,7 @@ With Nicholas and Steyn's example, an activity of 3, 5, and 13 days [@nicholas20
 - giving the mean of the triangular, (a + m + b)/3, instead of the PERT mean, which counts m four times;
 - giving the variance of the beta-PERT curve that the portal draws, which is close, but is not the PERT formula (Section -@sec-tres-betas).
 
-And a fourth one that does not show in the number: the variance is measured in **days squared**. It is easy to write, out of habit, “8.25 weeks” for a variance that is really 8.25 weeks².
+And a fourth one that does not show in the number: the variance is measured in **squared units** (days², weeks²). It is easy to write, out of habit, “8.25 weeks” for a variance that is really 8.25 weeks².
 
 ::: {.callout-tip .ejemplo #ejemplo-tres-media title="Reproducible example · Step by step with prediction"}
 **Data.** Klastorin's project, in the “Three-point estimates” section, with the step-by-step mode and prediction mode turned on.
@@ -262,14 +262,14 @@ What do you have to believe to use these formulas?
 
 : The assumptions of three-point PERT. The last three are those of the “Assumptions” panel in the portal's “Learn more”. {#tbl-tres-supuestos}
 
-**Criticisms of the estimates.** The choice of the beta was arbitrary, though reasonable [@clark1962; as cited in @klastorin2004, p. 49]. There are doubts that anyone can estimate well the extremes of an activity they have never lived through, and that the person estimating can tell the most likely duration from the median [@klastorin2004, p. 50]; Domínguez Machuca et al. acknowledge that those responsible for the estimates do not feel confident about the extreme values, because many activities are done only a few times [@machuca1995, p. 337; @meredith2009, p. 361]. And the person estimating is not neutral. Someone who will have to do the activity and is penalized for overrunning tends to inflate the estimate [@klastorin2004, pp. 48, 53]; someone who wants to sell the project tends to fall short [@nicholas2012, p. 255]. These are two opposite biases, and no formula corrects them.
+**Criticisms of the estimates.** The choice of the beta was arbitrary, though reasonable [@clark1962; as cited in @klastorin2004, p. 49]. There are doubts that anyone can reliably estimate the extremes of an activity they have never experienced, and that the person estimating can tell the most likely duration from the median [@klastorin2004, p. 50]; Domínguez Machuca et al. acknowledge that those responsible for the estimates do not feel confident about the extreme values, because many activities are done only a few times [@machuca1995, p. 337; @meredith2009, p. 361]. And the person estimating is not neutral. Someone who will have to do the activity and is penalized for overrunning tends to inflate the estimate [@klastorin2004, pp. 48, 53]; someone who wants to sell the project tends to underestimate [@nicholas2012, p. 255]. These are two opposite biases, and no formula corrects them.
 
 ## Summary {.unnumbered #resumen}
 
 - An uncertain duration is described with three estimates: the optimistic a, the most likely m (the mode), and the pessimistic b. The curve usually has a right tail.
 - The PERT formulas are tₑ = (a + 4m + b)/6 and σ² = ((b − a)/6)². The variance is measured in squared units.
 - The mean is not the 50% point: with a right tail, most likely < median < mean.
-- PERT calculates the project with the means. The sum of the most likely durations falls short, and that of the pessimistic ones is not a plan; the critical path depends on the durations.
+- PERT calculates the project with the means. The sum of the most likely durations falls short, and the sum of the pessimistic ones is not a plan; the critical path depends on the durations.
 - The mean of a path is the sum of the means; its variance, the sum of the variances if the activities are independent. Standard deviations are never added, and it is best not to round before adding.
 - Taking only the critical path of the means gives an expected duration that is never too large and is usually too small: a near-critical, more uncertain path can end up driving the duration.
 
@@ -279,7 +279,7 @@ To follow the basic track, continue with [Chapter 8 (“The CLT and its pitfalls
 
 ## Where the formulas come from: two betas [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-tres-betas}
 
-**The beta of Malcolm et al.** The paper that introduced PERT assumes that the duration follows a beta distribution, f(t) = K (t − a)^α^ (b − t)^γ^, and that its standard deviation is one sixth of the range, (b − a)/6. From there they derive their two equations [@malcolm1959, pp. 651–652]. The one for the mean is written differently:
+**The beta of Malcolm et al.** The paper that introduced PERT assumes that the duration follows a beta distribution, f(t) = K (t − a)^α^ (b − t)^γ^, and that its standard deviation is one sixth of the range, (b − a)/6. From there the authors derive their two equations [@malcolm1959, pp. 651–652]. The one for the mean is written differently:
 
 $$
 t_e = \tfrac{1}{3}\left[\,2m + \tfrac{1}{2}\,(a + b)\right]
@@ -330,11 +330,11 @@ The classic beta is narrower and has the higher peak: it has less variance, 4, v
 
 Figure -@fig-tres-curvas puts the three curves together with the times of Klastorin's A. All three have their mode at m, but the triangular leaves a much heavier right tail, and that is why its mean goes up to 7.33 and its probability of not exceeding the PERT mean drops to 0.440.
 
-![The portal's three curves with the same three estimates, those of Klastorin's activity A (a = 2, m = 6, b = 14): the beta-PERT, the classic beta of Malcolm et al., and the triangular, with the most likely duration and the PERT mean. Below, the numbers from the comparison table in the “Three-point estimates” section. Original figure, generated with `figuras/07-tres-curvas.py`; the numbers come from the portal's core.](figuras/07-tres-curvas.svg){#fig-tres-curvas fig-alt="Three curves between 2 and 14 weeks, all with their maximum at 6. The classic beta, dashed gray, is the highest and narrowest; the beta-PERT, blue, somewhat lower; the triangular, ocher, is two straight lines that rise from 2 to 6 and fall to 14, with the right tail above the other two. A solid vertical line marks m = 6 and a dashed one the PERT mean, 6.67. Below, a table: beta-PERT, mean 6.67, variance 4.89, P(≤ m) 0.417, and P(≤ 6.67) 0.525; classic beta, 6.54, 4.00, 0.427, and 0.548; triangular, 7.33, 6.22, 0.333, and 0.440."}
+![The portal's three curves with the same three estimates, those of Klastorin's activity A (a = 2, m = 6, b = 14): the beta-PERT, the classic beta of Malcolm et al., and the triangular, with the most likely duration and the PERT mean. Below, the numbers from the comparison table in the “Three-point estimates” section. Original figure, generated with `figuras/07-tres-curvas.py`; the numbers come from the portal's core.](figuras/07-tres-curvas.svg){#fig-tres-curvas fig-alt="Three curves between 2 and 14 weeks, all with their maximum at 6. The classic beta, dashed gray, is the highest and narrowest; the beta-PERT, blue, somewhat lower; the triangular, ocher, is two straight lines that rise from 2 to 6 and fall to 14, with the right tail above the other two. A solid vertical line marks m = 6 and a dashed one the PERT mean, 6.67. Below, a table: beta-PERT, mean 6.67, variance 4.89, P(A ≤ m) 0.417, and P(A ≤ 6.67) 0.525; classic beta, 6.54, 4.00, 0.427, and 0.548; triangular, 7.33, 6.22, 0.333, and 0.440."}
 
 With the triangular means, Mecánicas takes 16 days, and the critical path is **B → F → I → J → K**; B → E → I → J → K stays at 15.33. With the beta, the critical path of the means was the other one. Choosing the curve changes the duration of the plan and can change the critical path.
 
-**Percentiles instead of extremes.** Since the extremes are hard to estimate, several authors propose asking for percentiles: for example, the duration that is exceeded only 5% of the time, instead of the pessimistic one. Then the divisor 6 no longer works. In a normal distribution, there are 3.29 standard deviations between the 5th and the 95th percentiles; @moder1968, after studying several distributions, proposed dividing by 3.2. @perry1975 and @pearson1965 gave other formulas, and @lau1998 propose asking for five or seven percentiles; with them, the estimator is also asked for the median, which is easier to estimate than the mode [all as cited in @klastorin2004, pp. 50–53, who dates Lau et al. to 1996].
+**Percentiles instead of extremes.** Since the extremes are hard to estimate, several authors propose asking for percentiles: for example, the duration that is exceeded only 5% of the time, instead of the pessimistic one. Then the divisor 6 no longer works. In a normal distribution, there are 3.29 standard deviations between the 5th and the 95th percentiles; @moder1968, after studying several distributions, proposed dividing by 3.2. @perry1975 and @pearson1965 gave other formulas, and @lau1998 proposed asking for five or seven percentiles; in that scheme, the estimator is also asked for the median, which is easier to estimate than the mode [all as cited in @klastorin2004, pp. 50–53, who dates Lau et al. to 1996].
 
 :::: {.callout-note .ejercicio #ejercicio-tres-triangular title="Exercise · With the triangular"}
 1. Calculate the triangular means of Mecánicas (Table -@tbl-tres-mecanicas). How long does the project take, and what is the critical path?
@@ -360,7 +360,7 @@ With the triangular means, Mecánicas takes 16 days, and the critical path is **
 
 **Other distributions.** The portal's “Monte Carlo and indices” section lets you choose, activity by activity, other curves besides the beta-PERT and the triangular: uniform, truncated normal, lognormal, and discrete. They are covered in Chapter [](#sec-montecarlo){.capitulo}.
 
-**The sources of the examples.** The portal and this book cite Klastorin in the original edition [-@klastorin2004]; the portal gives the figure of each example. For Hillier and Lieberman, the portal cites the 2015 edition (Tables 22.4 and 22.6) and this book the 2001 edition, whose Table 10.4 [-@hillier2001, p. 488] has the same data as the portal's “Reliable Construction Co.” example.
+**The sources of the examples.** The portal and this book cite Klastorin in the original edition [-@klastorin2004]; the portal gives Klastorin's figure number for each example. For Hillier and Lieberman, the portal cites the 2015 edition (Tables 22.4 and 22.6) and this book the 2001 edition, whose Table 10.4 [-@hillier2001, p. 488] has the same data as the portal's “Reliable Construction Co.” example.
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Three-point estimates (M5)**, in the Uncertain durations tab: the beta-PERT and triangular curves of each activity, with the classic beta overlaid if you want it; the table that compares the mean and variance of each curve; the step-by-step mode with prediction, which recognizes the common mistakes; and the network with the means and its critical path.

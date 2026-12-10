@@ -7,13 +7,13 @@ By the end of the basic track of this chapter, you will be able to:
 
 - take a project from start to finish with everything covered in Chapters [](#sec-enunciado){.capitulo} to [](#sec-montecarlo){.capitulo};
 - deduce the precedences from a statement that does not state them, and declare the assumptions you make;
-- go from the deterministic network to three estimates, and from the normal to simulation, explaining why the answers change;
+- go from the deterministic network to three estimates, and from the normal distribution to simulation, explaining why the answers change;
 - sum up the analysis in a report that answers management: what deadline to commit to, what to monitor, and where to act.
 :::
 
 Electrona, S.A. manufactures electronic products and is considering making a new one, XYZ, with the equipment it already has. The portal's statement describes the eleven stages of the process and asks which activities determine the minimum manufacturing time and what it is. This chapter adds the question that a planner actually gets: **a customer wants the first batch in 19 days; can we sign?**
 
-Answering it properly takes everything covered so far, in the same order as the table of questions in Chapter [](#sec-redes){.capitulo} (Section -@sec-redes-preguntas). Each section of this chapter is an earlier chapter applied to Electrona; the last one brings the answers together in a report. In the language of the PMI guide, what results from this is a **schedule** and, once whoever has to approve it does so, its **baseline**: the approved version of the schedule, which serves as a reference to compare with what actually happens [@pmi2025, guide, p. 47].
+Answering it properly takes everything covered so far, in the same order as the table of questions in Chapter [](#sec-redes){.capitulo} (Section -@sec-redes-preguntas). Each section of this chapter is an earlier chapter applied to Electrona; the last one brings the answers together in a report. In the language of the PMI guide, the result is a **schedule** and, once whoever has to approve it does so, its **baseline**: the approved version of the schedule, which serves as a reference to compare with what actually happens [@pmi2025, guide, p. 47].
 
 The results are not simply given: before each one, the text asks for a prediction. It is worth actually making it, with pencil and paper.
 
@@ -51,7 +51,7 @@ No sentence says what waits for what. Each precedence has to be deduced from wha
 
 : The precedence table of Electrona. {#tbl-caso-tabla}
 
-The checks from Chapter [](#sec-enunciado){.capitulo} are clean: there are no cycles or redundant precedences; A, B, and C are the start activities, and K the end activity.
+The checks from Chapter [](#sec-enunciado){.capitulo} find nothing: there are no cycles or redundant precedences; A, B, and C are the start activities, and K the end activity.
 
 **An assumption that has to be written down.** “The machinery that makes components X, Y, and Z” is a shared resource, and sharing a resource is not a precedence (Chapter [](#sec-enunciado){.capitulo}). But if it were a single machine, D, E, and F could not be done at the same time, and everything that follows would be false. **This chapter assumes that there is one production line for each component.** A good plan writes down its assumptions; what happens when they do not hold is the subject of Chapter [](#sec-recursos){.capitulo}, on resources (Exercise [](#ejercicio-recursos-electrona)).
 
@@ -85,7 +85,7 @@ Nothing. B → G is already implied by B → F and F → G: X cannot be carried 
 
 ![The AON network of Electrona, with Start and End, as drawn by the portal's workshop (step 8). Each box shows the duration on top; the other fields are filled in when the dates are calculated. Portal screenshot, generated with `figuras/10-capturas.cjs`.](figuras/10-roy.png){#fig-caso-roy fig-alt="AON network of Electrona. Arrows go from the Start node to A, B, and C. A goes to F and D; B goes to F, D, and E; C goes to E. F goes to G; D and E go to H; H goes to I; G and I go to J; J goes to K and K to End. Each box shows its duration: A 3, B 1, C 2, D 7, E 5, F 6, G 1, H 2, I 1, J 3, K 1."}
 
-**The activity-on-arrow network.** Before drawing it, the question from Chapter [](#sec-pert){.capitulo}: how many dummies will be needed? With the set rules, you look at the successor table. Those of A are {D, F}; those of B, {D, E, F}; those of C, {E}. There are activities with the same successors (D and E, {H}; G and I, {J}), but in neither pair are the predecessors also the same, so the equal rule adds no dummies. But the successors of A and those of C are **contained** in those of B: B ends at an event of its own, event 2, which two dummies leave, one to the event where D and F start (f1, from 2 to 3) and another to the event where E starts (f2, from 2 to 4). f1 says that D and F also wait for B; f2, that E waits for B. Both are dependency dummies; there is no uniqueness dummy.
+**The activity-on-arrow network.** Before drawing it, the question from Chapter [](#sec-pert){.capitulo}: how many dummies will be needed? With the set rules, you look at the successor table. Those of A are {D, F}; those of B, {D, E, F}; those of C, {E}. There are activities with the same successors (D and E, {H}; G and I, {J}), but in neither pair are the predecessors also the same, so the equal rule adds no dummies. But the successors of A and those of C are **contained** in those of B: B ends at an event of its own, event 2, from which two dummies leave: one to the event where D and F start (f1, from 2 to 3) and another to the event where E starts (f2, from 2 to 4). f1 says that D and F also wait for B; f2, that E waits for B. Both are dependency dummies; there is no uniqueness dummy.
 
 The result is 2 dummies and 10 events (Figure -@fig-caso-pert). It cannot be done with fewer: the portal's comparator confirms it, and all its methods, from progressive drawing to the exact minimum, give the same network. Electrona is easy for all of them; Mecánicas, with three dummies, was less so.
 
@@ -134,7 +134,7 @@ The forward and backward passes of Chapter [](#sec-tiempos){.capitulo} give a du
 
 In the AOA network, the event times (earliest and latest) are: 1 (0, 0), 2 (1, 3), 3 (3, 3), 4 (2, 5), 5 (10, 10), 6 (9, 12), 7 (12, 12), 8 (13, 13), 9 (16, 16), and 10 (17, 17).
 
-**How to read the floats.** The setup (B) has 2 days of total float and 1 of free float. If it is delayed 1 day, it delays no one. If it is delayed 2, it finishes at 3: D and F still start at 3, because they also wait for A, but E starts a day late; the project does not. With a 3-day delay, the project is delayed. The branches C → E and F → G have 3 days of float each, and the float is “stored” at the end of each branch, in E and in G (Chapter [](#sec-holguras){.capitulo}): C and F have a free float of 0, because using it up delays their successor, though not the project.
+**How to read the floats.** The setup (B) has 2 days of total float and 1 of free float. If it is delayed 1 day, it delays no one. If it is delayed 2, it finishes at 3: D and F still start at 3, because they also wait for A, but E starts a day late; the project is not delayed. With a 3-day delay, the project is delayed. The branches C → E and F → G have 3 days of float each, and the float is “stored” at the end of each branch, in E and in G (Chapter [](#sec-holguras){.capitulo}): C and F have a free float of 0, because using it up delays their successor, though not the project.
 
 The six paths, from longest to shortest, are A D H I J K (17 days), B D H I J K (15), A F G J K (14), C E H I J K (14), B E H I J K (13), and B F G J K (12). The second and third are 2 and 3 days short of the critical one. With fixed durations, that looks like a lot of margin. With uncertain durations, not so much.
 
@@ -170,12 +170,12 @@ The six paths, from longest to shortest, are A D H I J K (17 days), B D H I J K 
 
 ## Three estimates [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-caso-tres}
 
-The durations in the statement came from “several manufacturing trials”. They are the most likely ones, but nobody guarantees that they will be repeated. The production manager also gives an optimistic and a pessimistic duration for each stage (Table -@tbl-caso-tres):
+The durations in the statement came from “several manufacturing trials.” They are the most likely ones, but nobody guarantees that they will be repeated. The production manager also gives an optimistic and a pessimistic duration for each stage (Table -@tbl-caso-tres):
 
 - The materials depend on the suppliers: they can arrive somewhat earlier, and quite a bit later.
 - **X is a newly designed component**; Y and Z are adapted from products that Electrona already makes. That is why making X is the most uncertain stage: if the run goes wrong, it has to be repeated, and in the worst case, twice (b = 18 days).
 - Carrying (G and I) and packaging (K) are routine: they always take the same time.
-- The setup and the first assembly cannot go much better than planned, but they can go somewhat worse: a = m.
+- The setup and the first assembly cannot go any better than planned, but they can go somewhat worse: a = m.
 
 | | A | B | C | D | E | F | G | H | I | J | K |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -187,7 +187,7 @@ The durations in the statement came from “several manufacturing trials”. The
 
 : The three estimates of Electrona, in days, with the mean tₑ = (a + 4m + b)/6 and the variance σ² = ((b − a)/6)² from Chapter [](#sec-tres){.capitulo}. {#tbl-caso-tres}
 
-All the means of the uncertain activities are higher than m, because their curves are skewed to the right (Chapter [](#sec-tres){.capitulo}). F is the one that rises most: from 6 to 7.83 days, with a variance ten times larger than that of any other.
+All the means of the uncertain activities are higher than m, because their curves are skewed to the right (Chapter [](#sec-tres){.capitulo}). F is the one that rises most: from 6 to 7.83 days, with a variance more than ten times that of any other.
 
 With the means, is A → D → H → I → J → K still critical? Yes: it takes 3.33 + 7.17 + 2.17 + 1 + 3.17 + 1 = **17.83 days**, with a variance of 0.444 + 0.25 + 0.028 + 0 + 0.25 + 0 = **0.972** (σ ≈ 0.99). But A → F → G → J → K has risen from 14 to 16.33 days, and its variance is 5.39, more than five times that of the critical path. That path is the protagonist of the next two sections.
 
@@ -215,7 +215,7 @@ tₑ = (5 + 4 · 6 + 18)/6 = 47/6 ≈ 7.83 days; σ² = ((18 − 5)/6)² = (13/6
 </details>
 ::::
 
-## Can we promise 19 days? The normal [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-caso-normal}
+## Can we promise 19 days? The normal approximation [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-caso-normal}
 
 The PERT calculation of Chapter [](#sec-tcl){.capitulo} takes the critical path of the means and assumes that its duration is normal:
 
@@ -225,7 +225,7 @@ $$
 
 This is the value from the normal table; the portal, which does not round z, gives 0.882. According to this calculation, signing for 19 days means accepting a risk of a little over 10%. And the deadline with a 90% probability would be 17.833 + 1.28 · 0.986 = 19.10 days. (μ = 107/6 is written with three decimals: with 17.83, z would be 1.19.)
 
-**The pitfall.** The path A → F → G → J → K, on its own, meets the 19 days with a probability of 0.875: almost the same as the critical one. The normal of the critical path does not see it, because its means add up to less, even though its variance is five times larger. But the project needs **both** to be met: if each one is met about 88 times out of 100, the project cannot reach 88. This is the merging of paths from Chapter [](#sec-tcl){.capitulo}.
+**The pitfall.** The path A → F → G → J → K, on its own, meets the 19 days with a probability of 0.875: almost the same as the critical one. The normal of the critical path does not see it, because that path's means add up to less, even though its variance is more than five times larger. But the project needs **both** to be met: if each one is met about 88 times out of 100, the project cannot reach 88. This is the merging of paths from Chapter [](#sec-tcl){.capitulo}.
 
 How far does it drop? Chapter [](#sec-tcl){.capitulo} gives two bounds. From above, the smallest of the path probabilities: 0.875. From below, the product of the probabilities of all the paths, 0.882 · 0.875 · 0.981 · … = 0.756, which would be the answer if the paths were independent; since they share A, J, and K, it is a lower bound. Both bounds belong to the **PERT normal**: they hold for a model in which each activity is normal, with the means and variances of Table -@tbl-caso-tres. With that model, the probability is between 0.756 and 0.875, and to know where, you have to simulate.
 
@@ -260,7 +260,7 @@ How far does it drop? Chapter [](#sec-tcl){.capitulo} gives two bounds. From abo
 
 Before looking: should the probability of meeting 19 days given by the simulation with the beta-PERT fall between the two bounds of the previous section, 0.756 and 0.875? Why?
 
-The simulation of Chapter [](#sec-montecarlo){.capitulo}, with the beta-PERT in all the activities, 10,000 replications, and seed 2026, gives a mean duration of **18.18 days** (± 0.03), versus the 17.83 of PERT, with a standard deviation of 1.35 and replications between 14.80 and 26.58 days. And **P(T ≤ 19) = 0.771** (± 0.008), versus 0.882 with the normal: closer to the lower bound than to the upper one (Figure -@fig-caso-duracion).
+The simulation of Chapter [](#sec-montecarlo){.capitulo}, with the beta-PERT in all the activities, 10,000 replications, and seed 2026, gives a mean duration of **18.18 days** (±0.03), versus the 17.83 of PERT, with a standard deviation of 1.35 and replications between 14.80 and 26.58 days. And **P(T ≤ 19) = 0.771** (±0.008), versus 0.882 with the normal: closer to the lower bound than to the upper one (Figure -@fig-caso-duracion).
 
 But 0.771 comes from a different model, and the bounds do not hold for it. To separate what is due to the merging of paths from what is due to the curve, it helps to put each number next to its model (19-day deadline; in the simulations, seed 2026):
 
@@ -273,13 +273,13 @@ But 0.771 comes from a different model, and the bounds do not hold for it. To se
 
 : P(T ≤ 19) in Electrona by model. {#tbl-caso-modelos}
 
-The simulation with normals gives 0.782, within the bounds: the drop from 0.882 is the merging (truncation at 0 hardly matters here). From 0.782 to 0.771, the beta-PERT; but that step, 0.011, is the size of the sampling error of each estimate, ± 0.008. With 100,000 replications and the same seed, the error drops to ± 0.003 and the split is clearer: 0.787 with normals and 0.764 with the beta-PERT, so the curve takes away 0.023. It is the same split that Chapter [](#sec-tcl){.capitulo} made with Mecánicas.
+The simulation with normals gives 0.782, within the bounds: the drop from 0.882 is the merging (truncation at 0 hardly matters here). From 0.782 to 0.771, the beta-PERT; but that step, 0.011, is the size of the sampling error of each estimate, ±0.008. With 100,000 replications and the same seed, the error drops to ±0.003 and the split is clearer: 0.787 with normals and 0.764 with the beta-PERT, so the curve takes away 0.023. It is the same split that Chapter [](#sec-tcl){.capitulo} made with Mecánicas.
 
 ![Electrona with three-point estimates in the portal's “Monte Carlo and indices” section: histogram of the 10,000 replications with the normal of the critical path of the means, cumulative distribution function with the percentiles, and results table, with the 19-day deadline and the 90th percentile. Portal screenshot, generated with `figuras/10-capturas.cjs`.](figuras/10-duracion.png){#fig-caso-duracion fig-alt="On the left, histogram of the simulated duration, between 14 and 27 days, with the normal curve of mean 17.83 superimposed: the histogram is shifted to the right and has a long tail. A vertical line marks the 19-day deadline. On the right, at the top, the simulated and the normal cumulative distribution functions, with P50, P80, and P90 marked; below, the table: mean 18.18 versus 17.83; standard deviation 1.35 versus 0.99; P(duration ≤ 19) 0.771 versus 0.882; P50 18.04 versus 17.83; P80 19.15 versus 18.66; P90 19.87 versus 19.10."}
 
 **What deadline is met 90% of the time.** The percentiles of the simulation are P50 = 18.04, P80 = 19.15, **P90 = 19.87**, and P95 = 20.62 days; the normal gave 17.83, 18.66, 19.10, and 19.46. To promise with a 90% probability, you need **20 days**: P(T ≤ 20) = 0.911. The PERT mean, 17.83, is met only 43% of the time, and the deterministic duration, 17 days, 18%.
 
-**Where the time is lost.** By the same argument as in Chapter [](#sec-montecarlo){.capitulo}, the delay appears where paths join. At J, which waits for X (through G) and for YZ (through I), the mean start in the simulation is 14.02, versus 13.67 in the network of the means. At H, which waits for Y and Z, there is no noticeable difference: the two almost always arrive at the same time as in the network of the means, because the Z branch has time to spare. Almost all of the project's mean delay (0.35 days) appears at J, just as at I with Mecánicas.
+**Where the time is lost.** By the same argument as in Chapter [](#sec-montecarlo){.capitulo}, the delay appears where paths join. At J, which waits for X (through G) and for YZ (through I), the mean start in the simulation is 14.02, versus 13.67 in the network of the means. At H, which waits for Y and Z, there is no noticeable difference: H almost always starts when it does in the network of the means, because the Z branch has time to spare. Almost all of the project's mean delay (0.35 days) appears at J, just as at I with Mecánicas.
 
 **Criticality and cruciality** (Figure -@fig-caso-indices). J and K are always critical; A, 98.5% of the time; H and I, 78%; D, 76%. **F and G, only 22%**: the path A → F → G → J → K is the critical one in one replication out of five, and the others almost never are. Cruciality tells a different story. **F (0.53) and A (0.52) are almost tied** at the top, ahead of J (0.41) and D (0.31). F is rarely critical, but when it is, it lengthens the project a lot, because of its long tail: it moves the project duration as much as A does. K, always critical, has a cruciality of 0, because it always takes 1 day (Chapter [](#sec-montecarlo){.capitulo}).
 
@@ -311,14 +311,14 @@ With the Electrona indices:
 <details>
 <summary>**Show the solution**</summary>
 
-1. The ones with the highest criticality: J and K, always critical, and A. Shortening any of the three by 0.1 days lowers the mean by about 0.1 days; D, by 0.076; F, by only 0.022 (they are roughly the criticality times 0.1, as in Chapter [](#sec-montecarlo){.capitulo}). Whether they can be shortened, and at what cost, is another matter: Chapter [](#sec-coste){.capitulo}.
+1. The ones with the highest criticality: J and K, always critical, and A. Shortening any of the three by 0.1 days lowers the mean by about 0.1 days; D, by 0.076; F, by only 0.022 (each is roughly the criticality times 0.1, as in Chapter [](#sec-montecarlo){.capitulo}). Whether they can be shortened, and at what cost, is another matter: Chapter [](#sec-coste){.capitulo}.
 2. F, even though A has almost the same cruciality. F's uncertainty is the one that can be reduced: it is a new design, and a pilot run shortens its tail. If with that pilot run F became (5, 6, 12), P(T ≤ 19) would rise from 0.77 to 0.86; if A always took its mean, only to 0.82.
 </details>
 ::::
 
 ## The report for management [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-caso-informe}
 
-What you hand to management is not a network, or a histogram: it is an answer, with its reasons and its assumptions. For Electrona, it fits on one page.
+What you hand to management is not a network or a histogram: it is an answer, with its reasons and its assumptions. For Electrona, it fits on one page.
 
 **Before reading it, write your own.** With what you have seen in this chapter, write in five lines what deadline you would recommend to management, with what probability, what you would monitor, and under what assumptions. Then compare it with this one: the difference between knowing how to calculate and knowing how to advise lies in those lines.
 
@@ -336,17 +336,17 @@ What you hand to management is not a network, or a histogram: it is an answer, w
 **Monitoring.** Recalculate with the actual durations as the stages finish, and compare with the baseline.
 :::
 
-The report opens with the recommendation and keeps the references out of the text for management. For the reader of this book: the contingency reserve is the PMI's term for the time for known risks included in the schedule baseline [@pmi2025, guide, p. 60]; resource constraints are the subject of Chapter [](#sec-recursos){.capitulo}; and common causes of delay on parallel paths, of Section -@sec-tcl-maximo.
+The report opens with the recommendation and keeps the references out of the text for management. For the reader of this book: the contingency reserve is the PMI's term for the time for known risks included in the schedule baseline [@pmi2025, guide, p. 60]; resource constraints are the subject of Chapter [](#sec-recursos){.capitulo}; and common causes of delay on parallel paths are covered in Section -@sec-tcl-maximo.
 
 The report answers, for Electrona, all the questions in the table of Chapter [](#sec-redes){.capitulo}:
 
 | Question | Answer for Electrona | Section |
 |:--|:--|:-:|
-| How do you get from an assignment to a network? | By deducing the precedences from what each stage does; 2 dummies in the AOA network | -@sec-caso-tabla, -@sec-caso-redes |
+| How do you get from a description of the job to a network? | By deducing the precedences from what each stage does; 2 dummies in the AOA network | -@sec-caso-tabla, -@sec-caso-redes |
 | When does the project finish? | In 17 days with the most likely durations | -@sec-caso-fechas |
 | Which activities cannot be delayed, and how much margin do the others have? | A, D, H, I, J, and K; B has 2 days, and C, E, F, and G, 3 | -@sec-caso-fechas |
 | What if durations are uncertain? | 19 days is met with probability 0.77, not 0.88; for 90%, 20 days | -@sec-caso-tres to -@sec-caso-simulacion |
-| What if precedences have lags, shortening can be paid for, or resources are limited? | Chapters [](#sec-desfases){.capitulo} to [](#sec-recursos){.capitulo} | — |
+| What if precedences have lags, you can pay to shorten activities, or resources are limited? | Chapters [](#sec-desfases){.capitulo} to [](#sec-recursos){.capitulo} | — |
 
 : The questions of Chapter [](#sec-redes){.capitulo}, answered for Electrona. {#tbl-caso-preguntas}
 
@@ -449,7 +449,7 @@ No: with Spearman, A (0.55) moves ahead of J (0.44), D (0.36), and F (0.34).
 **Writing your own case.** Electrona comes with the portal, but instructors can prepare their own statement in “From statement to table”, with its solution, share it with a link, and take the table through the rest of the tabs. This is explained in Chapter [](#sec-taller-enunciado){.capitulo}.
 
 ::: {.callout-note .mas-portal title="More in the portal"}
-- **The printable exam** (`examen.html`): a complete exam with a seed, with the statement, the solution, and the marking guide, and several forms at once. You choose the parts (from the table to Monte Carlo, plus the detective, the minimum number of dummies, and the discrete distributions or the replications by hand), and the items within each one. It is explained in the second part, with the Moodle question banks.
+- **The printable exam** (`examen.html`): a complete exam with a seed, with the statement, the solution, and the marking guide, and several forms at once. You choose the parts (from the table to Monte Carlo, plus the detective, the minimum number of dummies, and the discrete distributions or the replications by hand), and the items within each one. It is explained in Part II, with the Moodle question banks.
 - **Everything is saved in the URL:** the workshop and “Uncertain durations” save the table in the link, so a case is shared with a link. In M7 you can download the project as JSON and the Python code of the simulation.
 - **Random statement,** in “From statement to table”: other statements to practice the first step, in four contexts and three levels.
 :::

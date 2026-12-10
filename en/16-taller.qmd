@@ -10,7 +10,7 @@ The first part of the book works with the networks that come with the portal: Me
 
 > The school is organizing an open day. The first thing is to define the program (A, 2 days). With the program defined, they have to book the hall (B, 1 day) and design the poster (C, 3 days). They send the invitations to the high schools (D, 2 days) when the poster is ready and the hall is booked. As soon as the program is known, the labs prepare the demonstrations (E, 4 days). The poster and the demonstrations are prepared by different people, so they can go on at the same time. They hold the open day (F, 1 day) once the invitations have been sent and the demonstrations are ready. Of course, it cannot be held without a program.
 
-Its cleaned table has six activities: B, C, and E follow A; D follows B and C; F follows D and E. The project takes 8 days, and the critical path is A C D F. A E F is 1 day short of it, and A B D F is 2 days short.
+Its cleaned table has six activities: B, C, and E follow A; D follows B and C; F follows D and E. The project takes 8 days, and the critical path is A → C → D → F. A → E → F is 1 day short of it, and A → B → D → F is 2 days short.
 
 ## The workshop {#sec-taller-taller}
 
@@ -21,7 +21,7 @@ The workshop is the tab for typing in any table and solving it with the same too
 3. Type one row per activity, each piece of data in its cell: identifier, name, duration, and precedences. The precedences are separated with spaces or commas. “+ Add activity” adds a row.
 4. Or paste the table from a spreadsheet: open **More options: paste, MS Project, and ProjectLibre**, click **Paste from a spreadsheet**, paste the rows with their four columns (activity, name, duration, and precedences, separated by tabs, as they come out of the spreadsheet, or by “;”), and click **Add**. The rows are added at the end of the table: to start from scratch, click **Clear** first.
 5. Read the validation, on the right. **Errors** prevent the calculation: a cycle, a precedence that is not an activity in the table, a repeated or invalid identifier, a duration that is negative or not a number. **Warnings** do not: a redundant precedence is flagged as redundant, but it does not change the results (Chapter [](#sec-enunciado-validar){.capitulo}).
-6. With “The table is correct,” the buttons take the table to **Step by step** (the guided tour of Chapters [](#sec-roy){.capitulo} to [](#sec-holguras){.capitulo}, with the same steps and prediction mode), **Results**, **Compare methods**, and **Dummy challenge** (Chapter [](#sec-pert-comprobar){.capitulo}). Below are the AON and the AOA network, the matrix, the **AON challenge**, and “Export”.
+6. Once the validation says “The table is correct,” the buttons take the table to **Step by step** (the guided tour of Chapters [](#sec-roy){.capitulo} to [](#sec-holguras){.capitulo}, with the same steps and prediction mode), **Results**, **Compare methods**, and **Dummy challenge** (Chapter [](#sec-pert-comprobar){.capitulo}). Below are the AON and the AOA network, the matrix, the **AON challenge**, and “Export”.
 
 ![The open day in the workshop, with the predecessors typed by hand and the successors computed; on the right, the validation: “The table is correct: 6 activities, duration 8.” Portal screenshot, generated with `figuras/16-capturas.cjs`.](figuras/16-taller.png){#fig-taller-tabla fig-alt="Workshop tab. At the top, Load an example, Clear, Practice from a statement (M0), and Random table with its level; below, collapsed, More options: paste, MS Project, and ProjectLibre. A six-row table with Activity, Name, Duration, Predecessors, and computed Successors: A Define the program 2, no predecessors, successors B, C, E; B Book the hall 1, A; C Design the poster 3, A; D Send the invitations 2, B C; E Prepare the demonstrations 4, A; F Hold the open day 1, D E. On the right, in green, The table is correct: 6 activities, duration 8, with the buttons Step by step, Results, Compare methods, and Dummy challenge."}
 
@@ -41,9 +41,9 @@ There are a few limits, each with its own message:
 
 - at most **30 activities**;
 - identifiers of **1 to 4 letters or digits**; INI, FIN, START, END, and PRIN are reserved for the start and end nodes;
-- a table **without any duration** can be built, but not calculated: “Its activity-on-arrow network can be built; to compute times, enter every duration.” The step-by-step construction, the comparison, and the challenges still work.
+- a table **without any duration** can be drawn as a network, but not calculated: “Its activity-on-arrow network can be built; to compute times, enter every duration.” The step-by-step construction, the comparison, and the challenges still work.
 
-Two more shortcuts. **Load an example** loads any of the portal's tables, and **Random table** loads a new table of the chosen level, like those in “Exercises”. After a random table, the browser's “Back” brings back the one you had before. After **Load an example** or **Clear**, it does not: the previous table is lost, so it is worth copying its link first.
+Two more shortcuts. **Load an example** loads any of the portal's tables, and **Random table** loads a new table of the chosen level, like those in “Exercises”. After a random table, the browser's Back button restores the one you had before. After **Load an example** or **Clear**, it does not: the previous table is lost, so it is worth copying its link first.
 
 ## One table, several tabs {#sec-taller-pestanas}
 
@@ -63,7 +63,7 @@ Time–cost and Resources only accept whole-number durations: a table with decim
 ::: {.callout-note .en-app title="In the portal · Uncertain durations, “Start from the workshop”"}
 [Open: the open day in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}
 
-With the open day in the workshop, go to **Uncertain durations** and click **Start from the workshop**. The tab warns: “Your own table with the workshop structure and a = m = b = the duration. The workshop does not change.” Give E estimates of 3, 4, and 11 days: the means of A C D F and of A E F tie at 8 days. Which one does M6 take as the critical path, and why? (Chapter [](#sec-tcl-plazo){.capitulo}).
+With the open day in the workshop, go to **Uncertain durations** and click **Start from the workshop**. The tab warns: “Your own table with the workshop structure and a = m = b = the duration. The workshop does not change.” Give E estimates of 3, 4, and 11 days: the means of A C D F and of A E F tie at 8 days. Which one does M6 take as the critical path, and why (Chapter [](#sec-tcl-plazo){.capitulo})?
 
 <details>
 <summary>**Show the answer**</summary>
@@ -82,7 +82,7 @@ Chapter [](#sec-enunciado-leer){.capitulo} shows how to turn a statement into a 
 
 1. In **From statement to table**, click **Prepare a statement**.
 2. Paste the text (up to 3,000 characters), choose the **Language of the text**, and click **Use this text**.
-3. Underline, as in “Practice”, the activities with their letter, the durations, the dependency phrases with the precedences they give, and the phrases that give none. What you underline is the solution of the underlining.
+3. Underline, as in “Practice”, the activities with their letter, the durations, the dependency phrases with the precedences they give, and the phrases that give none. What you underline becomes the answer key for the underlining task.
 4. Type the **Reference table (the solution)**, as a list or as a matrix. It should be the cleaned table, with no redundancies.
 5. Under **Share**, copy the two links: **Copy link for students**, with the text not underlined and the table empty, and **Copy link with the solution**, to present it afterward.
 
@@ -95,7 +95,7 @@ The portal checks that the underlining and the table say the same thing. Some th
 | A redundant precedence in the table (for example, A also before F) | It warns: “A → F is redundant (A → E → F): this is a warning, the exercise can be shared anyway” |
 | A precedence in the table that does not come from any underlined phrase | It warns: it counts for grading, but it does not appear in the step-by-step tour |
 | A cycle or an error in the table | It does not allow sharing |
-| An underline that names an activity that is not in the table, that gives a different duration, or a precedence that the table does not have, not even through a path | It does not allow sharing, and it says which underline it is |
+| An underline that names an activity that is not in the table, that gives a different duration, or that gives a precedence that the table does not have, not even through a path | It does not allow sharing, and it says which underline it is |
 | A table cell that is too long | It does not allow sharing |
 | No reference table | It allows sharing, but the exercise will have no grading, no step-by-step tour, and no link with the solution |
 | A link of more than 8,000 characters | It does not allow sharing: the text or the names have to be shortened |
@@ -108,7 +108,7 @@ The open day has two phrases designed for class. “The poster and the demonstra
 [Open: preparing the open day statement](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpuEUDKhoMogOZjNBvN5sEBpOYgN5yM5hNxpPRpNxnEEaixwgogMhhPIuEEJhZmNJyOZ0EB0NEekEUmZvkxllxuhc0hZwORvM5yMJtEAoIIsEAyk0oOYplRXNM0mcKEFColGpBknkeMpkplAPIgNBhO0_nRiiBrq8Ls5siQoIVMGNPPIpkJuMk7OZpM5ut9ZN8xMpypJDpgzvFRlUsspzgt9oETNx2qphOhpN5uip0nWVmpnNEMh0QNkVFBEplOk55qIgO8KwWVOGFOmHicVORlMJkssaylYuMSnFsN5rsMqIMVOcQwRhz9YrVFo-7EBrNxvO5usdYNhhMUVoRlOBh3uDrxtzsxo2b9tJItMGmNqUr6m43XC9Rl9meHR72cZ5IXpeV529X0YllGQaRmGZh0FTJJBvHAbBlUxz1vWUY0iGdOmdSFMmVHNR0_GkbRlY9CllQ8bHDQuFUla9SRGXZeF6Z0Y0_VhHmYHRmoDRVZ1pCAYhlSVkhuTJ_GVet7YBkF8XoQtvW_SkIBPGYIBjG8dUwhhE0yh0bnbTKR1mGWL2yVVDx1kxWVDdYbQuQcIkHG4dVyCyeZ7FsWwiEGdgynadhEV9PmDdVXAiF0LKAEKdgxnagkDEJbWDcWjaPCIQ52DOlKGGVf2Bop-hypugBEoOdhCCCnkDFNk2Dj5mXwZ6qQiEWdg0qFAxQb2CI8QuT4AgJ7a5EakqGCCu0DEhEYwSOM0oo2jgieUZKSDILQxDQOhhDpSwxDa3Q3DoZLiDoMgsDEOAtDIMQ6HAOr1EEPBCCu92KDINbwue4V1DIOQtDMMLoDoQg6QIM7cDO37hYoM7lDO57pEMOgzCwM8EDQNbgDprA0DcLQ0DjCBEusLA0wQNcnvS9RDDwRArELMwsDXBA2x_MLiDx8w2u8N8HuF8w3twNwzwgRQ6DQLA3DQLQ5DIOneDnUQ5wAOo2DnBAxDDB7pEbC7tDAMbdDG8s9EQPBGCsRdtu0Mbc3PB89veyhdQA&mm=prepare&nota=en){.abrir target="_blank"}
 [Open: the link for students](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=own&own=LYxFgiMpuEUDKhoMogOZjNBvN5sEBpOYgN5yM5hNxpPRpNxnEEaixwgogMhhPIuEEJhZmNJyOZ0EB0NEekEUmZvkxllxuhc0hZwORvM5yMJtEAoIIsEAyk0oOYplRXNM0mcKEFColGpBknkeMpkplAPIgNBhO0_nRiiBrq8Ls5siQoIVMGNPPIpkJuMk7OZpM5ut9ZN8xMpypJDpgzvFRlUsspzgt9oETNx2qphOhpN5uip0nWVmpnNEMh0QNkVFBEplOk55qIgO8KwWVOGFOmHicVORlMJkssaylYuMSnFsN5rsMqIMVOcQwRhz9YrVFo-7EBrNxvO5usdYNhhMUVoRlOBh3uDrxtzsxo2b9tJItMGmNqUr6m43XC9Rl9meHR72cZ5IXpeV529X0YllGQaRmGZh0FTJJBvHAbBlUxz1vWUY0iGdOmdSFMmVHNR0_GkbRlY9CllQ8bHDQuFUla9SRGXZeF6Z0Y0_VhHmYHRmoDRVZ1pCAYhlSVkhuTJ_GVet7YBkF8XoQtvW_SkIBPGYIBjG8dUwhhE0yh0bnbTKR1mGWL2yVVDx1kxWVDdYbQuQcIgxDILQxDQOhhDpSwxDaeg3DoZJ_DoMgsDEOAtDIMQ6HAOqSEEPBCCulGKDINaNoSfl1DIOQtDMMKFDoQg6QIM55DOfJ-YoM6CDOhKGEMOgzCwM6hDQNZ9DprA0DcLQ0DipREogLA0qENbEpGkhDDwRArEK0AsDWoQ2ryzZ_Dx8w2owN6kn58w3nkNwzqURQ6DQLA3DQLQ5DIOneDm7g5p0Oo2DmoQxDCpKGEaqKKDAMZ6DGj7aEQPBGCsRcKoqeJ6DKpLapQRp2eUZEHFsWwiEGdgynadhEV9PmDdVXAiF0LMcEKdgxnbHkDEJbWDcXKcrCIQ52DPMMiGVf2ByZ-hyzfHBEx-dhCCDOkDFNk2Dj5mXwZ7RQiEWdg0z1AxQb2CI8QuT4AgJ7dVxZA8vQMRAg1dAxIRGMEjjNKMpyobh1XJA8YQfdlyF1AA&nota=en){.abrir target="_blank"}
 
-The first button opens the statement as it was prepared, with the underlines and the table. The second, what the students receive: solve it, type A also in the predecessors of F, and click **Check**. Then try **Step by step**, which goes through the underlined phrases.
+The first button opens the statement as it was prepared, with the underlines and the table. The second opens what the students receive: solve it, type A also in the predecessors of F, and click **Check**. Then try **Step by step**, which goes through the underlined phrases.
 :::
 
 If you do not need a text of your own, there are two alternatives. **Random statement**, in the statement selector, writes a new one from a generated table, with four contexts and three levels (Chapter [](#sec-enunciado-ampliaciones){.capitulo}). And in “Exercises”, **Give the project as a statement** gives the text instead of the table.
@@ -120,9 +120,9 @@ If you do not need a text of your own, there are two alternatives. **Random stat
 
 ## Sharing by link {#sec-taller-enlace}
 
-The workshop reminds you of this next to the validation: “The link in the address bar always holds your table: reload or share it.” To share a table, just copy the URL and paste it in the LMS or in an email (Section [-@sec-portal-enlace]).
+The workshop itself says how, next to the validation: “The link in the address bar always holds your table: reload or share it.” To share a table, just copy the URL and paste it in the LMS or in an email (Section [-@sec-portal-enlace]).
 
-The link has a maximum size, and so does each field of the table (the limits are in Appendix -@sec-direcciones); whatever goes beyond them is cut off, without warning, when reloading or sharing. A table of 30 activities fits if the names are short; with 30 long names, it no longer does.
+The link has a maximum size, and so does each field of the table (the limits are in Appendix -@sec-direcciones); whatever goes beyond a field's limit is cut off, without warning, when reloading or sharing; when the whole link is too long, the portal does warn (see below). A table of 30 activities fits if the names are short; with 30 long names, it no longer does.
 
 ::: {.callout-caution .ojo title="Watch out"}
 - If the table no longer fits, the portal warns that **the page address does not keep your latest changes**. A link copied then is out of date: shorten the names or remove rows before sharing it.
@@ -145,13 +145,13 @@ The workshop, “Lags”, and “Resources” exchange projects with Microsoft P
 ::: {.callout-note .en-app title="In the portal · Workshop, “A round trip in XML”"}
 [Open: the open day in the workshop](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C2%2C%2CDefine%2520the%2520program%3BB%2C1%2CA%2CBook%2520the%2520hall%3BC%2C3%2CA%2CDesign%2520the%2520poster%3BD%2C2%2CB%2520C%2CSend%2520the%2520invitations%3BE%2C4%2CA%2CPrepare%2520the%2520demonstrations%3BF%2C1%2CD%2520E%2CHold%2520the%2520open%2520day&nota=en){.abrir target="_blank"}
 
-You can try the exchange without having either program. In **More options**, click **Export to MS Project or ProjectLibre (.xml)**, choose a date, and download the file. Then click **Clear** and open the file with **Open .xml**: the portal says “Opened my-project-workshop.xml: 6 activities, in the workshop”, with the same table. If you have MS Project or ProjectLibre, open the file there and see what each task is called.
+You can try the exchange without having either program. In **More options**, click **Export to MS Project or ProjectLibre (.xml)**, choose a date, and download the file. Then click **Clear** and open the file with **Open .xml**: the portal says “Opened my-project-workshop.xml: 6 activities, in the workshop,” with the same table. If you have MS Project or ProjectLibre, open the file there and see what each task is called.
 :::
 
 ## Summary {.unnumbered #resumen}
 
 - The workshop solves any table of up to 30 activities, typed or pasted from a spreadsheet, by predecessors or by successors, with the same tour, the same networks, and the same challenges as the portal's examples.
-- “Start from the workshop” takes the table to “Uncertain durations” and to the extensions, and leaves to be filled in what each of them needs. It does not reach “Exercises” or Moodle; it does reach the exam, as Form A.
+- “Start from the workshop” takes the table to “Uncertain durations” and to the extensions, and leaves to be filled in what each of them needs. The table does not reach “Exercises” or Moodle; it does reach the exam, as Form A.
 - “Prepare a statement” stores the text, the underlines, and the reference table, and gives one link for the students and another with the solution. It is for practice, not for exams.
 - Everything travels in the link, with a limit of about 8,000 characters.
 

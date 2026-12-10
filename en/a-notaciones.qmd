@@ -12,16 +12,16 @@ This appendix gathers the notations of the book and of the portal. The book uses
 | Late finish | LF | fᵢ* | LF = min LS of the successors (the project duration or the deadline if none) | 5 |
 | Total float | TF | HT | TF = LS − ES = LF − EF | 6 |
 | Free float | FF | HL | FF = min ES of the successors − EF | 6 |
-| Independent float | IF | HI | IF = max (0, min ES of the successors − max LF of the predecessors − d) | 6 |
+| Independent float | IF | HI | IF = max(0, min ES of the successors − max LF of the predecessors − d) | 6 |
 | Safety float | SF | HS | SF = LF − max LF of the predecessors − d | 6 |
 | Earliest event time | TE | tᵢ | Longest sum of durations from the start event | 5 |
 | Latest event time | TL | tᵢ* | Project duration (or deadline) minus the longest sum of durations from the event to the end event | 5 |
 
-: The portal's two notations. d is the duration of the activity. In the Spanish notation, the same letter is used for activities and events: the context tells which. Event slack is TL − TE, with no symbol of its own. HT, HL, HI, and HS are the initials of *holgura total*, *libre*, *independiente*, and *de seguridad*. {#tbl-notaciones-tiempos}
+: The portal's two notations. d is the duration of the activity. In the Spanish notation, the same letter is used for activities and events: context tells you which. Event slack is TL − TE, with no symbol of its own. HT, HL, HI, and HS are the initials of *holgura total*, *libre*, *independiente*, and *de seguridad*. {#tbl-notaciones-tiempos}
 
 Dates are **points in time**, measured from the start of the project at time 0: an activity with ES = 0 and d = 3 occupies days 1, 2, and 3 (Chapter [](#sec-tiempos-fechas){.capitulo}).
 
-**Where the passes start.** The forward pass starts from Start at time 0. The backward pass starts from End at the project duration, the largest EF, unless a deadline is given. With the duration, the critical activities are those with TF = 0, and free float never exceeds total float. With a deadline, all the total floats shift by the difference between the deadline and the duration, and the critical activities are those with the minimum total float, which is no longer 0; with a shorter deadline, some free float can exceed total float (Chapter [](#sec-holguras){.capitulo}). When a formula in this appendix says “the duration or the deadline,” it refers to this choice.
+**Where the passes start.** The forward pass starts from Start at time 0. The backward pass starts from End at the project duration, the largest EF, unless a deadline is given. When the backward pass starts from the project duration, the critical activities are those with TF = 0, and free float never exceeds total float. With a deadline, all the total floats shift by the difference between the deadline and the duration, and the critical activities are those with the minimum total float, which is no longer 0; with a deadline shorter than the duration, some free float can exceed total float (Chapter [](#sec-holguras){.capitulo}). When a formula in this appendix says “the duration or the deadline,” it refers to this choice.
 
 ## The node boxes {#sec-notaciones-cajas}
 
@@ -51,11 +51,11 @@ In the book's notation, **FF** is both the finish-to-finish relationship and fre
 | post(X), pre(X) | Set of the successors and set of the predecessors of X, in the set rules | 4 |
 | a, m, b | Optimistic, most likely, and pessimistic duration | 7 |
 | α, β | Parameters of the beta-PERT | 7 |
-| α, γ | Exponents of the beta of Malcolm et al. (the parameters minus 1) | 7 |
+| α, γ | Exponents of the beta distribution of Malcolm et al. (the parameters minus 1) | 7 |
 | tₑ | Mean of a duration: (a + 4m + b)/6 | 7 |
 | σ², σ | Variance and standard deviation of a duration or of a path; in the classic calculation, that of a duration is ((b − a)/6)² | 7 |
 | μ | Mean: of a duration (Chapter 7) and of the duration of a path or of the project (Chapter 8) | 7 |
-| T | Project duration (in Chapter [](#sec-coste){.capitulo}, the one required) | 9 |
+| T | Project duration (in Chapter [](#sec-coste){.capitulo}, the one required) | 8 |
 | z, Φ | Standardized value, z = (deadline − μ)/σ, and cumulative distribution function of the normal distribution | 8 |
 | ρ | Correlation coefficient | 8 |
 | φ | Density function of the normal distribution | 8 |

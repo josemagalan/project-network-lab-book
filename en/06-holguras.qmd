@@ -25,7 +25,7 @@ It is how long an activity can be delayed without delaying the project, assuming
 
 In Mecánicas del Sureste, A has TF = 1 − 0 = 1; C, 3; D, 4; F, 1; G, 2; H, 4. B, E, I, J, and K have a total float of 0.
 
-**Float seen from the paths.** The float of a **path** is what it lacks to last as long as the project: the project duration minus the duration of the path. The total float of an activity is the **smallest** of the floats of the paths that go through it. Domínguez Machuca et al. explain it this way: the total float actually belongs to the activity's path, and if the activity is on several paths, it is the smallest of the floats of those paths [@machuca1995, p. 339; @moder1983, pp. 78–79].
+**Float seen from the paths.** The float of a **path** is how far it falls short of the project duration: the project duration minus the duration of the path. The total float of an activity is the **smallest** of the floats of the paths that go through it. Domínguez Machuca et al. explain it this way: the total float actually belongs to the activity's path, and if the activity is on several paths, it is the smallest of the floats of those paths [@machuca1995, p. 339; @moder1983, pp. 78–79].
 
 Mecánicas has 9 paths from Start to End, the ones the portal lists in the last step of the guided tour:
 
@@ -43,7 +43,7 @@ Mecánicas has 9 paths from Start to End, the ones the portal lists in the last 
 
 : The paths of Mecánicas del Sureste, with a 13-day project. {#tbl-holguras-caminos}
 
-Figure -@fig-holguras-caminos draws the same table: each path is a row of activities placed one after another, and the dashed stretch is what it lacks to reach 13.
+Figure -@fig-holguras-caminos draws the same table: each path is a row of activities placed one after another, and the dashed stretch is how far it falls short of 13.
 
 ![The 9 paths of Mecánicas del Sureste, each with its activities one after another and its float, dashed, up to the project's 13 days. Critical activities are in red, as in the portal. The bars are not a schedule: each activity starts where the previous one on the path ends. Original figure, generated with `figuras/06-caminos.py`.](figuras/06-caminos.svg){#fig-holguras-caminos fig-alt="Nine rows of bars on an axis from 0 to 13 days, one per path, with the float on the right. B → E → I → J → K reaches 13, float 0, all in red. A → E → I → J → K and B → F → I → J → K reach 12, float 1. B → G → I → J → K, 11, float 2. C → G → I → J → K, 10, float 3. B → E → H → K and D → K, 9, float 4. A → E → H → K and B → F → H → K, 8, float 5. B, E, I, J, and K are in red; A, C, D, F, G, and H, in light blue. The stretch up to 13 is a dashed rectangle."}
 
@@ -81,7 +81,7 @@ With the dates of the lab move from Chapter [](#sec-tiempos){.capitulo}:
 <details>
 <summary>**Show the solution**</summary>
 
-1. Only G has total float: LS − ES = 8 − 6 = 2. The others, 0. It is the G from Chapter [](#sec-tiempos){.capitulo}, the only activity whose ES differs from its LS.
+1. Only G has total float: LS − ES = 8 − 6 = 2. The others, 0. As we saw in Chapter [](#sec-tiempos){.capitulo}, G is the only activity whose ES differs from its LS.
 2. D, H, and G have 2; the others, 0.
 3. A → B → E → F and A → C → E → F take 9 (float 0); D → E → F, D → H → F, A → B → E → G, and A → C → E → G, 7 (float 2); D → E → G, 5 (float 4). D is on D → E → F, D → H → F, and D → E → G: total float 2. H, only on D → H → F: 2. G, on three paths, with 2, 2, and 4: 2.
 </details>
@@ -95,11 +95,11 @@ A **critical activity** is one with a total float of 0: any delay in it delays t
 
 In Mecánicas, the critical activities are B, E, I, J, and K, and they form a single critical path: B → E → I → J → K, the 13-day one.
 
-**The second condition matters.** It is not enough for all the activities in a chain to be critical. In a network of four activities, A of 5 days and B of 3, with no predecessors; C of 2, which waits for A and B; and D of 4, which waits for B, the project takes 7 days and all four activities are critical: A → C takes 7, and so does B → D. But B → C takes only 5. B finishes at 3 and C does not start until 5: there is a gap between them, and B → C is not a critical path. It is a common mistake to think that any chain of critical activities is a critical path.
+**The second condition matters.** It is not enough for all the activities in a chain to be critical. In a network of four activities, A (5 days) and B (3), with no predecessors; C (2), which waits for A and B; and D (4), which waits for B, the project takes 7 days and all four activities are critical: A → C takes 7, and so does B → D. But B → C takes only 5. B finishes at 3 and C does not start until 5: there is a gap between them, and B → C is not a critical path. It is a common mistake to think that any chain of critical activities is a critical path.
 
-**Several critical paths.** A project can have more than one: all those that last as long as the project [@machuca1995, p. 339; @moder1983, pp. 34, 111]. They appear with the ties from Chapter [](#sec-tiempos){.capitulo}: when several predecessors govern at once, each one opens a different critical path. In the lab move, B, C, and D finish at 5 and E waits for all three; E and H finish at 6, and F waits for both. The result is four critical paths: A → B → E → F, A → C → E → F, D → E → F, and D → H → F. Seven of its eight activities are critical; only G is not.
+**Several critical paths.** A project can have more than one: all those that last as long as the project [@machuca1995, p. 339; @moder1983, pp. 34 and 111]. They appear with the ties from Chapter [](#sec-tiempos){.capitulo}: when several predecessors govern at once, each one opens a different critical path. In the lab move, B, C, and D finish at 5 and E waits for all three; E and H finish at 6, and F waits for both. The result is four critical paths: A → B → E → F, A → C → E → F, D → E → F, and D → H → F. Seven of its eight activities are critical; only G is not.
 
-**With a deadline.** If the backward pass starts from a deadline instead of the duration, all the total floats shift by the gap between the deadline and the duration. With a deadline longer than the duration, no activity has a float of 0. Kelley and Walker called jobs critical only in a project whose fixed completion date coincides with the earliest one [@kelley1959, p. 163]; when the deadline is later than the earliest completion date, Domínguez Machuca et al. call the activities with the **least** float critical [@machuca1995, p. 339; @moder1983, p. 80]. With a shorter deadline, the total float turns out **negative**: the plan does not fit within the deadline, and the activities with negative float are the ones that would have to be sped up [@pmi2025, guide, p. 161]. With a 12-day deadline, Mecánicas has B, E, I, J, and K with a float of −1. A and F have a float of 0, but they are not critical: the critical ones are those with the minimum float, −1.
+**With a deadline.** If the backward pass starts from a deadline instead of the duration, all the total floats shift by the gap between the deadline and the duration. With a deadline longer than the duration, no activity has a float of 0. Kelley and Walker called jobs critical only in a project whose fixed completion date coincides with the earliest one [@kelley1959, p. 163]; when the deadline is later than the earliest completion date, Domínguez Machuca et al. call the activities with the **least** float critical [@machuca1995, p. 339; @moder1983, p. 80]. With a shorter deadline, some total floats become **negative**: the plan does not fit within the deadline, and the activities with negative float are the ones that would have to be sped up [@pmi2025, guide, p. 161]. With a 12-day deadline, Mecánicas has B, E, I, J, and K with a float of −1. A and F have a float of 0, but they are not critical: the critical ones are those with the minimum float, −1.
 
 **In the activity-on-arrow network.** Each event has its **slack**, the latest time minus the earliest. The 1959 paper that introduced PERT already used that name, and joined the events with zero slack to obtain the critical path [@malcolm1959, pp. 656–657]. In Mecánicas, all the events have zero slack except event 4, which has 2. The critical path in arrows is 1 → 2 → 3 → 5 → 6 → 7 → 8 → 9, and it goes through two dummies, f1 and f3, which are also critical.
 
@@ -142,7 +142,7 @@ All except G are critical, and there are four critical paths: A → B → E → 
 
 How long can an activity be delayed without bothering anyone?
 
-The total float says how long an activity can be delayed without delaying the **project**, but it may delay its successors. The **free float** (FF; HL in Spanish notation) is how long it can be delayed without delaying the early start of **any successor** [@klastorin2004, p. 91]:
+The total float says how long an activity can be delayed without delaying the **project**, but such a delay may push back its successors. The **free float** (FF; HL in Spanish notation) is how long it can be delayed without delaying the early start of **any successor** [@klastorin2004, p. 91]:
 
 $$
 \mathrm{FF} = \min\,\{\mathrm{ES}\ \text{of the successors}\} - \mathrm{EF}
@@ -174,7 +174,7 @@ Free float: A 1, B 0, C 1, D 4, E 0, F 1, G 2, H 4, I 0, J 0, K 0. Only C has le
 </details>
 :::
 
-Figure -@fig-holguras-gantt draws the two floats on the Gantt chart: the free float can be used up without moving anyone; the stretch from the free float to the total float, only by moving some successor.
+Figure -@fig-holguras-gantt draws the two floats on the Gantt chart: the free float can be used up without moving any other activity; the stretch from the free float to the total float, only by moving some successor.
 
 ![Free float and total float on the Gantt chart of Mecánicas del Sureste, with early dates. Behind each noncritical activity, the light filled stretch is its free float, and the dashed one, what it lacks to reach the total float. C shows both (1 and 3); in the others they coincide. Original figure, generated with `figuras/06-holguras.py`.](figuras/06-holguras.svg){#fig-holguras-gantt fig-alt="Gantt chart with eleven bars, from A to K, and an axis from 0 to 13. B, E, I, J, and K, critical, in red and without float. A goes from 0 to 2 with 1 of free float; C, from 0 to 2, with 1 of free float (up to 3) and 2 more dashed (up to 5): free 1, total 3. D, from 0 to 8, with 4 of free float; F, from 3 to 6, with 1; G, from 3 to 5, with 2; H, from 7 to 8, with 4. Each one has the label “free x · total y” on its right."}
 
@@ -204,9 +204,9 @@ With the two floats you can predict the effect of a delay in a single activity:
 - **Between the free and the total float**, some successors are delayed, but the project is not.
 - **Beyond the total float**, the project is delayed by however much the delay exceeds the total float.
 
-Domínguez Machuca et al. warn about the limiting case: a noncritical activity that is delayed by as much as its float becomes critical, uses up the float of its path, and that path becomes critical too [@machuca1995, p. 341; @moder1983, pp. 78–79]. That is why activities with little float deserve as much attention as critical ones.
+Domínguez Machuca et al. warn about the limiting case: a noncritical activity that is delayed by as much as its float becomes critical: it uses up the float of its path, and that path becomes critical too [@machuca1995, p. 341; @moder1983, pp. 78–79]. That is why activities with little float deserve as much attention as critical ones.
 
-Two warnings. The ranges hold for **one** delay: if two activities on the same path are delayed, they use up the same float, and the delays add up. And **starting late** is not the same as **taking longer**. Both move the activity's finish in the same way, but if the activity takes longer, all the dates are recalculated with the new duration: as long as the increase does not exceed the total float, the total float drops by as much as the duration has grown. The float of the activities that follow it only drops when the increase exceeds the free float and starts pushing them (the next example shows this with C and G).
+Two warnings. The ranges hold for **one** delay: if two activities on the same path are delayed, they use up the same float, and the delays add up. And **starting late** is not the same as **taking longer**. Both move the activity's finish in the same way, but if the activity takes longer, all the dates are recalculated with the new duration: as long as the increase does not exceed the total float, the total float drops by as much as the duration has grown. The float of the activities that follow it drops only when the increase exceeds the free float and starts pushing them (the next example shows this with C and G).
 
 If the increase exceeds the total float, the project gets longer, and without a fixed deadline the float stays at 0, not negative: in Mecánicas, with C at 6 days, the project takes 14 and the float of C goes from 3 to 0. If you are asked for the activity's new float, the old one will not do.
 
@@ -225,7 +225,7 @@ The new duration cannot be seen at a glance, but it can be calculated: it is the
 
 [Open: Mecánicas with C at 5 days](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=36&wi=C:5&rl=1&nota=en){.abrir target="_blank"}
 
-The link opens the guided tour with C at 5 days, with the **What if…?** button already applied. Click **What if…?** to try the other durations; **Back to the original data** undoes the change.
+The link opens the guided tour with C at 5 days, with the **What if…?** change already applied. Click **What if…?** to try the other durations; **Back to the original data** undoes the change.
 
 <details>
 <summary>**Show the result**</summary>
@@ -238,7 +238,7 @@ The link opens the guided tour with C at 5 days, with the **What if…?** button
 | 5 | 0 | 0 | 5 | 7 | 13 | B → E → I → J → K and C → G → I → J → K |
 | 6 | 0 | 0 | 6 | 8 | 14 | C → G → I → J → K |
 
-There are two thresholds. G starts later from 4 days on, when the increase exceeds the free float of C (1); the project, from 6 on, when it exceeds the total float (3). With 3 days, the float of C drops, but that of G does not: G also waits for B, which ends at time 3. With 6, B and E already have float.
+There are two thresholds. G starts later from 4 days on, when the increase exceeds the free float of C (1); the project, from 6 on, when it exceeds the total float (3). With 3 days, the float of C drops, but that of G does not: G also waits for B, which ends at time 3. With 6, B and E now have float.
 </details>
 :::
 
@@ -252,7 +252,7 @@ There are two thresholds. G starts later from 4 days on, when the increase excee
 <summary>**Show the solution**</summary>
 
 1. With 1 day, D goes from 1 to 4 and H, from 4 to 5; F still starts at 6 and the project takes 9. With 2 days, D goes from 2 to 5, H from 5 to 6, and E still starts at 5: the project takes 9, but D and H become critical. The paths D → E → F and D → H → F add up to only 7 days of work: what makes them critical is that D starts at time 2, and that eats up their float (2 + 3 + 1 + 3 = 9). The schedule is the same as if D took 2 days longer, but something else has changed in the network: a start constraint, not a duration. With 3 days, D finishes at 6, E and H start at 6, and the project takes 10.
-2. Up to 5 days: its total float is 4. With 5 days, B → E → H → K takes 13 and is a second critical path. With 6, the project takes 14, and B → E → H → K is the only critical one. Check it with **What if…?**.
+2. Up to 5 days: its total float is 4. With 5 days, B → E → H → K takes 13 and is a second critical path. With 6, the project takes 14, and B → E → H → K is the only critical one. Check it with the **What if…?** button.
 3. All the total floats drop by 1: A 0, B −1, C 2, D 3, E −1, F 0, G 1, H 3, I −1, J −1, K −1. The critical activities are those with the minimum float, −1: B, E, I, J, and K, the same path as always, which does not fit within the deadline. A and F have a float of 0, but they are not critical.
 4. Only F, which is on all four critical paths: with 2 days, all four drop to 8. If any other critical activity is shortened, at least one 9-day critical path that does not go through it remains; for example, D → H → F if E is shortened. And shortening G, which is not critical, changes nothing. Check it with **What if…?** in the workshop of Example [](#ejemplo-holguras-criticos).
 </details>
@@ -262,7 +262,7 @@ There are two thresholds. G starts later from 4 days on, when the increase excee
 [Explore the floats of Mecánicas](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=31&rl=1&nota=en){.explorar target="_blank"}
 
 - In the float steps, click an activity: the breakdown (**Floats of …**) works out each float with its numbers.
-- With **What if…?**, give C 5 days and then 6. When is G delayed? And when is the project? Compare it with its free float and its total float.
+- With **What if…?**, give C 5 days and then 6. When is G delayed? And when is the project? Compare with C's free float and total float.
 - In the last step, the Gantt chart: which bars can move without moving any other?
 :::
 
@@ -270,7 +270,7 @@ There are two thresholds. G starts later from 4 days on, when the increase excee
 
 - The total float, TF = LS − ES, is how long an activity can be delayed without delaying the project. It is the smallest of the floats of the paths that go through it, and the activities on the same path share that path's float: their floats do not add up.
 - An activity is critical if its total float is 0 (or the minimum, if there is a deadline). A critical path goes from Start to End through critical activities, each starting when the previous one finishes. There can be several.
-- With a deadline shorter than the duration, the total floats turn out negative.
+- With a deadline shorter than the duration, some total floats are negative: at least those of the critical activities.
 - In the activity-on-arrow network, events have a slack of TL − TE. A critical event does not make the activity that leaves it critical; dummies can be critical too.
 - The free float, FF = min ES of the successors − EF, is how long an activity can be delayed without delaying any successor.
 - A delay up to the free float moves nothing; up to the total float, it moves successors; beyond that, it delays the project. Using up float creates new critical paths.
@@ -289,7 +289,7 @@ The portal calculates four floats, Klastorin's [@klastorin2004, pp. 91–92]. We
 | Total (TF, HT) | LF − ES − d | finish early | start late |
 | Free (FF, HL) | min ES of successors − ES − d | finish early | start early |
 | Safety (SF, HS) | LF − max LF of predecessors − d | finish late | start late |
-| Independent (IF, HI) | max (0, min ES of successors − max LF of predecessors − d) | finish late | start early |
+| Independent (IF, HI) | max(0, min ES of successors − max LF of predecessors − d) | finish late | start early |
 
 : The portal's four floats. In parentheses, the abbreviation in English notation and in Spanish notation. {#tbl-holguras-cuatro}
 
@@ -297,7 +297,7 @@ The **safety float** is the margin left even if all the predecessors finish as l
 
 In Mecánicas, G has a total and a free float of 2, but a safety and an independent float of 0. Its two days exist only if C finishes early: if C finishes at its late finish, 5, G no longer has any margin. C, on the other hand, has no predecessors, and its safety float equals its total float, 3.
 
-Three of the four are as old as CPM. In 1959, Kelley and Walker already gave the total, the free, and the independent float, and a fourth one that the portal does not calculate, the **interfering float**, which is equivalent to the difference between the total and the free float: the part of the float that, if used up, interferes with other activities [@kelley1959, p. 163].
+Three of the four are as old as CPM. In 1959, Kelley and Walker gave the total, the free, and the independent float, and a fourth one that the portal does not calculate, the **interfering float**, which is equivalent to the difference between the total and the free float: the part of the float that, if used up, interferes with other activities [@kelley1959, p. 163].
 
 **A relationship among the four.** If we call IF* the independent float without the bound at 0, that is, min ES of successors − max LF of predecessors − d, the following always holds:
 
@@ -334,7 +334,7 @@ b. The total float plus the free float equals the safety float plus the independ
 <summary>**Show the solution**</summary>
 
 1. Both are false. Conjecture b, with G in Mecánicas: 2 + 2 = 4, and 0 + 0 = 0. Conjecture a, with E in the example: the independent float is 0, and the smaller of the other two is 1. The true relationship is the one in the text, with the free and the safety float on the same side.
-2. IF* = FF − (TF − SF) = SF − (TF − FF). Without a deadline, the total float is greater than or equal to the free float and to the safety float, so IF* ≤ FF and IF* ≤ SF. Since FF and SF are not negative, bounding IF* below by 0 does not change the conclusion: IF ≤ min (FF, SF). The equality of conjecture a holds only if TF = FF, if TF = SF, or if one of the two, FF or SF, is 0.
+2. IF* = FF − (TF − SF) = SF − (TF − FF). Without a deadline, the total float is greater than or equal to the free float and to the safety float, so IF* ≤ FF and IF* ≤ SF. Since FF and SF are not negative, bounding IF* below by 0 does not change the conclusion: IF ≤ min(FF, SF). The equality of conjecture a holds only if TF = FF, if TF = SF, or if one of the two, FF or SF, is 0.
 </details>
 ::::
 
@@ -345,7 +345,7 @@ Textbooks that work with the activity-on-arrow network calculate the floats of t
 - total float: TL(j) − TE(i) − d;
 - free float: TE(j) − TE(i) − d;
 - safety float: TL(j) − TL(i) − d;
-- independent float: max (0, TE(j) − TL(i) − d).
+- independent float: max(0, TE(j) − TL(i) − d).
 
 The total float is always exact, because, as we saw in Chapter [](#sec-tiempos){.capitulo}, ES = TE(i) and LF = TL(j). The other three assume something more: that TE(j) is the early start of the successors, and that TL(i) is the late finish of the predecessors. That is true if some activity leaves event j and some activity reaches event i. But if **only dummies leave** j, the successors start at the end of those dummies, and TE(j) can be smaller than their start; and if **only dummies reach** i, TL(i) can be larger than the late finish of the predecessors.
 
@@ -363,13 +363,13 @@ It does not happen in Mecánicas: some activity leaves each of its events, and s
 <details>
 <summary>**Show the result**</summary>
 
-The times are TE(4) = 10, TL(4) = 15, TE(7) = 19, and TL(7) = 19. On the events: free, 19 − 10 − 4 = 5; safety, 19 − 15 − 4 = 0; independent, max (0, 19 − 15 − 4) = 0. The portal's table gives 5, 1, and 1. The free float is exact, because J starts at event 7. The other two fall short, because TL(4) = 15 is the late start of D, not the late finish of its predecessors: A can finish at 12 at the latest, and B at 14. With 14 instead of 15, they become 1 and 1.
+The times are TE(4) = 10, TL(4) = 15, TE(7) = 19, and TL(7) = 19. On the events: free, 19 − 10 − 4 = 5; safety, 19 − 15 − 4 = 0; independent, max(0, 19 − 15 − 4) = 0. The portal's table gives 5, 1, and 1. The free float is exact, because J starts at event 7. The other two fall short, because TL(4) = 15 is the late start of D, not the late finish of its predecessors: A can finish at 12 at the latest, and B at 14. With 14 instead of 15, both formulas give 1.
 </details>
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-holguras-sucesos title="Exercise · When do the formulas fail?"}
 1. In “Nine activities with durations”, calculate on the events the free float of I and that of A, which goes from event 1 to event 2. Only two dummies leave event 2. Does the formula fail in both?
-2. Why is it not enough for only dummies to leave j for the free float to be wrong?
+2. Why is it not enough that only dummies leave j for the formula to give the wrong free float?
 
 <details>
 <summary>**Show the solution**</summary>

@@ -2,7 +2,7 @@
 
 <!-- Generado por traduccion/en-citas.cjs; se reescribe en cada ejecución. -->
 
-675 citas entre “ ”: 501 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 164 que no están en el portal (3458 textos del portal en «en»).
+673 citas entre “ ”: 503 exactas, 9 con otras mayúsculas, 1 en los ejemplos de js/core, 0 ignoradas (traduccion/citas-ignorar.txt) y 160 que no están en el portal (3458 textos del portal en «en»).
 
 ## Con otras mayúsculas
 
@@ -70,12 +70,12 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/07-tres-tiempos.qmd:18` “it depends”
 - `en/07-tres-tiempos.qmd:37` “Mecánicas with three-point estimates”
 - `en/07-tres-tiempos.qmd:164` “Mecánicas with three-point estimates”
-- `en/08-tcl.qmd:82` “Mecánicas with three-point estimates”
-- `en/08-tcl.qmd:91` “Near-critical: B–F–I–J–K (14)”
-- `en/08-tcl.qmd:115` “is rather difficult.”
-- `en/08-tcl.qmd:189` “Near-critical: B–F–I–J–K (14)”
-- `en/08-tcl.qmd:200` “A single critical path?”
-- `en/08-tcl.qmd:366` “fatter”
+- `en/08-tcl.qmd:84` “Mecánicas with three-point estimates”
+- `en/08-tcl.qmd:93` “Near-critical: B–F–I–J–K (14)”
+- `en/08-tcl.qmd:117` “is rather difficult.”
+- `en/08-tcl.qmd:191` “Near-critical: B–F–I–J–K (14)”
+- `en/08-tcl.qmd:202` “A single critical path?”
+- `en/08-tcl.qmd:368` “fatter”
 - `en/09-montecarlo.qmd:40` “just had to go to Monte Carlo”
 - `en/09-montecarlo.qmd:40` “a completely intractable task,”
 - `en/09-montecarlo.qmd:55` “‘Monte Carlo’ a PERT network”
@@ -85,7 +85,7 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/09-montecarlo.qmd:474` “16.7 days”
 - `en/10-caso.qmd:73` “carrying X cannot start before the setup.”
 - `en/10-caso.qmd:137` “stored”
-- `en/10-caso.qmd:173` “several manufacturing trials”
+- `en/10-caso.qmd:173` “several manufacturing trials.”
 - `en/10-caso.qmd:399` “Precedences with lags”
 - `en/11-desfases.qmd:28` “I FF+1”
 - `en/11-desfases.qmd:45` “at most 5 days later”
@@ -127,13 +127,11 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/16-taller.qmd:105` “A → F is redundant (A → E → F).”
 - `en/16-taller.qmd:107` “The open day as your own statement”
 - `en/16-taller.qmd:145` “A round trip in XML”
-- `en/16-taller.qmd:148` “Opened my-project-workshop.xml: 6 activities, in the workshop”
+- `en/16-taller.qmd:148` “Opened my-project-workshop.xml: 6 activities, in the workshop,”
 - `en/17-ejercicios.qmd:42` “One project, several exercises”
 - `en/17-ejercicios.qmd:57` “More in the portal”
-- `en/17-ejercicios.qmd:89` “submitted”
 - `en/17-ejercicios.qmd:111` “project duration = max(EF of E = 10, EF of F = 21) = 21”
 - `en/17-ejercicios.qmd:117` “One error, one cell”
-- `en/18-examen.qmd:54` “The points add up to 9.5, not 10. You can still print”
 - `en/18-examen.qmd:138` “The conference, in three forms”
 - `en/19-moodle.qmd:71` “Not enough distinct instances were found for…”
 - `en/19-moodle.qmd:76` “Project networks / 1 · Early times / Medium”
@@ -143,15 +141,10 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/19-moodle.qmd:102` “Project networks / Series / <stages> / <level>”
 - `en/19-moodle.qmd:102` “Project networks / Series / 0-1-3-11-12-13 / Medium”
 - `en/19-moodle.qmd:116` “Series 0-1-3-11-12-13 · medium · n=10 · s=72656 · gv=1 · pg=1 · sv=2”
-- `en/20-asignatura.qmd:25` “Organización de la producción”
-- `en/20-asignatura.qmd:27` “Gestión de proyectos”
-- `en/20-asignatura.qmd:31` “Gestión de proyectos”
-- `en/20-asignatura.qmd:37` “Dirección de la producción y de proyectos”
+- `en/20-asignatura.qmd:41` “Plans”
 - `en/20-asignatura.qmd:75` “Further reading”
 - `en/20-asignatura.qmd:90` “13.6”
 - `en/20-asignatura.qmd:116` “By the end of the basic track of this chapter, you will be able to:”
-- `en/20-asignatura.qmd:143` “submitted”
-- `en/20-asignatura.qmd:185` “submitted”
 - `en/a-notaciones.qmd:24` “the duration or the deadline,”
 - `en/actividades.qmd:11` “In the portal”
 - `en/actividades.qmd:22` “The open day as your own statement”
@@ -180,9 +173,12 @@ Si es un texto de la interfaz, copiarlo del portal; si no lo es (un término, un
 - `en/actividades.qmd:466` “The conference, in three forms”
 - `en/c-direcciones.qmd:14` “Step 12”
 - `en/index.qmd:9` “Basic”
+- `en/index.qmd:9` “On this page”
+- `en/index.qmd:54` “Purpose”
 - `en/index.qmd:62` “On this page”
-- `en/index.qmd:65` “Recap,”
+- `en/index.qmd:65` “Recap”
 - `en/index.qmd:69` “In the portal”
+- `en/index.qmd:73` “The portal in class,”
 - `en/indice.qmd:5` “Further reading”
 - `en/indice.qmd:5` “The portal in class,”
 - `en/indice.qmd:7` “In the portal”

@@ -22,11 +22,11 @@ In Chapter [](#sec-redes){.capitulo} we saw the activity-on-node network of Mec�
 - Two more nodes are added, **Start** and **End**. They are milestones, not work: their duration is 0. Start is joined to all the start activities, those with no predecessors, and all the end activities, those with no successors, are joined to End.
 - No other node or arrow is needed. Unlike the activity-on-arrow network, the activity-on-node network needs no dummies.
 
-Start and End are only essential when there are several start activities or several end activities: that way the network has a single beginning and a single end, which is where the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} start and finish. The portal always draws them, for uniformity.
+Start and End are essential only when there are several start activities or several end activities: that way the network has a single beginning and a single end, which is where the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} start and finish. The portal always draws them, for uniformity.
 
 The network is drawn from the **cleaned table** of Chapter [](#sec-enunciado){.capitulo}. If the table has a redundant precedence, the network will have an arrow that is not needed: it does not change the project, but it complicates the drawing.
 
-With these rules, the number of arrows can be predicted before drawing, and it serves to check the drawing at the end:
+With these rules, the number of arrows can be predicted before drawing, which lets you check the drawing at the end:
 
 $$
 \text{arrows} = \text{immediate precedences} + \text{start activities} + \text{end activities}
@@ -41,7 +41,7 @@ In Mecánicas del Sureste there are 14 precedences, 4 start activities (A, B, C,
 
 [Open: the lab move in the workshop, as an activity-on-node network](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=work&t=A%2C3%2C%2CInventory%3BB%2C2%2CA%2CPack%2520glassware%3BC%2C2%2CA%2CPack%2520equipment%3BD%2C5%2C%2CPrepare%2520the%2520lab%3BE%2C1%2CB%252C%2520C%252C%2520D%2CMove%3BF%2C3%2CE%252C%2520H%2CInstall%2520equipment%3BG%2C1%2CE%2CUnpack%2520glassware%3BH%2C1%2CD%2CSafety%2520check&step=5&rl=1&nota=en){.abrir target="_blank"}
 
-In Chapter [](#sec-enunciado){.capitulo} you reached this same network from “From statement to table”, with the cleaned table's **AON network (M1)** button.
+In Chapter [](#sec-enunciado){.capitulo} you could reach this same network from “From statement to table”, with the cleaned table's **AON network (M1)** button.
 
 <details>
 <summary>**Show the result**</summary>
@@ -59,11 +59,11 @@ Seen up close, an activity-on-node network is made of a few building blocks that
 - **Divergent:** several activities can start when one finishes. A → B and A → C.
 - **Convergent-divergent:** several activities start when several others finish. A and B precede C and D.
 
-Applied to a node, these blocks say how many arrows come in and how many go out: a node is linear with one and one, convergent if several come in, divergent if several go out, and convergent-divergent if both happen. Figure -@fig-roy-prelaciones draws the four in an activity-on-node network. In the fourth panel, the block is formed by the four activities together: a single node is convergent-divergent only if several arrows come in and several go out, like E in Mecánicas.
+Applied to a node, these blocks say how many arrows come in and how many go out: a node is linear with one arrow in and one out, convergent if several come in, divergent if several go out, and convergent-divergent if both happen. Figure -@fig-roy-prelaciones draws the four in an activity-on-node network. In the fourth panel, the block is formed by the four activities together: a single node is convergent-divergent only if several arrows come in and several go out, like E in Mecánicas.
 
 ![The four building blocks of an activity-on-node network. Original figure, generated with `figuras/03-prelaciones.py`.](figuras/03-prelaciones.svg){#fig-roy-prelaciones fig-alt="Four panels with boxes and arrows from left to right. Linear: A goes to B. Convergent: A and B go to C. Divergent: A goes to B and to C. Convergent-divergent: A goes to C and to D, and B also goes to C and to D, with two arrows that cross."}
 
-These blocks are more than a curiosity of vocabulary. The PMI guide speaks of **path convergence** when an activity has several predecessors and of **path divergence** when it has several successors, and warns that they are at greater risk: a convergent activity can be delayed by any of its predecessors, and a divergent one delays all its successors [@pmi2025, guide, p. 127]. Convergence will come up again in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}, when durations are uncertain.
+These blocks are more than a matter of vocabulary. The PMI guide speaks of **path convergence** when an activity has several predecessors and of **path divergence** when it has several successors, and warns that such activities carry more risk: a convergent activity can be delayed by any of its predecessors, and a divergent one delays all its successors [@pmi2025, guide, p. 127]. Convergence will come up again in Chapters [](#sec-tcl){.capitulo} and [](#sec-montecarlo){.capitulo}, when durations are uncertain.
 
 To classify the nodes, we will not count the arrows from Start or to End: they belong to the network, not to the project.
 
@@ -97,13 +97,13 @@ A network is easier to read if all the arrows go the same way, from left to righ
 
 Put another way, the level of an activity is the number of arrows on the **longest path** from Start to it, counting arrows, not days. That is why a redundant precedence does not change any level: there is always another, longer path.
 
-![Activity-on-node network of the lab move (cleaned table from Chapter [](#sec-enunciado){.capitulo}) in the portal's workshop. Columns by level: Start; A and D; B, C, and H; E; F and G; End. Portal screenshot, generated with `figuras/03-capturas.cjs`.](figuras/03-roy-mudanza.png){#fig-roy-mudanza fig-alt="Network of nodes from left to right. Start goes to A and to D. A goes to B and to C, in the next column, as does H, which comes from D. B and C go to E; D also goes to E with a long arrow that passes underneath. E goes to G and to F; H goes to F with a long arrow. F and G go to End."}
+![Activity-on-node network of the lab move (cleaned table from Chapter [](#sec-enunciado){.capitulo}) in the portal's workshop. Columns by level: Start; A and D; B, C, and H; E; F and G; End. Portal screenshot, generated with `figuras/03-capturas.cjs`.](figuras/03-roy-mudanza.png){#fig-roy-mudanza fig-alt="Network of nodes from left to right. Start goes to A and to D. A goes to B and to C in the next column, which also holds H, reached from D. B and C go to E; D also goes to E with a long arrow that passes underneath. E goes to G and to F; H goes to F with a long arrow. F and G go to End."}
 
 In the lab move (Figure -@fig-roy-mudanza), A and D are start activities: level 1. B and C wait for A, and H for D: level 2. E waits for B, C, and D; the highest of the three is at level 2, so E is at 3. F waits for E (level 3) and for H (level 2), so it goes at 4, as does G. End, at 5.
 
 Look at the arrows **D → E** and **H → F**: they skip a column. An arrow like that is not an error. It means that the successor has another predecessor farther from the start, which is the one that sets its level.
 
-**The topological order.** Reading the network column by column gives a list of the activities in which each one appears after all its predecessors: A, D, B, C, H, E, F, G. A list like that is called a **topological order**. It is the first thing the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo} do: to calculate when an activity can start, all its predecessors must have been calculated first, and the topological order guarantees that they have.
+**The topological order.** Reading the network column by column gives a list of the activities in which each one appears after all its predecessors: A, D, B, C, H, E, F, G. A list like that is called a **topological order**. It is the first thing needed by the calculations of Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}: to calculate when an activity can start, all its predecessors must have been calculated first, and the topological order guarantees that they have.
 
 The topological order is not unique. Within a column the order does not matter, and sometimes an activity from a later column can be moved earlier: A, B, C, D, E, G, H, F is also a topological order of the lab move, because H only waits for D, and F for E and H.
 
@@ -140,7 +140,7 @@ The comparison is made, as in Chapter [](#sec-enunciado){.capitulo}, by what the
 - **False precedence:** “the arc A → B makes B wait for A, which the table does not ask for.” It is an extra arrow.
 - **Missing precedence:** “activity A comes before B, but no path joins them.”
 - **Cycle:** “C, D and E end up waiting for themselves.”
-- **Joins with Start and End:** “Activity A has no predecessors: it starts from Start,” “Activity A has predecessors: it does not start from Start,” and the same with End.
+- **Links to Start and End:** “Activity A has no predecessors: it starts from Start,” “Activity A has predecessors: it does not start from Start,” and the same with End.
 - **Redundancy warning:** “The arc A → C is already implied by A → B → C: it is redundant, but costs nothing.”
 
 Comparing by what the two imply has one consequence. If an arrow is missing but another path joins the two activities, the checker does not say it is missing: that other path makes some activity wait for another without the table asking for it, and the error is a **false precedence** on one of its arrows. “Missing precedence” only appears when no path joins the two activities.
@@ -226,7 +226,7 @@ A consequence: if the rows and columns of the matrix in Chapter [](#sec-enunciad
 3. The horizontal positions are fixed without undoing what was achieved in the previous step.
 4. The network is drawn, and the dummy vertices become the points through which the long arrows pass [@sugiyama1981, p. 111].
 
-The portal follows this idea. In Figure -@fig-roy-mudanza, the arrow D → E makes a detour below the column of B, C, and H: it passes through a dummy vertex that has its own lane, so as not to cross behind a box. In layered drawing, these vertices are a drawing tool, not activities: they have nothing to do with the dummies of the activity-on-arrow network.
+The portal follows this idea. In Figure -@fig-roy-mudanza, the arrow D → E makes a detour below the column of B, C, and H: it passes through a dummy vertex that has its own lane, so that it does not pass behind a box. In layered drawing, these vertices are a drawing tool, not activities: they have nothing to do with the dummies of the activity-on-arrow network.
 
 :::: {.callout-note .ejercicio #ejercicio-roy-kahn title="Exercise · Kahn by hand"}
 Apply Kahn's algorithm to the lab move, always removing first the activity whose name comes first alphabetically, as the portal does.
@@ -247,8 +247,8 @@ Apply Kahn's algorithm to the lab move, always removing first the activity whose
 **Beyond finish-to-start.** In the activity-on-node network, an arrow joins two activities and nothing else. That is why it is easy to give it a label saying what type of relationship it is: start-to-start, finish-to-finish, with a lag of two days… The nodes do not change. In the activity-on-arrow network, on the other hand, the arrows are the activities, and a relationship other than finish-to-start forces you to split activities or add events and dummies. That flexibility is one of the advantages of the node network, and it is the subject of Chapter [](#sec-desfases){.capitulo}.
 
 ::: {.callout-note .mas-portal title="More in the portal"}
-- **Build the AON**, in the Exercises tab: the portal generates a new table and grades your network. In Exam mode, the grading appears when you submit, with a score.
-- **Detective**, in the same tab: choose the activity-on-node network and the type of errors (in the network, in the calculations, or all). The calculation errors are in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}.
+- **Build the AON**, in the Exercises tab: the portal generates a new table and grades your network. In Exam mode, the feedback appears, with a score, when you submit.
+- **Detective**, in the same tab: choose the activity-on-node network and the type of errors (in the network, in the calculations, or all). The calculation errors are covered in Chapters [](#sec-tiempos){.capitulo} and [](#sec-holguras){.capitulo}.
 - **Workshop:** type or paste your own table and get its activity-on-node network. The workshop's **AON challenge** view lets you draw it and check it.
 :::
 

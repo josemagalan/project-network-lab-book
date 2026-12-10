@@ -1,6 +1,6 @@
 # English edition (en/): comentarios.js opens this form from the pages in English. Same fields (ids) as comentario.yml.
 name: Comment on the book (English edition)
-description: A typo, a result that does not match the book, a usability problem or a suggestion.
+description: A typo, a result that does not match the book, a usability problem, or a suggestion.
 labels: ["comentario"]
 body:
   - type: dropdown
@@ -33,6 +33,6 @@ body:
     id: descripcion
     attributes:
       label: What you saw
-      description: If a result does not match, say what you expected, what you got and, if you can, the portal address.
+      description: If a result does not match, say what you expected, what you got, and, if you can, the portal URL.
     validations:
       required: true

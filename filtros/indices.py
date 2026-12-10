@@ -118,7 +118,7 @@ TEXTOS = {
         'act_intro': ('Here are all the activity boxes in the book. The **reproducible examples** open the portal in '
                       'a fixed state, so that the result matches the one in the book; the **In the portal** boxes '
                       'suggest exploring without fixed results; the **exercises** are solved with pencil and paper. '
-                      'The first part lists them by portal tab, to prepare a session with a particular tab; the '
+                      'The first list is organized by portal tab, to prepare a session with a particular tab; the '
                       'second, by chapter. The level column gives the level of the section the box is in.'),
         'por_pestana': '## By portal tab {.unnumbered #por-pestana}',
         'por_capitulo': '## By chapter {.unnumbered #por-capitulo}',

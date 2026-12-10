@@ -18,7 +18,7 @@ By the end of the basic track of this chapter, you will be able to:
 
 For readers who do not know it: La Primitiva is a Spanish public lottery of the 6/49 type, like Lotto 6/49 in Canada or the UK National Lottery in its original format, with draws several days a week. In each draw, 6 different balls are drawn at random from a drum holding 49, numbered 1 to 49; two extra numbers are also drawn, but they do not matter here. Players check 6 numbers in a block of the ticket and win a prize if they match at least three; matching all six is a 1 in C(49, 6) = 13,983,816 chance. In this chapter, the numbers in the block are laid out as in Figure -@fig-mc-boleto: a grid of ten rows and five columns.
 
-The first author of this book was given this problem, as a student, in a Statistics exam. What is the probability that three of the six numbers drawn form a diagonal of three cells, in one direction or the other, like 11, 22, and 33 or 27, 36, and 45?
+The first author of this book was given this problem, as a student, in a statistics exam. What is the probability that three of the six numbers drawn form a diagonal of three cells, in one direction or the other, like 11, 22, and 33 or 27, 36, and 45?
 
 ![A block of a La Primitiva ticket, with a diagonal in each direction: 11, 22, and 33, and 27, 36, and 45. Original figure, generated with `figuras/09-loteria.py`.](figuras/09-boleto.svg){#fig-mc-boleto fig-alt="Grid of ten rows and five columns with the numbers 1 to 49: the first column, 1 to 9; the second, 10 to 19; and so on up to the fifth, 40 to 49; the top-left cell is empty. In blue, 11, 22, and 33, on a diagonal going down and to the right. In orange, 27, 36, and 45, on a diagonal going up and to the right." width=40%}
 
@@ -52,9 +52,9 @@ Stanislaw Ulam, John von Neumann, and Nicholas Metropolis. Photographs from Los 
 
 ![The new gaming room of the Monte Carlo casino, around 1890–1900. Photochrom by the Detroit Publishing Co., in the collection of the U.S. Library of Congress (LCCN 2001699313), in the public domain.](figuras/09-casino.jpg){#fig-mc-casino fig-alt="Old colorized photograph of a large, empty hall of the Monte Carlo casino: gilded ceilings with reliefs, a glass dome, four chandeliers, paintings on the walls and, below, several gaming tables covered in green baize surrounded by wooden chairs." width=85%}
 
-The idea reached projects a few years after PERT was born. Van Slyke explained it like this: to “‘Monte Carlo’ a PERT network” means applying the longest-path algorithm to a long series of realizations, each with a duration drawn for each activity from its distribution [@vanslyke1963, p. 843]. Even then he ran 10,000 replications [@vanslyke1963, p. 849], the same number as the portal, and he pointed out the main advantage: the mean of classic PERT is never too long and is almost always too short, while the mean of the simulation has no bias and does not need the central limit theorem [@vanslyke1963, p. 844].
+The idea reached project scheduling a few years after PERT was born. Van Slyke explained it like this: to “‘Monte Carlo’ a PERT network” means applying the longest-path algorithm to a long series of realizations, each with a duration drawn for each activity from its distribution [@vanslyke1963, p. 843]. Even then he ran 10,000 replications [@vanslyke1963, p. 849], the same number as the portal, and he pointed out the main advantage: the mean of classic PERT is never too long and is almost always too short, while the mean of the simulation has no bias and does not need the central limit theorem [@vanslyke1963, p. 844].
 
-A project has more in common with La Primitiva than it seems. In Chapter [](#sec-tcl){.capitulo}, Mecánicas del Sureste met its 16-day deadline with a probability of 0.91 according to the normal of the critical path, and of 0.81 “by simulating.” The second value comes from drawing durations instead of numbers, and from looking at paths instead of diagonals. This chapter tells the story slowly and gets everything a simulation gives, which is a good deal more than a probability.
+A project has more in common with La Primitiva than it seems. In Chapter [](#sec-tcl){.capitulo}, Mecánicas del Sureste met its 16-day deadline with a probability of 0.91 according to the normal of the critical path, and of 0.81 “by simulating.” The second value comes from drawing durations instead of numbers, and from looking at paths instead of diagonals. This chapter takes it step by step and draws out everything a simulation has to offer, which is a good deal more than a probability.
 
 ### The procedure
 
@@ -122,7 +122,7 @@ The first five are the ones in the table above: 13.70, 15.57, 15.68, 13.73, and 
 
 1. C comes after A and B, D after C, and F after D; E, after A, is not on any long path. The durations are 21, 22, 23, 26, and 21 weeks, so P(T ≤ 23) = 4/5. In replication 5, A and B take 7: they tie and both are critical.
 2. With E = 6 and F = 6, T = 27 (probability 0.8 · 0.75 = 0.6); with E = 6 and F = 12, T = 27 (0.2), with two tied paths; with E = 15 and F = 6, T = 30 (0.15); with E = 15 and F = 12, T = 36 (0.05). E[T] = 27 · 0.8 + 30 · 0.15 + 36 · 0.05 = 27.9 weeks, and P(T ≤ 27) = 0.8.
-3. Almost half the time: 0.4952. Almost everyone bets on much less. It is enough to sort the six numbers and check whether two in a row differ by 1. This one can be calculated by hand with a trick: choosing 6 numbers with no consecutive ones out of 49 is equivalent to choosing any 6 out of 44 (from each number, subtract how many come before it), so P = 1 − C(44, 6)/C(49, 6) ≈ 0.4952. The simulation in Figure -@fig-mc-loteria, with a million draws, gives 0.4959.
+3. Almost half the time: 0.4952. Almost everyone bets on much less. For the pseudocode, it is enough to sort the six numbers and check whether any two neighbors differ by 1. This one can be calculated by hand with a trick: choosing 6 numbers with no consecutive ones out of 49 is equivalent to choosing any 6 out of 44 (from each number, subtract how many come before it), so P = 1 − C(44, 6)/C(49, 6) ≈ 0.4952. The simulation in Figure -@fig-mc-loteria, with a million draws, gives 0.4959.
 </details>
 ::::
 
@@ -131,7 +131,7 @@ The first five are the ones in the table above: 13.70, 15.57, 15.68, 13.73, and 
 A simulation of 10,000 replications gives 10,000 project durations. To read them, you use two charts and a few numbers.
 
 - The **histogram** sorts the durations into classes and shows how many fall into each one. It shows the shape: where they cluster and which way the tail stretches.
-- The **cumulative distribution function** (CDF) gives, for each duration t, the proportion of replications that finish at t or earlier. It rises from 0 to 1 in an S shape. The PMI guide illustrates the result of a schedule simulation with a curve like this, and reads on it the date that is met with a 10% and with a 90% probability [@pmi2025, guide, pp. 198–199].
+- The **cumulative distribution function** (CDF; “distribution function” in the portal) gives, for each duration t, the proportion of replications that finish at t or earlier. It rises from 0 to 1 in an S shape. The PMI guide illustrates the result of a schedule simulation with a curve like this, and reads on it the date that is met with a 10% and with a 90% probability [@pmi2025, guide, pp. 198–199].
 
 ![Mecánicas del Sureste in the portal's “Monte Carlo and indices” section, “Project duration” view: the histogram of 10,000 replications with the beta-PERT (seed 2026) versus the normal of the critical path of the means, the distribution function with the percentiles, and the table of results, with the 16-day deadline. Portal screenshot, generated with `figuras/09-capturas.cjs`.](figuras/09-duracion.png){#fig-mc-duracion fig-alt="Three panels. On the left, a histogram of light blue bars between 11 and 21 days, peaking around 14.5 and with the longer tail on the right; on top of it, a narrower red normal shifted to the left, centered on 14.17; a vertical line marks the 16-day deadline and a dashed one the simulated mean, 14.66. Top right, the distribution function: a blue S-shaped curve and a dashed red one to its left, with the points P50, P80, P90, and P95. Bottom right, the table of results: mean 14.66 ± 0.03 versus 14.17; standard deviation 1.54 versus 1.38; P(duration ≤ 16) 0.813 ± 0.008 versus 0.907; P50 14.54 versus 14.17; P80 15.93 versus 15.33; P90 16.69 versus 15.94; P95 17.37 versus 16.44."}
 
@@ -141,20 +141,20 @@ One number is surprising: a deadline of 14.17 days, the mean duration of the cri
 
 ### Percentiles: the deadline for a probability
 
-The **percentile** p is the smallest duration t that is met in a proportion p of the replications or more; with 10,000 replications, put simply, the duration that is not exceeded in p% of them [@hillier2001, p. 1122]. It is the direct answer to the question of Chapter [](#sec-tcl){.capitulo} turned around: what deadline do I promise if I want to meet it 90% of the time?
+The **pth percentile** is the smallest duration t that is met in at least p% of the replications; with 10,000 replications, put simply, the duration that is not exceeded in p% of them [@hillier2001, p. 1122]. It is the direct answer to the question of Chapter [](#sec-tcl){.capitulo} turned around: what deadline do I promise if I want to meet it 90% of the time?
 
 | | P50 | P80 | P90 | P95 |
 |:-|:-:|:-:|:-:|:-:|
 | Simulation | 14.54 | 15.93 | 16.69 | 17.37 |
 | Normal of the critical path | 14.17 | 15.33 | 15.94 | 16.44 |
 
-To meet it 90% of the time, the company has to promise 16.7 days, or 17 if it works in whole days, and not the 15.94 that the normal gave in Chapter [](#sec-tcl){.capitulo}. The P50, the **median**, is 14.54: it is somewhat below the mean, 14.66, because the right tail is longer than the left one.
+To meet its deadline 90% of the time, the company has to promise 16.7 days, or 17 if it works in whole days, and not the 15.94 that the normal gave in Chapter [](#sec-tcl){.capitulo}. The P50, the **median**, is 14.54: it is somewhat below the mean, 14.66, because the right tail is longer than the left one.
 
 **The sum of the most likely durations.** Nicholas and Steyn simulate a path of eight activities whose most likely durations add up to 130 days, and find that this duration is met only 15% of the time: each m is realistic, but their sum is not [@nicholas2012, p. 254]. The same happens in Mecánicas. The sum of the m values on the critical path is 3 + 4 + 2 + 3 + 1 = 13 days, and it is met in only 14% of the replications.
 
 ### Where the half day is lost
 
-Chapter [](#sec-roy){.capitulo} announced that path **convergence** would come back with uncertain durations. Here it is. In the Mecánicas network, I is convergent: it starts when E, F, and G finish. In the network of the means it starts at time 7.67; in the simulation, its mean start is 8.13. Each replication waits for the last of its three predecessors, and the mean of the last one is greater than the last of the means. The same happens at K, which waits for D, H, and J: it starts on average at 13.66, versus 13.17 in the network of the means. Almost all of the expected half-day delay is lost at the convergence of I. It is the merging of paths of Chapter [](#sec-tcl){.capitulo}, now inside the network.
+Chapter [](#sec-roy){.capitulo} announced that path **convergence** would come back with uncertain durations. Here it is. In the Mecánicas network, I is convergent: it starts when E, F, and G finish. In the network of the means it starts at time 7.67; in the simulation, its mean start is 8.13. Each replication waits for the last of its three predecessors, and the mean of the last one is greater than the last of the means. The same happens at K, which waits for D, H, and J: it starts on average at 13.66, versus 13.17 in the network of the means. Almost all of that half day is lost at the convergence at I. It is the merging of paths of Chapter [](#sec-tcl){.capitulo}, now inside the network.
 
 **With discrete durations, the curve jumps.** In Klastorin's example, 60% of the time the project takes exactly 25 weeks, the maximum duration. That is why the P50, the P80, and the P90 are all 25: the distribution function jumps from 0.4 to 1 right there.
 
@@ -184,7 +184,7 @@ Above in both cases: mean 14.66 ± 0.03 and a 90th percentile of 16.69 days. Bel
 
 1. The 80th percentile is 15.93 days, about 16; the normal gave 15.33, more than half a day less.
 2. P(T ≤ 17) = 0.924 and P(T ≤ 18) = 0.976.
-3. Because the duration 25 occurs with probability 0.6 and is the maximum: the distribution function is 0.4 at 24 weeks and jumps to 1 at 25. The smallest duration that reaches 50%, 80%, or 90% is the same, 25 weeks. As the project has only discrete durations, the portal adds the **exact count**: mean 23.25 and P(T ≤ 20) = 0.157.
+3. Because the duration 25 occurs with probability 0.6 and is the maximum: the distribution function is 0.4 at 24 weeks and jumps to 1 at 25. The smallest duration that reaches 50%, 80%, or 90% is the same, 25 weeks. As the project has only discrete durations, the portal adds the “Exact count”: mean 23.25 and P(T ≤ 20) = 0.157.
 </details>
 ::::
 
@@ -193,15 +193,15 @@ Above in both cases: mean 14.66 ± 0.03 and a 90th percentile of 16.69 days. Bel
 A simulation does not give exact values, but **estimates**: with another seed, the numbers change a little. By how much can be calculated.
 
 - **A mean.** The 95% interval is the mean ± 1.96·s/√n, where s is the standard deviation of the replications and n their number [@klastorin2004, p. 145].
-- **A proportion**, such as a probability or a criticality, p: the interval is p ± 1.96·√(p(1 − p)/n). It is widest at p = 0.5; with 10,000 replications, ± 0.0098 at most. Williams uses a more conservative rule that is easy to remember, ± 2/√n, twice what is needed: with 400 replications, ± 0.1 [@williams2002, p. 101].
+- **A proportion**, such as a probability or a criticality, p: the interval is p ± 1.96·√(p(1 − p)/n). It is widest at p = 0.5; with 10,000 replications, ±0.0098 at most. Williams uses a more conservative rule that is easy to remember, ±2/√n, twice what is needed: with 400 replications, ±0.1 [@williams2002, p. 101].
 
 In both cases, the error falls as 1/√n: **with 100 times as many replications, the interval is 10 times narrower**.
 
 **Near 0 or 1.** The interval for the proportion is an approximation (Wald's) that works well when there are at least about 10 cases of each class: n·p and n·(1 − p). With a rare event it fails, and if the event has never occurred it gives an interval of zero width: if none of 1,000 replications goes past the deadline, p = 0 ± 0, as if the delay were impossible. For those cases, the portal gives the **Wilson interval** [@wilson1927], which does not shrink to zero width: with 0 delays in 1,000 replications it goes from 0 to 0.0038 (it is a two-sided 95% interval; the formula is in Section -@sec-mc-indices). To do it in your head there is the **rule of three**: if an event has not occurred in n independent replications, the one-sided upper 95% confidence limit for its probability is approximately 3/n, because (1 − 3/n)ⁿ ≈ e⁻³ ≈ 0.05. With 1,000 replications, 0.3%; Wilson's 0.38% is larger because it is the end of a two-sided interval.
 
-**What the interval does not measure.** All these intervals measure the **sampling** error: how much the figure would change with another seed. They say nothing about the **assumptions**. With a million replications the probability of the model is very well known, but if the curves or the independence are not the right ones, the model may be far from the project: in Chapter [](#sec-caso){.capitulo}, the probability of meeting a 20-day deadline is 0.91 with the beta-PERT and 0.605 with the triangular.
+**What the interval does not measure.** All these intervals measure the **sampling** error: how much the number would change with another seed. They say nothing about the **assumptions**. With a million replications the probability of the model is very well known, but if the curves or the independence are not the right ones, the model may be far from the project: in Chapter [](#sec-caso){.capitulo}, the probability of meeting a 19-day deadline is 0.77 with the beta-PERT and 0.40 with the triangular.
 
-Figure -@fig-mc-loteria shows this with La Primitiva: the diagonal and, by contrast, the consecutive numbers of Exercise [](#ejercicio-mc-simular). With 100 draws, the diagonal comes up 3 times: 0.03, a little more than half the exact value. With 10,000 it gives 0.047, and with a million, 0.0485. The absolute error is smaller for the rare event (with 10,000 draws, ± 0.004 versus ± 0.010), but in proportion it is much larger: 9% of the value versus 2%. To estimate well something that seldom happens, many more replications are needed.
+Figure -@fig-mc-loteria shows this with La Primitiva: the diagonal and, by contrast, the consecutive numbers of Exercise [](#ejercicio-mc-simular). With 100 draws, the diagonal comes up 3 times: 0.03, a little more than half the exact value. With 10,000 it gives 0.047, and with a million, 0.0485. The absolute error is smaller for the rare event (with 10,000 draws, ±0.004 versus ±0.010), but in proportion it is much larger: 9% of the value versus 2%. To estimate well something that seldom happens, many more replications are needed.
 
 ![The Monte Carlo estimate of two La Primitiva probabilities as draws are added (logarithmic scale): three numbers on a diagonal (exact, 0.0487) and at least two consecutive numbers (exact, 0.4952). The band marks where the estimate should fall 19 times out of 20: the exact value ± 1.96 standard deviations of the estimate (with few draws, only a guide). Original figure, generated with `figuras/09-loteria.py` (seed 2026).](figuras/09-loteria.svg){#fig-mc-loteria fig-alt="Two charts with the number of simulated draws on the horizontal axis, from 10 to a million on a logarithmic scale. On the left, three numbers on a diagonal: the estimate starts at 0.10, falls to 0.01 at around 80 draws, rises to 0.055, and gradually settles onto the dashed line of the exact value, 0.0487, inside a light blue band that narrows. On the right, two consecutive numbers: the estimate starts at 0.60, swings between 0.46 and 0.52 up to about a thousand draws, and settles onto the line of the exact value, 0.4952."}
 
@@ -216,9 +216,9 @@ In Mecánicas:
 
 With 100 replications, the probability could be anywhere between 0.83 and 0.95: it is no use for deciding anything. With 10,000, between 0.805 and 0.821. **Simulate again** confirms it: with seeds 1 to 5, P(T ≤ 16) ranges from 0.806 to 0.816, and the 90th percentile, from 16.68 to 16.77.
 
-**How many replications for a given precision.** Just solve for n. To estimate the mean duration of Mecánicas to within ± 0.1 days: n = (1.96 · 1.54/0.1)² = 911.1, so 912 replications (a minimum size is always rounded up). For a probability close to 0.8 to within ± 0.01: n = 1.96² · 0.8 · 0.2/0.01² = 6,146.6, so 6,147.
+**How many replications for a given precision.** Just solve for n. To estimate the mean duration of Mecánicas to within ±0.1 days: n = (1.96 · 1.54/0.1)² = 911.1, so 912 replications (a minimum size is always rounded up). For a probability close to 0.8 to within ±0.01: n = 1.96² · 0.8 · 0.2/0.01² = 6,146.6, so 6,147.
 
-Klastorin simulates his discrete example with 100 replications and gets P(T ≤ 20) = 0.12, versus 0.16 from the exact count [@klastorin2004, p. 146]. With 100 replications, the interval for that probability is ± 0.07: the difference is just what is to be expected, and it disappears as the replications increase, as Klastorin himself says.
+Klastorin simulates his discrete example with 100 replications and gets P(T ≤ 20) = 0.12, versus 0.16 from the exact count [@klastorin2004, p. 146]. With 100 replications, the interval for that probability is ±0.07: the difference is just what is to be expected, and it disappears as the replications increase, as Klastorin himself says.
 
 ::: {.callout-tip .ejemplo #ejemplo-mc-replicas title="Reproducible example · From 100 to 100,000 replications"}
 **Data.** Mecánicas in “Monte Carlo and indices”, first with 100 **Replications** and then with 10,000. With the same seed, the short simulation is the beginning of the long one: the first 100 replications of the 10,000 are those of the simulation of 100.
@@ -231,21 +231,21 @@ Klastorin simulates his discrete example with 100 replications and gets P(T ≤ 
 <details>
 <summary>**Show the result**</summary>
 
-Tenfold: from ± 0.28 to ± 0.03. The **Convergence** view plots the mean, P(T ≤ 16), the chosen percentile (here, the 90th), and the criticality of one activity (here, F) as replications are added, on a logarithmic scale with 10, 100, 1,000… among its points, with the band of the 95% interval. At first the curves jump around; from a few thousand replications on, they barely move. In the portal the percentile has no band: you can see how it settles (Section -@sec-mc-indices gives an interval for it).
+Tenfold: from ±0.28 to ±0.03. The **Convergence** view plots the mean, P(T ≤ 16), the chosen percentile (here, the 90th), and the criticality of one activity (here, F) as replications are added, on a logarithmic scale with 10, 100, 1,000… among its points, with the band of the 95% interval. At first the curves jump around; from a few thousand replications on, they barely move. In the portal the percentile has no band: you can see how it settles (Section -@sec-mc-indices gives an interval for it).
 </details>
 :::
 
 :::: {.callout-note .ejercicio #ejercicio-mc-replicas title="Exercise · The error of the simulation"}
 1. With 1,000 replications, the simulation of Mecánicas gives a standard deviation of 1.54 and P(T ≤ 16) = 0.83. Calculate the 95% interval of the mean and that of the probability.
-2. How many replications would be needed to know P(T ≤ 16) to within ± 0.005? Use the estimate from 10,000 replications, 0.81.
+2. How many replications would be needed to know P(T ≤ 16) to within ±0.005? Use the estimate from 10,000 replications, 0.81.
 3. With 400 replications, what interval does the 95% formula give for a probability of 0.5? Compare it with Williams's rule.
 
 <details>
 <summary>**Show the solution**</summary>
 
-1. Mean: ± 1.96 · 1.54/√1,000 ≈ ± 0.095. Probability: ± 1.96 · √(0.83 · 0.17/1,000) ≈ ± 0.023.
+1. Mean: ±1.96 · 1.54/√1,000 ≈ ±0.095. Probability: ±1.96 · √(0.83 · 0.17/1,000) ≈ ±0.023.
 2. n = 1.96² · 0.81 · 0.19/0.005² ≈ 23,649 replications: about 25,000, or simply 100,000. With 0.83, the one from 1,000 replications, it would come to 21,682: near 0.8, the result changes little with p.
-3. ± 1.96 · √(0.25/400) ≈ ± 0.049. Williams's rule gives ± 0.1, twice as much: it is a conservative bound, easy to work out in your head.
+3. ±1.96 · √(0.25/400) ≈ ±0.049. Williams's rule gives ±0.1, twice as much: it is a conservative bound, easy to work out in your head.
 </details>
 ::::
 
@@ -267,7 +267,7 @@ And by path: B → E → I → J → K is critical in 52.9% of the replications;
 
 This reading changes the idea of a “critical path.” The one of the means is critical only half the time. B → F → I → J → K, with 1/6 of a day of float in the network of the means, is critical more than a third of the time: it is the near-critical and very uncertain path that Chapters [](#sec-tres){.capitulo} and [](#sec-tcl){.capitulo} asked us to watch. Without ties, the criticality of an activity is the sum of that of its paths: E is on B → E → I → J → K and on A → E → I → J → K, and 0.529 + 0.017 = 0.546.
 
-**Ties, again.** In Klastorin's discrete example, the exact count gives A, B, C, and D criticalities of 0.068, 0.320, 0.660, and 0.388. PERT pointed to B and D, but the activity most likely to be critical is C [@klastorin2004, p. 143]: 60% of the time it takes 25 weeks, longer than any other path. Because there are ties, the criticality of the three paths adds up to 1.048 and not 1. Section -@sec-mc-indices explains why.
+**Ties, again.** In Klastorin's discrete example, the exact count gives A, B, C, and D criticalities of 0.068, 0.320, 0.660, and 0.388. PERT pointed to B and D, but the activity most likely to be critical is C [@klastorin2004, p. 143]: 60% of the time it takes 25 weeks, longer than any other path. Because there are ties, the criticalities of the three paths add up to 1.048 and not 1. Section -@sec-mc-indices explains why.
 
 ### What criticality is for
 
@@ -307,7 +307,7 @@ K; I and J; B; E; F; C and G; D; A; and H, with the values in the table above. K
 
 ## Cruciality [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-crucialidad}
 
-Williams's example (a) from the previous exercise shows the first limitation of criticality: it looks only at **probabilities**, not at how much each activity lengthens the project. A is critical 99% of the time, but the risk is in B. And there is a second limitation: if A changes to 10 or 20 days (example b), or 2 or 99 (example c), its weight in the project changes completely, and the criticality stays at 99% and 1%. It is misleading and does not distinguish very different situations [@williams2002, pp. 105–107]. There is a third: with limited resources, the critical path is no longer well defined, and neither is criticality [@williams2002, p. 107]; Chapter [](#sec-recursos){.capitulo} returns to this (Section -@sec-recursos-limitados).
+Williams's example (a) from the previous exercise shows the first limitation of criticality: it looks only at **probabilities**, not at how much each activity lengthens the project. A is critical 99% of the time, but the risk is in B. And there is a second limitation: if A changes to 10 or 20 days (example b), or 2 or 99 (example c), its weight in the project changes completely, yet the criticalities stay at 99% and 1%. It is misleading and does not distinguish very different situations [@williams2002, pp. 105–107]. There is a third: with limited resources, the critical path is no longer well defined, and neither is criticality [@williams2002, p. 107]; Chapter [](#sec-recursos){.capitulo} returns to this (Section -@sec-recursos-limitados).
 
 That is why Williams proposed another index, which Bowers called **cruciality**: the correlation between the duration of the activity and that of the project [@williams1992; as cited in @williams2002, p. 107]. If the project gets longer when the activity gets longer, and shorter when it gets shorter, the activity explains a good part of the project's uncertainty. With Williams's examples, the portal's exact count gives:
 
@@ -345,7 +345,7 @@ To see them together, the portal uses a **tornado diagram**. It is a horizontal 
 | (1, 3, 10) | 14.84 | 0.774 | 0.40 | 0.48 |
 | (0, 3, 11) | 14.99 | 0.736 | 0.42 | 0.57 |
 
-With (0, 3, 11), F becomes the most crucial activity, ahead of B (0.53), although it is still critical less than half the time. The normal of the critical path notices none of this: it still gives 0.907.
+With (0, 3, 11), F becomes the most crucial activity, ahead of B (whose cruciality drops to 0.53), although it is still critical less than half the time. The normal of the critical path notices none of this: it still gives 0.907.
 
 There are more recent ways of asking this same question, with machine learning and Shapley values; Section -@sec-mc-ampliaciones gives one.
 
@@ -383,7 +383,7 @@ In (a), B (1.000 in the exact count); in (b), still B (0.862 versus 0.504); in (
 <summary>**Show the solution**</summary>
 
 1. For shortening, by criticality: K (1), and then I and J (0.97) and B (0.90), if they can be shortened. Cost is covered in Chapter [](#sec-coste){.capitulo}. For reducing uncertainty, by cruciality: B, and then I and F.
-2. 90th percentile, about 32.8 weeks; P(T ≤ 33) ≈ 0.91 (the normal of the critical path would give 0.94); criticality of F ≈ 0.41. The portal accepts times within ± one histogram bin and probabilities within ± 0.05. The activity that is critical in the most replications and the most crucial one is A, which is at the start of every path. To promise a deadline that, according to the model, is met with a 90% probability, 32.8 weeks: the 90th percentile, not the mean (29.6). This is not the same as 90% confidence, which measures how well that percentile is estimated (Section -@sec-mc-indices).
+2. 90th percentile, about 32.8 weeks; P(T ≤ 33) ≈ 0.91 (the normal of the critical path would give 0.94); criticality of F ≈ 0.41. The portal accepts times within ± one histogram class and probabilities within ±0.05. The activity that is critical in the most replications and the most crucial one is A, which is at the start of every path. To promise a deadline that, according to the model, is met with a 90% probability, 32.8 weeks: the 90th percentile, not the mean (29.6). This is not the same as 90% confidence, which measures how well that percentile is estimated (Section -@sec-mc-indices).
 </details>
 ::::
 
@@ -401,15 +401,15 @@ Up to now, each activity has been drawn from the beta-PERT of its three estimate
 | uniform | 18.57 | 2.60 | 0.163 | 22.04 | B → F → I → J → K (0.63) |
 | discrete (a, m, b with 1/6, 4/6, 1/6), exact | 15.87 | 3.15 | 0.472 | 19 | B → E → I → J → K (0.61) |
 
-The first four give almost the same thing, and the last three, very different projects. Van Slyke ran the same test with uniform and triangular curves: the means changed, but the most critical activities were the same, and he concluded that, for planning purposes, the result was essentially the same [@vanslyke1963, pp. 849–850]. In Mecánicas that is not the case: with the triangular and the uniform, even the most critical path changes. The reason lies in the mean and variance of each curve:
+The first four give almost the same result, and the last three, very different projects. Van Slyke ran the same test with uniform and triangular curves: the means changed, but the most critical activities were the same, and he concluded that, for planning purposes, the result was essentially the same [@vanslyke1963, pp. 849–850]. In Mecánicas that is not the case: with the triangular and the uniform, even the most critical path changes. The reason lies in the mean and variance of each curve:
 
 - The **truncated normal** and the **lognormal** are built with the mean and variance from the PERT formulas, and the **classic beta** is almost the beta-PERT (Chapter [](#sec-tres){.capitulo}). The shape changes; the center and the width hardly change (truncating at 0 moves them only if an activity can come close to 0).
 - The **triangular** has mean (a + m + b)/3, and the **uniform**, (a + b)/2: it does not use m. With right-skewed activities, like B (2, 3, 8) or F (2, 3, 9), the means grow. That of F goes from 3.83 with the beta-PERT to 4.67 with the triangular and to 5.5 with the uniform, and B → F → I → J → K becomes the longest path.
 - The three-point **discrete** curve keeps the mean of the beta-PERT, but with a probability of 1/6 at each end it has much more variance: that of B is 3.89, versus 1.03. More variance on parallel paths, more expected delay: the mean of the project rises to 15.87 without any mean having changed. As all its activities are discrete, the portal gives the exact count of the 19,683 combinations.
 
-**Hillier and Lieberman's project.** Hillier and Lieberman simulate their project with triangular curves and 1,000 replications, and obtain a probability of meeting the 47-week deadline of 0.591, versus 0.84 with the normal [@hillier2001, pp. 1120–1121]. The portal gives 0.600 with triangular curves and 0.814 with the beta-PERT (Chapter [](#sec-tcl){.capitulo}). The difference between 0.59 and 0.81 is not a simulation error, which with 1,000 replications is ± 0.03: it is the curve.
+**Hillier and Lieberman's project.** Hillier and Lieberman simulate their project with triangular curves and 1,000 replications, and obtain a probability of meeting the 47-week deadline of 0.591, versus 0.84 with the normal [@hillier2001, pp. 1120–1121]. The portal gives 0.600 with triangular curves and 0.814 with the beta-PERT (Chapter [](#sec-tcl){.capitulo}). The difference between 0.59 and 0.81 is not a simulation error, which with 1,000 replications is ±0.03: it is the curve.
 
-**Which curve to choose?** Williams [-@williams2002, pp. 129–130] reviews the candidates: the uniform is useful only in special cases; the normal can give negative durations; that leaves the beta, the triangular, and the gamma. The beta is hard for planners to understand; the triangular is easy to understand, although it has absolute limits; the gamma is useful when no upper limit is wanted. Nicholas and Steyn add distributions taken from data on past projects [@nicholas2012, p. 252]. What matters is consistency: a, m, and b do not mean the same thing for every curve. If whoever made the estimate had the beta-PERT in mind, simulating with the triangular of the same three numbers is using a different, more pessimistic estimate. The useful question is not which curve is the true one, but what whoever gave the three numbers meant.
+**Which curve to choose?** Williams [-@williams2002, pp. 129–130] reviews the candidates: the uniform is useful only in special cases; the normal can give negative durations; that leaves the beta, the triangular, and the gamma. The beta is hard for planners to understand; the triangular is easy to understand, although it has absolute limits; the gamma is useful when no upper limit is wanted. Nicholas and Steyn add distributions taken from data on past projects [@nicholas2012, p. 252]. What matters is consistency: a, m, and b do not mean the same thing for every curve. If the person who made the estimate had the beta-PERT in mind, simulating with the triangular of the same three numbers is using a different, more pessimistic estimate. The useful question is not which curve is the true one, but what whoever gave the three numbers meant.
 
 ::: {.callout-tip .ejemplo #ejemplo-mc-curva title="Reproducible example · Mecánicas with triangular curves"}
 **Data.** Mecánicas in “Monte Carlo and indices”, with the triangular **Distribution** on every activity. **Distributions by activity** shows the mean and variance of the curve chosen for each one.
@@ -444,10 +444,10 @@ It goes up to 16.49 days, and P(T ≤ 16) falls to 0.439. In **Indices**, the mo
 
 - Simulating a network means drawing a duration for each activity, calculating the dates, the floats, and the project duration, and repeating this many times. The same seed always gives the same simulation.
 - From the simulation you read the histogram, the distribution function, and the **percentiles**: the 90th percentile is the deadline that is met 90% of the time. In Mecánicas, 16.7 days, versus the 15.94 of the normal.
-- The numbers a simulation gives are estimates: their error falls as 1/√n. With 10,000 replications, a probability is known to within ± 0.01 at most (at 95%). Near 0 or 1, the Wilson interval; with 0 cases in n independent replications, the one-sided upper 95% limit is approximately 3/n (the rule of three). That error is the simulation's, not that of the model's assumptions.
+- The numbers a simulation gives are estimates: their error falls as 1/√n. With 10,000 replications, a probability is known to within ±0.01 at most (at 95%). Near 0 or 1, use the Wilson interval; with 0 cases in n independent replications, the one-sided upper 95% limit is approximately 3/n (the rule of three). That error is the simulation's, not that of the model's assumptions.
 - The **criticality** of an activity is the probability that it is on a critical path. It tells you where shortening pays off: shortening an activity with criticality c by a small δ lowers the expected duration by about c·δ, with continuous durations (with frequent ties, as with discrete durations, the calculation changes).
 - **Cruciality** is the correlation between the duration of the activity and that of the project. It points to where reducing uncertainty may pay off; to know by how much, you simulate the scenario with the reduced uncertainty. You need both: a fixed activity can always be critical and have a cruciality of 0.
-- The curve chosen for each activity changes the answer, sometimes much more than the merging of paths does. The three estimates have to be interpreted with the curve that whoever gave them had in mind.
+- The curve chosen for each activity changes the answer, sometimes much more than the merging of paths does. The three estimates have to be interpreted with the curve that the estimator had in mind.
 
 **You can move on when** you can read the 90th percentile and the probability of meeting a deadline from a simulation, and explain what the criticality and the cruciality of an activity tell you.
 
@@ -469,11 +469,11 @@ $$
 
 where d is the duration of the activity in the replication, TF its total float, and T the project duration. In a replication in which the activity is critical, the first factor is 1 (also if d = 0: with a total float of 0, the portal takes 1); with a lot of float, almost 0; and the factor T/E[T] gives more weight to the replications in which the project runs long. In Mecánicas, K scores 1; J, I, and B, more than 0.98; E, 0.91; F, 0.85; D, 0.66; G, A, and C, around 0.5; H, 0.18. It ranks almost like criticality, but it leaves no activity at 0: H, which is never critical, still counts for something.
 
-**The Wilson interval.** Its center is (p + z²/2n)/(1 + z²/n) and its half-width, z/(1 + z²/n)·√(p(1 − p)/n + z²/4n²), with z = 1.96 [@wilson1927]. With 0 delays in 1,000 replications it goes from 0 to 0.0038; with 10,000, from 0 to 0.00038 (two-sided 95% intervals). The rule of three (Section -@sec-mc-replicas) is a one-sided bound, which leaves the 5% on one side only; that is why it is somewhat below Wilson's upper end, which leaves 2.5% on each side. Away from 0 and 1, the Wilson interval and the one in Section -@sec-mc-replicas almost coincide: for the probability of Mecánicas with 10,000 replications, both give 0.805 to 0.821.
+**The Wilson interval.** Its center is (p + z²/(2n))/(1 + z²/n) and its half-width, z/(1 + z²/n)·√(p(1 − p)/n + z²/(4n²)), with z = 1.96 [@wilson1927]. With 0 delays in 1,000 replications it goes from 0 to 0.0038; with 10,000, from 0 to 0.00038 (two-sided 95% intervals). The rule of three (Section -@sec-mc-replicas) is a one-sided bound, which leaves the 5% on one side only; that is why it is somewhat below Wilson's upper end, which leaves 2.5% on each side. Away from 0 and 1, the Wilson interval and the one in Section -@sec-mc-replicas almost coincide: for the probability of Mecánicas with 10,000 replications, both give 0.805 to 0.821.
 
 **An interval for the percentile.** The portal gives no interval for percentiles, but one can be calculated with order statistics: with n sorted replications, the percentile p lies, with 95% confidence, between those in positions n·p ± 1.96·√(n·p(1 − p)). With 10,000 replications and p = 0.9, between the 8,941st and the 9,059th. In Mecánicas, the 90th percentile (16.69) is between 16.65 and 16.76, and the 95th (17.37), between 17.29 and 17.45. The “16.7 days” given for the 90% deadline holds up.
 
-**The exact count.** Mecánicas with three-point discrete curves on all its uncertain activities has 19,683 combinations. The portal counts them all: P(T ≤ 16) = 0.471864. The simulation gives 0.4820, with a 95% interval from 0.4722 to 0.4918: the exact value falls outside it, by a very small margin. It is not a simulation error. A 95% interval leaves out the true value one time in twenty, and this is one of those times; with another seed, it will normally fall inside. With three decimals (0.472 versus 0.482 ± 0.010) it does not show.
+**The exact count.** Mecánicas with three-point discrete curves on all its uncertain activities has 19,683 combinations. The portal counts them all: P(T ≤ 16) = 0.471864. The simulation gives 0.4820, with a 95% interval from 0.4722 to 0.4918: the exact value falls outside it, by a very small margin. Nothing is wrong with the simulation. A 95% interval leaves out the true value one time in twenty, and this is one of those times; with another seed, it will normally fall inside. With three decimals (0.472 versus 0.482 ± 0.010) it does not show.
 
 ::: {.callout-tip .ejemplo #ejemplo-mc-indices title="Reproducible example · Pearson and Spearman"}
 **Data.** Williams's example (a) in “Monte Carlo and indices”, **Indices** view, with Spearman **Cruciality**.
@@ -517,7 +517,7 @@ A, with 0.97, versus 0.21 for B. With Pearson, the other way around: 0.01 and 1.
 
 **Simulation, machine learning, and explainability.** The indices in this chapter sum up each activity in a single number. Santos et al. [-@santos2023] propose going further. With the replications of a Monte Carlo simulation they fit a machine learning model that predicts the project outcome (its duration, or whether it will meet the deadline) from the activity durations, and they explain it with **Shapley values** (SHAP), which divide the prediction of each replication among the activities in a fair way, as the payoff of a cooperative game is divided among its players. They do this within project control with earned value, and in two directions. The **forward analysis**, from a point in the progress of the project, points out which activities, and with what durations, decide whether the project reaches a later point in good shape: it is useful for deciding and replanning. The **backward analysis**, at a control point, divides the responsibility for the current situation among the activities [@santos2023, p. 10]. Compared with criticality and cruciality, it combines the importance of each activity with its uncertainty, captures the interactions between activities, and gives information for each replication, which can then be aggregated [@santos2023, p. 12]. Moreover, it does not depend on the type of model or on the distributions of the durations.
 
-**Outside the portal.** The **Python code** button downloads a program with no dependencies that repeats the simulation with the same seed and gives the same numbers; **Project as JSON** downloads the data. Commercial simulation tools are installed on top of the scheduling software and do the same with large projects [@klastorin2004, p. 146; @williams2002, pp. 100–101; @nicholas2012, p. 254].
+**Outside the portal.** The **Python code** button downloads a program with no dependencies that repeats the simulation with the same seed and gives the same numbers; **Project as JSON** downloads the data. Commercial simulation tools run as add-ins to scheduling software and do the same with large projects [@klastorin2004, p. 146; @williams2002, pp. 100–101; @nicholas2012, p. 254].
 
 ::: {.callout-note .mas-portal title="More in the portal"}
 - **Monte Carlo and indices (M7)**, in the Uncertain durations tab: four views (**Project duration**, **Indices**, **Replication by replication**, and **Convergence**); seven curves, one for all or one per activity, with an editable discrete curve; from 100 to 100,000 replications; seed and **Simulate again**; the deadline and the percentile; cruciality with Pearson or with Spearman; the mirror tornado; the AON network shaded by criticality, cruciality, or significance; and the exact count when all the durations are discrete.

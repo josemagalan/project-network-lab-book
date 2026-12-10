@@ -41,7 +41,7 @@ The tour goes through the text fragment by fragment. With prediction mode on, at
 <details>
 <summary>**Show the result**</summary>
 
-There are eight activities, A to H; the statement does not present them in alphabetical order, because H appears before F and G. The dependency phrases give:
+There are eight activities, A to H; the statement does not present them in alphabetical order: H appears before F and G. The dependency phrases give:
 
 | Phrase | Precedences |
 |---|---|
@@ -63,7 +63,7 @@ Figure -@fig-enunciado-ruta shows the tour at the step for the phrase about the 
 ::: {.callout-note .en-app title="In the portal · From statement to table, “Practice”"}
 [Explore the lab move in “Practice”](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=mudanza&nota=en){.explorar target="_blank"}
 
-- Click **Underline** and mark an activity, a duration, and a dependency phrase in the text. Each underline asks what it gives: the activity and its letter, the duration, or the precedences of the phrase.
+- Click **Underline** and mark an activity, a duration, and a dependency phrase in the text. For each underline, the portal asks what it gives: the activity and its letter, the duration, or the precedences of the phrase.
 - What you underline goes into the table on the right. You can also type the table directly, without underlining.
 - Click **Check** to compare your table with the statement's. The feedback says what is missing, what is extra, and what is the wrong way around.
 :::
@@ -88,7 +88,7 @@ Because the same precedence can be said in many ways. All these phrases give **A
 
 Watch the **direction**. “B follows A” names B first, but B goes second: read in a hurry, it gives B → A, exactly the opposite. The passive swaps the letters every time: “B is preceded by A” names B first too, while “A is followed by B” names A first, and A does go first. So neither the order of the letters nor the verb alone settles it; ask which activity has to wait. “Until” and “before” are traps too: “B cannot start until A has finished” and “A must be done before B” are the same precedence, although one names B first and the other A. A reversed precedence is not always noticeable in the table, but it changes the project and, sometimes, creates a cycle that no schedule can satisfy (Section -@sec-enunciado-validar).
 
-Other precedences are not stated in a dependency phrase but deduced from what each activity does. In the kitchen remodel, “Once the kitchen is empty, the electrician can rewire the kitchen” says that the rewiring waits for stripping out the old kitchen, although not in those words. The fewer explicit phrases a statement has, the more you have to reason about the work.
+Other precedences are not stated in a dependency phrase but deduced from what each activity does. In the portal's *Kitchen remodel* statement, “Once the kitchen is empty, the electrician can rewire the kitchen” says that the rewiring waits for stripping out the old kitchen, although not in those words. The fewer explicit phrases a statement has, the more you have to reason about the work.
 
 And some phrases look like dependency phrases but **give no precedence**:
 
@@ -124,7 +124,7 @@ Write the precedences that each phrase gives, or “none.” The first four are 
 ::: {.callout-note .en-app title="In the portal · From statement to table, “Step by step”"}
 [Explore the product launch step by step](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=m0&st=lanzamiento&mm=route&pred=1&nota=en){.explorar target="_blank"}
 
-- Go through the whole product launch statement in prediction mode. Notice the last two phrases, “the launch is the last task” and “market research comes first”: you will see them in the next section.
+- Go through the whole product launch statement in prediction mode. Notice the last two phrases, “the launch is the last task” and “market research comes first”: the next section comes back to them.
 - Switch statements in the **Statement** selector and repeat with the kitchen remodel, which uses no letters.
 :::
 
@@ -195,9 +195,9 @@ A table can be well written and still have two problems: saying more than necess
 
 A redundancy **is not an error**. The table with A → E describes the same project as the table without it, and the times and floats calculated will be the same. But it is worth removing it before drawing. Each redundant precedence is one arrow too many in the activity-on-node network, and in the activity-on-arrow network it can force you to draw dummies that are not needed (Chapter [](#sec-pert){.capitulo}). The table without any redundant precedence is the **cleaned table**: it says the same as the original, with nothing superfluous.
 
-All this holds for finish-to-start relationships with no lag, the only ones we use for now. With lags (Chapter [](#sec-desfases){.capitulo}), A → B → C no longer necessarily implies the same as A → C.
+All this holds for finish-to-start relationships with no lag, the only ones we use for now. With lags (Chapter [](#sec-desfases){.capitulo}), a direct precedence A → C is no longer necessarily implied by A → B → C.
 
-**Cycles.** A **cycle** is a chain of precedences that comes back to its starting point: A → C, C → B, and B → A. Each activity in the cycle would have to wait for itself to finish, so none of them can start, and the project cannot be completed (the activities that do not depend on the cycle could start). A cycle is not a warning but an **error**: it almost always comes from a phrase read the wrong way around, and it has to be corrected before going on. With a cycle there is no cleaned table either, because it makes no sense to ask which precedences are superfluous in an impossible project.
+**Cycles.** A **cycle** is a chain of precedences that comes back to its starting point: A → C, C → B, and B → A. Each activity in the cycle would have to wait for itself to finish, so none of them can start, and the project cannot be completed (activities that do not depend on the cycle could still start). A cycle is not a warning but an **error**: it almost always comes from a phrase read the wrong way around, and it has to be corrected before going on. With a cycle there is no cleaned table either, because it makes no sense to ask which precedences are superfluous in an impossible project.
 
 ![A redundant precedence versus a cycle. On the left, A → B and B → E already imply A → E (dashed): it is superfluous, but not an error. On the right, A → C, C → B, and B → A come back to the starting point: none of the three can start. Original figure, generated with `figuras/02-redundancia.py`.](figuras/02-redundancia.svg){#fig-enunciado-redundancia fig-alt="Two panels with boxes and arrows. Redundant precedence: arrows from A to B and from B to E, and a curved dashed arrow from A to E; below, “superfluous, but not an error.” Cycle: three red boxes, A at the top, C at the bottom right, and B at the bottom left, with red arrows from A to C, from C to B, and from B to A; below, “none can start: it is an error.”"}
 
@@ -213,7 +213,7 @@ Then click **Check** and, finally, **Show the cleaned table**.
 <details>
 <summary>**Show the result**</summary>
 
-The validation gives a warning: “A → E is redundant: A → B → E already implies it.” When you click the warning, the portal marks that path. It also gives the start and end activities: “Start: A, D · End: F, G.” When checked, the table is correct, with the warning about the redundancy: it matches the statement's in everything it implies. The cleaned table is the same without A among E's predecessors.
+The validation gives a warning: “A → E is redundant: A → B → E already implies it.” When you click the warning, the portal marks that path. It also gives the start and end activities: “Start: A, D · End: F, G.” When you click **Check**, the table is accepted as correct, with the redundancy warning: it implies exactly what the statement's table implies. The cleaned table is the same without A among E's predecessors.
 </details>
 :::
 
@@ -249,7 +249,7 @@ To follow the basic track, continue with [Chapter 3 (“The activity-on-node net
 
 ## Transitive closure and reduction [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-enunciado-transitiva}
 
-The ideas in Section -@sec-enunciado-validar have names in graph theory. A precedence table is a **directed graph**: the activities are the vertices and each precedence X → Y is an arc. If the table is valid, the graph has no cycles: it is a **directed acyclic graph**, or **DAG**. That is the name it goes by in any algorithms text, and the one we will use in the advanced level of the following chapters.
+The ideas in Section -@sec-enunciado-validar have names in graph theory. A precedence table is a **directed graph**: the activities are the vertices and each precedence X → Y is an arc. If the table is valid, the graph has no cycles: it is a **directed acyclic graph**, or **DAG**. That is the name it goes by in any algorithms text, and the one we will use in the advanced sections of the following chapters.
 
 - The **transitive closure** of the graph is the graph that has an arc X → Y whenever you can get from X to Y by following arcs. It contains all the precedences, those written and the transitive ones.
 - A **transitive reduction** is a graph with the fewest arcs that has the same transitive closure. It is the cleaned table.
@@ -267,7 +267,7 @@ for each activity K:
             if M[X][K] = 1 and M[K][Y] = 1, then M[X][Y] ← 1
 ```
 
-At the end, M is the transitive closure. With n activities, the algorithm makes n³ checks, and it does not need the table to be sorted. If there is a cycle, it gives it away: some activity ends up reaching itself, and the cell (X, X) on its diagonal is 1.
+At the end, M is the transitive closure. With n activities, the algorithm makes n³ checks, and it does not need the table to be sorted. If there is a cycle, the algorithm reveals it: some activity ends up reaching itself, and its diagonal cell (X, X) becomes 1.
 
 The portal uses another method, more direct when there are no cycles. First it orders the activities so that each one comes after its predecessors (a **topological order**, which we will see in Chapter [](#sec-roy){.capitulo}). Then it goes through that order backward: what an activity reaches is what its successors reach, plus the successors themselves. And it marks X → Y as redundant if from X you can reach another predecessor of Y.
 
@@ -293,7 +293,7 @@ A project has four activities and these precedences: A → B, A → C, B → C, 
 
 ## Further topics [[Further reading]{.largo}[+]{.corto}]{.nivel .saber-mas} {#sec-enunciado-ampliaciones}
 
-**Electrona: a statement with no dependency phrases.** When you open the “From statement to table” tab, the portal shows Electrona. It describes the eleven production stages of a product XYZ, and no phrase says what waits for what: all the precedences have to be deduced from what each stage does. It is the kind of statement closest to a real project, in which nobody writes the precedences for us.
+**Electrona: a statement with no dependency phrases.** When you open the “From statement to table” tab, the portal shows Electrona. It describes the eleven production stages of a product, XYZ, and no phrase says what waits for what: all the precedences have to be deduced from what each stage does. It is the kind of statement closest to a real project, in which nobody writes the precedences for us.
 
 :::: {.callout-note .ejercicio #ejercicio-enunciado-electrona title="Exercise · Electrona"}
 The production stages of product XYZ, with their durations in days, are: A) procurement of materials to make components X and Y (3); B) setup of the machinery that makes components X, Y, and Z (1); C) procurement of materials to make component Z (2); D) make component Y (7); E) make component Z (5); F) make component X (6); G) carry component X to the second workstation (1); H) assemble components Y and Z (2); I) carry the assembled YZ subassembly to the second workstation (1); J) assemble component X with the YZ subassembly to obtain the final product XYZ (3); K) packaging of the product (1).
@@ -316,10 +316,10 @@ This is the table the portal accepts as correct. Click **Check** with your table
 </details>
 ::::
 
-**Matrices and graphs.** The Roy–Warshall algorithm is no oddity: in the late 1950s Roy published several pioneering results on connectivity and transitivity in graphs, in the same years in which he was developing the potentials method of Chapter [](#sec-redes){.capitulo} [@bouyssou2019, p. 5].
+**Matrices and graphs.** The Roy–Warshall algorithm is not an isolated result: in the late 1950s Roy published several pioneering results on connectivity and transitivity in graphs, in the same years in which he was developing the potentials method of Chapter [](#sec-redes){.capitulo} [@bouyssou2019, p. 5].
 
 ::: {.callout-note .mas-portal title="More in the portal"}
-- **Random statement.** In the **Statement** selector, the **Random statement** option writes a new one in one of four contexts (refurbishing an apartment, launching a product, organizing a conference, or moving a laboratory) and at three levels. At the hard level, the text is in prose, with no letters, with a shared resource and a redundant precedence written in on purpose.
+- **Random statement.** In the **Statement** selector, the **Random statement** option writes a new one in one of four contexts (refurbishing an apartment, launching a product, organizing a conference, or moving a laboratory) and at one of three levels. At the hard level, the text is in prose, with no letters, with a shared resource and a redundant precedence written in on purpose.
 - **Open the cleaned table** directly as an activity-on-node network, as an activity-on-arrow network, or in the workshop, with the buttons below the validation. It is the bridge to Chapters [](#sec-roy){.capitulo} and [](#sec-pert){.capitulo}.
 - **Prepare a statement.** Instructors can paste their own text, underline it, type in the solution, and share it with a link. This is explained in Chapter [](#sec-taller-enunciado){.capitulo}.
 :::

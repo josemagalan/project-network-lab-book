@@ -6,7 +6,7 @@
 To give each student new exercises, graded instantly, without preparing anything. By the end you will know how to generate an exercise of any of the seven types, choose its level, share it with its seed, tell Practice mode from Exam mode, and read the grading with errors carried forward.
 :::
 
-The examples in the first part of the book are fixed: Mecánicas, Electrona, and the other tables in the portal. The **Exercises** tab invents them. Each exercise comes from a number, the **seed**, from a type, and from a level: the same data always give the same exercise, in any browser. That is why an exercise is shared with a link, and there are almost a million seeds.
+The examples in Part I are fixed: Mecánicas, Electrona, and the other tables in the portal. The **Exercises** tab invents them. Each exercise comes from a number, the **seed**, from a type, and from a level: the same data always give the same exercise, in any browser. That is why an exercise can be shared with a link. There are almost a million seeds.
 
 ## Generating an exercise {#sec-ejercicios-generar}
 
@@ -21,7 +21,7 @@ Changing the level, the mode, or the type keeps the seed, but starts from scratc
 The **More options** drop-down has the rest, and its label says what it holds for each type: in Calculation, “More options: seed, Customize, what to find, and statement”; in Probability, “seed, Customize, and what to find”; in Lags, only “seed”; in the others, “seed and Customize”.
 
 - **Seed**, to type a specific one, from 1 to 999,999. It is the way for two people to see the same exercise without passing each other a link.
-- **Customize**, in every type except Lags, to set the parameters of the table instead of a level: from 4 to 30 activities, from 1.0 to 3.0 predecessors per activity on average when the table is drawn (the redundant ones are removed afterward, so the final table has fewer: at Hard, about 1.4 instead of 2), the dummies of the minimum AOA network (only up to 16 activities, and at most a third of them), from 1 to 3 critical paths, and a whole-number maximum duration from 2 to 30. **Generate** looks for a table like that. If the values do not fit together, the portal says so before searching; if it finds none, it says what failed most and what it is best to relax.
+- **Customize**, in every type except Lags, to set the parameters of the table instead of a level: from 4 to 30 activities, from 1.0 to 3.0 predecessors per activity on average when the table is drawn (the redundant ones are removed afterward, so the final table has fewer: at Hard, about 1.4 instead of 2), the dummies of the minimum AOA network (only up to 16 activities, and at most a third of them), from 1 to 3 critical paths, and a whole-number maximum duration from 2 to 30. **Generate** looks for a table like that. If the values do not fit together, the portal says so before searching; if it finds none, it says which condition failed most often and which one to relax.
 - **What to find**, in Calculation: activity times, event times, floats, safety float, and critical paths. By default, activity times, floats (total, free, and independent), and critical paths. In Probability, this group only has **The other path** (Section [-@sec-ejercicios-tipos]).
 - **Give the project as a statement**, only in Calculation and with a level: the exercise gives a text with the same project, in one of four contexts (a refurbishment, a launch, a conference, or a move), which comes from the seed, and with wording that follows the level: at Hard, in prose and without letters. The table stays collapsed under **Show the table**, to check your reading. It is the same as “Random statement” in M0 (Chapter [](#sec-enunciado-ampliaciones){.capitulo}).
 
@@ -35,9 +35,9 @@ The **More options** drop-down has the rest, and its label says what it holds fo
 | Monte Carlo: Replications by hand | 5 replications | 8 replications | 10 replications |
 | Lags | 5–6 activities, FS and SS, lags from 0 to 5 | 7–8 activities, the four relationships, lags from 0 to 5 | 9–10 activities, the four relationships, lags from −3 to 5, one pair of activities with two relationships |
 
-: What each level gives, as the page sums it up (the number of errors in Detective is read on its network). The dummies are those of the minimum AOA network. {#tbl-ejercicios-niveles}
+: What each level gives, as the page sums it up (in Detective, the number of errors is stated above the network). The dummies are those of the minimum AOA network. {#tbl-ejercicios-niveles}
 
-The generated tables have some fixed properties: the activities are called A, B, C… in topological order, and there are no redundant precedences. The first four types in the table share a generator: with the same seed and the same level, Calculation, the two constructions, and Detective work on the **same project**. Probability and Monte Carlo also start from that table, which gives the most likely durations; Lags has its own generator. If the table of a seed does not suit a type, the portal uses that of another seed and says so. Detective does so when it cannot plant errors of the chosen group in it: “The table of seed 5 does not admit errors of this group: the table of seed 6 is used instead” (AOA, errors in the network, easy). Probability, Monte Carlo, and Lags show another message: “The table of seed 4 is used: the one of seed 3 does not work for this exercise” (Discrete by hand, medium). In those cases, the project is no longer the one in Calculation.
+The generated tables have some fixed properties: the activities are called A, B, C… in topological order, and there are no redundant precedences. The first four types in the table share a generator: with the same seed and the same level, Calculation, the two constructions, and Detective work on the **same project**. Probability and Monte Carlo also start from that table, which gives the most likely durations; Lags has its own generator. If the table of a seed does not suit a type, the portal uses that of another seed and says so. Detective does so when it cannot plant errors of the chosen group in it: “The table of seed 5 does not admit errors of this group: the table of seed 6 is used instead” (AOA, errors in the network, Easy). Probability, Monte Carlo, and Lags show another message: “The table of seed 4 is used: the one of seed 3 does not work for this exercise” (Discrete by hand, medium). In those cases, the project is no longer the one in Calculation.
 
 ::: {.callout-note .en-app title="In the portal · Exercises, “One project, several exercises”"}
 [Open: Calculation, easy, seed 7](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=ex&lv=easy&sd=7&nota=en&gv=1){.abrir target="_blank"}
@@ -54,11 +54,11 @@ Yes, one: E depends only on A, and C depends on A and B.
 
 ## The seven types {#sec-ejercicios-tipos}
 
-Each type gives practice in what a chapter in the first part teaches, and each chapter mentions it in its “More in the portal” box. This section says what you do in each one; how it is graded, in the next one. **Learn more**, in the tab, has a section per type with the details of its grading.
+Each type gives practice in what a chapter in Part I teaches, and each chapter mentions it in its “More in the portal” box. This section says what you do in each one; how each one is graded is in Section [-@sec-ejercicios-corregir]. **Learn more**, in the tab, has a section per type with the details of its grading.
 
 | Type | What you do | Chapters |
 |:--|:--|:-:|
-| Calculation | Fill in the answer table: ES, EF, LS, and LF, the duration, the floats, the critical activities, and the critical paths; if asked, also the event times, in the AOA network of the rules | 5 and 6 |
+| Calculation | Fill in the answer table: ES, EF, LS, and LF, the duration, the floats, the critical activities, and the critical paths; if asked, also the event times, in the AOA network drawn with the set rules | 5 and 6 |
 | Build the AON | Draw the activity-on-node network on a canvas, with the mouse or the keyboard, or type it in “Your network as a table” | 3 |
 | Build the AOA | Draw the activity-on-arrow network, with the fewest dummies, on the canvas or in the event table | 4 |
 | Detective | Find the errors planted in a ready-made network, AON or AOA: in the network, in the calculations (times, floats, and critical activities), or in both | 3 to 6 |
@@ -82,11 +82,11 @@ Both modes give the same exercise. What changes is what you see while solving it
 
 : What you see in each mode. {#tbl-ejercicios-modos}
 
-**See the solution step by step**, in Calculation, opens the exercise table in the guided tour, as if it came from the workshop, with its player, prediction mode, and **Present** (Section [-@sec-portal-reproductor]). It starts with the table and goes through the construction of the network before reaching the times. If activity and event times are asked for at the same time, the answers have two tabs, “Activities” and “Events”; with “Events”, the network next to it is the AOA network of the rules, and the step by step opens in it. In Probability and Monte Carlo, **See the solution in M6** and **in M7** open the project in “Uncertain durations”; in Lags, **See the step-by-step solution in “Lags”** opens it in that extension. In Build the AOA, after submitting, **See the minimum network** and **See the network of the rules** show two correct solutions. In the detective, **Check** in Practice also shows the errors that have not been found, with their explanation: it is almost seeing the solution.
+**See the solution step by step**, in Calculation, opens the exercise table in the guided tour, as if it came from the workshop, with its player, prediction mode, and **Present** (Section [-@sec-portal-reproductor]). It starts with the table and goes through the construction of the network before reaching the times. If activity and event times are asked for at the same time, the answers have two tabs, “Activities” and “Events”; with “Events”, the network next to it is the AOA network of the rules, and the step-by-step solution opens in it. In Probability and Monte Carlo, **See the solution in M6** and **in M7** open the project in “Uncertain durations”; in Lags, **See the step-by-step solution in “Lags”** opens it in that extension. In Build the AOA, after submitting, **See the minimum network** and **See the network of the rules** show two correct solutions. In Detective, **Check** in Practice also shows the errors that have not been found, with their explanation: it is almost seeing the solution.
 
 ::: {.callout-caution .ojo title="Watch out: Exam mode is a self-assessment"}
 - In Calculation, Probability, Monte Carlo, and Lags, the portal says so on the page itself: there are no scores, hints, or solution link until you submit, but **the seed reproduces the exercise**. The same goes for the other types. With the same seed in Practice you see the solution, and the **Practice** button opens the same exercise, empty.
-- **A “submitted” link can be forged.** The mode, what was typed, and the submission go in the URL. Anyone who can read it can prepare a link with everything right and the submitted score, without having solved anything.
+- **A submitted link can be forged.** The mode, what was typed, and the submission go in the URL. Anyone who can read it can prepare a link with everything right and the submitted score, without having solved anything.
 - That is why a link from “Exercises” **never counts as evidence for a grade**. For a grade, use a Moodle quiz (Chapter [](#sec-moodle){.capitulo}) or a paper exam (Chapter [](#sec-examen){.capitulo}).
 :::
 
@@ -100,11 +100,11 @@ That is why Calculation, Probability, Monte Carlo (in the two by-hand variants),
 
 - **Correct**: it matches the solution.
 - **Error carried forward**: it does not match the solution, but it follows correctly from the student's data. It counts as right.
-- **Wrong**: it follows neither from the solution nor from their data.
+- **Wrong**: it neither matches the solution nor follows from their data.
 
 An error is penalized only once, in the cell where it starts, and the explanation of each cell says where it started.
 
-**An example.** The easy Calculation exercise with seed 7, asking only for the activity times. C follows A and B. A finishes at 5 and B at 7, so ES(C) = 7. The project takes 23 days, and its critical path is B C D F. A student takes the predecessor that finishes first, writes ES(C) = 5, and carries on with that number, with no other errors: EF(C) = 6, D from 6 to 15, F from 15 to 21, a duration of 21 and, backward, late times that fit with it. On checking, the portal gives “Score: 96% (24 of 25) 1 wrong · 18 with an error carried forward”. When you click each cell, it explains the grading (Figure -@fig-ejercicios-corregir):
+**An example.** The easy Calculation exercise with seed 7, asking only for the activity times. C follows A and B. A finishes at 5 and B at 7, so ES(C) = 7. The project takes 23 days, and its critical path is B C D F. A student takes the predecessor that finishes first, writes ES(C) = 5, and carries on with that number, with no other errors: EF(C) = 6, D from 6 to 15, F from 15 to 21, a duration of 21 and, backward, late times that fit with it. On checking, the portal gives “Score: 96% (24 of 25) 1 wrong · 18 with an error carried forward.” When you click each cell, it explains the grading (Figure -@fig-ejercicios-corregir):
 
 - ES of C, wrong: “You wrote 5. With your data I expected 7: ES of C = max(EF of A = 5, EF of B = 7) = 7.”
 - EF of C, error carried forward: “You wrote 6, which follows from your data: EF of C = ES of C + d of C = 5 + 1 = 6. It differs from the solution because it carries forward an earlier error (it starts at ES of C): not penalized.” The formula comes first, then the numbers.
@@ -140,11 +140,11 @@ An unchecked **Critical** box is an answer: “not critical”. Whoever leaves t
 
 | Type | How it is graded |
 |:--|:--|
-| Build the AON | On submission, in Exam. It compares the network with the table, without looking at where the nodes are. It adds up each immediate precedence represented by an arc or by a path of arcs, and each correct link to Start and End. A false or reversed arc loses one; a cycle caps the score at 50%; a redundant arc only gives a warning |
+| Build the AON | On submission, in Exam. It compares the network with the table, without looking at where the nodes are. It gives one point for each immediate precedence represented by an arc or by a path of arcs, and each correct link to Start and End. A false or reversed arc loses one; a cycle caps the score at 50%; a redundant arc only gives a warning |
 | Build the AOA | On submission, in Exam. Correct with the minimum number of dummies, 100; with k extra dummies, 100 − 5k, not below 80; incorrect, the percentage of immediate precedences it represents, up to a maximum of 60 (Section [-@sec-pert-comprobar]) |
 | Detective | Each mark on the element with the error and with its type is worth 1; on the element, with another type, ½; on an element with no error, −½. The score is the sum over the planted errors, not below zero |
 | Probability (CLT) | With errors carried forward. Tolerances: ±0.01 for means, variances, and z (for the project's μ and σ², ±0.01 per activity added); the probability, the one from the table, with four decimal places, or the exact one; the deadline, ±0.05. For 95%, z = 1.64, 1.645, and 1.65 are all accepted |
-| Monte Carlo | When reading the simulation, a time is accepted within ± one histogram bin, and a probability or an index within ±0.05. By hand, the values within ±0.001 (probabilities, also as a fraction: 2/27), and the duration and the critical activities of each replication, exact; with errors carried forward in E[T], the probability, and the criticality |
+| Monte Carlo | When reading the simulation, a time is accepted within ± one histogram class, and a probability or an index within ±0.05. By hand, the values within ±0.001 (probabilities, also as a fraction: 2/27), and the duration and the critical activities of each replication, exact; with errors carried forward in E[T], the probability, and the criticality |
 | Lags | With errors carried forward, like Calculation, in the times, the floats, and the critical activities. The class of a critical activity is judged only on the truly critical activities, without errors carried forward |
 
 : The grading of the other types. {#tbl-ejercicios-notas}
@@ -154,8 +154,8 @@ An unchecked **Critical** box is an answer: “not critical”. Whoever leaves t
 What “Exercises” gives a course is unlimited practice, graded instantly. Some ways to use it:
 
 1. **The same exercise for the whole class.** Choose the type, level, and seed, and share the link. In class, everyone solves it in Practice, and then the solution is presented with **See the solution step by step** and **Present**, stopping at the cells where most people went wrong.
-2. **A different exercise for each student.** It is enough for each one to click **New exercise**. If you want to be able to reproduce each student's exercise, assign the seed yourself (for example, their number on the class list) and have them type it in **More options**: with the type, the level, and the seed (and, in Detective, Monte Carlo, and Probability, their controls), you can open the same exercise when someone asks.
-3. **One project, several steps.** With the same seed and the same level, Build the AON, Build the AOA, Calculation, and Detective work on the same table, unless Detective warns of another seed: a sequence of tasks on a single project, like the guided tour, but with no known examples.
+2. **A different exercise for each student.** Each student just clicks **New exercise**. If you want to be able to reproduce each student's exercise, assign the seed yourself (for example, their number on the class list) and have them type it in **More options**: with the type, the level, and the seed (and, in Detective, Monte Carlo, and Probability, their controls), you can open the same exercise when someone asks.
+3. **One project, several steps.** With the same seed and the same level, Build the AON, Build the AOA, Calculation, and Detective work on the same table, unless Detective warns of another seed: a sequence of tasks on a single project, like the guided tour, but on a project nobody has seen before.
 4. **From text to numbers.** **Give the project as a statement** adds the reading of the statement (Chapter [](#sec-enunciado){.capitulo}) before the calculation.
 
 ::: {.callout-note .en-app title="In the portal · Exercises, “The project as a statement”"}
@@ -173,7 +173,7 @@ None: it says that there is no precedence between B and E.
 ::: {.callout-caution .ojo title="Watch out"}
 - **The course's notation.** Put `nota=es` or `nota=en` in the links you share, so that the answer table uses the same abbreviations as your notes (Section [-@sec-portal-ajustes]).
 - **The generator version.** The link you copy from “Exercises” carries it (`gv`). If the generator changes some day, that link will open the exercise of the new version, which will not be the same, and the portal will say so (Section [-@sec-portal-enlace]). If you type a link by hand, add `gv=1` yourself; in Lags, which has its own generator, `lgv=1`. For material that is going to last several years, also keep the exercise table, for example with the blank network from **Export**, which includes the durations.
-- **What was typed goes in the link.** If a student sends you theirs for you to look at, they also send you their answers; and anyone who sees it in a forum gets them too (Section [-@sec-portal-enlace]).
+- **What was typed goes in the link.** If a student sends you their link to look at, they also send you their answers; and anyone who sees it in a forum gets them too (Section [-@sec-portal-enlace]).
 :::
 
 ## Summary {.unnumbered #resumen}

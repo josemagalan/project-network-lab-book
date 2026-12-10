@@ -149,7 +149,9 @@ def traducir(clave, entrada, errores):
     for nombre in ('title', 'booktitle'):
         span = campo(entrada, nombre)
         if span:
-            entrada = entrada[:span[0]] + proteger_mayusculas(entrada[span[0]:span[1]]) + entrada[span[1]:]
+            # El espacio fino francés ante «:» (Bernard {Roy}~: …) no se usa en inglés.
+            titulo = re.sub(r'~(?=[:;!?])', '', entrada[span[0]:span[1]])
+            entrada = entrada[:span[0]] + proteger_mayusculas(titulo) + entrada[span[1]:]
     # Revistas en otra lengua: el APA inglés les pondría mayúsculas de título («Académie Des Sciences»).
     span = campo(entrada, 'journal')
     if span and (re.search(r'^\s*language\s*=', entrada, re.M) or re.search(r"\b(?:de|des|du|la|le|l')\b|[àâçéèêëîïôûù]", entrada[span[0]:span[1]])) \

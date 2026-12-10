@@ -6,7 +6,7 @@
 To learn what is in the portal and where it is, in ten minutes. By the end you will know how to move between its pages and the lab's tabs, choose the language, the notation, and the box, use the player and prediction, share what you see with a link, and export a network.
 :::
 
-The first part of the book has used the portal chapter by chapter, each time in the exact state of an example. This chapter goes through it in one go, as someone arriving for the first time would see it, and explains what all its tabs have in common. It does not repeat the theory: each tab refers to the chapter that uses it.
+The first part of the book has used the portal chapter by chapter, each time in the exact state of an example. This chapter covers it in a single pass, as someone arriving for the first time would see it, and explains what all its tabs have in common. It does not repeat the theory: each tab refers to the chapter that uses it.
 
 ## The portal's pages {#sec-portal-paginas}
 
@@ -20,7 +20,7 @@ The portal is used in the browser, without installing anything or creating an ac
 
 ![The portal's home page: at the top, the guided tour, the book, and the workshop, with the activity-on-node network of Mecánicas del Sureste beside them; below, the eight modules begin, each with its question. Portal screenshot, generated with `figuras/15-capturas.cjs`.](figuras/15-portada.png){#fig-portal-portada fig-alt="Home page of Project Network Lab. At the top, a bar with Modules, Workshop, Book, About, and the ES and EN buttons. On the left, the title, an introductory sentence, and the buttons Start the guided tour, Read the book, Choose a module, and Open the workshop; below, “New to the topic?”, which recommends the guided tour and the book. On the right, the activity-on-node network of Mecánicas del Sureste with its 13-day critical path B, E, I, J, K in red. At the bottom, the tagline “Eight modules. From the statement to uncertainty.” and the cards for M0, M1, and M2."}
 
-The home page recommends starting with the **guided tour**, which follows a single project, Mecánicas del Sureste, from the table to the critical path. M0 works with another one, Electrona, because its statement is a text that has to be interpreted; from M1 to M7 the tour continues with Mecánicas.
+The home page recommends starting with the **guided tour**, which follows a single project, Mecánicas del Sureste, from the table to the critical path. M0 works with another one, Electrona, because its statement is a text that has to be interpreted; M1 to M7 go back to Mecánicas.
 
 **Offline.** The portal is a set of static pages: you can download the [GitHub repository](https://github.com/josemagalan/project-network-lab) and open `index.html` in the browser, with no server. Everything works the same.
 
@@ -55,7 +55,7 @@ The **Settings** button, at the top right, has three options:
 
 The portal follows the operating system's light or dark theme.
 
-**Settings travel in the link;** they are not stored in the browser (the home page and the For teachers page remember the language; the lab, if the link does not say, takes the browser's). A link without a notation opens the one that goes with its language: in English, ES, EF, LS, LF, the notation of this book. So the buttons on the home page and on the For teachers page, which do not carry the notation, also open it. Changing the language in **Settings** does not change the notation. Even so, the links in this book carry the notation, almost always `nota=en`. Keep this in mind if you share links in Spanish: a Spanish link without a notation opens the Spanish one, and whoever comes in that way will see tᵢ, fᵢ…, not the abbreviations in the book's figures. The first time, the lab warns about it and offers to switch to ES, EF, LS, LF; the warning does not appear again in that browser. The box, if the link says nothing, is the 7-field one.
+**Settings travel in the link;** they are not stored in the browser (the home page and the For teachers page remember the language; the lab, if the link does not say, takes the browser's). A link without a notation opens the one that goes with its language: in English, ES, EF, LS, LF, the notation of this book. So the buttons on the home page and on the For teachers page, which do not carry the notation, also open that notation. Changing the language in **Settings** does not change the notation. Even so, the links in this book carry the notation, almost always `nota=en`. Keep this in mind if you share links in Spanish: a Spanish link without a notation opens the Spanish one, and whoever comes in that way will see tᵢ, fᵢ…, not the abbreviations in the book's figures. The first time, the lab warns about it and offers to switch to ES, EF, LS, LF; the warning does not appear again in that browser. The box, if the link says nothing, is the 7-field one.
 
 ::: {.callout-note .en-app title="In the portal · Guided tour, “The two notations”"}
 [Explore: step 30 with the 4-field box and the Spanish notation](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=29&box=4&nota=es&rl=1){.explorar target="_blank"}
@@ -77,7 +77,7 @@ Each step comes with its explanation and its formula with the numbers, and it hi
 - **Show as a table**, below the networks of the tour and the workshop, and also in the Lags Gantt chart, in M7, in “Compare methods”, and in the challenges: the same as the drawing, as a table, to read it without the drawing or with a screen reader.
 - **What if…?**, in the tour, the workshop, and Lags: it changes a duration and shows which times, floats, and critical paths move (Chapter [](#sec-holguras){.capitulo}).
 
-**Prediction mode.** With the **Prediction mode** checkbox checked, the portal asks before it shows: in the tour and the workshop, the times of the step's activity, the activities in a level, in the float steps the floats of the activities it uses as examples, or the critical ones. You type the answer and click **Check** (or press Enter). In the tour and the workshop, if something is wrong, the portal does not give the solution on the first attempt: it allows a second try and, for times and floats, says what the mistake seems to be. If the second try also fails, it shows the solution. **Show the answers** shows it without waiting. The next step is not shown until you check or show the answers.
+**Prediction mode.** With the **Prediction mode** checkbox checked, the portal asks before it shows: in the tour and the workshop, the times of the step's activity, the activities in a level, the floats of the example activities (in the float steps), or the critical activities. You type the answer and click **Check** (or press Enter). In the tour and the workshop, if something is wrong, the portal does not give the solution on the first attempt: it allows a second try and, for times and floats, says what the mistake seems to be. If the second try also fails, it shows the solution. **Show the answers** shows it without waiting. The next step is not shown until you check or show the answers.
 
 ::: {.callout-note .en-app title="In the portal · Guided tour, “A deliberate mistake”"}
 [Open: the early start of E in prediction mode](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=route&ex=ej6&step=11&pred=1&rl=1&nota=en){.abrir target="_blank"}
@@ -85,7 +85,7 @@ Each step comes with its explanation and its formula with the numbers, and it hi
 E waits for A, which finishes at 2, and for B, which finishes at 3. Type ES(E) = 2 and EF(E) = 6 and click **Check**. The portal answers, field by field: “You took the one that finishes first. Can it start before all of them have finished?” and “The sum is right; check the start.” Below: “You have one more try. Correct and check again, or press ‘Show the answers’.”
 :::
 
-There is a prediction mode, with a single try, in the “From statement to table” tour, in the PERT calculation of “The CLT and its pitfalls”, and, after clicking **Step by step**, in “Three-point estimates” and in the three extensions. In “Replication by replication” in M7 you choose what to predict: nothing, the duration, or the critical path. The chapters in the first part use it in almost all their reproducible examples.
+A single-try prediction mode is also available in the “From statement to table” tour, in the PERT calculation of “The CLT and its pitfalls”, and, after clicking **Step by step**, in “Three-point estimates” and in the three extensions. In “Replication by replication” in M7 you choose what to predict: nothing, the duration, or the critical path. The chapters in Part I use it in almost all their reproducible examples.
 
 **Present.** In the guided tour, in the AON and the AOA network, and in the “From statement to table” tour, the **Present** button shows the network full screen, with the explanation of the step below it, in large print, together with the player (Figure -@fig-portal-proyectar). The arrow keys step forward; Esc exits. It is the mode for the classroom: the class sees the network and the formula at the same time. The prediction mode checkbox is not visible while presenting: check it beforehand, and the questions will still be there.
 
@@ -104,7 +104,7 @@ The portal stores nothing on a server and has no accounts. What you see is store
 Anywhere in the lab, the URL can hold about 8,000 characters. If what you see no longer fits, the portal warns that the page address does not keep your latest changes, and a link copied then is out of date. The limits of each field and the meaning of each parameter of the URL are in Appendix -@sec-direcciones.
 
 ::: {.callout-caution .ojo title="Watch out: privacy"}
-- What goes in the URL, after `#`, never reaches any of the portal's servers. But it does reach wherever the link is pasted: an email, a forum, the LMS. That includes the text of your own statement, what a student has typed in an exercise and, in the exam link, the seed, with which anyone can see the solution.
+- What goes in the URL, after `#`, never reaches the server that hosts the portal. But it does reach wherever the link is pasted: an email, a forum, the LMS. That includes the text of your own statement, what a student has typed in an exercise and, in the exam link, the seed, with which anyone can see the solution.
 - The home page counts page views with GoatCounter, without cookies and without identifying visitors. The lab counts nothing.
 :::
 
@@ -115,7 +115,7 @@ The **Export** menu, next to the network, gives the drawing of the AON or the AO
 1. Choose **Blank** (only the structure, for a problem statement) or **Solved** (in the guided tour, what is already shown at that step).
 2. Choose the format: **SVG**, **PNG** (at double size), **TikZ** to copy, or a **.tex** file that compiles on its own.
 
-The TikZ comes out in black and white, with the same layout as on screen and the critical path in thick lines; the SVG and the PNG, with the light theme colors. The figures use the box and the notation chosen in **Settings**. What each format is good for in a course will be explained in Chapter [](#sec-asignatura){.capitulo}.
+The TikZ comes out in black and white, with the same layout as on screen and the critical path in thick lines; the SVG and the PNG use the light theme colors. The figures use the box and the notation chosen in **Settings**. What each format is good for in a course is explained in Chapter [](#sec-asignatura){.capitulo}.
 
 There are two other outputs, each in its chapter: exchange with Microsoft Project and ProjectLibre in XML (Chapter [](#sec-taller-programas){.capitulo}) and, in “Monte Carlo and indices”, the project in JSON and the Python code that repeats the simulation (Chapter [](#sec-montecarlo){.capitulo}).
 

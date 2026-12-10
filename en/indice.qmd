@@ -131,7 +131,7 @@ The activities—69 reproducible examples, 25 “In the portal” boxes, and 90 
 - [10.2 The two networks](10-caso.qmd#sec-caso-redes) [[B]{.corto}]{.nivel .basico .solo-corto}
 - [10.3 Dates, floats, and critical path](10-caso.qmd#sec-caso-fechas) [[B]{.corto}]{.nivel .basico .solo-corto}
 - [10.4 Three estimates](10-caso.qmd#sec-caso-tres) [[B]{.corto}]{.nivel .basico .solo-corto}
-- [10.5 Can we promise 19 days? The normal](10-caso.qmd#sec-caso-normal) [[B]{.corto}]{.nivel .basico .solo-corto}
+- [10.5 Can we promise 19 days? The normal approximation](10-caso.qmd#sec-caso-normal) [[B]{.corto}]{.nivel .basico .solo-corto}
 - [10.6 The simulation](10-caso.qmd#sec-caso-simulacion) [[B]{.corto}]{.nivel .basico .solo-corto}
 - [10.7 The report for management](10-caso.qmd#sec-caso-informe) [[B]{.corto}]{.nivel .basico .solo-corto}
 - [10.8 A case for practice](10-caso.qmd#sec-caso-practica) [[B]{.corto}]{.nivel .basico .solo-corto}

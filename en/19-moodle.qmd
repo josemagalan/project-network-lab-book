@@ -6,7 +6,7 @@
 To set up a quiz in your LMS in which each student receives different instances of the same exercise, graded by Moodle. By the end you will know what each stage asks for, and how to generate a bank, import it, set up the quiz with random questions, and use the chained series.
 :::
 
-`moodle.html` generates in the browser a question bank in **Moodle XML** format, which any Moodle imports without installing anything. Each question is built with the same calculation as the lab, and its feedback links to the exercise in the portal and to its step-by-step solution. The page has two tabs: **Questions by stage** and **Chained series**. At the top you choose the language and the notation of the bank.
+`moodle.html` generates a question bank in **Moodle XML** format in the browser, which any Moodle imports without installing anything. Each question is built with the same calculation as the lab, and its feedback links to the exercise in the portal and to its step-by-step solution. The page has two tabs: **Questions by stage** and **Chained series**. At the top you choose the language and the notation of the bank.
 
 ![The Moodle banks page with the default selection: stages 0 to 10, the “Medium” level, and 10 instances per category, which give 120 questions in 12 categories. On the right, the preview of a stage 0 question. Portal screenshot, generated with `figuras/19-capturas.cjs`.](figuras/19-banco.png){#fig-moodle-banco fig-alt="Question banks for Moodle page, Questions by stage tab. On the left, the introductory text, the box “120 questions will be generated in 12 categories.” with the Download bank (Moodle XML) button, and the list of stages: Calculation, 0 to 6, and Build and detect, 7 to 10, all checked. On the right, the preview of stage 0: the question's name (stage and level), the statement of moving a laboratory, and a table with a row of checkboxes per activity to check its immediate predecessors."}
 
@@ -38,7 +38,7 @@ The bank goes by **stages**, one for each step of the course. Each stage is a ca
 | 18 · Lags: early times | ES and EF of each activity and the duration, with the table of relationships and the AON network as an image | Cloze | 11 |
 | 19 · Lags: late times | LS and LF, given the early ones | Cloze | 11 |
 | 20 · Lags: floats | Total and free, given the four times | Cloze | 11 |
-| 21 · Lags: critical activities and relations | Checkboxes for the critical activities and relations; each false one subtracts | Cloze | 11 |
+| 21 · Lags: critical activities and relations | Checkboxes for the critical activities and relationships; each false one subtracts | Cloze | 11 |
 | 22 · Lags: class of each critical activity | The class of each critical activity, in a drop-down list with the six | Cloze | 11 |
 
 : The stages of the bank. “Cloze” is the Moodle question type with blanks inside the text (embedded answers): each blank is scored separately. {#tbl-moodle-etapas tbl-colwidths="[26, 50, 14, 10]"}
@@ -58,7 +58,7 @@ The time–cost and resources stages are not in the bank yet. This table will be
 5. Look at the **Preview**: choose each of the checked stages in the **Stage** drop-down. It uses the first level checked (to see another, uncheck the others). It shows a question as students will see it, without Moodle's styling, with the feedback collapsed and, below, the **Answers Moodle accepts**.
 6. Click **Download bank (Moodle XML)**. Generation advances with a progress bar and can be canceled. The file is called `network-bank-YYYY-MM-DD-s<seed>.xml`, and at the end the page says how many questions it has and its seed.
 
-![The preview of stage 13, “Probability of a deadline”: the question's name (stage and level), the statement with μ and σ², the four blanks and, below, the answers Moodle accepts, with their tolerances. Portal screenshot, generated with `figuras/19-capturas.cjs`.](figuras/19-vista.png){#fig-moodle-vista fig-alt="Preview of a question of stage 13 · Probability of a deadline, medium level. The statement gives the critical path of the means A – B – C with μ = 16.83 and σ² = 0.92 and asks, in four blanks, for the z of the 19-week deadline, P(T ≤ 19), the z for a probability of 80%, and the deadline with that probability. Below, collapsed, the general feedback, and expanded, the answers Moodle accepts: z 2.26 ± 0.01; P 0.9881 ± 0.0005 or the exact 0.988163 ± 0.005; z for 80% 0.84 ± 0.01 or 0.842 ± 0.0005; deadline 17.6357 ± 0.05 or 17.637255 ± 0.05."}
+![The preview of stage 13, “Probability of a deadline”: the question's name (stage and level), the statement with μ and σ², the four blanks and, below, the answers Moodle accepts, with their tolerances. Portal screenshot, generated with `figuras/19-capturas.cjs`.](figuras/19-vista.png){#fig-moodle-vista fig-alt="Preview of a question of stage 13 · Probability of a deadline, medium level. The statement gives the critical path of the means A–B–C with μ = 16.83 and σ² = 0.92 and asks, in four blanks, for the z of the 19-week deadline, P(T ≤ 19), the z for a probability of 80%, and the deadline with that probability. Below, collapsed, the general feedback, and expanded, the answers Moodle accepts: z 2.26 ± 0.01; P 0.9881 ± 0.0005 or the exact 0.988163 ± 0.005; z for 80% 0.84 ± 0.01 or 0.842 ± 0.0005; deadline 17.6357 ± 0.05 or 17.637255 ± 0.05."}
 
 ::: {.callout-note .en-app title="In the portal · Question banks for Moodle, “Preview”"}
 [Open: question banks for Moodle](https://josemagalan.github.io/project-network-lab/moodle.html#v=moodle&lang=en&nota=en){.abrir .configurar target="_blank"}
@@ -94,7 +94,7 @@ In Moodle 4, there is a single bank, under **Question bank** in the course menu;
 
 ## Chained series {#sec-moodle-series}
 
-A **series** is a single cloze question that takes one project through several stages, in order, each in one part. Unlike questions by stage, a part does not give the results of the earlier ones: each student carries on with their own, as in a paper exam.
+A **series** is a single Cloze question that takes one project through several stages, in order, each in one part. Unlike questions by stage, a part does not give the results of the earlier ones: each student carries on with their own, as in a paper exam.
 
 1. Switch to the **Chained series** tab.
 2. Check the **Stages of the series**. Stages 0, 1, 3, 11, 12, and 13 are checked by default. Those that cannot go in a series are grayed out: 9 and 10 change the table or show a network with errors, 15 to 17 are Monte Carlo, with other data, and 18 to 22 have relationships with lags.
@@ -104,7 +104,7 @@ A **series** is a single cloze question that takes one project through several s
 With a CLT stage (11 to 14), stages 1 to 6 use the means tₑ as durations, to two decimals, as in the exam. With the statement (stage 0), the text gives m and a table below gives a and b.
 
 ::: {.callout-caution .ojo title="Watch out"}
-**In a series, errors cascade.** Moodle grades each blank against the project's solution, not against each student's data. Whoever gets the early times wrong will also get the late times and the floats wrong, even if they calculate them correctly from their own numbers. Grading with error carried forward is only in “Exercises” and in the printable exam's marking guide (explained in Chapters [](#sec-ejercicios){.capitulo} and [](#sec-examen){.capitulo}). To avoid penalizing twice, use questions by stage or review by hand the series with errors at the beginning.
+**In a series, errors cascade.** Moodle grades each blank against the project's solution, not against each student's data. Whoever gets the early times wrong will also get the late times and the floats wrong, even if they calculate them correctly from their own numbers. Grading with error carried forward is available only in “Exercises” and in the printable exam's marking guide (explained in Chapters [](#sec-ejercicios){.capitulo} and [](#sec-examen){.capitulo}). To avoid penalizing twice, use questions by stage or review by hand the series with errors at the beginning.
 :::
 
 ## The seed of each question {#sec-moodle-semilla}
@@ -113,7 +113,7 @@ Each question in the bank comes from a seed, like the portal's exercises. Studen
 
 > 1 · Early times · medium · n=10 · s=987989 · gv=1
 
-The name gives the stage, the level, the number of activities (`n`), the seed (`s`), and the version of the table generator (`gv`). The statement questions also carry the version of the statement generator (`sv`), and those of probability and Monte Carlo, that of their generator (`pg`). The lags ones carry `lgv`, the version of their generator, instead of `gv`. A series is called, for example, “Series 0-1-3-11-12-13 · medium · n=10 · s=72656 · gv=1 · pg=1 · sv=2”.
+The name gives the stage, the level, the number of activities (`n`), the seed (`s`), and the version of the table generator (`gv`). The statement questions also carry the version of the statement generator (`sv`), and those of probability and Monte Carlo, that of their generator (`pg`). The Lags questions carry `lgv`, the version of their generator, instead of `gv`. A series is called, for example, “Series 0-1-3-11-12-13 · medium · n=10 · s=72656 · gv=1 · pg=1 · sv=2”.
 
 With that, a question can be reproduced if a student disputes the grade. The feedback of each question links to the same exercise or statement in the lab and to its solution, step by step or in M6 and M7. What happens if the portal's generator has changed since the bank was created is in Section [-@sec-portal-enlace].
 
@@ -121,17 +121,17 @@ With that, a question can be reproduced if a student disputes the grade. The fee
 
 The bank is Moodle XML, Moodle's own format, and other platforms do not read it directly. What they do import, checked in their documentation on December 7, 2026:
 
-- **Canvas** imports QTI 1.2 and 2.1 packages and Moodle course backups, but not a Moodle XML question file; and Moodle stopped exporting QTI from version 2.1 on ([Canvas guide](https://guides.instructure.com/m/4152/l/40724-how-do-i-import-quizzes-from-qti-packages); [import tool](https://community.canvaslms.com/docs/DOC-2676)).
+- **Canvas** imports QTI 1.2 and 2.1 packages and Moodle course backups, but not a Moodle XML question file; and Moodle itself has not exported QTI since Moodle 2.1 ([Canvas guide](https://guides.instructure.com/m/4152/l/40724-how-do-i-import-quizzes-from-qti-packages); [import tool](https://community.canvaslms.com/docs/DOC-2676)).
 - **Blackboard Learn** imports QTI 2.1 packages as question banks or pools, and only true/false, multiple choice, multiple answer, fill in the blank, and essay questions ([Blackboard help](https://help.blackboard.com/node/29551)).
-- **Brightspace** imports CSV files and QTI packages into its question library; CSV does not support fill-in-the-blanks questions or multi-short-answer questions ([D2L knowledge base](https://community.d2l.com/brightspace/kb/articles/3411-question-library)).
+- **Brightspace** imports CSV files and QTI packages into its question library; CSV does not support fill-in-the-blank questions or multi-short-answer questions ([D2L knowledge base](https://community.d2l.com/brightspace/kb/articles/3411-question-library)).
 
-Almost all the stages are Cloze questions, with several blanks in one question, and none of those routes keeps them as they are. Running the bank through a test Moodle to get a backup or a QTI package, or using a converter, may work with some stages; we have not tested it, and every question would have to be checked. There are commercial services that try: [Formswrite](https://formswrite.com/convert/moodle-to-brightspace), for example, says it converts a Moodle XML bank into a Brightspace package and warns about the question types Brightspace does not support. We cite it as an example, not as a recommendation. Outside Moodle, the portal offers two ways that do not depend on the platform: the **printable exam** (Chapter [](#sec-examen){.capitulo}) and the **seeded exercises** in Exam mode, which are handed out with a link; the link with the submission is useful for reviewing it, not as proof of the grade (Chapter [](#sec-ejercicios){.capitulo}).
+Almost all the stages are Cloze questions, with several blanks in one question, and none of those routes keeps them as they are. Running the bank through a test Moodle site to get a backup or a QTI package, or using a converter, may work with some stages; we have not tested it, and every question would have to be checked. There are commercial services that try: [Formswrite](https://formswrite.com/convert/moodle-to-brightspace), for example, says it converts a Moodle XML bank into a Brightspace package and warns about the question types Brightspace does not support. We cite it as an example, not as a recommendation. Outside Moodle, the portal offers two ways that do not depend on the platform: the **printable exam** (Chapter [](#sec-examen){.capitulo}) and the **seeded exercises** in Exam mode, which are handed out with a link; the link with the submission is useful for reviewing it, not as proof of the grade (Chapter [](#sec-ejercicios){.capitulo}).
 
 ## Summary {.unnumbered #resumen}
 
 - `moodle.html` generates a bank in Moodle XML with 24 stages (0 to 22, with 4a and 4b), from the table to Monte Carlo and lags, at three levels and with 1 to 50 instances per category. Each question links to its exercise in the lab.
 - In questions by stage, each calculation question gives the correct results of the previous one. In series, each student carries on with their own, and errors cascade.
-- It is imported into the course's question bank (in Moodle 5, into one of its banks), with one random question per category in the quiz and the solution visible only after the quiz is closed.
+- The bank is imported into the course's question bank (in Moodle 5, into one of its banks), with one random question per category in the quiz and the solution visible only after the quiz is closed.
 - The name of each question carries its seed and the generator version, so it can be reproduced.
 - Canvas, Blackboard, and Brightspace do not import Moodle XML, and their formats do not keep Cloze questions; outside Moodle, use the printable exam and the seeded exercises.
 

@@ -2,7 +2,7 @@
 
 ## How to cite this book {#como-citar}
 
-This book is a draft (version {{< meta libro-version >}}). How to cite it and its DOI will be published with the first edition, which will be archived on Zenodo together with the version of the portal it uses.
+This book is a draft (version {{< meta libro-version >}}). The recommended citation and the DOI will be published with the first edition, which will be archived on Zenodo together with the version of the portal it uses.
 
 ## Acknowledgments {#agradecimientos}
 
@@ -10,11 +10,11 @@ The authors are grateful for the support of Anthropic's Claude Team plan for sci
 
 ## Use of AI assistants {#uso-ia}
 
-Artificial intelligence assistants have been used in preparing this material. The original and starting content—the portal, the teaching materials, and the publications—is the work of the authors. The authors review, correct, and verify all the materials and are responsible for this publication.
+Artificial intelligence assistants have been used in preparing this material. The original source content—the portal, the teaching materials, and the publications—is the work of the authors. The authors review, correct, and verify all the materials and are responsible for this publication.
 
 ## License {#licencia}
 
-The text, the original figures, and the exercises are distributed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/){target="_blank"} license: you may copy, adapt, and redistribute them, also for commercial purposes, as long as you credit the authors. The code in the repository (the figure scripts, the filters, and the checks) is under the MIT license. The KaTeX library, the citation style, and the linked portal keep their own licenses; the details are in the [book's repository](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
+The text, the original figures, and the exercises are distributed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/){target="_blank"} license: you may copy, adapt, and redistribute them, including for commercial purposes, as long as you credit the authors. The code in the repository (the figure scripts, the filters, and the checks) is under the MIT license. The KaTeX library, the citation style, and the linked portal keep their own licenses; the details are in the [book's repository](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
 
 ## Credits for the portraits in Chapter 9 {#creditos-retratos-mc}
 
@@ -33,7 +33,7 @@ The three photographs are attributed to **Los Alamos National Laboratory (LANL)*
 
 ## Usage statistics {#estadisticas}
 
-To know whether this material is useful, the book counts page views with [GoatCounter](https://www.goatcounter.com/){target="_blank"}, an open-source service. It does not use cookies or identify visitors: all the pages of the book count together, as a single path, and general data such as the browser, the approximate country, and the referring page are also recorded. The total appears in the footer of each page, and the [statistics dashboard](https://josemagalan.goatcounter.com/){target="_blank"} is public.
+To find out whether this material is useful, the book counts page views with [GoatCounter](https://www.goatcounter.com/){target="_blank"}, an open-source service. It does not use cookies or identify visitors: all the pages of the book count together, as a single path, and general data such as the browser, the approximate country, and the referring page are also recorded. The total appears in the footer of each page, and the [statistics dashboard](https://josemagalan.goatcounter.com/){target="_blank"} is public.
 
 ## Comments and contact {#contacto}
 
