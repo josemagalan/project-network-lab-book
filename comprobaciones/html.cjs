@@ -48,7 +48,7 @@ function read(file) {
 }
 // En la edición inglesa, los recursos compartidos (estilos, guiones, KaTeX, el icono) están en la raíz del sitio; un
 // enlace <a> que sale de en/ iría a la edición española, y eso es un error.
-const COMPARTIDOS = /^(?:estilos\.css|comentarios\.js|contador\.js|imprimir\.js|favicon\.svg|vendor\/)/;
+const COMPARTIDOS = /^(?:estilos\.css|comentarios\.js|contador\.js|imprimir\.js|edicion\.js|favicon\.svg|vendor\/)/;
 let links=0, resources=0, chapters=0, figures=0;
 for (const name of pages) {
   const file = path.join(book, name);

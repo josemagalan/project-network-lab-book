@@ -1,6 +1,6 @@
 # Edición inglesa del libro: «Projects Made Visible» (claude/plan-traduccion.md, T1; decisión 1 del autor, 9-12-2026).
 # Un proyecto de Quarto aparte, en en/, con los mismos nombres de archivo y las mismas anclas sec-… que el español. Comparte
-# con él filtros/, comprobaciones/, vendor/, estilos.css, plantillas/ y los guiones (comentarios.js, imprimir.js, contador.js).
+# con él filtros/, comprobaciones/, vendor/, estilos.css, plantillas/ y los guiones (comentarios.js, imprimir.js, edicion.js, contador.js).
 # Sale en _book/en/ y se publica en /en/ del mismo sitio; las páginas cargan los recursos compartidos de la raíz (../).
 # Generar: primero el español (quarto render, en la raíz; vacía _book/) y después este (quarto render en, o cd en && quarto render).
 # Los .qmd de en/ salen de traduccion/en-enlaces.py --sembrar (copias del español con los enlaces del portal en inglés) y se
@@ -159,6 +159,7 @@ format:
       text: |
         <script src="../comentarios.js"></script>
         <script src="../imprimir.js"></script>
+        <script src="../edicion.js"></script>
         <script data-goatcounter="https://josemagalan.goatcounter.com/count" data-goatcounter-settings='{"path": "/project-network-lab-book/"}' async src="https://gc.zgo.at/count.js"></script>
         <script src="../contador.js"></script>
     html-math-method:
