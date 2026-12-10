@@ -6,7 +6,7 @@
 To learn what is in the portal and where it is, in ten minutes. By the end you will know how to move between its pages and the lab's tabs, choose the language, the notation, and the box, use the player and prediction, share what you see with a link, and export a network.
 :::
 
-The first part of the book has used the portal chapter by chapter, each time in the exact state of an example. This chapter covers it in a single pass, as someone arriving for the first time would see it, and explains what all its tabs have in common. It does not repeat the theory: each tab refers to the chapter that uses it.
+Part I of the book has used the portal chapter by chapter, each time in the exact state of an example. This chapter covers it in a single pass, as someone arriving for the first time would see it, and explains what all its tabs have in common. It does not repeat the theory: each tab refers to the chapter that uses it.
 
 ## The portal's pages {#sec-portal-paginas}
 

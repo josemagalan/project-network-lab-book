@@ -121,7 +121,7 @@ With that, a question can be reproduced if a student disputes the grade. The fee
 
 The bank is Moodle XML, Moodle's own format, and other platforms do not read it directly. What they do import, checked in their documentation on December 7, 2026:
 
-- **Canvas** imports QTI 1.2 and 2.1 packages and Moodle course backups, but not a Moodle XML question file; and Moodle itself has not exported QTI since Moodle 2.1 ([Canvas guide](https://guides.instructure.com/m/4152/l/40724-how-do-i-import-quizzes-from-qti-packages); [import tool](https://community.canvaslms.com/docs/DOC-2676)).
+- **Canvas** imports QTI 1.2 and 2.1 packages and Moodle course backups, but not a Moodle XML question file; and Moodle itself stopped exporting QTI as of version 2.1 ([Canvas guide](https://guides.instructure.com/m/4152/l/40724-how-do-i-import-quizzes-from-qti-packages); [import tool](https://community.canvaslms.com/docs/DOC-2676)).
 - **Blackboard Learn** imports QTI 2.1 packages as question banks or pools, and only true/false, multiple choice, multiple answer, fill in the blank, and essay questions ([Blackboard help](https://help.blackboard.com/node/29551)).
 - **Brightspace** imports CSV files and QTI packages into its question library; CSV does not support fill-in-the-blank questions or multi-short-answer questions ([D2L knowledge base](https://community.d2l.com/brightspace/kb/articles/3411-question-library)).
 

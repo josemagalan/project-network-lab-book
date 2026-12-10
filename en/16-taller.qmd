@@ -6,7 +6,7 @@
 To bring the network from your notes, from an exam, or from a case of your own into the lab, and use it in its tabs. By the end you will know how to type or paste a table in the workshop, pass it on to the other tabs, prepare a statement with its solution, and share it all with a link.
 :::
 
-The first part of the book works with the networks that come with the portal: Mecánicas del Sureste, Electrona, and the other examples. A course has its own. This chapter brings them into the portal with a small case written for the occasion, a school's open day:
+Part I of the book works with the networks that come with the portal: Mecánicas del Sureste, Electrona, and the other examples. A course has its own. This chapter brings them into the portal with a small case written for the occasion, a school's open day:
 
 > The school is organizing an open day. The first thing is to define the program (A, 2 days). With the program defined, they have to book the hall (B, 1 day) and design the poster (C, 3 days). They send the invitations to the high schools (D, 2 days) when the poster is ready and the hall is booked. As soon as the program is known, the labs prepare the demonstrations (E, 4 days). The poster and the demonstrations are prepared by different people, so they can go on at the same time. They hold the open day (F, 1 day) once the invitations have been sent and the demonstrations are ready. Of course, it cannot be held without a program.
 

@@ -241,7 +241,7 @@ Before signing, management has to **check that assumption**: it is the fact that
 
 **You can move on when** you can plan a project from start to finish and explain what each number in your report assumes.
 
-The basic track ends here. The [index of activities](actividades.qmd) gathers the examples and exercises so that you can practice them again, and the [second part](15-portal.qmd) explains how to use the portal in class.
+The basic track ends here. The [index of activities](actividades.qmd) gathers the examples and exercises so that you can practice them again, and [Part II](15-portal.qmd) explains how to use the portal in class.
 
 ## One underlying problem [[Advanced]{.largo}[A]{.corto}]{.nivel .avanzado} {#sec-recap-fondo}
 

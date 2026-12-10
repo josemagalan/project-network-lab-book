@@ -126,7 +126,7 @@ No. The profile becomes 6, 6, 5, 9, 9, 7, 6, 5, 1, 1, 1, 1, and 3: the peak of 9
 
 ## When there are no more workers [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-recursos-limitados}
 
-The company has 6 workers, and no 13-day schedule fits with 6: the minimum peak is 7. Some activity has to be delayed beyond its float, and the project will be lengthened [@nicholas2012, p. 223]. The question is what the smallest possible delay is. The procedure that Domínguez Machuca et al. put it this way: if an activity has to go beyond its float, either the resource is increased or the activity is delayed [@machuca1995, p. 349].
+The company has 6 workers, and no 13-day schedule fits with 6: the minimum peak is 7. Some activity has to be delayed beyond its float, and the project will be lengthened [@nicholas2012, p. 223]. The question is what the smallest possible delay is. The procedure that Domínguez Machuca et al. give puts it this way: if an activity has to go beyond its float, either the resource is increased or the activity is delayed [@machuca1995, p. 349].
 
 **The parallel scheme with the least-float rule** [@machuca1995, pp. 354–355; @klastorin2004, pp. 188–189]. In the literature it is a parallel **schedule generation scheme** (SGS) with the minimum-slack (MINSLK) priority rule. It moves forward in time. At each point in time at which some activity finishes, look at the **eligible** activities, those with all their predecessors finished, and sort them from least to most total float; start, in that order, all those that fit with what is already under way, and the rest wait for the next point in time. It is the method of Wiest and Levy, which Domínguez Machuca et al. describe period by period (p. 355). Klastorin calls it “time-based.”
 
