@@ -17,7 +17,7 @@ The customer of Mecánicas del Sureste wants the car in 16 days. With what proba
 
 In Chapter [](#sec-tres){.capitulo} we calculated the mean and variance of the critical path of the means, B → E → I → J → K: μ = 85/6 ≈ 14.17 days and σ² = 69/36 ≈ 1.92 days². With those two numbers, PERT gives the probability of meeting any deadline. Before doing the calculation, we need to see where the curve it uses comes from: a **normal distribution**.
 
-### Why a normal distribution
+### Why a normal distribution {#sec-tcl-por-que-normal}
 
 The duration of a path is a **sum** of durations. The **central limit theorem** (CLT) says that the sum of many independent random variables, none of which dominates the others, looks like a normal distribution, whatever the shape of each one. Its mean is the sum of the means, and its variance, the sum of the variances [@nicholas2012, pp. 270–271; @taha2007, p. 294; @klastorin2004, p. 138; @machuca1995, p. 341]. Put this way, it seems like magic. It is easier to understand by seeing it.
 
@@ -35,7 +35,7 @@ The “Few activities” case is this same demonstration with the beta-PERT (0, 
 [Open: the “Few activities” case](https://josemagalan.github.io/project-network-lab/cpm.html?lang=en#v=unc&um=m6&ux=few&nota=en){.abrir target="_blank"}
 :::
 
-### The PERT calculation
+### The PERT calculation {#sec-tcl-calculo-pert}
 
 If the project duration is that of the critical path of the means, and that duration follows a normal distribution N(μ, σ²), the probability of finishing by the deadline can be read from that normal. You **standardize**, that is, you measure how many standard deviations the deadline is from the mean, and look it up in the table of the standard normal:
 
@@ -292,7 +292,7 @@ Three readings:
 - **It is almost all merge.** In three of the four, most of the drop already appears when simulating with normal durations, without changing the shape of the curves; in Hillier and Lieberman's, about half does.
 - **Sharing activities cushions the merge.** Hillier and Lieberman's paths share A, B, and C, and move together: the project loses little. Klastorin's two paths share nothing, and the project loses a lot.
 
-The answer also depends on the curve assumed. Hillier and Lieberman simulate their project with triangular distributions and obtain 0.591 [@hillier2001, p. 1121]; with the beta-PERT, the portal gives 0.81. With the triangular, the mean rises in the activities with a right tail, which outnumber those with a left tail (7 versus 4) (Chapter [](#sec-tres){.capitulo}): the mean project duration goes from 44.4 to 46.2 weeks. Chapter [](#sec-montecarlo){.capitulo} lets you choose the curve of each activity.
+The answer also depends on the curve assumed. Hillier and Lieberman simulate their project with triangular distributions and obtain 0.591 [@hillier2001, p. 1121]; with the beta-PERT, the portal gives 0.81. With the triangular, the mean rises in the activities with a right tail, which outnumber those with a left tail (7 versus 4; Chapter [](#sec-tres){.capitulo}): the mean project duration goes from 44.4 to 46.2 weeks. Chapter [](#sec-montecarlo){.capitulo} lets you choose the curve of each activity.
 
 **What to do with the normal.** Read it for what it is, the probability of a single path. In the same model, the probability of the project is never greater than that of that path, and that is why the normal usually gives more than the real probability as soon as there are paths in parallel. But it is not a bound: the normal can be wrong on its own in either direction (in “Few activities”, 0.500 versus 0.596). Also, look at the near-critical paths and their variance, not only the critical one, especially where many of them join [@schonberger1981, pp. 69–70]; set aside a margin in the deadline; and, if the decision matters, simulate.
 

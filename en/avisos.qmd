@@ -14,7 +14,7 @@ Artificial intelligence assistants have been used in preparing this material. Th
 
 ## License {#licencia}
 
-The text, the original figures, and the exercises are distributed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/){target="_blank"} license: you may copy, adapt, and redistribute them, including for commercial purposes, as long as you credit the authors. The code in the repository (the figure scripts, the filters, and the checks) is under the MIT license. The KaTeX library, the citation style, and the linked portal keep their own licenses; the details are in the [book's repository](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
+The text, the original figures, and the exercises are distributed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/){target="_blank"} license: you may copy, adapt, and redistribute them, including for commercial purposes, as long as you credit the authors. The code in the repository (the figure scripts, the filters, the checks, the PDF and translation generators, and the page scripts) is under the MIT license. The KaTeX library, the citation style, and the linked portal keep their own licenses; the details are in the [book's repository](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
 
 ## Credits for the portraits in Chapter 9 {#creditos-retratos-mc}
 

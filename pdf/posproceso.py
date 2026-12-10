@@ -117,7 +117,7 @@ metadata = {
                                    cambios=T['con_cambios'] if config.get('cambios_locales') else '',
                                    fuente_version=config.get('source_version') or '', doi_fuente=config.get('source_doi') or ''),
     '/Keywords': T['palabras_clave'],
-    '/Creator': 'Quarto 1.10.19 y Chromium (Playwright); generador de la edición PDF de Libro-GA',
+    '/Creator': 'Quarto 1.10.19 y Chromium (Playwright); generador de la edición PDF de Proyectos a la vista',
 }
 if config.get('doi'):   # una traducción sin DOI propio no declara el del original como suyo
     metadata['/DOI'] = config['doi']

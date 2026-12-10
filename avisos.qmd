@@ -14,7 +14,7 @@ En la elaboración de este material se han utilizado asistentes de inteligencia 
 
 ## Licencia {#licencia}
 
-El texto, las figuras propias y los ejercicios se distribuyen con la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es){target="_blank"}: puedes copiarlos, adaptarlos y redistribuirlos, también con fines comerciales, siempre que cites la autoría. El código del repositorio (los guiones de las figuras, los filtros y las comprobaciones) tiene licencia MIT. La biblioteca KaTeX, el estilo de citas y el portal enlazado conservan su propia licencia; el detalle está en el [repositorio del libro](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
+El texto, las figuras propias y los ejercicios se distribuyen con la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es){target="_blank"}: puedes copiarlos, adaptarlos y redistribuirlos, también con fines comerciales, siempre que cites la autoría. El código del repositorio (los guiones de las figuras, los filtros, las comprobaciones, los generadores del PDF y de la traducción, y los guiones de las páginas) tiene licencia MIT. La biblioteca KaTeX, el estilo de citas y el portal enlazado conservan su propia licencia; el detalle está en el [repositorio del libro](https://github.com/josemagalan/project-network-lab-book/blob/main/LICENSE-CONTENT.md){target="_blank"}.
 
 ## Créditos de los retratos del capítulo 9 {#creditos-retratos-mc}
 

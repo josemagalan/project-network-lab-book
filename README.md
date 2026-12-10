@@ -68,7 +68,7 @@ The authors thank Anthropic for the support of its Claude Team plan for scientis
 ## License / Licencia
 
 - Text, original figures and exercises: [CC BY 4.0](LICENSE-CONTENT.md).
-- Code (`filtros/`, `comprobaciones/`, `figuras/`, `pdf/` and `comentarios.js`): [MIT](LICENSE).
+- Code (`filtros/`, `comprobaciones/`, `figuras/`, `pdf/`, `traduccion/`, `plantillas/`, and the scripts `comentarios.js`, `contador.js`, `edicion.js`, and `imprimir.js`): [MIT](LICENSE).
 - The Noto Sans typeface of the PDF (`pdf/fuentes/`) keeps its license, SIL OFL 1.1 (`pdf/fuentes/OFL-NotoSans.txt`).
 - Third-party components keep their licenses: KaTeX (MIT, `vendor/katex/LICENSE`) and the CSL APA style (CC BY-SA 3.0, `vendor/csl/LEEME.md`).
 - The portal’s license does not extend to the book: each resource states its own.

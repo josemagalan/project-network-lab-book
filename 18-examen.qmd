@@ -36,7 +36,7 @@ La tabla **Partes, apartados y puntos** agrupa las trece partes en cinco grupos.
 
 : Las partes del examen. «La otra ruta», del TCL, empieza desmarcada. {#tbl-examen-partes}
 
-### Un proyecto encadenado
+### Un proyecto encadenado {#sec-examen-encadenado}
 
 Todas las partes trabajan sobre el mismo proyecto, salvo Desfases y, en algunas combinaciones, el detective (ver más abajo), y **ninguna da lo que pide una anterior**. Si el examen pide construir la red PERT, ninguna parte posterior la enseña. Si pide leer el enunciado, la tabla de precedencias no aparece en ninguna otra hoja. El portal busca una semilla con la que valgan todas las partes marcadas a la vez, a partir de la elegida («Buscando un proyecto que valga para todas las partes…»); si no la encuentra, lo dice y propone otra semilla o quitar alguna parte.
 
@@ -47,7 +47,7 @@ Algunas combinaciones cambian lo que se pide:
 - **El detective** no puede enseñar la red que otra parte pide construir. Con «Construir la red ROY», los errores van en la red PERT; con «Construir la red PERT», en la red ROY; sin ninguna, se elige en **Red del detective**. Con las dos construcciones (la red con errores daría una de ellas) o con «Del enunciado a la tabla» (daría la tabla), el detective usa otro proyecto, con su propia tabla, y la página lo avisa. Con Tiempos u Holguras en el examen, solo siembra errores de la red: los de cálculo darían esas respuestas. El número de errores sigue el nivel, como en «Ejercicios».
 - **Desfases** tiene su propio generador y su propia tabla (la solución dice de qué semilla sale), y va siempre la última.
 
-### Los puntos
+### Los puntos {#sec-examen-puntos}
 
 El desplegable **Escala** decide sobre cuánto es la nota: **Sobre 10**, el de partida, **Sobre 20** o **Sobre 100**. Al marcar las partes, cada una recibe una **propuesta** de puntos que suma la escala: se reparten según los apartados que quedan marcados, con «Del enunciado a la tabla», el mínimo de ficticias y los sucesores como un apartado, y las dos construcciones y el detective como dos. Dentro de una parte, sus puntos se reparten entre los apartados según el trabajo de cada uno, las columnas que hay que rellenar. Los pasos dependen de la escala: cuartos de punto sobre 10, medios puntos sobre 20 y puntos enteros sobre 100.
 
@@ -63,7 +63,7 @@ El desplegable **Proyecto** decide de dónde sale el proyecto del modelo A. Hay 
 
 Con un ejemplo o con la tabla propia, el modelo A es esa tabla, y los demás modelos son tablas generadas (sección [-@sec-examen-modelos]).
 
-### Tu tabla
+### Tu tabla {#sec-examen-tu-tabla}
 
 El editor admite **hasta 16 actividades**, con duraciones enteras de 0 a 99. Si se escriben a, m y b en todas las filas, la duración de cada actividad es su media tₑ y el examen puede llevar el TCL y las réplicas a mano. La tabla se escribe fila a fila o se trae de tres sitios:
 

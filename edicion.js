@@ -3,6 +3,7 @@
  * y a la misma sección: las dos ediciones tienen los mismos archivos y las mismas anclas (sec-…). Al pulsarlo se toma
  * el ancla de la dirección o, si no la hay, la de la última sección cuyo título ya ha pasado por arriba de la pantalla.
  * Sin JavaScript, el enlace sigue llevando a la portada de la otra edición. El archivo es uno para las dos ediciones.
+ * Todos los títulos llevan su {#ancla} (traduccion/en-comparar.py lo exige): las que Quarto inventa cambian con el idioma.
  */
 (function () {
   'use strict';
@@ -34,7 +35,8 @@
     var base = a.getAttribute('data-raiz') || a.getAttribute('href');
     a.setAttribute('data-raiz', base);
     var p = pagina();
-    return p ? base + p + (p === 'index.html' && !location.hash ? '' : seccion()) : base;
+    if (!p) return base + location.hash;   // la portada sin index.html (…/#niveles)
+    return base + p + (p === 'index.html' && !location.hash ? '' : seccion());
   }
 
   enlaces().forEach(function (a) {

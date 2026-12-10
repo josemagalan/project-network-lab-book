@@ -14,7 +14,7 @@ By the end of the basic track of this chapter, you will be able to:
 
 ## Simulating a network [[Basic]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-simular}
 
-### An exam problem
+### An exam problem {#sec-mc-examen}
 
 For readers who do not know it: La Primitiva is a Spanish public lottery of the 6/49 type, like Lotto 6/49 in Canada or the UK National Lottery in its original format, with draws several days a week. In each draw, 6 different balls are drawn at random from a drum holding 49, numbered 1 to 49; two extra numbers are also drawn, but they do not matter here. Players check 6 numbers in a block of the ticket and win a prize if they match at least three; matching all six is a 1 in C(49, 6) = 13,983,816 chance. In this chapter, the numbers in the block are laid out as in Figure -@fig-mc-boleto: a grid of ten rows and five columns.
 
@@ -35,7 +35,7 @@ probability ≈ hits / n
 
 Checking for a diagonal is easy. The number k is in the row of its units digit and the column of its tens digit: 27 is in row 7 and column 2. A diagonal going down and to the right is k, k + 11, and k + 22; one going up and to the right is k, k + 9, and k + 18, provided the three cells are in the grid. With a million simulated draws, the proportion of draws with a diagonal is 0.0485. The exact value, which can be calculated by having a computer go through the 13,983,816 possible combinations, is 0.0487: almost 5 draws in every 100. What was nearly impossible by hand is approximated with a few lines of code.
 
-### The name: Monte Carlo
+### The name: Monte Carlo {#sec-mc-nombre}
 
 The same thing happened to Stanislaw Ulam in 1946. While playing solitaire as he recovered from an illness, he wondered how likely a game was to come out (that is, to be won). After spending a long time trying to calculate it with combinatorics, he thought it would be more practical to play it, say, a hundred times and count how many came out. He soon saw that the new electronic computers could do that with problems in physics, and he told John von Neumann about it [@eckhardt1987, p. 131]. The Los Alamos group applied it to neutron diffusion and programmed it on the ENIAC, one of the first electronic computers [@metropolis1987, pp. 125–128]. The name was given by Nicholas Metropolis: Ulam had an uncle who would borrow money from the family because he “just had to go to Monte Carlo” [@metropolis1987, p. 127] (Figure -@fig-mc-casino). The first paper with that name explains it with the same example: calculating the probability that a game of solitaire comes out is “a completely intractable task,” and the practical approach is to produce many examples and look at the proportion of successes, knowing that the estimate is never certain to fall within given limits, but only, if there are many trials, very likely to [@metropolis1949, p. 336]. All three appear in Figure -@fig-mc-pioneros.
 
@@ -56,7 +56,7 @@ The idea reached project scheduling a few years after PERT was born. Van Slyke e
 
 A project has more in common with La Primitiva than it seems. In Chapter [](#sec-tcl){.capitulo}, Mecánicas del Sureste met its 16-day deadline with a probability of 0.91 according to the normal of the critical path, and of 0.81 “by simulating.” The second value comes from drawing durations instead of numbers, and from looking at paths instead of diagonals. This chapter takes it step by step and draws out everything a simulation has to offer, which is a good deal more than a probability.
 
-### The procedure
+### The procedure {#sec-mc-receta}
 
 A Monte Carlo simulation of a network repeats four steps [@klastorin2004, pp. 143–145; @nicholas2012, p. 252; @williams2002, p. 100; @hillier2001, pp. 1119–1121]:
 
@@ -71,7 +71,7 @@ Each repetition is called a **replication**.
 
 The computer's “random” numbers come from a formula that starts from an initial number, the **seed**. The same seed always gives the same sequence and, therefore, the same simulation. That is why the numbers in this chapter can be reproduced exactly in the portal, which uses seed 2026 unless told otherwise, and with the Python code that can be downloaded from the portal itself.
 
-### Five replications of Mecánicas
+### Five replications of Mecánicas {#sec-mc-cinco-replicas}
 
 Mecánicas has eleven activities, nine of them uncertain (H and K always take 1 day). These are the first five replications in the portal, with the beta-PERT of each activity and seed 2026; T is the project duration in the replication:
 
@@ -87,7 +87,7 @@ Each row is a possible project (the durations are rounded to two decimals, and t
 
 **Ties.** If in a replication two paths take the same time and are the longest, both are critical, and all their activities have a total float of 0. With continuous durations this hardly ever happens; with whole-number or discrete durations it happens often. In each replication, the portal counts as critical all the activities with a total float of 0.
 
-### With discrete durations, you can count everything
+### With discrete durations, you can count everything {#sec-mc-contar}
 
 If each activity has only a few possible values, there is no need to draw: all the combinations can be listed. Klastorin does this with a four-task example [@klastorin2004, pp. 140–143]: A takes 7, 8, or 9 weeks (1/3 each); B, 2 or 12 (0.2 and 0.8); C, 5, 15, or 25 (0.2, 0.2, and 0.6); and D, which comes after A and B, 3 or 12 (0.3 and 0.7). There are 3 · 2 · 3 · 2 = 36 combinations.
 
@@ -139,7 +139,7 @@ In Mecánicas (Figure -@fig-mc-duracion), the project takes 14.66 days on averag
 
 One number is surprising: a deadline of 14.17 days, the mean duration of the critical path, is met in only 40% of the replications. If the company promises the date that PERT gives with the means, it misses it six times out of ten.
 
-### Percentiles: the deadline for a probability
+### Percentiles: the deadline for a probability {#sec-mc-percentiles}
 
 The **pth percentile** is the smallest duration t that is met in at least p% of the replications; with 10,000 replications, put simply, the duration that is not exceeded in p% of them [@hillier2001, p. 1122]. It is the direct answer to the question of Chapter [](#sec-tcl){.capitulo} turned around: what deadline do I promise if I want to meet it 90% of the time?
 
@@ -152,7 +152,7 @@ To meet its deadline 90% of the time, the company has to promise 16.7 days, or 1
 
 **The sum of the most likely durations.** Nicholas and Steyn simulate a path of eight activities whose most likely durations add up to 130 days, and find that this duration is met only 15% of the time: each m is realistic, but their sum is not [@nicholas2012, p. 254]. The same happens in Mecánicas. The sum of the m values on the critical path is 3 + 4 + 2 + 3 + 1 = 13 days, and it is met in only 14% of the replications.
 
-### Where the half day is lost
+### Where the half day is lost {#sec-mc-medio-dia}
 
 Chapter [](#sec-roy){.capitulo} announced that path **convergence** would come back with uncertain durations. Here it is. In the Mecánicas network, I is convergent: it starts when E, F, and G finish. In the network of the means it starts at time 7.67; in the simulation, its mean start is 8.13. Each replication waits for the last of its three predecessors, and the mean of the last one is greater than the last of the means. The same happens at K, which waits for D, H, and J: it starts on average at 13.66, versus 13.17 in the network of the means. Almost all of that half day is lost at the convergence at I. It is the merging of paths of Chapter [](#sec-tcl){.capitulo}, now inside the network.
 
@@ -269,7 +269,7 @@ This reading changes the idea of a “critical path.” The one of the means is 
 
 **Ties, again.** In Klastorin's discrete example, the exact count gives A, B, C, and D criticalities of 0.068, 0.320, 0.660, and 0.388. PERT pointed to B and D, but the activity most likely to be critical is C [@klastorin2004, p. 143]: 60% of the time it takes 25 weeks, longer than any other path. Because there are ties, the criticalities of the three paths add up to 1.048 and not 1. Section -@sec-mc-indices explains why.
 
-### What criticality is for
+### What criticality is for {#sec-mc-para-que-criticidad}
 
 If an activity with criticality c is shortened a little, by δ, the expected project duration falls by roughly c·δ, provided the durations are continuous and δ is small [@williams2002, p. 110]. Dodin and Elmaghraby already said that criticality points to the bottlenecks, the activities that must be sped up if the project is to be sped up [@dodin1985, p. 209]. In Mecánicas, shortening each activity by 0.1 days:
 
@@ -319,7 +319,7 @@ That is why Williams proposed another index, which Bowers called **cruciality**:
 
 These are Williams's results: 0.5%, 50%, and 99% for A, and 99.999%, 86%, and 10% for B [@williams2002, p. 108]. Cruciality does follow the risk: in (a) it is in B; in (c), in A.
 
-### You need both
+### You need both {#sec-mc-las-dos}
 
 Cruciality is not enough either. In example (d), A takes 100 days, fixed, and B, after it, 0.1 or 0.2 days. Both are always critical. The cruciality of A is 0 (strictly, the correlation is not defined, because A does not vary, and the portal shows 0 by convention); that of B, 1. But if the project has to be shortened, A is the one to look at [@williams2002, pp. 109–110]. The two indices measure different things [@williams2002, pp. 110–111]:
 

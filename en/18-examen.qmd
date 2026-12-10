@@ -36,7 +36,7 @@ The **Parts, items, and points** table arranges the thirteen parts in five group
 
 : The parts of the exam. “The other path”, in the CLT part, starts unchecked. {#tbl-examen-partes}
 
-### One chained project
+### One chained project {#sec-examen-encadenado}
 
 All the parts work on the same project, except Lags and, in some combinations, the detective (see below), and **no part gives away what an earlier one asks for**. If the exam asks for the AOA network to be built, no later part shows it. If it asks for the statement to be read, the precedence table does not appear on any other sheet. The portal looks for a seed that works for all the checked parts at once, starting from the one chosen (“Looking for a project that works for every part…”); if it does not find one, it says so and suggests another seed or removing a part.
 
@@ -47,7 +47,7 @@ Some combinations change what is asked:
 - **The detective** cannot show the network that another part asks to be built. With “Build the AON network”, the errors go in the AOA network; with “Build the AOA network”, in the AON network; with neither, it is chosen in **Detective network**. With both constructions (the network with errors would give away one of them) or with “From statement to table” (it would give away the table), the detective uses another project, with its own table, and the page says so. With Times or Floats in the exam, it plants only network errors: calculation errors would give away those answers. The number of errors follows the level, as in “Exercises”.
 - **Lags** has its own generator and its own table (the solution says which seed it comes from), and it always goes last.
 
-### The points
+### The points {#sec-examen-puntos}
 
 The **Scale** drop-down decides what the grade is out of: **Out of 10**, the default, **Out of 20**, or **Out of 100**. As you check the parts, each one receives a **proposal** of points that adds up to the scale: they are shared out according to the items that remain checked, with “From statement to table”, the fewest dummies, and what leaves each event counting as one item, and the two constructions and the detective as two. Within a part, its points are shared among the items according to the work in each one, the columns to be filled in. The steps depend on the scale: quarter points out of 10, half points out of 20, and whole points out of 100.
 
@@ -63,7 +63,7 @@ The **Project** drop-down decides where the project of Form A comes from. There 
 
 With an example or with your own table, Form A is that table, and the other forms are generated tables (Section [-@sec-examen-modelos]).
 
-### Your table
+### Your table {#sec-examen-tu-tabla}
 
 The editor takes **up to 16 activities**, with whole durations from 0 to 99. If a, m, and b are filled in on every row, the duration of each activity is its mean tₑ, and the exam can include the CLT and the replications by hand. The table is typed row by row or brought in from three places:
 
@@ -147,7 +147,7 @@ This is the conference exam of Chapter [](#sec-caso-practica){.capitulo}, now in
 
 The marking guide of each form starts with two general rules: how the points are shared out and what **error carried forward** is: “a value that uses a wrong number of the student's own, but is correctly worked out from it, counts as right.” Then, part by part and item by item, it gives the points, the criterion and, below, the numbers: what each cell, each activity, each event, or each error is worth (Figure -@fig-examen-rubrica). In the calculation parts, a box gives an **Example from this form**: an error planted in a cell and the cells that, by carrying it forward, count as right.
 
-![The second sheet of the marking guide of Form A of the conference: the items of Times and of Floats and critical paths, with their criterion, what each cell is worth, and the form's example of error carried forward. Portal screenshot, generated with `figuras/18-capturas.cjs`.](figuras/18-rubrica.png){#fig-examen-rubrica fig-alt="Sheet of the marking guide. Part 5, Times (1 point): Activity times (0.5 points), cell by cell with errors carried forward, each cell is worth about 0.012 (0.5 over 41 cells); Event times (0.5 points), with the student's AOA network, 30 cells with the reference network. Box: Example from this form: if the student writes 22.5 in EF of F (the right value is 21.5) and carries on correctly with their own figures, these count as right with error carried forward: ES of G, EF of G, TF of G, FF of G. Part 6, Floats and critical paths (1 point): Floats (0.75 points), each cell is worth 0.025 (0.75 over 30 cells); Critical activities and paths (0.25 points)."}
+![The second sheet of the marking guide of Form A of the conference: the items of Times and of Floats and critical paths, with their criterion, what each cell is worth, and the form's example of error carried forward. Portal screenshot, generated with `figuras/18-capturas.cjs`.](figuras/18-rubrica.png){#fig-examen-rubrica fig-alt="Sheet of the marking guide. Part 5, Times (1 point): Activity times (0.5 points), cell by cell with errors carried forward, each cell is worth about 0.012 (0.5 over 41 cells); Event times (0.5 points), with the student's AOA network, 30 cells with the reference network. Box: Example from this form: if the student writes 22.5 in EF of F (the right value is 21.5) and carries on correctly with their own numbers, these count as right with error carried forward: ES of G, EF of G, TF of G, FF of G. Part 6, Floats and critical paths (1 point): Floats (0.75 points), each cell is worth 0.025 (0.75 over 30 cells); Critical activities and paths (0.25 points)."}
 
 **The conference example.** In Form A, F starts at 8.33 and lasts 13.17 weeks, so EF(F) = 21.5. A student makes an addition error and writes 22.5. From there on, they carry on correctly with their own number:
 

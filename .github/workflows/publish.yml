@@ -39,7 +39,7 @@ jobs:
       - name: Generar la edición inglesa
         run: quarto render en
       - name: Comprobar el HTML de la edición inglesa (lo mismo y las anclas de la española)
-        run: node comprobaciones/html.cjs en
+        run: node comprobaciones/html.cjs en --estricto
       - name: ¿Se publica la edición inglesa?
         id: en
         run: |

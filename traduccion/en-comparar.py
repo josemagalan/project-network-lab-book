@@ -113,6 +113,11 @@ def comparar(rel):
             if a != b:
                 errores.append(f'dirección del portal n.º {i + 1} distinta de la de en-enlaces.py: «{b[:90]}…» (era «{a[:90]}…»)')
                 break
+    # Títulos sin ancla propia: Quarto les da una distinta en cada idioma y edicion.js (el enlace a la otra edición) no la encuentra.
+    for lengua, texto in (('español', es), ('inglés', en)):
+        sueltos = [t.strip()[:60] for t in re.findall(r'^#{2,6} [^\n]*$', sin_codigo(texto), re.M) if '{#' not in t and '.unnumbered' not in t]
+        if sueltos:
+            errores.append(f'títulos sin {{#ancla}} en {lengua}: {sueltos[:4]}')
     # Identificadores y referencias
     a, b = ids(es), ids(en)
     if a != b:

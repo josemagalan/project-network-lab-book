@@ -17,7 +17,7 @@ El cliente de Mecánicas del Sureste quiere el coche en 16 días. ¿Con qué pro
 
 En el capítulo [](#sec-tres){.capitulo} calculamos la media y la varianza del camino crítico de las medias, B → E → I → J → K: μ = 85/6 ≈ 14,17 días y σ² = 69/36 ≈ 1,92 días². Con esos dos números, el PERT da la probabilidad de cumplir cualquier plazo. Antes de hacer la cuenta, hay que ver de dónde sale la curva que se usa: una **normal**.
 
-### Por qué una normal
+### Por qué una normal {#sec-tcl-por-que-normal}
 
 La duración de un camino es una **suma** de duraciones. El **teorema central del límite** (TCL) dice que la suma de muchas variables aleatorias independientes, sin que ninguna domine a las demás, se parece a una normal, sea cual sea la forma de cada una. Su media es la suma de las medias, y su varianza, la suma de las varianzas [@nicholas2012, pp. 270–271; @taha2012, p. 263; @klastorin2004, p. 138; @machuca1995, p. 341]<!-- EN: @taha2007, p. 294 -->. Dicho así parece magia. Se entiende mejor viéndolo.
 
@@ -35,7 +35,7 @@ El caso «Pocas actividades» es esta misma demostración con la beta-PERT (0, 0
 [Abrir: el caso «Pocas actividades»](https://josemagalan.github.io/project-network-lab/cpm.html?lang=es#v=unc&um=m6&ux=few&nota=en){.abrir target="_blank"}
 :::
 
-### El cálculo del PERT
+### El cálculo del PERT {#sec-tcl-calculo-pert}
 
 Si la duración del proyecto es la del camino crítico de las medias, y esa duración es una normal N(μ; σ²), la probabilidad de terminar en el plazo o antes es la de una normal. Se **tipifica**, es decir, se mide a cuántas desviaciones típicas de la media está el plazo, y se busca en la tabla de la normal estándar:
 
@@ -290,7 +290,7 @@ Tres lecturas:
 - **Casi todo es fusión.** En tres de los cuatro, la mayor parte de la caída aparece ya simulando con normales, sin cambiar la forma de las curvas; en el de Hillier y Lieberman, más o menos la mitad.
 - **Compartir actividades amortigua la fusión.** Los caminos de Hillier y Lieberman comparten A, B y C, y se mueven juntos: el proyecto pierde poco. Las dos rutas de Klastorin no comparten nada, y pierde mucho.
 
-La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, la media sube en las actividades con la cola a la derecha, que son más que las de cola a la izquierda (7 frente a 4) (capítulo [](#sec-tres){.capitulo}): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo [](#sec-montecarlo){.capitulo} permite elegir la curva de cada actividad.
+La respuesta depende también de la curva que se suponga. Hillier y Lieberman simulan su proyecto con distribuciones triangulares y obtienen 0,591 [@hillier2001, p. 1121]; con la beta-PERT, el portal da 0,81. Con la triangular, la media sube en las actividades con la cola a la derecha, que son más que las de cola a la izquierda (7 frente a 4; capítulo [](#sec-tres){.capitulo}): la duración media del proyecto pasa de 44,4 a 46,2 semanas. El capítulo [](#sec-montecarlo){.capitulo} permite elegir la curva de cada actividad.
 
 **Qué hacer con la normal.** Leerla como lo que es, la probabilidad de un solo camino. En un mismo modelo, la del proyecto nunca es mayor que la de ese camino, y por eso la normal suele quedar por encima de la real en cuanto hay caminos en paralelo. Pero no es una cota: la normal puede equivocarse por su cuenta en los dos sentidos (en «Pocas actividades», 0,500 frente a 0,596). Además, mirar los caminos casi críticos y su varianza, no solo el crítico, sobre todo donde se juntan muchos [@schonberger1981, pp. 69–70]; reservar un margen en el plazo; y, si la decisión importa, simular.
 

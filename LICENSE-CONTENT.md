@@ -6,7 +6,7 @@ https://creativecommons.org/licenses/by/4.0/deed.es
 
 Atribución: José Manuel Galán, Silvia Díaz-de la Fuente, Virginia Ahedo, María Pereda y José Ignacio Santos, https://josemagalan.github.io/project-network-lab-book/.
 
-El código del repositorio (guiones de `figuras/`, `filtros/`, `comprobaciones/` y `comentarios.js`) se distribuye con la licencia MIT (`LICENSE`).
+El código del repositorio (guiones de `figuras/`, `filtros/`, `comprobaciones/`, `pdf/`, `traduccion/` y `plantillas/`, y los guiones `comentarios.js`, `contador.js`, `edicion.js` e `imprimir.js`) se distribuye con la licencia MIT (`LICENSE`).
 
 Quedan fuera de estas licencias y conservan la suya:
 

@@ -92,7 +92,7 @@ Los dos modos dan el mismo ejercicio. Cambia lo que se ve mientras se resuelve.
 
 ## Cómo corrige {#sec-ejercicios-corregir}
 
-### El error consecuente
+### El error consecuente {#sec-ejercicios-consecuente}
 
 En un cálculo encadenado, un solo error temprano estropea todo lo que viene detrás. Si ES(C) está mal, también lo están EF(C), los tiempos de las posteriores de C, la duración y, en la pasada hacia atrás, casi todo lo demás, aunque cada cuenta esté bien hecha. Corregir solo contra la solución penalizaría ese error muchas veces.
 
@@ -136,7 +136,7 @@ Tres detalles de la corrección de Cálculo:
 Una casilla **Crítica** sin marcar es una respuesta: «no es crítica». Quien deja la columna vacía tiene bien las no críticas y mal las críticas. Si solo se quiere practicar los tiempos, desmarca **Holguras** y **Caminos críticos** en **Qué se pide**. En Desfases pasa lo mismo con las casillas de actividad crítica y de relación crítica.
 :::
 
-### Los demás tipos
+### Los demás tipos {#sec-ejercicios-demas-tipos}
 
 | Tipo | Cómo se corrige |
 |:--|:--|

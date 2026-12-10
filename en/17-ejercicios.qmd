@@ -92,7 +92,7 @@ Both modes give the same exercise. What changes is what you see while solving it
 
 ## How exercises are graded {#sec-ejercicios-corregir}
 
-### Errors carried forward
+### Errors carried forward {#sec-ejercicios-consecuente}
 
 In a chained calculation, a single early error spoils everything that comes after it. If ES(C) is wrong, so are EF(C), the times of C's successors, the duration and, in the backward pass, almost everything else, even if each calculation is done correctly. Grading only against the solution would penalize that error many times.
 
@@ -136,7 +136,7 @@ Three details of the grading in Calculation:
 An unchecked **Critical** box is an answer: “not critical”. Whoever leaves the column empty gets the noncritical activities right and the critical ones wrong. If you only want to practice the times, uncheck **Floats** and **Critical paths** in **What to find**. In Lags the same happens with the critical activity and critical relationship boxes.
 :::
 
-### The other types
+### The other types {#sec-ejercicios-demas-tipos}
 
 | Type | How it is graded |
 |:--|:--|

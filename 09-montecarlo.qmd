@@ -14,7 +14,7 @@ Al terminar el recorrido básico de este capítulo podrás:
 
 ## Simular una red [[Básico]{.largo}[B]{.corto}]{.nivel .basico} {#sec-mc-simular}
 
-### Un problema de examen
+### Un problema de examen {#sec-mc-examen}
 
 <!-- EN: la Primitiva se queda (está explicada aquí); las figuras 09-boleto y 09-loteria, con rótulos en inglés -->
 
@@ -37,7 +37,7 @@ probabilidad ≈ aciertos / n
 
 Comprobar si hay una diagonal es fácil. El número n está en la fila de sus unidades y en la columna de sus decenas: 27 está en la fila 7 y la columna 2. Una diagonal hacia abajo y a la derecha es n, n + 11 y n + 22; una hacia arriba y a la derecha, n, n + 9 y n + 18, siempre que las tres casillas estén en la cuadrícula. Con un millón de sorteos simulados, la proporción de sorteos con diagonal es 0,0485. El valor exacto, que se puede calcular haciendo que un ordenador recorra las 13 983 816 combinaciones posibles, es 0,0487: casi 5 sorteos de cada 100. Lo que a mano era casi imposible se aproxima con unas pocas líneas de código.
 
-### El nombre: Montecarlo
+### El nombre: Montecarlo {#sec-mc-nombre}
 
 Es lo mismo que le pasó a Stanislaw Ulam en 1946. Mientras se recuperaba de una enfermedad jugando a los solitarios, se preguntó con qué probabilidad sale un solitario. Después de mucho tiempo intentando calcularla con combinatoria, pensó que sería más práctico jugarlo, por ejemplo, cien veces y contar cuántas salían. Enseguida vio que los nuevos ordenadores electrónicos podían hacer eso con problemas de física, y se lo contó a John von Neumann [@eckhardt1987, p. 131]. El grupo de Los Álamos lo aplicó a la difusión de neutrones y lo programó en el ENIAC, uno de los primeros ordenadores electrónicos [@metropolis1987, pp. 125–128]. El nombre se lo puso Nicholas Metropolis: Ulam tenía un tío que pedía dinero prestado a la familia porque «tenía que ir a Montecarlo» [@metropolis1987, p. 127] (figura -@fig-mc-casino). El primer artículo con ese nombre lo explica con el mismo ejemplo: calcular la probabilidad de que salga un solitario es una tarea «completamente intratable», y lo práctico es producir muchos ejemplos y mirar la proporción de éxitos, sabiendo que la estimación nunca queda dentro de unos límites con seguridad, sino solo, si hay muchos intentos, con mucha probabilidad [@metropolis1949, p. 336]. Los tres aparecen en la figura -@fig-mc-pioneros.
 
@@ -58,7 +58,7 @@ La idea llegó a los proyectos pocos años después de nacer el PERT. Van Slyke 
 
 Un proyecto tiene más en común con la Primitiva de lo que parece. En el capítulo [](#sec-tcl){.capitulo}, el taller de Mecánicas del Sureste cumplía el plazo de 16 días con una probabilidad de 0,91 según la normal del camino crítico, y de 0,81 «simulando». La segunda cifra sale de sortear duraciones en lugar de números, y de mirar caminos en lugar de diagonales. Este capítulo lo cuenta despacio y saca de la simulación todo lo que da, que es bastante más que una probabilidad.
 
-### La receta
+### La receta {#sec-mc-receta}
 
 Una simulación de Montecarlo de una red repite cuatro pasos [@klastorin2004, pp. 143–145; @nicholas2012, p. 252; @williams2002, p. 100; @hillier2001, pp. 1119–1121]:
 
@@ -73,7 +73,7 @@ Cada repetición se llama **réplica**.
 
 Los números «al azar» del ordenador salen de una fórmula que arranca de un número inicial, la **semilla**. La misma semilla da siempre la misma secuencia y, por tanto, la misma simulación. Por eso las cifras de este capítulo se pueden reproducir exactamente en el portal, que usa la semilla 2026 si no se le dice otra, y con el código en Python que se descarga desde el propio portal.
 
-### Cinco réplicas de Mecánicas
+### Cinco réplicas de Mecánicas {#sec-mc-cinco-replicas}
 
 Mecánicas tiene once actividades, nueve de ellas inciertas (H y K duran siempre 1 día). Estas son las cinco primeras réplicas del portal, con la beta-PERT de cada actividad y la semilla 2026; T es la duración del proyecto en la réplica:
 
@@ -89,7 +89,7 @@ Cada fila es un proyecto posible (las duraciones salen redondeadas a dos decimal
 
 **Los empates.** Si en una réplica dos caminos duran lo mismo y son los más largos, los dos son críticos, y todas sus actividades tienen holgura total 0. Con duraciones continuas casi no pasa; con duraciones enteras o discretas pasa a menudo. El portal cuenta como críticas, en cada réplica, todas las actividades con holgura total 0.
 
-### Con discretas, se puede contar todo
+### Con discretas, se puede contar todo {#sec-mc-contar}
 
 Si cada actividad tiene unos pocos valores posibles, no hace falta sortear: se pueden enumerar todas las combinaciones. Klastorin lo hace con un ejemplo de cuatro tareas [@klastorin2004, pp. 140–143]: A dura 7, 8 o 9 semanas (1/3 cada una); B, 2 o 12 (0,2 y 0,8); C, 5, 15 o 25 (0,2, 0,2 y 0,6), y D, que va detrás de A y de B, 3 o 12 (0,3 y 0,7). Hay 3 · 2 · 3 · 2 = 36 combinaciones.
 
@@ -141,7 +141,7 @@ En Mecánicas (figura -@fig-mc-duracion), el proyecto dura de media 14,66 días,
 
 Una cifra sorprende: un plazo de 14,17 días, la duración media del camino crítico, solo se cumple en el 40 % de las réplicas. Si el taller promete la fecha que sale del PERT con las medias, la incumple seis veces de cada diez.
 
-### Percentiles: el plazo para una probabilidad
+### Percentiles: el plazo para una probabilidad {#sec-mc-percentiles}
 
 El **percentil** p es la menor duración t que se cumple en una proporción p de las réplicas o más; con 10 000 réplicas, dicho de forma sencilla, la duración que no se supera en el p % de ellas [@hillier2001, p. 1122]. Es la respuesta directa a la pregunta del capítulo [](#sec-tcl){.capitulo} al revés: ¿qué plazo prometo si quiero cumplirlo el 90 % de las veces?
 
@@ -154,7 +154,7 @@ Para cumplir el 90 % de las veces, el taller tiene que prometer 16,7 días, o 17
 
 **La suma de los más probables.** Nicholas y Steyn simulan un camino de ocho actividades cuya suma de duraciones más probables es de 130 días, y encuentran que esa duración solo se cumple un 15 % de las veces: cada m es realista, pero su suma no lo es [@nicholas2012, p. 254]. En Mecánicas pasa lo mismo. La suma de las m del camino crítico es 3 + 4 + 2 + 3 + 1 = 13 días, y solo se cumple en el 14 % de las réplicas.
 
-### Dónde se pierde el medio día
+### Dónde se pierde el medio día {#sec-mc-medio-dia}
 
 El capítulo [](#sec-roy){.capitulo} anunció que la **convergencia** de caminos volvería con las duraciones inciertas. Aquí está. En la red de Mecánicas, I es convergente: empieza cuando terminan E, F y G. En la red de las medias empieza en el instante 7,67; en la simulación, su comienzo medio es 8,13. Cada réplica espera a la última de sus tres predecesoras, y la media de la última es mayor que la última de las medias. Lo mismo pasa en K, que espera a D, H y J: empieza de media en 13,66, frente al 13,17 de la red de las medias. Casi todo el medio día de retraso esperado se pierde en la convergencia de I. Es la fusión de caminos del capítulo [](#sec-tcl){.capitulo}, ahora dentro de la red.
 
@@ -271,7 +271,7 @@ La lectura cambia la idea de «camino crítico». El de las medias solo lo es la
 
 **Los empates, otra vez.** En el ejemplo discreto de Klastorin, la cuenta exacta da a A, B, C y D criticidades de 0,068, 0,320, 0,660 y 0,388. El PERT señalaba B y D, pero la actividad con más probabilidad de ser crítica es C [@klastorin2004, p. 143]: el 60 % de las veces dura 25 semanas, más que cualquier otro camino. Como hay empates, la criticidad de los tres caminos suma 1,048 y no 1. La sección -@sec-mc-indices lo explica.
 
-### Para qué sirve la criticidad
+### Para qué sirve la criticidad {#sec-mc-para-que-criticidad}
 
 Si una actividad de criticidad c se acorta un poco, δ, la duración esperada del proyecto baja más o menos c·δ, siempre que las duraciones sean continuas y δ pequeño [@williams2002, p. 110]. Dodin y Elmaghraby ya decían que la criticidad señala los cuellos de botella, las actividades que hay que acelerar si se quiere acelerar el proyecto [@dodin1985, p. 209]. En Mecánicas, acortando 0,1 días cada actividad:
 
@@ -321,7 +321,7 @@ Por eso Williams propuso otro índice, que Bowers llamó **crucialidad**: la cor
 
 Son las cifras de Williams: 0,5 %, 50 % y 99 % para A, y 99,999 %, 86 % y 10 % para B [@williams2002, p. 108]. La crucialidad sí sigue al riesgo: en (a) está en B; en (c), en A.
 
-### Hacen falta las dos
+### Hacen falta las dos {#sec-mc-las-dos}
 
 La crucialidad tampoco basta. En el ejemplo (d), A dura 100 días, fija, y B, detrás, 0,1 o 0,2 días. Las dos son críticas siempre. La crucialidad de A es 0 (en rigor, la correlación no está definida, porque A no varía, y el portal pone 0 por convenio); la de B, 1. Pero si hay que acortar el proyecto, hay que mirar A [@williams2002, pp. 109–110]. Los dos índices miden cosas distintas [@williams2002, pp. 110–111]:
 
