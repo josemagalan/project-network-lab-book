@@ -30,6 +30,11 @@ const FIGS = [
     const tarjeta = pagina.locator('section.ct-card', { hasText: titulo }).first();
     await tarjeta.waitFor();
     await pagina.waitForTimeout(1200);
+    if (archivo === '12-compresion.png') {
+      // La tabla es más ancha que la tarjeta y se cortaba por la derecha (P/b y Total): la tarjeta se ensancha a la tabla.
+      await tarjeta.evaluate((e) => { e.style.width = 'max-content'; e.style.maxWidth = 'none'; e.style.position = 'relative'; e.style.zIndex = '10'; });
+      await pagina.waitForTimeout(300);
+    }
     if (archivo === '12-gantt.png') {
       // El Gantt ocupa solo la parte izquierda de su tarjeta: se recorta al ancho del dibujo.
       await tarjeta.scrollIntoViewIfNeeded();

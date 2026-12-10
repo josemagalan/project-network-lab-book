@@ -36,8 +36,8 @@
 <text x="311.0" y="66.0" text-anchor="start" font-size="13" font-weight="600" fill="#222222">PERT mean, 6.67</text>
 <text x="250.0" y="340.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">mean</text>
 <text x="350.0" y="340.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">variance</text>
-<text x="470.0" y="340.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">P(≤ m)</text>
-<text x="600.0" y="340.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">P(≤ 6.67)</text>
+<text x="470.0" y="340.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">P(A ≤ m)</text>
+<text x="600.0" y="340.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6b6862">P(A ≤ 6.67)</text>
 <line x1="70.0" y1="361.0" x2="104.0" y2="361.0" stroke="#1f5f8b" stroke-width="2.6" stroke-dasharray="0"/>
 <text x="112.0" y="366.0" text-anchor="start" font-size="13" font-weight="600" fill="#222222">beta-PERT</text>
 <text x="250.0" y="366.0" text-anchor="middle" font-size="13" font-weight="400" fill="#222222">6.67</text>

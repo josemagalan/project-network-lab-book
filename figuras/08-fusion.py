@@ -69,7 +69,7 @@ def linea(x1, y1, x2, y2, color=SUAVE, ancho=1, trazo='0'):
 
 # ---------- panel de arriba: dos rutas y su máximo ----------
 texto(20, 24, t('Dos rutas en paralelo: el proyecto acaba cuando acaba la última',
-                 'Two paths in parallel: the project ends when the last one ends'), 15, 700, TINTA, 'start')
+                 'Two paths in parallel: the project finishes when the last one finishes'), 15, 700, TINTA, 'start')
 T0, T1 = 6, 24
 X0, X1, Y0, Y1 = 60, 690, 270, 60
 YMAX = max(fmax(T0 + k * (T1 - T0) / 1000) for k in range(1001)) * 1.55
@@ -102,7 +102,9 @@ for color, trazo, ancho, nombre in ((ROJO, '2 3', 1.8, t(f'B → D, N(15; 5): P 
     texto(112, ly, nombre, 13, 600 if color == AZUL else 400, TINTA, 'start')
     ly += 22
 texto(sx(M1) - 4, Y0 - 8, t('media 15', 'mean 15'), 12, 400, ROJO, 'end')
-texto(sx(MEDIA_MAX) + 4, Y0 - 8, t(f'media {f2c(MEDIA_MAX)}', f'mean {f2c(MEDIA_MAX)}'), 12, 600, AZUL, 'start')
+# En dos líneas: en una sola, el rótulo cruza la línea del plazo.
+texto(sx(MEDIA_MAX) + 4, Y0 - 24, t('media', 'mean'), 12, 600, AZUL, 'start')
+texto(sx(MEDIA_MAX) + 4, Y0 - 8, f2c(MEDIA_MAX), 12, 600, AZUL, 'start')
 
 # ---------- panel de abajo: k caminos iguales ----------
 OY = 340

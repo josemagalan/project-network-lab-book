@@ -16,6 +16,11 @@ from idioma import t, salida, LANG
 plt.rcParams['svg.fonttype'] = 'none'
 plt.rcParams['svg.hashsalt'] = 'pnl-06-holguras'
 plt.rcParams['font.family'] = 'sans-serif'
+# La misma letra y los mismos grises que las demás figuras propias (06-caminos.svg).
+plt.rcParams['font.sans-serif'] = ['system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'DejaVu Sans']
+SUAVE = '#6b6862'
+for clave in ('axes.edgecolor', 'xtick.color', 'ytick.color', 'axes.labelcolor'):
+    plt.rcParams[clave] = SUAVE
 
 TABLA = [('A', 2, ''), ('B', 3, ''), ('C', 2, ''), ('D', 8, ''), ('E', 4, 'AB'), ('F', 3, 'B'), ('G', 2, 'BC'),
          ('H', 1, 'EF'), ('I', 2, 'EFG'), ('J', 3, 'I'), ('K', 1, 'DHJ')]
@@ -59,6 +64,7 @@ ax.grid(axis='x', color='#dddddd', linewidth=0.6)
 ax.set_axisbelow(True)
 for lado in ('top', 'right'):
     ax.spines[lado].set_visible(False)
+ax.spines['bottom'].set_bounds(0, T)   # el eje acaba con el proyecto; lo de la derecha es sitio para los rótulos
 fig.tight_layout()
 fig.savefig(salida('06-holguras.svg'), metadata={'Date': None})
 print(salida('06-holguras.svg'))

@@ -102,7 +102,7 @@ linea(sx(MEDIA_PERT), Y0, sx(MEDIA_PERT), Y1 + 16, TINTA, 1.3, '5 4')
 texto(sx(MEDIA_PERT) + 6, Y1 + 26, t('media del PERT, 6,67', 'PERT mean, 6.67'), 13, 600, TINTA, 'start')
 # tabla debajo
 TY = Y0 + 70
-cols = [(250, t('media', 'mean')), (350, t('varianza', 'variance')), (470, 'P(≤ m)'), (600, t('P(≤ 6,67)', 'P(≤ 6.67)'))]
+cols = [(250, t('media', 'mean')), (350, t('varianza', 'variance')), (470, t('P(≤ m)', 'P(A ≤ m)')), (600, t('P(≤ 6,67)', 'P(A ≤ 6.67)'))]
 for x, cab in cols:
     texto(x, TY, cab, 13, 600, SUAVE)
 for i, (n, mu, v, pm, pmu) in enumerate(FILAS):
