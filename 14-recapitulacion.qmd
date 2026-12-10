@@ -165,7 +165,7 @@ Antes de la lista, una distinción que el libro ha hecho desde el capítulo [](#
 | Sumar desviaciones en lugar de varianzas, o redondear antes de sumar | Con duraciones independientes, la varianza de un camino es la suma de las varianzas; σ es su raíz | 7 |
 | Tomar la media como el 50 % | Con la cola a la derecha, la mediana queda por debajo de la media | 7 |
 | Dividir por σ² en lugar de por σ, o dar 1 − P | z = (T − μ)/σ, y Φ(z) es la probabilidad de acabar antes de T | 8 |
-| Multiplicar las probabilidades de dos caminos que comparten actividades | No son independientes: el producto es solo una cota por abajo | 8 |
+| Multiplicar las probabilidades de dos caminos que comparten actividades | No son independientes: con duraciones de las actividades independientes, el producto es solo una cota por abajo; sin actividades comunes, también hace falta que no haya causas comunes | 8 |
 | Dar la normal del camino crítico como la probabilidad del proyecto | Es la de un solo camino. La del proyecto no puede ser mayor y, con caminos en paralelo, suele ser menor; la normal, además, puede errar en los dos sentidos | 8 |
 | Dar una simulación sin réplicas ni semilla | No se puede repetir ni saber su error | 9 |
 | Confundir la relación fin–fin con la holgura libre | Comparten las siglas FF, pero son cosas distintas | 11 |

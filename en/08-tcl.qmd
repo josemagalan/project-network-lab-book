@@ -196,7 +196,7 @@ Figure -@fig-tcl-fusion makes both ideas visible. At the top, Klastorin's two pa
 
 **Near-critical paths.** A path with little float and a lot of variance can become critical at any moment. Nicholas and Steyn warn about it: putting too much emphasis on the critical path can lead to overlooking the near-critical ones, which can end up setting the finish date [@nicholas2012, p. 251]; they cite @klingel1966 in support of the view that PERT is too optimistic. Domínguez Machuca et al. give the example of an activity with a variance of 49 and only 2 days of float, and advise leaving a margin in the deadline [@machuca1995, pp. 342–343; see also @meredith2009, p. 359].
 
-**Common mistake.** Multiplying the probabilities of paths that share activities as if they were independent. The product is the probability only when the paths have no activity in common; if they do, it is a lower bound.
+**Common mistake.** Multiplying the probabilities of paths that share activities as if they were independent. The product is the probability only when the paths have no activity in common and the activity durations are independent (with no common causes, such as the same team or the same supplier); if they share activities, with independent durations, it is a lower bound.
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-fusion title="Reproducible example · A single critical path?"}
 **Data.** Klastorin's example with two paths in parallel, “A single critical path?”, with a 17-day deadline. Its activities are normal, so the product calculation is exact.

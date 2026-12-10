@@ -194,7 +194,7 @@ La figura -@fig-tcl-fusion pone las dos ideas a la vista. Arriba, las dos rutas 
 
 **Caminos casi críticos.** Un camino con poca holgura y mucha varianza puede volverse crítico en cualquier momento. Nicholas y Steyn lo advierten: poner demasiado énfasis en el camino crítico puede hacer olvidar los casi críticos, que pueden acabar marcando la fecha de fin [@nicholas2012, p. 251]; citan a @klingel1966 en apoyo de que el PERT es demasiado optimista. Domínguez Machuca et al. ponen el ejemplo de una actividad con varianza 49 y solo 2 días de holgura, y aconsejan dejar un margen en el plazo [@machuca1995, pp. 342–343]<!-- EN: añadir @meredith2009, p. 359 -->.
 
-**Error frecuente.** Multiplicar las probabilidades de caminos que comparten actividades como si fueran independientes. El producto solo es la probabilidad cuando los caminos no tienen ninguna actividad en común; si la tienen, es una cota por abajo.
+**Error frecuente.** Multiplicar las probabilidades de caminos que comparten actividades como si fueran independientes. El producto solo es la probabilidad cuando los caminos no tienen ninguna actividad en común y las duraciones de las actividades son independientes (sin causas comunes, como el mismo equipo o el mismo proveedor); si comparten actividades, con duraciones independientes, es una cota por abajo.
 
 ::: {.callout-tip .ejemplo #ejemplo-tcl-fusion title="Ejemplo reproducible · ¿Una sola ruta crítica?"}
 **Datos.** El ejemplo de Klastorin con dos rutas en paralelo, «¿Una sola ruta crítica?», con plazo de 17 días. Sus actividades son normales, así que la cuenta del producto es exacta.

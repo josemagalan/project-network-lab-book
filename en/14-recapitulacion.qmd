@@ -165,7 +165,7 @@ Before the list, a distinction the book has made since Chapter [](#sec-enunciado
 | Adding standard deviations instead of variances, or rounding before adding | With independent durations, the variance of a path is the sum of the variances; σ is its square root | 7 |
 | Taking the mean as the 50% point | With a right-skewed distribution, the median lies below the mean | 7 |
 | Dividing by σ² instead of σ, or giving 1 − P | z = (T − μ)/σ, and Φ(z) is the probability of finishing before T | 8 |
-| Multiplying the probabilities of two paths that share activities | They are not independent: the product is only a lower bound | 8 |
+| Multiplying the probabilities of two paths that share activities | They are not independent: with independent activity durations, the product is only a lower bound; even with no common activities, there must be no common causes | 8 |
 | Giving the normal of the critical path as the probability of the project | It is that of a single path. The project's cannot be greater and, with parallel paths, is usually smaller; the normal, moreover, can err in both directions | 8 |
 | Giving a simulation without the replications or the seed | It cannot be repeated, nor can its error be known | 9 |
 | Confusing the finish-to-finish relationship with free float | They share the abbreviation FF, but they are different things | 11 |
