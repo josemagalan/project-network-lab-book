@@ -66,10 +66,11 @@ function adaptarArchivo(args) {
     const t = document.createElement('p'); t.className = 'pdf-box-title'; t.append(...text.childNodes); head.replaceWith(t);
   });
 
-  // 5b. Códigos QR de los enlaces a las aplicaciones (edición 1.1, D100). Cada enlace «Abrir», «Explorar»
-  // o a una variante concreta, y cada herramienta de la línea «Herramientas» del capítulo, recibe una clave
-  // (número de sección o de capítulo seguido de una letra: 4.6a, 4.6b…, 4a) y un código que apunta a
-  // qr.base + clave. La web publica una redirección por clave (qr/claves.json, bilingue/generar.py).
+  // 5b. Códigos QR de los enlaces al portal (edición 1.1, D053; el código viene de «Evolución a la vista»). Cada
+  // enlace «Abrir» o «Explorar», o a un estado concreto del portal, recibe una clave (número de sección o de
+  // capítulo seguido de una letra: 4.2a, 4.2b…, 4a) y un código que apunta a qr.base + clave. La web publica
+  // una redirección por clave (qr/claves.json, filtros/qr.py). La regla de la línea «Herramientas» del capítulo
+  // es de «Evolución a la vista»: este libro no la tiene.
   // Las claves ya registradas se reutilizan: una clave impresa no cambia de destino. Las nuevas toman la
   // primera letra libre y libro.cjs exige registrarlas. Los códigos van en una fila tras el párrafo, la
   // lista o la tabla que contiene los enlaces. Se hace antes de mover las soluciones, para que la fila

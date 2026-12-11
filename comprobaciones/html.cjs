@@ -120,5 +120,22 @@ if (idioma === 'en') {
     anchors += a.length;
   }
 }
+// Redirecciones de los códigos QR del PDF (D053, qr/LEEME.md): una página por clave de qr/claves.json en a/<clave>/
+// (filtros/qr.py, en el post-render), que lleva a su destino, y ninguna más. Las dos ediciones tienen las mismas
+// claves: una clave es el mismo ejemplo en los dos libros.
+const QR = JSON.parse(fs.readFileSync(path.join(repo, 'qr', 'claves.json'), 'utf8'));
+assert.deepEqual(Object.keys(QR.en.claves).sort(), Object.keys(QR.es.claves).sort(), 'qr/claves.json: las dos ediciones no tienen las mismas claves');
+const qrDir = path.join(book, 'a');
+const publicadas = fs.existsSync(qrDir) ? fs.readdirSync(qrDir).sort() : [];
+assert.deepEqual(publicadas, Object.keys(QR[idioma].claves).sort(),
+  `${path.relative(site, qrDir) || 'a'}/: las redirecciones QR no son las de qr/claves.json (¿falta filtros/qr.py en el post-render?)`);
+for (const [clave, destino] of Object.entries(QR[idioma].claves)) {
+  const html = fs.readFileSync(path.join(qrDir, clave, 'index.html'), 'utf8');
+  const js = html.match(/location\.replace\((".*?")\);/);
+  const refresh = html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/);
+  assert.ok(js && JSON.parse(js[1].replace(/<\\\//g, '</')) === destino, `a/${clave}: la redirección no lleva a ${destino}`);
+  assert.ok(refresh && refresh[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>') === destino,
+    `a/${clave}: el meta refresh no lleva a ${destino}`);
+}
 console.log(JSON.stringify({edition:idioma,pages:pages.length,links,resources,chapters,expandableFigures:figures,
-  ...(idioma === 'en' ? {anchorsMatchingSpanish:anchors,untranslated:sinTraducir} : {}),errors:0},null,2));
+  ...(idioma === 'en' ? {anchorsMatchingSpanish:anchors,untranslated:sinTraducir} : {}),qrRedirects:publicadas.length,errors:0},null,2));

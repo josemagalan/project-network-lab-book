@@ -27,7 +27,7 @@ const textos = JSON.parse(fs.readFileSync(path.join(HERE, edicion.textos_impresi
 const ajustes = JSON.parse(fs.readFileSync(path.join(HERE, edicion.ajustes), 'utf8'));
 // Plantillas de texto de la edición: «{clave}» se sustituye por su valor.
 const fill = (t, vars) => t.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-// Registro de claves QR (qr/claves.json): una clave publicada conserva siempre su destino (D100).
+// Registro de claves QR (qr/claves.json): una clave publicada conserva siempre su destino (D053, qr/LEEME.md).
 const qrFile = path.join(HERE, '..', 'qr', 'claves.json');
 const qrAll = edicion.qr ? JSON.parse(fs.readFileSync(qrFile, 'utf8')) : null;
 const qrEd = edicion.qr ? qrAll[edicion.qr.registro] : null;

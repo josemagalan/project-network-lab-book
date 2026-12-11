@@ -17,7 +17,8 @@ Uso (desde la raíz del libro):
   python3 traduccion/en-enlaces.py              convierte en/*.qmd en su sitio
   python3 traduccion/en-enlaces.py --sembrar    además copia a en/ los .qmd que aún no están (el punto de partida de
                                                 la traducción, T4); nunca sobrescribe uno que ya exista
-  python3 traduccion/en-enlaces.py --comprobar  no escribe nada; falla si queda algo por convertir
+  python3 traduccion/en-enlaces.py --comprobar  no escribe nada; falla si queda algo por convertir o si las claves QR
+                                                del PDF (qr/claves.json) no coinciden entre las dos ediciones
   PNL_PORTAL=/ruta/al/portal …                  además comprueba que los nombres ingleses de la tabla que vienen del
                                                 portal siguen siendo los del portal (js/core/statements.js, stochex.js, resex.js)
 """
@@ -221,6 +222,21 @@ def comprobar_portal():
             if origen == 'portal' and f"'{en}'" not in texto]
 
 
+def comprobar_qr():
+    """Las claves QR del PDF (qr/claves.json, D053): las mismas en las dos ediciones, y el destino inglés de cada una
+    es el español pasado por este guion (la misma clave es el mismo ejemplo en los dos libros)."""
+    with open(os.path.join(RAIZ, 'qr', 'claves.json'), encoding='utf-8') as fh:
+        registro = json.load(fh)
+    es, en = registro['es']['claves'], registro['en']['claves']
+    errores = [f'clave QR solo en la edición española: {k}' for k in sorted(set(es) - set(en))]
+    errores += [f'clave QR solo en la edición inglesa: {k}' for k in sorted(set(en) - set(es))]
+    for k in sorted(set(es) & set(en)):
+        esperado = convertir_url(es[k], lambda motivo: None) if es[k].startswith(PORTAL) else es[k]
+        if en[k] != esperado:
+            errores.append(f'clave QR {k}: el destino inglés no es el español convertido ({en[k][:90]}… frente a {esperado[:90]}…)')
+    return errores
+
+
 def notas(informe):
     o = ['# Enlaces al portal pendientes', '',
          '<!-- Generado por traduccion/en-enlaces.py; se reescribe en cada ejecución. -->', '',
@@ -250,7 +266,7 @@ def main():
     for f in sorted(os.listdir(EN)):
         if f.endswith('.qmd'):
             convertir_archivo(os.path.join(EN, f), informe, escribir=not solo_comprobar)
-    errores = comprobar_portal()
+    errores = comprobar_portal() + comprobar_qr()
     for e in errores:
         print(f'en-enlaces.py: {e}')
     if solo_comprobar:

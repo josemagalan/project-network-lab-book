@@ -1,0 +1,11 @@
+{
+  "_nota": "Registro de claves de los códigos QR del PDF (D053). Una clave publicada conserva siempre su destino: no se borra ni se cambia, aunque el enlace desaparezca del libro. pdf/generar.py --registrar-qr añade las nuevas; filtros/qr.py publica una redirección por clave en base + clave. Véase qr/LEEME.md.",
+  "es": {
+    "base": "https://josemagalan.github.io/project-network-lab-book/a/",
+    "claves": {}
+  },
+  "en": {
+    "base": "https://josemagalan.github.io/project-network-lab-book/en/a/",
+    "claves": {}
+  }
+}

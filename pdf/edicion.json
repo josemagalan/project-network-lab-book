@@ -53,7 +53,17 @@
       "configuracion_d": "—"
     }
   },
-  "qr": null,
+  "qr": {
+    "_nota": "Edición 1.1: códigos QR junto a los enlaces al portal (D053; adaptar.cjs, paso 5b; qr.py). Claves y destinos en qr/claves.json; las redirecciones de la web, en filtros/qr.py. El libro no tiene línea «Herramientas»: la regla de rotulo_herramientas no se aplica.",
+    "registro": "es",
+    "base": "https://josemagalan.github.io/project-network-lab-book/a/",
+    "herramientas": "^https://josemagalan\\.github\\.io/project-network-lab/",
+    "portal": "^https://josemagalan\\.github\\.io/project-network-lab/",
+    "rotulo_herramientas": "^Herramientas:$",
+    "quitar_prefijo": "^(Abrir|Explorar):\\s*",
+    "alt": "Código QR del enlace {clave}",
+    "explicacion": "<p class=\"pdf-qr-nota\">Para leer en papel, cada enlace al portal va acompañado de un código QR y de una clave, como <span class=\"pdf-qr-key\">4.2b</span> (sección 4.2, segundo enlace). El código se abre con la cámara del móvil; si no puedes escanearlo, escribe <span class=\"pdf-qr-key\">{base}</span> seguido de la clave. Las claves son las mismas en la edición inglesa.</p>"
+  },
   "posproceso": {
     "marcador_portada": "Portada",
     "marcador_creditos": "Créditos",

@@ -15,6 +15,7 @@ project:
     - python3 ../filtros/glosario.py     # apendices/_glosario.md, inglés–español
   post-render:
     - python3 ../filtros/busqueda.py     # quita la sigla de nivel duplicada de los extractos de búsqueda
+    - python3 ../filtros/qr.py           # una redirección por clave QR del PDF en en/a/<clave>/ (qr/claves.json, D053)
   # Sin e-ante-i.py: solo actúa en páginas con lang="es".
 
 book:

@@ -57,7 +57,17 @@
       "configuracion_d": "—"
     }
   },
-  "qr": null,
+  "qr": {
+    "_nota": "Edition 1.1: QR codes next to the links to the portal (D053; adaptar.cjs, step 5b; qr.py). Keys and destinations in qr/claves.json; the web redirects, in filtros/qr.py. The book has no “Tools” line: the rotulo_herramientas rule does not apply.",
+    "registro": "en",
+    "base": "https://josemagalan.github.io/project-network-lab-book/en/a/",
+    "herramientas": "^https://josemagalan\\.github\\.io/project-network-lab/",
+    "portal": "^https://josemagalan\\.github\\.io/project-network-lab/",
+    "rotulo_herramientas": "^Tools:$",
+    "quitar_prefijo": "^(Open|Explore):\\s*",
+    "alt": "QR code for link {clave}",
+    "explicacion": "<p class=\"pdf-qr-nota\">For reading on paper, each link to the portal comes with a QR code and a key, such as <span class=\"pdf-qr-key\">4.2b</span> (Section 4.2, second link). Open the code with your phone's camera; if you cannot scan it, type <span class=\"pdf-qr-key\">{base}</span> followed by the key. The keys are the same in the Spanish edition.</p>"
+  },
   "posproceso": {
     "marcador_portada": "Cover",
     "marcador_creditos": "Credits",

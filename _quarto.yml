@@ -7,6 +7,7 @@ project:
   post-render:
     - python3 filtros/e-ante-i.py   # «y» → «e» ante i-/hi-
     - python3 filtros/busqueda.py   # quita la sigla de nivel duplicada de los extractos de búsqueda
+    - python3 filtros/qr.py         # una redirección por clave QR del PDF en a/<clave>/ (qr/claves.json, D053)
   resources:
     - vendor/
     - comentarios.js

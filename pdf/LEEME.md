@@ -50,9 +50,13 @@ El guion crea en `TRABAJO/bin` un `python3` que apunta al Python con el que se e
 
 Los créditos del PDF indican la versión, la fecha de revisión, el commit de origen y la fecha de generación. Una copia con cambios sin confirmar no supera `verificar.py`.
 
+## Códigos QR (versión 1.1)
+
+Desde la versión 1.1 (D053), `adaptar.cjs` añade un código QR junto a cada enlace al portal y `qr.py` (segno) genera las imágenes. Las claves y sus destinos están en [`qr/claves.json`](../qr/claves.json), que también usa la web para publicar las redirecciones (`filtros/qr.py`); las reglas, en [`qr/LEEME.md`](../qr/LEEME.md). Si el libro tiene enlaces nuevos, el generador se detiene: `--registrar-qr` los añade al registro, que hay que confirmar con un commit antes de generar el PDF definitivo. Hay que hacerlo en las dos ediciones, que tienen las mismas claves. El manifiesto de cada generación queda en `TRABAJO/qr.json`.
+
 ## Origen y estado
 
-El generador viene del de *Evolución a la vista* (repositorio `genetic-algorithms-lab-book`, carpeta `pdf/`), adaptado a este libro el 7 de diciembre de 2026: partes y apéndices en `preparar.py`, textos en `edicion.json` y `textos-impresion.json`, los enlaces al portal en `verificar.py` y la primera publicación opcional en los créditos. Los códigos QR (`qr.py`, `edicion.json` → `qr`) están desactivados: harían falta un registro de claves y las redirecciones en la web. La edición inglesa no existe todavía.
+El generador viene del de *Evolución a la vista* (repositorio `genetic-algorithms-lab-book`, carpeta `pdf/`), adaptado a este libro el 7 de diciembre de 2026: partes y apéndices en `preparar.py`, textos en `edicion.json` y `textos-impresion.json`, los enlaces al portal en `verificar.py` y la primera publicación opcional en los créditos.
 
 La 1.0 (10 de diciembre de 2026) lleva los DOI de `_quarto.yml` y `en/_quarto.yml` (`libro-doi`, `libro-doi-concepto`, `portal-doi`; la inglesa, también `libro-doi-original` y `libro-original-fecha`). Un borrador se imprime con el aviso de `ajustes.json` → `borrador`.
 
