@@ -123,7 +123,8 @@ function adaptarArchivo(args) {
         box = n;
       }
       const list = rows.get(box) || []; rows.set(box, list);
-      const label = a.textContent.replace(/\s+/g, ' ').trim().replace(new RegExp(Q.quitar_prefijo), '');
+      // Rótulo: el texto del enlace sin «Abrir:» ni «Explorar:», con mayúscula inicial («la nave almacén…» → «La nave…»).
+      const label = a.textContent.replace(/\s+/g, ' ').trim().replace(new RegExp(Q.quitar_prefijo), '').replace(/^\p{Ll}/u, c => c.toUpperCase());
       const tipo = inToolsLine(a) ? 'herramienta' : a.matches('.explorar') ? 'explorar' : a.matches('.abrir,.configurar') ? 'abrir' : 'texto';
       if (!list.some(x => x.clave === clave)) list.push({clave, href: a.href, label, tipo});
     });
