@@ -1,25 +1,26 @@
 # Metadatos de cita. GitHub los muestra en «Cite this repository». Sin correos electrónicos.
 # Una sola fuente para las dos ediciones: la española (original) y la inglesa (traducción, registro propio en Zenodo).
+# Se cita con el DOI de todas las versiones (concepto), para que las citas de todas las versiones se sumen.
 cff-version: 1.2.0
 message: "Si usas este libro, cítalo así. / If you use this book, please cite it as below."
 type: software
 title: "Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo"
 version: "1.0"
-doi: "10.5281/zenodo.25069182"
+doi: "10.5281/zenodo.25069181"
 date-released: "2026-12-10"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25069181"
+    description: "Edición española, todas las versiones (el DOI para citar) / Spanish edition, all versions (concept DOI, the one to cite)"
   - type: doi
     value: "10.5281/zenodo.25069182"
     description: "Edición española 1.0 / Spanish edition 1.0"
   - type: doi
-    value: "10.5281/zenodo.25069181"
-    description: "Edición española, todas las versiones / Spanish edition, all versions (concept DOI)"
+    value: "10.5281/zenodo.25069339"
+    description: "Edición inglesa, Projects Made Visible, todas las versiones / English edition, all versions (concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25069340"
-    description: "Edición inglesa 1.0, Projects Made Visible / English edition 1.0"
-  - type: doi
-    value: "10.5281/zenodo.25069339"
-    description: "Edición inglesa, todas las versiones / English edition, all versions (concept DOI)"
+    description: "Edición inglesa 1.0 / English edition 1.0"
   - type: doi
     value: "10.5281/zenodo.25070902"
     description: "Portal Project Network Lab 1.0.0, que abren los ejemplos / the portal the examples open"
@@ -61,9 +62,8 @@ keywords:
 preferred-citation:
   type: book
   title: "Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo"
-  edition: "1.0"
   year: 2026
-  doi: "10.5281/zenodo.25069182"
+  doi: "10.5281/zenodo.25069181"
   publisher:
     name: Zenodo
   authors:
