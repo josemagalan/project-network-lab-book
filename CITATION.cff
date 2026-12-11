@@ -5,19 +5,25 @@ cff-version: 1.2.0
 message: "Si usas este libro, cítalo así. / If you use this book, please cite it as below."
 type: software
 title: "Proyectos a la vista. Redes PERT, CPM y ROY en un laboratorio interactivo"
-version: "1.0"
+version: "1.1"
 doi: "10.5281/zenodo.25069181"
-date-released: "2026-12-10"
+date-released: "2026-12-11"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25069181"
     description: "Edición española, todas las versiones (el DOI para citar) / Spanish edition, all versions (concept DOI, the one to cite)"
+  - type: doi
+    value: "10.5281/zenodo.25084957"
+    description: "Edición española 1.1 / Spanish edition 1.1"
   - type: doi
     value: "10.5281/zenodo.25069182"
     description: "Edición española 1.0 / Spanish edition 1.0"
   - type: doi
     value: "10.5281/zenodo.25069339"
     description: "Edición inglesa, Projects Made Visible, todas las versiones / English edition, all versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25084910"
+    description: "Edición inglesa 1.1 / English edition 1.1"
   - type: doi
     value: "10.5281/zenodo.25069340"
     description: "Edición inglesa 1.0 / English edition 1.0"

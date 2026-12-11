@@ -1,9 +1,9 @@
 # Cómo leer este libro {.unnumbered}
 
 ::: {.version-beta}
-**Versión {{< meta libro-version >}}**, revisada el {{< meta libro-revision >}}. DOI de esta edición: [10.5281/zenodo.25069182](https://doi.org/10.5281/zenodo.25069182){target="_blank"}; de la versión más reciente: [10.5281/zenodo.25069181](https://doi.org/10.5281/zenodo.25069181){target="_blank"}. [Cómo citar este libro](avisos.qmd#como-citar). Si encuentras una errata o un resultado que no coincide, [cuéntanoslo](avisos.qmd#contacto).
+**Versión {{< meta libro-version >}}**, revisada el {{< meta libro-revision >}}. DOI de esta edición: [10.5281/zenodo.25084957](https://doi.org/10.5281/zenodo.25084957){target="_blank"}; de la versión más reciente: [10.5281/zenodo.25069181](https://doi.org/10.5281/zenodo.25069181){target="_blank"}. [Cómo citar este libro](avisos.qmd#como-citar). Si encuentras una errata o un resultado que no coincide, [cuéntanoslo](avisos.qmd#contacto).
 
-[**También en PDF.** El libro completo se puede descargar en PDF para leerlo sin conexión o imprimirlo, desde [Zenodo](https://doi.org/10.5281/zenodo.25069181){target="_blank"}. En el PDF, las soluciones de los ejercicios están al final de cada capítulo.]{.solo-web}
+[**También en PDF.** El libro completo se puede descargar en PDF para leerlo sin conexión o imprimirlo, desde [Zenodo](https://doi.org/10.5281/zenodo.25069181){target="_blank"}. En el PDF, las soluciones de los ejercicios están al final de cada capítulo. Desde la versión 1.1, cada enlace al portal lleva en el PDF un código QR y una clave corta, para abrir el ejemplo con el móvil si lees en papel.]{.solo-web}
 :::
 
 Este libro enseña a planificar proyectos con redes: a pasar de un enunciado a una tabla de precedencias, a dibujar la red de dos maneras, la red ROY (actividad en nodo) y la red PERT (actividad en arco), a calcular fechas y holguras, y a estimar el riesgo de no cumplir un plazo cuando las duraciones son inciertas. Está pensado para estudiantes de grado en ingeniería que cursan organización o dirección de proyectos, y sus secciones avanzadas sirven también para el máster.

@@ -72,4 +72,4 @@ Ejemplo en Linux, con Quarto en `/opt/quarto/bin` y el Playwright de otra carpet
 PATH=/opt/quarto/bin:$PATH PLAYWRIGHT_MODULE=/ruta/node_modules/playwright python3 pdf/generar.py ../trabajo-pdf ../proyectos-a-la-vista.pdf
 ```
 
-Primera generación (borrador 0.8, commit c2412a5 con cambios locales): 313 páginas, 89 ejercicios con su solución al final del capítulo y enlaces de ida y vuelta, 155 enlaces al portal conservados y `verificar.py` sin fallos. Versión 1.0: 327 páginas en español y 300 en inglés, `verificar.py` sin fallos en las dos.
+Primera generación (borrador 0.8, commit c2412a5 con cambios locales): 313 páginas, 89 ejercicios con su solución al final del capítulo y enlaces de ida y vuelta, 155 enlaces al portal conservados y `verificar.py` sin fallos. Versión 1.0: 327 páginas en español y 300 en inglés, `verificar.py` sin fallos en las dos. Versión 1.1, con los códigos QR: 341 y 313 páginas.
